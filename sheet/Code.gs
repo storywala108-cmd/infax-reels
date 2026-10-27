@@ -3,6 +3,8 @@
 // action=done&row=&fb=&ig=&dry=1 -> marks Posted / Dry run with links
 // action=ig&row=&ig=     -> fills the Instagram link later (retry)
 // action=fail&row=&note= -> marks Failed (clear the Status cell to use the topic again)
+// action=list            -> all rows that have a topic (for the Rahul Studio app)
+// action=add&topics=     -> writes topics (one per line) into the first empty Topic cells
 const SHEET = 'Topics';
 
 function doGet(e) {
@@ -23,6 +25,24 @@ function doGet(e) {
         }
       }
       return json({ ok: false, error: 'no unused topic in the sheet' });
+    }
+    if (p.action === 'list') {
+      const n = Math.max(sh.getLastRow() - 1, 1);
+      const vals = sh.getRange(2, 1, n, 7).getDisplayValues();
+      const rows = [];
+      vals.forEach((v, i) => { if (String(v[1]).trim()) rows.push({ row: i + 2, n: v[0], topic: v[1], status: v[2], used: v[3], fb: v[4], ig: v[5], note: v[6] }); });
+      return json({ ok: true, rows: rows.slice(-150) });
+    }
+    if (p.action === 'add') {
+      const topics = String(p.topics || '').split(/\r?\n/).map((t) => t.trim()).filter(Boolean).slice(0, 50);
+      if (!topics.length) return json({ ok: false, error: 'no topics' });
+      const n = Math.max(sh.getMaxRows() - 1, 1);
+      const col = sh.getRange(2, 2, n, 1).getValues();
+      let added = 0;
+      for (let i = 0; i < col.length && added < topics.length; i++) {
+        if (!String(col[i][0]).trim()) { sh.getRange(i + 2, 2).setValue(topics[added]); added++; }
+      }
+      return json({ ok: true, added: added });
     }
     const row = parseInt(p.row, 10);
     if (!row || row < 2) return json({ ok: false, error: 'bad row' });

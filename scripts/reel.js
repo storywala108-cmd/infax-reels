@@ -37,6 +37,8 @@ function loadEnv() {
   return env;
 }
 const ENV = loadEnv();
+// DRY_RUN=true (env) always wins over the .env posting switch, for tests and app dry runs
+if (/^true$/i.test(process.env.DRY_RUN || '')) ENV.POST_ENABLED = 'false';
 const SECRETS = Object.entries(ENV)
   .filter(([k, v]) => /KEY|TOKEN|SECRET|ACCOUNT_ID/i.test(k) && v && v.length > 5).map(([, v]) => v);
 const mask = (s) => SECRETS.reduce((t, sec) => t.split(sec).join('***'), String(s));
@@ -195,11 +197,50 @@ async function gemini(model, body) {
     method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': ENV.GEMINI_API_KEY }, body: JSON.stringify(body),
   }, 90000).catch((e) => ({ ok: false, status: 0, body: { error: e.message } })); // a hung model just counts as failed
 }
-async function stepScript(s) {
+// ---------- own recorded voice (instead of Cartesia) ----------
+// Studio clean-up: cut rumble/hiss, reduce noise, shorten long pauses, voice EQ, compression, level. Speed is never changed.
+const VOICE_CHAIN = [
+  'highpass=f=75', 'lowpass=f=13000',
+  'afftdn=nr=16:nf=-38:tn=1',
+  'silenceremove=start_periods=1:start_duration=0.05:start_threshold=-40dB:stop_periods=-1:stop_duration=0.35:stop_threshold=-40dB:stop_silence=0.15:detection=rms',
+  'equalizer=f=180:t=q:w=1.2:g=-2', 'equalizer=f=3200:t=q:w=1.4:g=2.5', 'equalizer=f=9000:t=h:w=2000:g=1.5',
+  'acompressor=threshold=-21dB:ratio=3:attack=8:release=120:makeup=4',
+  'loudnorm=I=-16:TP=-1.5:LRA=7',
+].join(',');
+async function prepareOwnVoice(s, url) {
+  const rd = runDir(s.runId);
+  if (/^https?:/i.test(url)) {
+    const res = await http(url, {}, 120000);
+    if (!res.ok) throw new Error('voice download HTTP ' + res.status);
+    fs.writeFileSync(path.join(rd, 'raw_voice'), Buffer.from(await res.arrayBuffer()));
+  } else fs.copyFileSync(url, path.join(rd, 'raw_voice')); // a file on this PC (testing)
+  const before = parseFloat(ffprobe(path.join(rd, 'raw_voice')).format.duration);
+  const r = run('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', 'raw_voice', '-af', VOICE_CHAIN,
+    '-ac', '1', '-ar', '44100', '-c:a', 'pcm_s16le', 'voice.wav'], rd);
+  if (r.code !== 0) throw new Error('voice clean-up failed: ' + r.stderr.slice(-300));
+  const dur = parseFloat(ffprobe(path.join(rd, 'voice.wav')).format.duration);
+  if (!(dur >= 5 && dur <= 88)) throw new Error(`cleaned voice is ${dur.toFixed(1)} s; it must be 5-88 s (Reels max 90 s)`);
+  // transcription input: 16 kHz mono WAV, as my Hindi transcription rule says
+  run('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', 'voice.wav', '-ar', '16000', '-ac', '1', 'voice16.wav'], rd);
+  const tr = run(process.platform === 'win32' ? 'python' : 'python3', [path.join(__dirname, 'transcribe.py'), 'voice16.wav', 'words.json'], rd);
+  if (tr.code !== 0) throw new Error('transcription failed: ' + tr.stderr.slice(-300));
+  const words = JSON.parse(fs.readFileSync(path.join(rd, 'words.json'), 'utf8')).map((w) => ({ ...w, w: asciiDigits(w.w) }));
+  if (!words.length) throw new Error('no speech found in the recording');
+  log(`own voice: ${before.toFixed(1)} s recorded -> ${dur.toFixed(1)} s after clean-up (pauses removed), ${words.length} words`);
+  return { text: words.map((w) => w.w).join(' '), words, dur };
+}
+function voicePrompt(t, v) {
+  return scriptPrompt(t).replace(/^- script: .*$/m,
+    `- script: the transcript below with ONLY spelling fixes (matras, nuqta, words misheard by speech recognition, numbers as 0-9; English words also in Devanagari, e.g. वीडियो, एपिसोड) — exactly ${v.words.length} space-separated words in the same order, one output word per input word; never add, drop or merge words.`) +
+    `\n\nThis reel uses Rahul's own recorded voice. Base the title, caption, hashtags, cover text and image prompts on what he actually says.\nTRANSCRIPT: ${v.text}`;
+}async function stepScript(s) {
   need('GEMINI_API_KEY');
   // a topic typed when starting a run by hand wins and leaves the Sheet untouched
   const manual = (process.env.TOPIC_OVERRIDE || '').trim();
-  const t = manual ? { topic: manual, source: 'manual' } : await sheetTopic() || pickTopic() || await newsTopic();
+  const voiceUrl = (process.env.VOICE_URL || '').trim();
+  const voice = voiceUrl ? await prepareOwnVoice(s, voiceUrl) : null;
+  const t = voice ? { topic: manual || voice.text.split(' ').slice(0, 12).join(' '), source: 'own-voice' }
+    : manual ? { topic: manual, source: 'manual' } : await sheetTopic() || pickTopic() || await newsTopic();
   if (t.row) s.sheetRow = t.row;
   log(`topic (${t.source}): ${t.topic}`);
   const models = (ENV.GEMINI_TEXT_MODELS || 'gemini-3.8-flash').split(',').map((m) => m.trim()).filter(Boolean);
@@ -207,20 +248,36 @@ async function stepScript(s) {
   for (let attempt = 0; attempt < 3 && !data; attempt++) {
     for (const model of models) {
       const r = await gemini(model, {
-        contents: [{ role: 'user', parts: [{ text: scriptPrompt(t) }] }],
+        contents: [{ role: 'user', parts: [{ text: voice ? voicePrompt(t, voice) : scriptPrompt(t) }] }],
         generationConfig: { responseMimeType: 'application/json', responseSchema: SCRIPT_SCHEMA, temperature: 0.9 },
       });
       if (!r.ok) { lastErr = `${model} HTTP ${r.status} ${JSON.stringify(r.body).slice(0, 200)}`; log('gemini: ' + lastErr); continue; }
       try {
         const j = JSON.parse(r.body.candidates[0].content.parts.map((p) => p.text || '').join(''));
         const words = j.script.trim().split(/\s+/).length;
-        if (words < 90 || words > 122) { lastErr = `script ${words} words`; log('gemini: ' + lastErr + ', retrying'); break; }
+        if (!voice && (words < 90 || words > 122)) { lastErr = `script ${words} words`; log('gemini: ' + lastErr + ', retrying'); break; }
         if (j.image_prompts.length < N_IMAGES) { lastErr = 'too few image prompts'; break; }
         j.model = model; j.words = words; data = asciiDigits(j); break;
       } catch (e) { lastErr = 'bad JSON from ' + model; log('gemini: ' + lastErr); }
     }
   }
   if (!data) throw new Error('Gemini script failed: ' + lastErr);
+  if (voice) {
+    // Gemini's spelling fixes replace the recognised words only if the word count still matches the timings
+    const fixed = data.script.trim().split(/\s+/);
+    if (fixed.length === voice.words.length) voice.words.forEach((w, i) => { w.w = fixed[i]; });
+    else { log(`transcript fixes skipped (${fixed.length} vs ${voice.words.length} words)`); data.script = voice.text; }
+    Object.assign(s, { ownVoice: true, voiceDur: voice.dur, words: voice.words, cartesiaAccount: 'own voice' });
+    if (!manual) t.topic = String(data.title || t.topic).replace(/[\p{Extended_Pictographic}\uFE0F]/gu, '').trim();
+  }
+  if (voice) {
+    // Gemini's spelling fixes replace the recognised words only if the word count still matches the timings
+    const fixed = data.script.trim().split(/\s+/);
+    if (fixed.length === voice.words.length) voice.words.forEach((w, i) => { w.w = fixed[i]; });
+    else { log(`transcript fixes skipped (${fixed.length} vs ${voice.words.length} words)`); data.script = voice.text; }
+    Object.assign(s, { ownVoice: true, voiceDur: voice.dur, words: voice.words, cartesiaAccount: 'own voice' });
+    if (!manual) t.topic = String(data.title || t.topic).replace(/[\p{Extended_Pictographic}\uFE0F]/gu, '').trim();
+  }
   Object.assign(s, { topic: t.topic, topicSource: t.source, gen: data });
   fs.writeFileSync(path.join(runDir(s.runId), 'script.txt'), data.script, 'utf8');
   log(`script ok (${data.model}, ${data.words} words)`);
@@ -247,6 +304,7 @@ function wavHeader(dataLen, rate) {
   return b;
 }
 async function stepVoice(s) {
+  if (s.ownVoice) { log('own voice used: Cartesia skipped'); return; }
   const RATE = 44100;
   const body = (voice) => JSON.stringify({
     model_id: ENV.CARTESIA_MODEL || 'sonic-3.6', transcript: s.gen.script, voice: { mode: 'id', id: voice }, language: 'hi',
