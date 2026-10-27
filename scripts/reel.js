@@ -1,0 +1,874 @@
+// Facebook Reel pipeline. Called by n8n (Execute Command) one step at a time:
+//   node reel.js init                -> prints {"runId": "..."}
+//   node reel.js <step> <runId>      -> step = script | voice | images | render | post | finish
+//   node reel.js all                 -> whole pipeline in one go (manual test)
+// API keys are read only from C:\reel-automation\.env and are masked in every log line.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const { spawnSync } = require('child_process');
+
+// project folder: C:\reel-automation on the laptop, the repo checkout on GitHub Actions
+const ROOT = process.env.REEL_ROOT || path.resolve(__dirname, '..');
+const DIR = {
+  temp: path.join(ROOT, 'temp'), output: path.join(ROOT, 'output'), logs: path.join(ROOT, 'logs'),
+  music: path.join(ROOT, 'music'), fonts: path.join(ROOT, 'fonts'),
+};
+const FPS = 30, W = 1080, H = 1920, N_IMAGES = 5, XFADE = 0.6;
+const CF_DAILY_FREE = 10000, CF_SAFETY = 9500;
+// Neuron estimates per 1024x1792 image (Cloudflare pricing page, 2026-10-27)
+const CF_MODELS = [
+  { id: '@cf/black-forest-labs/flux-2-klein-4b', label: 'cloudflare-flux2-klein-4b', neurons: 215, multipart: true },
+  { id: '@cf/black-forest-labs/flux-1-schnell', label: 'cloudflare-flux1-schnell', neurons: 120, multipart: false },
+];
+
+// ---------- env + logging ----------
+function loadEnv() {
+  const file = path.join(ROOT, '.env');
+  // no .env (GitHub Actions): settings and keys come from environment variables / repository secrets
+  if (!fs.existsSync(file)) return Object.fromEntries(Object.entries(process.env).filter(([, v]) => v !== undefined));
+  const env = {};
+  for (const raw of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#') || !line.includes('=')) continue;
+    const i = line.indexOf('=');
+    env[line.slice(0, i).trim()] = line.slice(i + 1).trim().replace(/^["']|["']$/g, '');
+  }
+  return env;
+}
+const ENV = loadEnv();
+const SECRETS = Object.entries(ENV)
+  .filter(([k, v]) => /KEY|TOKEN|SECRET|ACCOUNT_ID/i.test(k) && v && v.length > 5).map(([, v]) => v);
+const mask = (s) => SECRETS.reduce((t, sec) => t.split(sec).join('***'), String(s));
+
+let CURRENT_RUN = '-';
+function log(msg) {
+  const line = `${new Date().toISOString()} [${CURRENT_RUN}] ${mask(msg)}`;
+  fs.appendFileSync(path.join(DIR.logs, 'reel.log'), line + '\n', 'utf8');
+  console.error(line);
+}
+// stdout = one ASCII-safe JSON line for n8n
+const out = (o) => console.log(JSON.stringify(o).replace(/[\u0080-\uffff]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')));
+
+function istStamp(d = new Date()) {
+  const t = new Date(d.getTime() + 5.5 * 3600e3).toISOString();
+  return { date: t.slice(0, 10), time: t.slice(11, 19), id: t.slice(0, 19).replace(/[-:]/g, '').replace('T', '-') };
+}
+function csvAppend(file, header, row) {
+  const f = path.join(DIR.logs, file);
+  if (!fs.existsSync(f)) fs.writeFileSync(f, '\ufeff' + header + '\n', 'utf8');
+  fs.appendFileSync(f, row.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',') + '\n', 'utf8');
+}
+
+// ---------- run state ----------
+const runDir = (id) => path.join(DIR.temp, id);
+const loadState = (id) => JSON.parse(fs.readFileSync(path.join(runDir(id), 'state.json'), 'utf8'));
+const saveState = (s) => fs.writeFileSync(path.join(runDir(s.runId), 'state.json'), JSON.stringify(s, null, 2), 'utf8');
+function need(...keys) {
+  const missing = keys.filter((k) => !ENV[k]);
+  if (missing.length) throw new Error('Missing in .env: ' + missing.join(', '));
+}
+
+// logo path may be relative to the project folder (GitHub) or absolute (laptop)
+const logoFile = () => { const p = ENV.LOGO_FILE ? path.resolve(ROOT, ENV.LOGO_FILE) : ''; return p && fs.existsSync(p) ? p : null; };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function http(url, opts = {}, timeoutMs = 120000) {
+  const res = await fetch(url, { ...opts, signal: AbortSignal.timeout(timeoutMs) });
+  return res;
+}
+async function httpJson(url, opts, timeoutMs) {
+  const res = await http(url, opts, timeoutMs);
+  const text = await res.text();
+  let body; try { body = JSON.parse(text); } catch { body = { raw: text.slice(0, 500) }; }
+  return { ok: res.ok, status: res.status, body };
+}
+function run(cmd, args, cwd) {
+  const r = spawnSync(cmd, args, { cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, windowsHide: true });
+  return { code: r.status, stdout: r.stdout || '', stderr: r.stderr || '' };
+}
+function ffprobe(file) {
+  const r = run('ffprobe', ['-v', 'error', '-show_format', '-show_streams', '-of', 'json', file]);
+  if (r.code !== 0) throw new Error('ffprobe failed: ' + r.stderr.slice(-300));
+  return JSON.parse(r.stdout);
+}
+
+// ---------- step: init ----------
+function stepInit() {
+  for (const d of Object.values(DIR)) fs.mkdirSync(d, { recursive: true });
+  const runId = istStamp().id;
+  fs.mkdirSync(runDir(runId), { recursive: true });
+  saveState({ runId, status: 'started', startedIst: istStamp().date + ' ' + istStamp().time });
+  CURRENT_RUN = runId;
+  log('run started');
+  return { runId };
+}
+
+// ---------- step: script (Gemini) ----------
+// I want numbers as 1984, never १९८४ — applied to every text field Gemini returns
+function asciiDigits(v) {
+  if (typeof v === 'string') return v.replace(/[\u0966-\u096F]/g, (d) => String(d.charCodeAt(0) - 0x0966));
+  if (Array.isArray(v)) return v.map(asciiDigits);
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, asciiDigits(x)]));
+  return v;
+}// Topics from my Google Sheet "Infax Reel Topics" (Apps Script web app); null = sheet not configured or unreachable
+async function sheetCall(params) {
+  if (!ENV.SHEET_API_URL) return null;
+  try {
+    const r = await httpJson(ENV.SHEET_API_URL + '?' + new URLSearchParams(params), { redirect: 'follow' }, 60000);
+    if (!r.ok) { log(`sheet ${params.action}: HTTP ${r.status}`); return null; }
+    return r.body;
+  } catch (e) { log(`sheet ${params.action}: ${e.message}`); return null; }
+}
+async function sheetTopic() {
+  if ((ENV.TOPIC_SOURCE || '').toLowerCase() !== 'sheet') return null;
+  const r = await sheetCall({ action: 'next' });
+  if (r && r.ok && r.topic) return { topic: r.topic, source: 'google-sheet', row: r.row };
+  if (r && r.error) throw new Error('Google Sheet: ' + r.error);
+  log('Google Sheet unreachable, falling back to topics.txt');
+  return null;
+}
+function pickTopic() {
+  const usedFile = path.join(DIR.logs, 'used-topics.txt');
+  const used = new Set(fs.existsSync(usedFile) ? fs.readFileSync(usedFile, 'utf8').split(/\r?\n/).map((s) => s.trim()) : []);
+  const mode = (ENV.TOPIC_SOURCE || 'mixed').toLowerCase();
+  if (mode !== 'news') {
+    const tf = path.join(ROOT, 'topics.txt');
+    const topics = fs.existsSync(tf) ? fs.readFileSync(tf, 'utf8').split(/\r?\n/).map((s) => s.trim())
+      .filter((s) => s && !s.startsWith('#') && !used.has(s)) : [];
+    if (topics.length) return { topic: topics[0], source: 'topics.txt' };
+    if (mode === 'file' || mode === 'sheet') throw new Error('No unused topic left (Google Sheet / topics.txt)');
+  }
+  return null; // caller fetches news
+}
+async function newsTopic() {
+  const usedFile = path.join(DIR.logs, 'used-topics.txt');
+  const used = fs.existsSync(usedFile) ? fs.readFileSync(usedFile, 'utf8') : '';
+  const res = await http('https://news.google.com/rss?hl=hi&gl=IN&ceid=IN:hi', { headers: { 'User-Agent': 'Mozilla/5.0 reel-automation' } }, 30000);
+  if (!res.ok) throw new Error('Google News RSS HTTP ' + res.status);
+  const xml = await res.text();
+  const titles = [...xml.matchAll(/<item>[\s\S]*?<title>([\s\S]*?)<\/title>/g)]
+    .map((m) => m[1].replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim())
+    .filter((t) => t && !used.includes(t));
+  if (!titles.length) throw new Error('No new trending headline found');
+  return { topic: titles[0], source: 'google-news' };
+}
+
+const SCRIPT_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    title: { type: 'STRING' }, script: { type: 'STRING' },
+    thumbnail: {
+      type: 'OBJECT',
+      properties: {
+        title_top: { type: 'STRING' }, title_bottom: { type: 'STRING' },
+        cards: { type: 'ARRAY', items: { type: 'OBJECT', properties: { label: { type: 'STRING' }, sub: { type: 'STRING' } }, required: ['label', 'sub'] } },
+        tagline: { type: 'ARRAY', items: { type: 'STRING' } },
+      },
+      required: ['title_top', 'title_bottom', 'cards', 'tagline'],
+    },
+    caption: { type: 'STRING' }, hashtags: { type: 'ARRAY', items: { type: 'STRING' } },
+    image_prompts: { type: 'ARRAY', items: { type: 'STRING' } },
+    stock_keywords: { type: 'ARRAY', items: { type: 'STRING' } },
+  },
+  required: ['title', 'thumbnail', 'script', 'caption', 'hashtags', 'image_prompts', 'stock_keywords'],
+};
+function scriptPrompt(t) {
+  const news = t.source === 'google-news';
+  return `You write viral Facebook Reels for an Indian audience.
+Page style: ${ENV.PAGE_STYLE || 'general facts'}
+Topic${news ? ' (today\'s trending news headline)' : ''}: "${t.topic}"
+Return JSON only. Language rule for title, thumbnail and caption: Hindi words in Devanagari, but English words and abbreviations stay in English letters (PM, CM, ASI, BJP, Myth, Facts — never पीएम/सीएम). Always write numbers with 0-9 digits (1984, not १९८४) everywhere, including the script.
+- title: catchy Facebook Reel title, max 80 characters, shaped as a question or bold claim ending in ? or !, then a 2-3 word call like "जानिए सच!", then one fitting emoji (e.g. "सोनिया क्यों नहीं चाहती थीं कि राजीव PM बनें? जानिए सच! 😮"). The cover card text is taken from this title, so it must state the real point. Written in Hindi written in Devanagari; only genuinely English words stay in English (Latin script), e.g. "ताजमहल के 22 बंद कमरे: Myth vs Facts". Never write Hindi words in Roman letters.
+- thumbnail: text for a bold cover card (like a viral Shorts thumbnail). Hindi in Devanagari, only genuinely English words in Latin script.
+  - title_top: 1-2 words, shown huge in white; title_bottom: 1-2 words, shown huge in red. Together a punchy 2-4 word headline (e.g. "बाहुबल की" + "सियासत").
+  - cards: exactly 2 photo cards for image_prompts #2 and #3: label = 1-3 ENGLISH words in CAPS naming what that photo shows (e.g. "SEALED ROOMS"); sub = 2-3 English words of context in CAPS (e.g. "AGRA · 1653").
+  - tagline: exactly 3 short lines (1-3 words each) forming one curiosity hook in Hindi; line 2 is the key phrase (shown in yellow), e.g. "उसूल नहीं," / "पार्टी और सीट" / "बदलती है!".
+- script: a 100-115 word voiceover (it must stay under 43 seconds when spoken; Instagram rejects longer API reels) in natural spoken Hinglish, written fully in Devanagari script (English words also in Devanagari, e.g. वीडियो, मोबाइल). The first sentence is a strong hook (max 8 words) that grabs attention in the first 3 seconds (a surprising fact, question or bold claim). Short sentences, conversational, ends with a quick call to follow the page. No emojis, no stage directions, no hashtags.
+- caption: Facebook caption, 2-3 short lines in Hindi written in Devanagari; only genuinely English words (e.g. report, facts, social media) stay in English (Latin script); never Hindi in Roman letters. Include one question to drive comments. No hashtags inside.
+- hashtags: 6-8 relevant hashtags, each starting with #, no spaces.
+- image_prompts: exactly 5 detailed English prompts for photorealistic, cinematic VERTICAL 9:16 images, one for each part of the script in order. Describe subject, setting, lighting, camera angle, mood. No text, letters, logos or watermarks in the image. Never depict real identifiable people (no celebrities, politicians, named persons); use anonymous people, objects, places or symbolic scenes instead. If the topic is about real people, prompt #1 (used full-screen as the cover) must show NO human face at all: use a place, object, document, newspaper, silhouette from behind or symbolic scene, so nobody mistakes an AI face for the real person.
+- stock_keywords: exactly 3 short, simple English stock-photo search keywords (1-2 words each, e.g. "taj mahal", "indian parliament").
+${news ? 'Only state facts that are in the headline or widely known; never invent numbers, names or quotes; say "रिपोर्ट्स के मुताबिक" for news claims.' : 'Only use well-established facts; never invent numbers or quotes.'}`;
+}
+async function gemini(model, body) {
+  return httpJson(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': ENV.GEMINI_API_KEY }, body: JSON.stringify(body),
+  }, 180000);
+}
+async function stepScript(s) {
+  need('GEMINI_API_KEY');
+  const t = await sheetTopic() || pickTopic() || await newsTopic();
+  if (t.row) s.sheetRow = t.row;
+  log(`topic (${t.source}): ${t.topic}`);
+  const models = (ENV.GEMINI_TEXT_MODELS || 'gemini-3.8-flash').split(',').map((m) => m.trim()).filter(Boolean);
+  let data = null, lastErr = '';
+  for (let attempt = 0; attempt < 3 && !data; attempt++) {
+    for (const model of models) {
+      const r = await gemini(model, {
+        contents: [{ role: 'user', parts: [{ text: scriptPrompt(t) }] }],
+        generationConfig: { responseMimeType: 'application/json', responseSchema: SCRIPT_SCHEMA, temperature: 0.9 },
+      });
+      if (!r.ok) { lastErr = `${model} HTTP ${r.status} ${JSON.stringify(r.body).slice(0, 200)}`; log('gemini: ' + lastErr); continue; }
+      try {
+        const j = JSON.parse(r.body.candidates[0].content.parts.map((p) => p.text || '').join(''));
+        const words = j.script.trim().split(/\s+/).length;
+        if (words < 90 || words > 122) { lastErr = `script ${words} words`; log('gemini: ' + lastErr + ', retrying'); break; }
+        if (j.image_prompts.length < N_IMAGES) { lastErr = 'too few image prompts'; break; }
+        j.model = model; j.words = words; data = asciiDigits(j); break;
+      } catch (e) { lastErr = 'bad JSON from ' + model; log('gemini: ' + lastErr); }
+    }
+  }
+  if (!data) throw new Error('Gemini script failed: ' + lastErr);
+  Object.assign(s, { topic: t.topic, topicSource: t.source, gen: data });
+  fs.writeFileSync(path.join(runDir(s.runId), 'script.txt'), data.script, 'utf8');
+  log(`script ok (${data.model}, ${data.words} words)`);
+}
+
+// ---------- step: voice (Cartesia, multi-account) ----------
+function cartesiaAccounts() {
+  const list = [];
+  for (let i = 1; i <= 9; i++) {
+    const sfx = i === 1 ? '' : '_' + i;
+    if (ENV['CARTESIA_API_KEY' + sfx] && ENV['CARTESIA_VOICE_ID' + sfx]) list.push({ n: i, key: ENV['CARTESIA_API_KEY' + sfx], voice: ENV['CARTESIA_VOICE_ID' + sfx] });
+  }
+  if (!list.length) throw new Error('Missing in .env: CARTESIA_API_KEY / CARTESIA_VOICE_ID');
+  const sf = path.join(DIR.logs, 'cartesia-account.json');
+  const last = fs.existsSync(sf) ? JSON.parse(fs.readFileSync(sf, 'utf8')).n : 1;
+  const i = Math.max(0, list.findIndex((a) => a.n === last));
+  return list.slice(i).concat(list.slice(0, i)); // last working account first
+}
+function wavHeader(dataLen, rate) {
+  const b = Buffer.alloc(44);
+  b.write('RIFF', 0); b.writeUInt32LE(36 + dataLen, 4); b.write('WAVE', 8); b.write('fmt ', 12);
+  b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(rate, 24);
+  b.writeUInt32LE(rate * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(dataLen, 40);
+  return b;
+}
+async function stepVoice(s) {
+  const RATE = 44100;
+  const body = (voice) => JSON.stringify({
+    model_id: ENV.CARTESIA_MODEL || 'sonic-3.6', transcript: s.gen.script, voice: { mode: 'id', id: voice }, language: 'hi',
+    output_format: { container: 'raw', encoding: 'pcm_s16le', sample_rate: RATE }, add_timestamps: true,
+  });
+  let result = null, lastErr = '';
+  for (const acc of cartesiaAccounts()) {
+    const res = await http('https://api.cartesia.ai/tts/sse', {
+      method: 'POST', body: body(acc.voice),
+      headers: { Authorization: 'Bearer ' + acc.key, 'Cartesia-Version': '2026-08-14', 'Content-Type': 'application/json' },
+    }, 240000);
+    const text = await res.text();
+    if (!res.ok) {
+      lastErr = `account ${acc.n} HTTP ${res.status} ${text.slice(0, 200)}`; log('cartesia: ' + lastErr);
+      if ([401, 402, 403, 429].includes(res.status)) continue; // switch to next account
+      throw new Error('Cartesia: ' + lastErr);
+    }
+    const chunks = [], words = [];
+    let streamErr = '';
+    for (const block of text.split(/\r?\n\r?\n/)) {
+      const line = block.split(/\r?\n/).filter((l) => l.startsWith('data:')).map((l) => l.slice(5).trim()).join('');
+      if (!line) continue;
+      let ev; try { ev = JSON.parse(line); } catch { continue; }
+      if (ev.type === 'chunk' && ev.data) chunks.push(Buffer.from(ev.data, 'base64'));
+      else if (ev.type === 'timestamps' && ev.word_timestamps) {
+        const w = ev.word_timestamps;
+        w.words.forEach((t, i) => words.push({ w: t, s: w.start[i], e: w.end[i] }));
+      } else if (ev.type === 'error') streamErr = JSON.stringify(ev).slice(0, 200);
+    }
+    if (streamErr || !chunks.length) {
+      lastErr = `account ${acc.n} stream error ${streamErr || 'no audio'}`; log('cartesia: ' + lastErr);
+      if (/credit|quota|limit|insufficient|payment/i.test(streamErr)) continue;
+      throw new Error('Cartesia: ' + lastErr);
+    }
+    fs.writeFileSync(path.join(DIR.logs, 'cartesia-account.json'), JSON.stringify({ n: acc.n, at: new Date().toISOString() }));
+    result = { pcm: Buffer.concat(chunks), words, account: acc.n };
+    break;
+  }
+  if (!result) throw new Error('All Cartesia accounts failed: ' + lastErr);
+  const rd = runDir(s.runId);
+  fs.writeFileSync(path.join(rd, 'voice.wav'), Buffer.concat([wavHeader(result.pcm.length, RATE), result.pcm]));
+  run('ffmpeg', ['-y', '-v', 'error', '-i', 'voice.wav', '-c:a', 'libmp3lame', '-b:a', '192k', 'voice.mp3'], rd);
+  const dur = result.pcm.length / 2 / RATE;
+  if (dur < 5 || dur > 88) throw new Error(`voice length ${dur.toFixed(1)} s is outside 5-88 s (Reels max 90 s)`);
+  Object.assign(s, { voiceDur: dur, words: result.words, cartesiaAccount: result.account });
+  log(`voice ok: ${dur.toFixed(2)} s, ${result.words.length} timed words, Cartesia account ${result.account}`);
+}
+
+// ---------- step: images (Cloudflare FLUX -> Gemini image -> Pixabay) ----------
+function cfBudget() {
+  const f = path.join(DIR.logs, 'cf-neurons.json');
+  const day = new Date().toISOString().slice(0, 10); // Cloudflare resets at 00:00 UTC
+  let b = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
+  if (b.day !== day) b = { day, used: 0, exhausted: false };
+  return { b, save: () => fs.writeFileSync(f, JSON.stringify(b)) };
+}
+async function cloudflareImage(model, prompt, file) {
+  const url = `https://api.cloudflare.com/client/v4/accounts/${ENV.CLOUDFLARE_ACCOUNT_ID}/ai/run/${model.id}`;
+  const headers = { Authorization: 'Bearer ' + ENV.CLOUDFLARE_API_TOKEN };
+  let opts;
+  if (model.multipart) {
+    const fd = new FormData();
+    fd.append('prompt', prompt); fd.append('width', '1024'); fd.append('height', '1792');
+    opts = { method: 'POST', headers, body: fd };
+  } else {
+    opts = { method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt: prompt + ', vertical composition', steps: 8 }) };
+  }
+  const r = await httpJson(url, opts, 180000);
+  const img = r.body?.result?.image;
+  if (!r.ok || !img) {
+    const msg = JSON.stringify(r.body?.errors || r.body).slice(0, 250);
+    const e = new Error(`HTTP ${r.status} ${msg}`);
+    e.exhausted = /4006|daily free allocation|neurons/i.test(msg) || r.status === 429;
+    throw e;
+  }
+  fs.writeFileSync(file, Buffer.from(img, 'base64'));
+}
+async function geminiImage(prompt, file) {
+  const r = await gemini(ENV.GEMINI_IMAGE_MODEL || 'gemini-3.1-flash-lite-image', {
+    contents: [{ role: 'user', parts: [{ text: prompt }] }],
+    generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '9:16' } },
+  });
+  const part = r.ok && r.body.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
+  if (!part) { const e = new Error(`HTTP ${r.status} ${JSON.stringify(r.body).slice(0, 200)}`); e.tierBlocked = [400, 403, 429].includes(r.status); throw e; }
+  fs.writeFileSync(file, Buffer.from(part.inlineData.data, 'base64'));
+}
+async function pixabayImages(keywords, count) {
+  need('PIXABAY_API_KEY');
+  const lists = [];
+  for (const kw of keywords) {
+    const r = await httpJson(`https://pixabay.com/api/?key=${ENV.PIXABAY_API_KEY}&q=${encodeURIComponent(kw)}` +
+      '&image_type=photo&orientation=vertical&safesearch=true&order=popular&min_height=1200&per_page=30', {}, 30000);
+    if (!r.ok) { log(`pixabay "${kw}": HTTP ${r.status}`); continue; }
+    lists.push(r.body.hits || []);
+  }
+  // take photos round-robin across keywords so the reel isn't 5 shots of one thing
+  const found = [], seen = new Set();
+  for (let k = 0; found.length < count && lists.some((l) => l.length > k); k++) {
+    for (const l of lists) { const p = l[k]; if (p && !seen.has(p.id) && found.length < count) { seen.add(p.id); found.push(p); } }
+  }
+  return found;
+}
+async function stepImages(s) {
+  const rd = runDir(s.runId);
+  const prompts = s.gen.image_prompts.slice(0, N_IMAGES);
+  const sources = new Array(N_IMAGES).fill(null);
+  const credits = [];
+  const hasCF = ENV.CLOUDFLARE_ACCOUNT_ID && ENV.CLOUDFLARE_API_TOKEN;
+  const { b, save } = cfBudget();
+  let geminiOk = /^true$/i.test(ENV.GEMINI_IMAGE_ENABLED || '');
+  for (let i = 0; i < N_IMAGES; i++) {
+    const file = path.join(rd, `img${i}.png`);
+    const prompt = prompts[i] + ', photorealistic, cinematic lighting, highly detailed, vertical 9:16, no text, no watermark';
+    if (hasCF && !b.exhausted) {
+      for (const m of CF_MODELS) {
+        if (b.used + m.neurons > CF_SAFETY) { log(`cloudflare: skipping ${m.label}, daily neurons ~${b.used}/${CF_DAILY_FREE}`); continue; }
+        try {
+          await cloudflareImage(m, prompt, file);
+          b.used += m.neurons; save(); sources[i] = m.label; break;
+        } catch (e) {
+          log(`cloudflare ${m.label} image ${i + 1}: ${e.message}`);
+          if (e.exhausted) { b.exhausted = true; save(); break; }
+        }
+      }
+    }
+    if (!sources[i] && geminiOk) {
+      try { await geminiImage(prompt, file); sources[i] = 'gemini-image'; } catch (e) {
+        log(`gemini image ${i + 1}: ${e.message}`);
+        if (e.tierBlocked) { geminiOk = false; log('gemini image not allowed on this key tier, skipping it'); }
+      }
+    }
+  }
+  const missing = sources.map((v, i) => (v ? -1 : i)).filter((i) => i >= 0);
+  if (missing.length) {
+    const photos = await pixabayImages(s.gen.stock_keywords, missing.length);
+    if (photos.length < missing.length) throw new Error(`Only ${N_IMAGES - missing.length + photos.length}/${N_IMAGES} images available`);
+    for (let k = 0; k < missing.length; k++) {
+      const p = photos[k], i = missing[k];
+      // Pixabay rate-limits bursts (HTTP 429): space downloads out and back off on 429
+      let res = null;
+      for (let attempt = 0; attempt < 4; attempt++) {
+        await sleep(attempt === 0 ? 1500 : 10000 * attempt);
+        res = await http(p.largeImageURL, { headers: { 'User-Agent': 'reel-automation/1.0 (personal Facebook page)' } }, 60000);
+        if (res.status !== 429) break;
+        log(`pixabay download 429, retrying (${attempt + 1}/3)`);
+      }
+      if (!res.ok) throw new Error('Pixabay download HTTP ' + res.status);
+      fs.writeFileSync(path.join(rd, `img${i}.png`), Buffer.from(await res.arrayBuffer()));
+      sources[i] = 'pixabay';
+      credits.push(`Pixabay photo ${p.id} by ${p.user} — ${p.pageURL} (Pixabay Content License)`);
+    }
+  }
+  // sanity: every image decodes
+  for (let i = 0; i < N_IMAGES; i++) {
+    const v = ffprobe(path.join(rd, `img${i}.png`)).streams.find((x) => x.codec_type === 'video');
+    if (!v || v.width < 300) throw new Error(`image ${i + 1} is broken`);
+  }
+  Object.assign(s, { imageSources: sources, imageCredits: credits });
+  log('images ok: ' + sources.join(', ') + (b.used ? ` (Cloudflare neurons today ~${b.used})` : ''));
+}
+
+// ---------- step: render (FFmpeg) ----------
+const assTime = (t) => {
+  t = Math.max(0, t); const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), sec = t % 60;
+  return `${h}:${String(m).padStart(2, '0')}:${sec.toFixed(2).padStart(5, '0')}`;
+};
+function wordsFallback(script, dur) {
+  // no timestamps returned: spread words over the audio by length
+  const ws = script.split(/\s+/).filter(Boolean), total = ws.reduce((a, w) => a + w.length + 1, 0);
+  let t = 0.1; const span = dur - 0.2;
+  return ws.map((w) => { const d = span * (w.length + 1) / total; const o = { w, s: t, e: t + d }; t += d; return o; });
+}
+function buildAss(s) {
+  const words = (s.words && s.words.length) ? s.words : wordsFallback(s.gen.script, s.voiceDur);
+  const clean = (x) => String(x).replace(/[{}\\]/g, '').trim();
+  const chunks = []; let cur = [];
+  for (const w of words) {
+    if (!clean(w.w)) continue;
+    cur.push(w);
+    const chars = cur.map((x) => x.w).join(' ').length;
+    if (cur.length >= 3 || chars >= 16 || /[।,.?!]$/.test(w.w)) { chunks.push(cur); cur = []; }
+  }
+  if (cur.length) chunks.push(cur);
+  // a lone short word (e.g. "है,") joins the previous line instead of flashing alone
+  for (let i = chunks.length - 1; i > 0; i--) {
+    if (chunks[i].length === 1 && chunks[i][0].w.length <= 5 && chunks[i - 1].length <= 3) chunks.splice(i - 1, 2, chunks[i - 1].concat(chunks[i]));
+  }
+  const YEL = '&H000AD6FF&', WHT = '&H00FFFFFF&';
+  const lines = [];
+  chunks.forEach((c, ci) => {
+    const next = chunks[ci + 1];
+    const chunkEnd = Math.min(c[c.length - 1].e + 0.25, next ? next[0].s : s.voiceDur);
+    c.forEach((w, wi) => {
+      const st = wi === 0 ? w.s : w.s, en = wi < c.length - 1 ? c[wi + 1].s : chunkEnd;
+      const txt = c.map((x, xi) => (xi === wi ? `{\\c${YEL}}${clean(x.w)}{\\c${WHT}}` : clean(x.w))).join(' ');
+      const pop = wi === 0 ? '{\\fscx92\\fscy92\\t(0,90,\\fscx100\\fscy100)}' : '';
+      lines.push(`Dialogue: 0,${assTime(st)},${assTime(Math.max(en, st + 0.05))},Sub,,0,0,0,,${pop}${txt}`);
+    });
+  });
+  return `[Script Info]
+ScriptType: v4.00+
+PlayResX: ${W}
+PlayResY: ${H}
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Mukta ExtraBold,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,0,0,1,8,4,2,60,60,600,1
+Style: Hook,Mukta ExtraBold,140,&H000AD6FF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,0,0,1,10,5,8,60,60,330,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+${lines.join('\n')}
+`;
+}
+// Cover card (also the reel's first 1.5 s) in my Infax Short style: tinted dark background, logo top-left, the
+// reel title big (last line in the accent colour), two tilted polaroid photo cards with tape + English labels, and
+// the title's call ("जानिए सच!") below. Every reel gets a slightly different variant (colour theme, card tilt,
+// box vs outline), never the same colour theme twice in a row.
+const COVER_THEMES = [
+  { name: 'red', mix: 'rr=0.72:rg=0.18:rb=0.08:gr=0.04:gg=0.16:gb=0.04:br=0.04:bg=0.06:bb=0.16', accent: '2E1DE1', tape: 'E11D2E' },
+  { name: 'blue', mix: 'rr=0.12:rg=0.1:rb=0.05:gr=0.1:gg=0.2:gb=0.1:br=0.15:bg=0.25:bb=0.6', accent: 'F59B1E', tape: '1E9BF5' },
+  { name: 'teal', mix: 'rr=0.08:rg=0.1:rb=0.05:gr=0.12:gg=0.42:gb=0.12:br=0.1:bg=0.3:bb=0.38', accent: 'A6B814', tape: '14B8A6' },
+  { name: 'purple', mix: 'rr=0.4:rg=0.1:rb=0.15:gr=0.05:gg=0.12:gb=0.05:br=0.3:bg=0.1:bb=0.45', accent: 'F755A8', tape: 'A855F7' },
+  { name: 'amber', mix: 'rr=0.62:rg=0.25:rb=0.05:gr=0.3:gg=0.25:gb=0.03:br=0.05:bg=0.05:bb=0.08', accent: '1673F9', tape: 'F97316' },
+];
+const CARD_TILTS = [[-4, 3], [3, -4], [-2, 5], [5, -2], [-5, 2]];
+function pickCoverVariant() {
+  const f = path.join(DIR.logs, 'cover-variant.json');
+  const last = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
+  const rnd = (n) => Math.floor(Math.random() * n);
+  let theme = rnd(COVER_THEMES.length);
+  if (theme === last.theme) theme = (theme + 1 + rnd(COVER_THEMES.length - 1)) % COVER_THEMES.length;
+  const v = { theme, tilt: rnd(CARD_TILTS.length), titleBox: Math.random() < 0.5, tagBox: Math.random() < 0.5, bw: Math.random() < 0.7 };
+  fs.writeFileSync(f, JSON.stringify(v));
+  return v;
+}
+function buildThumbnail(dir, th, imgs, outFile, title, variant) {
+  const v = variant || pickCoverVariant(), T = COVER_THEMES[v.theme], tilt = CARD_TILTS[v.tilt];
+  const clean = (x) => String(x || '').replace(/[{}\\]/g, '').trim();
+  const fit = (txt, base, maxChars) => { const n = [...clean(txt)].length; return n > maxChars ? Math.round(base * maxChars / n) : base; };
+  const cards = [{ cx: 275, cy: 920, deg: tilt[0] }, { cx: 805, cy: 910, deg: tilt[1] }];
+  const ev = [];
+  const dlg = (style, x, y, text, extra = '') => ev.push(`Dialogue: 0,0:00:00.00,0:00:05.00,${style},,0,0,0,,{\\an5\\pos(${x},${y})${extra}}${clean(text)}`);
+  // big text = the reel title itself: "question? call!" -> question in 1-3 lines (last line accent), call below
+  const plain = String(title || '').replace(/[\p{Extended_Pictographic}️‍]/gu, '').replace(/\s+/g, ' ').trim();
+  const m = plain.match(/^(.*?[?!।|:])\s*(.+)$/);
+  const head = plain ? (m ? m[1] : plain) : `${th.title_top || ''} ${th.title_bottom || ''}`.trim();
+  let tail = m ? m[2] : (th.tagline || []).join(' ');
+  if (tail && !/[!?।]$/.test(tail)) tail += '!';
+  const len = (x) => [...x].length, words = head.split(' ');
+  const nl = len(head) <= 16 ? 1 : len(head) <= 34 ? 2 : 3, target = len(head) / nl;
+  const lines = [''];
+  for (const w of words) {
+    const cur = lines[lines.length - 1], next = cur ? cur + ' ' + w : w;
+    if (cur && len(next) > target * 1.15 && lines.length < nl) lines.push(w); else lines[lines.length - 1] = next;
+  }
+  const fsz = Math.min(170, Math.floor(960 / (0.27 * Math.max(...lines.map(len)))), Math.floor(450 / (lines.length * 1.1)));
+  const lh = Math.round(fsz * 1.1), y0 = Math.round(370 - ((lines.length - 1) * lh) / 2);
+  lines.forEach((l, i) => dlg(lines.length > 1 && i === lines.length - 1 ? 'TBot' : 'TTop', 540, y0 + i * lh, l, `\\fs${fsz}`));
+  (th.cards || []).slice(0, 2).forEach((c, i) => {
+    const k = cards[i], a = (k.deg * Math.PI) / 180;
+    const at = (d) => [Math.round(k.cx - d * Math.sin(a)), Math.round(k.cy + d * Math.cos(a))];
+    const [lx, ly] = at(205), [sx, sy] = at(262);
+    dlg('CLab', lx, ly, String(c.label).toUpperCase(), `\\frz${-k.deg}\\fscx${Math.min(100, Math.round(100 * 11 / Math.max(11, String(c.label).length)))}`);
+    dlg('CSub', sx, sy, String(c.sub).toUpperCase(), `\\frz${-k.deg}`);
+  });
+  if (tail) dlg('Tag', 540, 1450, tail, `\\fs${fit(tail, 120, 12)}`);
+  const ac = `&H00${T.accent}`;
+  const tBot = v.titleBox
+    ? `Style: TBot,Mukta ExtraBold,170,&H00FFFFFF,&H00FFFFFF,${ac},${ac},0,0,0,0,100,100,0,0,3,14,0,5,0,0,0,1`
+    : `Style: TBot,Mukta ExtraBold,170,${ac},&H00FFFFFF,&H00FFFFFF,&H99000000,0,0,0,0,100,100,0,0,1,6,9,5,0,0,0,1`;
+  const tag = v.tagBox
+    ? 'Style: Tag,Mukta ExtraBold,120,&H00101010,&H00FFFFFF,&H0000D2FF,&H0000D2FF,0,0,0,0,100,100,0,0,3,18,0,5,0,0,0,1'
+    : 'Style: Tag,Mukta ExtraBold,120,&H0000D2FF,&H00FFFFFF,&H00000000,&H99000000,0,0,0,0,100,100,0,0,1,6,6,5,0,0,0,1';
+  fs.writeFileSync(path.join(dir, 'thumb.ass'), `[Script Info]
+ScriptType: v4.00+
+PlayResX: ${W}
+PlayResY: ${H}
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: TTop,Mukta ExtraBold,170,&H00F4F4F4,&H00FFFFFF,&H00202020,&H99000000,0,0,0,0,100,100,0,0,1,5,9,5,0,0,0,1
+${tBot}
+Style: CLab,Poppins Black,64,&H00161616,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: CSub,Poppins Black,27,${ac},&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,4,0,1,0,0,5,0,0,0,1
+${tag}
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+${ev.join('\n')}
+`, 'utf8');
+  const card = (i, deg) => `[${i}:v]scale=420:430:force_original_aspect_ratio=increase:flags=lanczos,crop=420:430,` +
+    (v.bw ? 'hue=s=0,eq=contrast=1.12,' : 'eq=contrast=1.06:saturation=1.1,') +
+    `format=rgba,pad=460:600:20:20:color=0xF1ECE2,drawbox=x=150:y=0:w=160:h=42:color=0x${T.tape}@0.95:t=fill,` +
+    `rotate=${deg}*PI/180:ow=rotw(${deg}*PI/180):oh=roth(${deg}*PI/180):c=none,split[c${i}][k${i}];[k${i}]colorchannelmixer=rr=0:gg=0:bb=0:aa=0.6,gblur=sigma=12[s${i}]`;
+  const logo = logoFile();
+  const g = [
+    '[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,gblur=sigma=7,eq=brightness=-0.22:contrast=1.15:saturation=0.6,' +
+      `colorchannelmixer=${T.mix},vignette=PI/2.6,format=rgba[bg]`,
+    card(1, cards[0].deg), card(2, cards[1].deg),
+    `[bg][s1]overlay=x=${cards[0].cx + 14}-w/2:y=${cards[0].cy + 20}-h/2[a1]`, `[a1][c1]overlay=x=${cards[0].cx}-w/2:y=${cards[0].cy}-h/2[b1]`,
+    `[b1][s2]overlay=x=${cards[1].cx + 14}-w/2:y=${cards[1].cy + 20}-h/2[a2]`, `[a2][c2]overlay=x=${cards[1].cx}-w/2:y=${cards[1].cy}-h/2[b2]`,
+  ];
+  const inputs = ['-i', imgs[0], '-i', imgs[1], '-i', imgs[2]];
+  let last = 'b2';
+  if (logo) { inputs.push('-i', logo); g.push('[3:v]scale=130:130:flags=lanczos,format=rgba[lg]', '[b2][lg]overlay=40:40[b3]'); last = 'b3'; }
+  g.push(`[${last}]subtitles=thumb.ass:fontsdir=${path.relative(dir, DIR.fonts).replace(/\\/g, '/')},format=rgb24[out]`);
+  fs.writeFileSync(path.join(dir, 'thumb_graph.txt'), g.join(';\n'), 'utf8');
+  const r = run('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', ...inputs, '-/filter_complex', 'thumb_graph.txt', '-map', '[out]', '-frames:v', '1', outFile], dir);
+  if (r.code !== 0 || !fs.existsSync(outFile)) throw new Error('thumbnail render failed: ' + r.stderr.slice(-300));
+  log(`cover variant: ${T.name}, tilt ${tilt.join('/')}, title ${v.titleBox ? 'box' : 'outline'}, tagline ${v.tagBox ? 'box' : 'text'}, cards ${v.bw ? 'b&w' : 'colour'}`);
+  return outFile;
+}
+function kenBurns(i, nf) {
+  const p = `on/${nf - 1}`;
+  const cx = "x='iw/2-(iw/zoom/2)'", cy = "y='ih/2-(ih/zoom/2)'";
+  return [
+    `z='1+0.16*${p}':${cx}:${cy}`,
+    `z='1.16-0.16*${p}':${cx}:${cy}`,
+    `z='1.14':x='(iw-iw/zoom)*${p}':${cy}`,
+    `z='1.14':${cx}:y='(ih-ih/zoom)*(1-${p})'`,
+    `z='1.06+0.12*${p}':x='(iw-iw/zoom)*(1-${p})':${cy}`,
+  ][i % 5];
+}
+function pickMusic() {
+  const files = fs.existsSync(DIR.music) ? fs.readdirSync(DIR.music).filter((f) => /\.(mp3|wav|m4a|aac|flac|ogg)$/i.test(f)) : [];
+  return files.length ? path.join(DIR.music, files[Math.floor(Math.random() * files.length)]) : null;
+}
+function stepRender(s) {
+  const rd = runDir(s.runId);
+  fs.writeFileSync(path.join(rd, 'subs.ass'), buildAss(s), 'utf8');
+  const D = s.voiceDur, L = (D + (N_IMAGES - 1) * XFADE) / N_IMAGES, nf = Math.ceil(L * FPS) + 2;
+  const trans = ['fade', 'smoothleft', 'smoothup', 'circleopen', 'zoomin', 'slideleft', 'dissolve'];
+  const music = pickMusic();
+  const vol = Math.min(1, Math.max(0, parseFloat(ENV.MUSIC_VOLUME || '0.18')));
+  const g = [];
+  for (let i = 0; i < N_IMAGES; i++) {
+    g.push(`[${i}:v]scale=2160:3840:force_original_aspect_ratio=increase:flags=lanczos,crop=2160:3840,setsar=1,` +
+      `zoompan=${kenBurns(i, nf)}:d=${nf}:s=${W}x${H}:fps=${FPS},setsar=1,format=yuv420p,trim=end_frame=${Math.round(L * FPS) + 1},setpts=PTS-STARTPTS[v${i}]`);
+  }
+  let prev = 'v0';
+  for (let i = 1; i < N_IMAGES; i++) {
+    const t = trans[Math.floor(Math.random() * trans.length)];
+    g.push(`[${prev}][v${i}]xfade=transition=${t}:duration=${XFADE}:offset=${(i * (L - XFADE)).toFixed(3)}[x${i}]`);
+    prev = `x${i}`;
+  }
+  // channel logo top-left, same spot and size as on the cover card so it doesn't jump when the cover fades
+  const logo = logoFile();
+  const li = N_IMAGES + (music ? 2 : 1), ls = parseInt(ENV.LOGO_SIZE || '130', 10);
+  if (logo) { g.push(`[${li}:v]scale=${ls}:${ls}:flags=lanczos,format=rgba[lg]`); g.push(`[${prev}][lg]overlay=40:40:format=auto[wl]`); prev = 'wl'; }
+  g.push(`[${prev}]subtitles=subs.ass:fontsdir=../../fonts[sb]`);
+  // cover card (thumbnail) for the first ~1.5 s, so every app picks it as the reel cover
+  const thumb = buildThumbnail(rd, s.gen.thumbnail, ['img0.png', 'img1.png', 'img2.png'], path.join(rd, 'thumb.png'), s.gen.title);
+  const ti = li + (logo ? 1 : 0), TH = 1.5;
+  g.push(`[${ti}:v]format=rgba,fade=t=out:st=${TH - 0.35}:d=0.35:alpha=1,setpts=PTS-STARTPTS[th]`);
+  g.push(`[sb][th]overlay=0:0:eof_action=pass:format=auto,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv,format=FMT[vout]`);
+  const vi = N_IMAGES, mi = N_IMAGES + 1;
+  if (music) {
+    g.push(`[${vi}:a]aresample=48000,aformat=channel_layouts=stereo,asplit=2[va][vkey]`);
+    g.push(`[${mi}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:${D.toFixed(3)},volume=${vol},afade=t=in:d=0.8,afade=t=out:st=${Math.max(0, D - 1.5).toFixed(3)}:d=1.5[m]`);
+    g.push('[m][vkey]sidechaincompress=threshold=0.03:ratio=8:attack=15:release=350[md]');
+    g.push('[va][md]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]');
+  } else {
+    g.push(`[${vi}:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]`);
+    log('music folder is empty: rendering without music');
+  }
+  const inputs = [];
+  for (let i = 0; i < N_IMAGES; i++) inputs.push('-i', `img${i}.png`);
+  inputs.push('-i', 'voice.wav');
+  if (music) inputs.push('-stream_loop', '-1', '-i', music);
+  if (logo) inputs.push('-i', logo);
+  inputs.push('-loop', '1', '-framerate', String(FPS), '-t', String(TH), '-i', thumb);
+  const encoders = [
+    process.platform === 'win32' && { name: 'h264_qsv', fmt: 'nv12', args: ['-c:v', 'h264_qsv', '-preset', 'slower', '-global_quality', '21', '-g', '60', '-profile:v', 'high'] },
+    { name: 'libx264', fmt: 'yuv420p', args: ['-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-g', '60', '-keyint_min', '60', '-sc_threshold', '0', '-profile:v', 'high'] },
+  ];
+  const tmp = path.join(rd, 'reel.tmp.mp4');
+  let used = null;
+  for (const enc of encoders.filter(Boolean)) {
+    fs.writeFileSync(path.join(rd, 'graph.txt'), g.join(';\n').replace('format=FMT', 'format=' + enc.fmt), 'utf8');
+    const args = ['-y', '-hide_banner', '-loglevel', 'error', ...inputs, '-/filter_complex', 'graph.txt',
+      '-map', '[vout]', '-map', '[aout]', '-t', D.toFixed(3), '-r', String(FPS), ...enc.args,
+      '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
+      '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-movflags', '+faststart', '-f', 'mp4', tmp];
+    const t0 = Date.now();
+    const r = run('ffmpeg', args, rd);
+    if (r.code === 0 && fs.existsSync(tmp)) { used = enc.name; log(`render ok with ${enc.name} in ${((Date.now() - t0) / 1000).toFixed(0)} s`); break; }
+    log(`render with ${enc.name} failed: ${r.stderr.slice(-400)}`);
+  }
+  if (!used) throw new Error('FFmpeg render failed with both encoders');
+  // verify before anything can be posted
+  const p = ffprobe(tmp);
+  const v = p.streams.find((x) => x.codec_type === 'video'), a = p.streams.find((x) => x.codec_type === 'audio');
+  const dur = parseFloat(p.format.duration);
+  const problems = [];
+  if (!v || v.width !== W || v.height !== H) problems.push('wrong size');
+  if (!a || a.codec_name !== 'aac') problems.push('no AAC audio');
+  if (Math.abs(dur - D) > 0.25) problems.push(`duration ${dur.toFixed(2)} vs voice ${D.toFixed(2)}`);
+  if (dur < 3 || dur > 90) problems.push('duration outside 3-90 s');
+  const vd = run('ffmpeg', ['-hide_banner', '-i', tmp, '-af', 'volumedetect', '-vn', '-f', 'null', '-'], rd).stderr;
+  const mean = parseFloat((vd.match(/mean_volume:\s*(-?[\d.]+)/) || [])[1]);
+  if (!(mean > -40)) problems.push('audio is silent');
+  if (problems.length) throw new Error('Rendered reel failed checks: ' + problems.join('; '));
+  const final = path.join(DIR.output, `reel_${s.runId}.mp4`);
+  fs.renameSync(tmp, final);
+  fs.copyFileSync(path.join(rd, 'thumb.png'), final.replace(/\.mp4$/, '_thumb.png'));
+  Object.assign(s, { output: final, encoder: used, music: music ? path.basename(music) : '', verified: true, renderDur: dur });
+  log(`reel verified: ${final} (${dur.toFixed(2)} s, music: ${s.music || 'none'})`);
+}
+
+// ---------- step: post (Facebook Graph API, Reels) ----------
+const GRAPH = 'https://graph.facebook.com/v26.0';
+// relevant hashtags from Gemini + my fixed ones on every post, without duplicates
+function hashtagLine(list) {
+  const fixed = (ENV.FIXED_HASHTAGS || '').split(/\s+/).filter(Boolean);
+  const seen = new Set(), out = [];
+  for (const h of [...(list || []), ...fixed]) {
+    const tag = (h.startsWith('#') ? h : '#' + h).replace(/\s+/g, '');
+    if (tag.length > 1 && !seen.has(tag.toLowerCase())) { seen.add(tag.toLowerCase()); out.push(tag); }
+  }
+  return out.join(' ');
+}
+const POSTS_HEADER = 'date_ist,time_ist,run_id,topic,image_sources,duration_s,video_id,post_url,instagram_url';
+const on = (k) => /^true$/i.test(ENV[k] || '');
+function postText(gen) {
+  const title = (gen.title || '').trim().slice(0, 100);
+  return [title, gen.caption.trim(), ENV.CAPTION_FOOTER || '', hashtagLine(gen.hashtags)].filter(Boolean).join('\n\n');
+}
+// Facebook first (main page); Instagram is extra, so its failure is logged but doesn't undo the Facebook post
+async function postEverywhere(file, gen, done = {}) {
+  const r = { fb: done.fb || null, ig: done.ig || null, igError: null };
+  if (!r.fb) r.fb = await publishReel(file, gen);
+  if (on('IG_ENABLED') && !r.ig) {
+    try { r.ig = await publishInstagram(file, gen); } catch (e) {
+      r.igError = mask(e.message); log('INSTAGRAM FAILED: ' + r.igError);
+      fs.appendFileSync(path.join(DIR.logs, 'errors.log'), `${new Date().toISOString()} [${CURRENT_RUN}] instagram: ${r.igError}\n`, 'utf8');
+    }
+  }
+  return r;
+}
+async function stepPost(s) {
+  if (!on('POST_ENABLED')) { s.posted = false; s.dryRun = true; log('DRY RUN: posting is off (POST_ENABLED=false), reel not posted'); return; }
+  if (!s.verified || !s.output || !fs.existsSync(s.output)) throw new Error('No verified reel to post');
+  const r = await postEverywhere(s.output, s.gen);
+  Object.assign(s, { posted: true, videoId: r.fb.videoId, postUrl: r.fb.url, igUrl: r.ig?.url || '', igError: r.igError });
+  const t = istStamp();
+  csvAppend('posts.csv', POSTS_HEADER,
+    [t.date, t.time, s.runId, s.topic, s.imageSources.join('|'), s.renderDur.toFixed(1), r.fb.videoId, r.fb.url, r.ig?.url || (r.igError ? 'FAILED' : '')]);
+}
+// post a reel that was already made (e.g. an approved dry run): node reel.js post-file <runId>
+// already-done platforms are skipped, so it can also add Instagram to a reel that is only on Facebook
+async function postFile(runId) {
+  const meta = path.join(DIR.output, `reel_${runId}.json`), file = path.join(DIR.output, `reel_${runId}.mp4`);
+  if (!fs.existsSync(meta) || !fs.existsSync(file)) throw new Error('reel files not found in output for ' + runId);
+  const j = JSON.parse(fs.readFileSync(meta, 'utf8'));
+  if (on('IG_ENABLED') && !j.igUrl) { j.igTries = (j.igTries || 0) + 1; fs.writeFileSync(meta, JSON.stringify(j, null, 2), 'utf8'); }
+  const r = await postEverywhere(file, j, { fb: j.postUrl ? { url: j.postUrl, videoId: j.videoId || '' } : null, ig: j.igUrl ? { url: j.igUrl } : null });
+  j.postUrl = r.fb.url; if (r.fb.videoId) j.videoId = r.fb.videoId; if (r.ig) j.igUrl = r.ig.url;
+  if (r.ig && j.sheetRow) await sheetCall({ action: 'ig', row: j.sheetRow, ig: r.ig.url });
+  fs.writeFileSync(meta, JSON.stringify(j, null, 2), 'utf8');
+  const t = istStamp();
+  csvAppend('posts.csv', POSTS_HEADER,
+    [t.date, t.time, runId, j.topic, (j.imageSources || []).join('|'), parseFloat(ffprobe(file).format.duration).toFixed(1), j.videoId || '', j.postUrl, j.igUrl || (r.igError ? 'FAILED' : '')]);
+  if (r.igError) throw new Error('Instagram failed: ' + r.igError);
+  return { runId, ok: true, postUrl: j.postUrl, igUrl: j.igUrl || null };
+}
+// Instagram sometimes rejects an upload for a while (Meta-side errors): retry reels that are on Facebook but not yet on IG
+async function retryInstagram() {
+  if (!on('IG_ENABLED')) return { retried: 0 };
+  const done = [];
+  for (const f of fs.readdirSync(DIR.output).filter((x) => /^reel_.*\.json$/.test(x))) {
+    const j = JSON.parse(fs.readFileSync(path.join(DIR.output, f), 'utf8'));
+    if (!j.postUrl || j.igUrl || (j.igTries || 0) >= 4) continue;
+    const runId = f.replace(/^reel_|\.json$/g, '');
+    CURRENT_RUN = runId;
+    try { const r = await postFile(runId); done.push({ runId, igUrl: r.igUrl }); } catch (e) { done.push({ runId, error: mask(e.message).slice(0, 120) }); }
+  }
+  return { retried: done.length, results: done };
+}
+async function publishInstagram(file, gen) {
+  need('FB_PAGE_ACCESS_TOKEN', 'IG_USER_ID');
+  // @infaxinsta's API uploads fail above ~45 s (42 s OK, 48 s fails, tested 2026-10-27)
+  const secs = parseFloat(ffprobe(file).format.duration);
+  if (secs > 44.5) throw new Error(`reel is ${secs.toFixed(1)} s; Instagram API accepts up to ~45 s on this account`);
+  const tok = ENV.FB_PAGE_ACCESS_TOKEN, ig = ENV.IG_USER_ID;
+  const c = await httpJson(`${GRAPH}/${ig}/media`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ media_type: 'REELS', upload_type: 'resumable', caption: postText(gen).slice(0, 2200), share_to_feed: true, thumb_offset: 600, access_token: tok }) }, 60000);
+  if (!c.ok || !c.body.id) throw new Error('IG container failed: ' + JSON.stringify(c.body).slice(0, 300));
+  const id = c.body.id, size = fs.statSync(file).size;
+  const up = await httpJson(`https://rupload.facebook.com/ig-api-upload/v26.0/${id}`, {
+    method: 'POST', body: fs.readFileSync(file), headers: { Authorization: 'OAuth ' + tok, offset: '0', file_size: String(size) },
+  }, 600000);
+  if (!up.ok || !up.body.success) throw new Error('IG upload failed: ' + JSON.stringify(up.body).slice(0, 300));
+  log(`instagram upload ok (container ${id})`);
+  let st = '';
+  for (let k = 0; k < 40 && st !== 'FINISHED'; k++) { // up to ~10 min
+    await sleep(15000);
+    st = (await httpJson(`${GRAPH}/${id}?fields=status_code,status&access_token=${encodeURIComponent(tok)}`, {}, 30000)).body.status_code || '';
+    if (st === 'ERROR' || st === 'EXPIRED') throw new Error('IG processing ' + st);
+  }
+  if (st !== 'FINISHED') throw new Error('IG processing did not finish in 10 min');
+  const pub = await httpJson(`${GRAPH}/${ig}/media_publish`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ creation_id: id, access_token: tok }) }, 120000);
+  if (!pub.ok || !pub.body.id) throw new Error('IG publish failed: ' + JSON.stringify(pub.body).slice(0, 300));
+  const pl = (await httpJson(`${GRAPH}/${pub.body.id}?fields=permalink&access_token=${encodeURIComponent(tok)}`, {}, 30000)).body.permalink;
+  const url = pl || `https://www.instagram.com/${ENV.IG_USERNAME || ''}`;
+  log('instagram posted: ' + url);
+  return { mediaId: pub.body.id, url };
+}
+async function publishReel(file, gen) {
+  need('FB_PAGE_ID', 'FB_PAGE_ACCESS_TOKEN');
+  const tok = ENV.FB_PAGE_ACCESS_TOKEN, page = ENV.FB_PAGE_ID;
+  const title = (gen.title || '').trim().slice(0, 100);
+  const description = postText(gen);
+  const s = { output: file };
+
+  const start = await httpJson(`${GRAPH}/${page}/video_reels`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ upload_phase: 'start', access_token: tok }) }, 60000);
+  if (!start.ok || !start.body.video_id) throw new Error('FB start failed: ' + JSON.stringify(start.body).slice(0, 300));
+  const videoId = start.body.video_id;
+  const size = fs.statSync(s.output).size;
+  const up = await httpJson(`https://rupload.facebook.com/video-upload/v26.0/${videoId}`, {
+    method: 'POST', body: fs.readFileSync(s.output),
+    headers: { Authorization: 'OAuth ' + tok, offset: '0', file_size: String(size), 'Content-Type': 'application/octet-stream' },
+  }, 600000);
+  if (!up.ok || !up.body.success) throw new Error('FB upload failed: ' + JSON.stringify(up.body).slice(0, 300));
+  log(`facebook upload ok (video ${videoId}, ${(size / 1e6).toFixed(1)} MB)`);
+  const fin = await httpJson(`${GRAPH}/${page}/video_reels`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ upload_phase: 'finish', video_id: videoId, video_state: 'PUBLISHED', title, description, is_ai_generated: true, access_token: tok }) }, 120000);
+  if (!fin.ok || !fin.body.success) throw new Error('FB publish failed: ' + JSON.stringify(fin.body).slice(0, 300));
+  let status = null;
+  for (let k = 0; k < 60; k++) { // up to ~10 min
+    await new Promise((r) => setTimeout(r, 10000));
+    const st = await httpJson(`${GRAPH}/${videoId}?fields=status,permalink_url&access_token=${encodeURIComponent(tok)}`, {}, 30000);
+    status = st.body.status || {};
+    if (status.video_status === 'error' || /fail|expired/.test(status.video_status || '')) throw new Error('FB processing failed: ' + JSON.stringify(status).slice(0, 300));
+    if (status.publishing_phase?.status === 'complete' || status.video_status === 'ready') { s.permalink = st.body.permalink_url; break; }
+  }
+  if (!s.permalink) log('facebook: publish status not confirmed within 10 min, check the page');
+  const thumbFile = file.replace(/\.mp4$/, '_thumb.png');
+  if (fs.existsSync(thumbFile)) {
+    const fd = new FormData();
+    fd.append('source', new Blob([fs.readFileSync(thumbFile)], { type: 'image/png' }), 'thumb.png');
+    fd.append('is_preferred', 'true'); fd.append('access_token', tok);
+    const th = await httpJson(`${GRAPH}/${videoId}/thumbnails`, { method: 'POST', body: fd }, 120000);
+    log(th.ok ? 'facebook custom thumbnail set' : 'facebook thumbnail failed: ' + JSON.stringify(th.body).slice(0, 200));
+  }
+  const url = s.permalink ? (s.permalink.startsWith('http') ? s.permalink : 'https://www.facebook.com' + s.permalink) : `https://www.facebook.com/reel/${videoId}`;
+  log('posted: ' + url);
+  return { videoId, url };
+}
+
+// ---------- step: finish (cleanup + log) ----------
+function rmOld(dir, maxAgeMs, filter) {
+  if (!fs.existsSync(dir)) return 0;
+  let n = 0;
+  for (const f of fs.readdirSync(dir)) {
+    const p = path.join(dir, f);
+    if (filter && !filter(f)) continue;
+    if (Date.now() - fs.statSync(p).mtimeMs > maxAgeMs) { fs.rmSync(p, { recursive: true, force: true }); n++; }
+  }
+  return n;
+}
+async function stepFinish(s) {
+  s.status = s.posted ? 'posted' : 'dry-run-ok';
+  // a topic counts as used only once its reel was made (posted, or approved as a dry run)
+  fs.appendFileSync(path.join(DIR.logs, 'used-topics.txt'), s.topic + '\n', 'utf8');
+  if (s.sheetRow) await sheetCall({ action: 'done', row: s.sheetRow, fb: s.postUrl || '', ig: s.igUrl || '', dry: s.posted ? '0' : '1' });
+  const t = istStamp();
+  csvAppend('reels.csv', 'date_ist,time_ist,run_id,status,topic,topic_source,image_sources,cartesia_account,encoder,music,output,post_url,note',
+    [t.date, t.time, s.runId, s.status, s.topic, s.topicSource, s.imageSources.join('|'), s.cartesiaAccount, s.encoder, s.music, s.output, s.postUrl || '', s.igError ? 'instagram failed: ' + s.igError : (s.igUrl ? 'instagram: ' + s.igUrl : '')]);
+  if (s.imageCredits?.length) fs.appendFileSync(path.join(ROOT, 'CREDITS.md'), `\n## ${s.runId}\n` + s.imageCredits.map((c) => '- ' + c).join('\n') + '\n', 'utf8');
+  fs.writeFileSync(path.join(DIR.output, `reel_${s.runId}.json`), JSON.stringify({ topic: s.topic, title: s.gen.title, caption: s.gen.caption, hashtags: s.gen.hashtags, script: s.gen.script, imageSources: s.imageSources, postUrl: s.postUrl || null, videoId: s.videoId || null, igUrl: s.igUrl || null, sheetRow: s.sheetRow || null }, null, 2), 'utf8');
+  fs.rmSync(runDir(s.runId), { recursive: true, force: true });
+  const oldReels = rmOld(DIR.output, 7 * 864e5, (f) => /^reel_.*\.(mp4|json|png)$/.test(f));
+  const oldTemp = rmOld(DIR.temp, 2 * 864e5); // failed runs kept 2 days for debugging
+  log(`finished (${s.status}); temp deleted; removed ${oldReels} old output files, ${oldTemp} old temp runs`);
+}
+
+// ---------- main ----------
+const STEPS = { script: stepScript, voice: stepVoice, images: stepImages, render: stepRender, post: stepPost, finish: stepFinish };
+async function fail(s, step, e) {
+  if (s && s.sheetRow) await sheetCall({ action: 'fail', row: s.sheetRow, note: `: `+ mask(e.message) });
+  log(`FAILED at ${step}: ${e.message}`);
+  if (s) {
+    s.status = 'failed'; s.failedStep = step; s.error = mask(e.message); saveState(s);
+    const t = istStamp();
+    csvAppend('reels.csv', 'date_ist,time_ist,run_id,status,topic,topic_source,image_sources,cartesia_account,encoder,music,output,post_url,note',
+      [t.date, t.time, s.runId, 'failed', s.topic || '', s.topicSource || '', (s.imageSources || []).join('|'), s.cartesiaAccount || '', '', '', '', '', `${step}: ${mask(e.message)}`]);
+  }
+  fs.appendFileSync(path.join(DIR.logs, 'errors.log'), `${new Date().toISOString()} [${CURRENT_RUN}] ${step}: ${mask(e.message)}\n`, 'utf8');
+  process.exitCode = 1;
+}
+async function doStep(step, runId) {
+  CURRENT_RUN = runId;
+  const s = loadState(runId);
+  if (s.status === 'failed') throw Object.assign(new Error(`run already failed at ${s.failedStep}`), { state: s });
+  try {
+    await STEPS[step](s);
+    if (s.status !== 'posted' && s.status !== 'dry-run-ok') { s.status = 'ok:' + step; saveState(s); }
+    return s;
+  } catch (e) { e.state = s; throw e; }
+}
+module.exports = { buildThumbnail, publishInstagram, postText, ENV, GRAPH };
+if (require.main === module) (async () => {
+  const [step, runId] = process.argv.slice(2);
+  let s = null, cur = step;
+  try {
+    if (step === 'init') return out(stepInit());
+    if (step === 'post-file') { CURRENT_RUN = runId; return out(await postFile(runId)); }
+    if (step === 'retry-ig') return out(await retryInstagram());
+    if (step === 'all') {
+      const { runId: id } = stepInit();
+      for (cur of Object.keys(STEPS)) s = await doStep(cur, id);
+      return out({ runId: id, status: s.status, output: s.output, postUrl: s.postUrl || null, igUrl: s.igUrl || null });
+    }
+    if (!STEPS[step] || !runId) throw new Error('usage: node reel.js init | all | <script|voice|images|render|post|finish> <runId>');
+    s = await doStep(step, runId);
+    out({ runId, step, ok: true, output: s.output || null, postUrl: s.postUrl || null, imageSources: s.imageSources || null });
+  } catch (e) {
+    await fail(e.state || s, cur, e);
+    out({ runId: runId || CURRENT_RUN, step: cur, ok: false, error: mask(e.message) });
+  }
+})();

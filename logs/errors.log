@@ -1,0 +1,8 @@
+2026-10-27T15:14:46.941Z [20261027-204417] images: Pixabay download HTTP 429
+2026-10-27T16:01:25.747Z [20261027-204716] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+2026-10-27T16:01:25.881Z [20261027-204716] post-file: Instagram failed: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+2026-10-27T16:41:08.416Z [20261027-221108] script: topics.txt has no unused topic left
+2026-10-27T16:41:34.929Z [20261027-221134] script: topics.txt has no unused topic left
+2026-10-27T16:42:29.379Z [20261027-221229] script: topics.txt has no unused topic left
+2026-10-27T16:43:00.895Z [20261027-221300] script: topics.txt has no unused topic left
+2026-10-27T16:48:35.524Z [20261027-221413] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}

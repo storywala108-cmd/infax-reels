@@ -1,0 +1,111 @@
+{
+  "id": "fbReelsDaily0001",
+  "name": "Facebook Reels - Daily",
+  "active": false,
+  "settings": { "executionOrder": "v1", "timezone": "Asia/Kolkata", "saveManualExecutions": true },
+  "nodes": [
+    {
+      "id": "a1000000-0000-4000-8000-000000000001",
+      "name": "Every 4 hours (IST)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0],
+      "notes": "2, 6, 10 AM and 2, 6, 10 PM IST. Change the hours in the cron expression to change the times.",
+      "parameters": { "rule": { "interval": [ { "field": "cronExpression", "expression": "0 2,6,10,14,18,22 * * *" } ] } }
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000002",
+      "name": "Run Now (test)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 200],
+      "parameters": {}
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000010",
+      "name": "Every 3 hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 420],
+      "parameters": { "rule": { "interval": [ { "field": "hours", "hoursInterval": 3 } ] } }
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000011",
+      "name": "Retry Instagram",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [240, 420],
+      "notes": "Re-tries Instagram for reels already on Facebook but not yet on Instagram (max 4 tries, 7 days).",
+      "parameters": { "command": "node C:\\reel-automation\\scripts\\reel.js retry-ig" }
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000003",
+      "name": "Init",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [240, 100],
+      "parameters": { "command": "node C:\\reel-automation\\scripts\\reel.js init" }
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000004",
+      "name": "1 Script (Gemini)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [460, 100],
+      "parameters": { "command": "=node C:\\reel-automation\\scripts\\reel.js script {{ JSON.parse($('Init').first().json.stdout).runId }}" }
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000005",
+      "name": "2 Voice (Cartesia)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [680, 100],
+      "parameters": { "command": "=node C:\\reel-automation\\scripts\\reel.js voice {{ JSON.parse($('Init').first().json.stdout).runId }}" }
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000006",
+      "name": "3 Images (Cloudflare > Gemini > Pexels)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [900, 100],
+      "parameters": { "command": "=node C:\\reel-automation\\scripts\\reel.js images {{ JSON.parse($('Init').first().json.stdout).runId }}" }
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000007",
+      "name": "4 Render (FFmpeg)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [1120, 100],
+      "parameters": { "command": "=node C:\\reel-automation\\scripts\\reel.js render {{ JSON.parse($('Init').first().json.stdout).runId }}" }
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000008",
+      "name": "5 Post to Facebook",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [1340, 100],
+      "notes": "Posts only when POST_ENABLED=true in C:\\reel-automation\\.env (otherwise DRY RUN).",
+      "parameters": { "command": "=node C:\\reel-automation\\scripts\\reel.js post {{ JSON.parse($('Init').first().json.stdout).runId }}" }
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000009",
+      "name": "6 Cleanup + Log",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [1560, 100],
+      "parameters": { "command": "=node C:\\reel-automation\\scripts\\reel.js finish {{ JSON.parse($('Init').first().json.stdout).runId }}" }
+    }
+  ],
+  "connections": {
+    "Every 4 hours (IST)": { "main": [[ { "node": "Init", "type": "main", "index": 0 } ]] },
+    "Run Now (test)": { "main": [[ { "node": "Init", "type": "main", "index": 0 } ]] },
+    "Every 3 hours": { "main": [[ { "node": "Retry Instagram", "type": "main", "index": 0 } ]] },
+    "Init": { "main": [[ { "node": "1 Script (Gemini)", "type": "main", "index": 0 } ]] },
+    "1 Script (Gemini)": { "main": [[ { "node": "2 Voice (Cartesia)", "type": "main", "index": 0 } ]] },
+    "2 Voice (Cartesia)": { "main": [[ { "node": "3 Images (Cloudflare > Gemini > Pexels)", "type": "main", "index": 0 } ]] },
+    "3 Images (Cloudflare > Gemini > Pexels)": { "main": [[ { "node": "4 Render (FFmpeg)", "type": "main", "index": 0 } ]] },
+    "4 Render (FFmpeg)": { "main": [[ { "node": "5 Post to Facebook", "type": "main", "index": 0 } ]] },
+    "5 Post to Facebook": { "main": [[ { "node": "6 Cleanup + Log", "type": "main", "index": 0 } ]] }
+  },
+  "pinData": {}
+}

@@ -1,0 +1,14 @@
+# keys and machine-only stuff never go to GitHub
+.env
+oracle/
+app/
+.n8n/
+.cache/
+node_modules/
+temp/
+output/
+logs/reel.log
+logs/n8n.log
+logs/diag*
+sheet/code.json.txt
+recording/

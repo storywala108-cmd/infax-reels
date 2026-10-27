@@ -1,0 +1,8 @@
+सोनिया बोलीं- नहीं चाहती थी कि राजीव PM बने
+
+
+# ---------------------------------------------------------------
+# Upar khaali lines par topic likho: ek line = ek topic.
+# Topic wali line '#' se shuru NAHI honi chahiye ('#' wali lines ignore hoti hain).
+# Upar se neeche use honge; use hua topic logs\used-topics.txt mein chala jaata hai.
+# List khaali hone par reel nahi banegi (logs\errors.log mein note hoga).

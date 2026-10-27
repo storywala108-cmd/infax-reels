@@ -1,0 +1,8 @@
+﻿date_ist,time_ist,run_id,status,topic,topic_source,image_sources,cartesia_account,encoder,music,output,post_url,note
+"2026-10-27","20:44:46","20261027-204417","failed","क्या सच में ताजमहल के नीचे 22 बंद कमरे हैं? मिथक बनाम सच","topics.txt","","1","","","","","images: Pixabay download HTTP 429"
+"2026-10-27","20:49:42","20261027-204716","dry-run-ok","क्या सच में ताजमहल के नीचे 22 बंद कमरे हैं? मिथक बनाम सच","topics.txt","cloudflare-flux2-klein-4b|cloudflare-flux2-klein-4b|cloudflare-flux2-klein-4b|cloudflare-flux2-klein-4b|cloudflare-flux2-klein-4b","1","h264_qsv","Lethal High Speed Force.mp3","C:\reel-automation\output\reel_20261027-204716.mp4","",""
+"2026-10-27","22:11:08","20261027-221108","failed","","","","","","","","","script: topics.txt has no unused topic left"
+"2026-10-27","22:11:34","20261027-221134","failed","","","","","","","","","script: topics.txt has no unused topic left"
+"2026-10-27","22:12:29","20261027-221229","failed","","","","","","","","","script: topics.txt has no unused topic left"
+"2026-10-27","22:13:00","20261027-221300","failed","","","","","","","","","script: topics.txt has no unused topic left"
+"2026-10-27","22:18:35","20261027-221413","posted","सोनिया बोलीं- नहीं चाहती थी कि राजीव PM बने","topics.txt","cloudflare-flux2-klein-4b|cloudflare-flux2-klein-4b|cloudflare-flux2-klein-4b|cloudflare-flux2-klein-4b|cloudflare-flux2-klein-4b","1","h264_qsv","Lethal High Speed Force.mp3","C:\reel-automation\output\reel_20261027-221413.mp4","https://www.facebook.com/reel/1465540278823844/","instagram failed: IG upload failed: {""debug_info"":{""retriable"":false,""type"":""ProcessingFailedError"",""message"":""Request processing failed""}}"
