@@ -197,7 +197,9 @@ async function gemini(model, body) {
 }
 async function stepScript(s) {
   need('GEMINI_API_KEY');
-  const t = await sheetTopic() || pickTopic() || await newsTopic();
+  // a topic typed when starting a run by hand wins and leaves the Sheet untouched
+  const manual = (process.env.TOPIC_OVERRIDE || '').trim();
+  const t = manual ? { topic: manual, source: 'manual' } : await sheetTopic() || pickTopic() || await newsTopic();
   if (t.row) s.sheetRow = t.row;
   log(`topic (${t.source}): ${t.topic}`);
   const models = (ENV.GEMINI_TEXT_MODELS || 'gemini-3.8-flash').split(',').map((m) => m.trim()).filter(Boolean);

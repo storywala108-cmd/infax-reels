@@ -10,6 +10,10 @@ on:
         description: 'Dry run: make the reel but do not post'
         type: boolean
         default: false
+      topic:
+        description: 'Topic for this run only (empty = next topic from the Google Sheet)'
+        type: string
+        default: ''
 
 concurrency:
   group: reels
@@ -50,6 +54,7 @@ jobs:
       - name: Make and post the reel
         env:
           REEL_ROOT: ${{ github.workspace }}
+          TOPIC_OVERRIDE: ${{ inputs.topic }}
         run: node scripts/reel.js all
 
       - name: Keep the reel for 7 days (download from this run's page)
