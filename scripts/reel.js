@@ -162,11 +162,11 @@ const SCRIPT_SCHEMA = {
     thumbnail: {
       type: 'OBJECT',
       properties: {
-        title_top: { type: 'STRING' }, title_bottom: { type: 'STRING' },
+        styles: { type: 'ARRAY', items: { type: 'STRING' } },
+        keyword: { type: 'STRING' }, kicker: { type: 'STRING' }, quote: { type: 'STRING' }, note: { type: 'STRING' },
         cards: { type: 'ARRAY', items: { type: 'OBJECT', properties: { label: { type: 'STRING' }, sub: { type: 'STRING' } }, required: ['label', 'sub'] } },
-        tagline: { type: 'ARRAY', items: { type: 'STRING' } },
       },
-      required: ['title_top', 'title_bottom', 'cards', 'tagline'],
+      required: ['styles', 'keyword', 'kicker', 'quote', 'note', 'cards'],
     },
     caption: { type: 'STRING' }, hashtags: { type: 'ARRAY', items: { type: 'STRING' } },
     image_prompts: { type: 'ARRAY', items: { type: 'STRING' } },
@@ -174,21 +174,34 @@ const SCRIPT_SCHEMA = {
   },
   required: ['title', 'thumbnail', 'script', 'caption', 'hashtags', 'image_prompts', 'stock_keywords'],
 };
+// the last few titles, so a new reel never repeats their hook, ending call or shape
+const RECENT_FILE = () => path.join(DIR.logs, 'recent-titles.json');
+function recentTitles() {
+  try { return JSON.parse(fs.readFileSync(RECENT_FILE(), 'utf8')); } catch { return []; }
+}
+function rememberTitle(title) {
+  if (title) fs.writeFileSync(RECENT_FILE(), JSON.stringify([title, ...recentTitles()].slice(0, 8), null, 1), 'utf8');
+}
 function scriptPrompt(t) {
   const news = t.source === 'google-news';
-  return `You write viral Facebook Reels for an Indian audience.
-Page style: ${ENV.PAGE_STYLE || 'general facts'}
+  const recent = recentTitles();
+  return `You are a real Indian Facebook/Instagram creator (page style: ${ENV.PAGE_STYLE || 'general facts'}) writing your own reel by hand.
 Topic${news ? ' (today\'s trending news headline)' : ''}: "${t.topic}"
+It must feel 100% human-made, never templated or AI-written: talk like a real person, vary the hook type (question, shocking number, story moment, opinion, "suniye…"), vary sentence length, add one honest personal opinion line, and avoid stock phrases such as "आइए जानते हैं", "क्या आप जानते हैं", "दिलचस्प", "रोचक तथ्य", "तो दोस्तों". Do not reuse the hook, ending call or shape of these recent titles of the page:
+${recent.length ? recent.map((r) => '  - ' + r).join('\n') : '  (none yet)'}
 Return JSON only. Language rule for title, thumbnail and caption: Hindi words in Devanagari, but English words and abbreviations stay in English letters (PM, CM, ASI, BJP, Myth, Facts — never पीएम/सीएम). Always write numbers with 0-9 digits (1984, not १९८४) everywhere, including the script.
-- title: catchy Facebook Reel title, max 80 characters, shaped as a question or bold claim ending in ? or !, then a 2-3 word call like "जानिए सच!", then one fitting emoji (e.g. "सोनिया क्यों नहीं चाहती थीं कि राजीव PM बनें? जानिए सच! 😮"). The cover card text is taken from this title, so it must state the real point. Written in Hindi written in Devanagari; only genuinely English words stay in English (Latin script), e.g. "ताजमहल के 22 बंद कमरे: Myth vs Facts". Never write Hindi words in Roman letters.
-- thumbnail: text for a bold cover card (like a viral Shorts thumbnail). Hindi in Devanagari, only genuinely English words in Latin script.
-  - title_top: 1-2 words, shown huge in white; title_bottom: 1-2 words, shown huge in red. Together a punchy 2-4 word headline (e.g. "बाहुबल की" + "सियासत").
-  - cards: exactly 2 photo cards for image_prompts #2 and #3: label = 1-3 ENGLISH words in CAPS naming what that photo shows (e.g. "SEALED ROOMS"); sub = 2-3 English words of context in CAPS (e.g. "AGRA · 1653").
-  - tagline: exactly 3 short lines (1-3 words each) forming one curiosity hook in Hindi; line 2 is the key phrase (shown in yellow), e.g. "उसूल नहीं," / "पार्टी और सीट" / "बदलती है!".
-- script: a 100-115 word voiceover (it must stay under 43 seconds when spoken; Instagram rejects longer API reels) in natural spoken Hinglish, written fully in Devanagari script (English words also in Devanagari, e.g. वीडियो, मोबाइल). The first sentence is a strong hook (max 8 words) that grabs attention in the first 3 seconds (a surprising fact, question or bold claim). Short sentences, conversational, ends with a quick call to follow the page. No emojis, no stage directions, no hashtags.
-- caption: Facebook caption, 2-3 short lines in Hindi written in Devanagari; only genuinely English words (e.g. report, facts, social media) stay in English (Latin script); never Hindi in Roman letters. Include one question to drive comments. No hashtags inside.
-- hashtags: 6-8 relevant hashtags, each starting with #, no spaces.
-- image_prompts: exactly 5 detailed English prompts for photorealistic, cinematic VERTICAL 9:16 images, one for each part of the script in order. Describe subject, setting, lighting, camera angle, mood. No text, letters, logos or watermarks in the image. Never depict real identifiable people (no celebrities, politicians, named persons); use anonymous people, objects, places or symbolic scenes instead. If the topic is about real people, prompt #1 (used full-screen as the cover) must show NO human face at all: use a place, object, document, newspaper, silhouette from behind or symbolic scene, so nobody mistakes an AI face for the real person.
+- title: catchy Facebook Reel title, max 80 characters: a question or bold claim ending in ? or !, then a short call of your own (2-4 words — vary it every time, e.g. "पूरा सच यहाँ!", "हैरान रह जाएंगे!", "अंत ज़रूर देखें!", "कोई नहीं बताएगा!", "जानिए सच!"), then one fitting emoji. The cover text is taken from this title, so it must state the real point. Hindi in Devanagari; only genuinely English words stay in Latin script. Never Hindi in Roman letters.
+- thumbnail: extra text for the cover card.
+  - styles: the 3 best cover styles for this topic, best first, from: "punch" (bold stacked words — political claims, controversy), "tape" (expose, scam, breaking), "bubble" (questions to leaders, public anger), "brush" (social issues, youth, slogans), "poster" (pride, achievements, big personalities — movie poster), "vintage" (history, freedom fighters, old events — sepia), "polaroid" (mysteries, myths, two pieces of evidence).
+  - keyword: the single most powerful word or name of the title's question, copied exactly as written in the title (shown giant).
+  - kicker: 3-6 English words in CAPS for a small tagline, e.g. "LEADER · VISIONARY · NATION BUILDER" or "INDIAN POLITICS · FACT CHECK".
+  - quote: 2-5 Hindi words for a speech bubble, like a voice from the public, e.g. "देश जानना चाहता है...".
+  - note: one short Hindi line (max 9 words) adding one hard fact, for a small note box.
+  - cards: exactly 2 photo cards for image_prompts #2 and #3: label = 1-3 ENGLISH words in CAPS naming what that photo shows; sub = 2-3 English words of context in CAPS (e.g. "AGRA · 1653").
+- script: a 100-115 word voiceover (it must stay under 43 seconds when spoken; Instagram rejects longer API reels) in natural spoken Hinglish, written fully in Devanagari script (English words also in Devanagari, e.g. वीडियो, मोबाइल). The first sentence is a strong hook (max 8 words) that grabs attention in the first 3 seconds. Sounds like you are talking to a friend, ends with a natural ask to follow the page (different wording every time). No emojis, no stage directions, no hashtags.
+- caption: Facebook caption, 2-3 short lines in Hindi written in Devanagari, in your own casual voice; only genuinely English words stay in English letters; never Hindi in Roman letters. Include one question to drive comments. No hashtags inside.
+- hashtags: 5-8 relevant hashtags (vary the number), each starting with #, no spaces.
+- image_prompts: exactly 5 detailed English prompts for realistic VERTICAL 9:16 photos, one for each part of the script in order. Mix the looks like a human picture editor would (e.g. documentary photo, old news photo, phone snapshot, dramatic night shot, archival print) instead of the same glossy cinematic style every time. Describe subject, setting, lighting, camera angle, mood. No text, letters, logos or watermarks in the image. Never depict real identifiable people (no celebrities, politicians, named persons); use anonymous people, objects, places or symbolic scenes instead. If the topic is about real people, prompt #1 (often used as the cover) must show NO human face at all: use a place, object, document, newspaper, silhouette from behind or symbolic scene.
 - stock_keywords: exactly 3 short, simple English stock-photo search keywords (1-2 words each, e.g. "taj mahal", "indian parliament").
 ${news ? 'Only state facts that are in the headline or widely known; never invent numbers, names or quotes; say "रिपोर्ट्स के मुताबिक" for news claims.' : 'Only use well-established facts; never invent numbers or quotes.'}`;
 }
@@ -492,7 +505,7 @@ function buildAss(s) {
   for (let i = chunks.length - 1; i > 0; i--) {
     if (chunks[i].length === 1 && chunks[i][0].w.length <= 5 && chunks[i - 1].length <= 3) chunks.splice(i - 1, 2, chunks[i - 1].concat(chunks[i]));
   }
-  const YEL = '&H000AD6FF&', WHT = '&H00FFFFFF&';
+  const YEL = s.subHi || '&H000AD6FF&', WHT = '&H00FFFFFF&';
   const lines = [];
   chunks.forEach((c, ci) => {
     const next = chunks[ci + 1];
@@ -513,7 +526,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,Mukta ExtraBold,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,0,0,1,8,4,2,60,60,600,1
+Style: Sub,${s.subFont || 'Mukta ExtraBold'},104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,0,0,1,8,4,2,60,60,600,1
 Style: Hook,Mukta ExtraBold,140,&H000AD6FF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,0,0,1,10,5,8,60,60,330,1
 
 [Events]
@@ -521,104 +534,54 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 ${lines.join('\n')}
 `;
 }
-// Cover card (also the reel's first 1.5 s) in my Infax Short style: tinted dark background, logo top-left, the
-// reel title big (last line in the accent colour), two tilted polaroid photo cards with tape + English labels, and
-// the title's call ("जानिए सच!") below. Every reel gets a slightly different variant (colour theme, card tilt,
-// box vs outline), never the same colour theme twice in a row.
+// Cover card (also the reel's first 1.5 s). Every reel gets a different look so the page never looks templated:
+// style (Gemini ranks the best for the topic; never one of the last two), colour, font, alignment, photo,
+// mirror/zoom/crop and tape wording are all picked per reel. The drawing itself lives in covers.js.
+const { makeCover, STYLES } = require('./covers.js');
 const COVER_THEMES = [
   { name: 'red', mix: 'rr=0.72:rg=0.18:rb=0.08:gr=0.04:gg=0.16:gb=0.04:br=0.04:bg=0.06:bb=0.16', accent: '2E1DE1', tape: 'E11D2E' },
   { name: 'blue', mix: 'rr=0.12:rg=0.1:rb=0.05:gr=0.1:gg=0.2:gb=0.1:br=0.15:bg=0.25:bb=0.6', accent: 'F59B1E', tape: '1E9BF5' },
   { name: 'teal', mix: 'rr=0.08:rg=0.1:rb=0.05:gr=0.12:gg=0.42:gb=0.12:br=0.1:bg=0.3:bb=0.38', accent: 'A6B814', tape: '14B8A6' },
   { name: 'purple', mix: 'rr=0.4:rg=0.1:rb=0.15:gr=0.05:gg=0.12:gb=0.05:br=0.3:bg=0.1:bb=0.45', accent: 'F755A8', tape: 'A855F7' },
   { name: 'amber', mix: 'rr=0.62:rg=0.25:rb=0.05:gr=0.3:gg=0.25:gb=0.03:br=0.05:bg=0.05:bb=0.08', accent: '1673F9', tape: 'F97316' },
+  { name: 'crimson', mix: 'rr=0.6:rg=0.12:rb=0.12:gr=0.02:gg=0.1:gb=0.04:br=0.04:bg=0.04:bb=0.2', accent: '3C14DC', tape: 'DC143C' },
+  { name: 'green', mix: 'rr=0.1:rg=0.12:rb=0.04:gr=0.12:gg=0.45:gb=0.1:br=0.05:bg=0.12:bb=0.2', accent: '5EC522', tape: '22C55E' },
+  { name: 'magenta', mix: 'rr=0.55:rg=0.1:rb=0.2:gr=0.04:gg=0.1:gb=0.06:br=0.25:bg=0.08:bb=0.4', accent: '9948EC', tape: 'EC4899' },
+  { name: 'gold', mix: 'rr=0.6:rg=0.3:rb=0.05:gr=0.4:gg=0.32:gb=0.04:br=0.08:bg=0.08:bb=0.06', accent: '37AFD4', tape: 'D4AF37' },
+  { name: 'steel', mix: 'rr=0.3:rg=0.3:rb=0.2:gr=0.28:gg=0.32:gb=0.22:br=0.3:bg=0.34:bb=0.36', accent: 'DA4F25', tape: '254FDA' },
 ];
 const CARD_TILTS = [[-4, 3], [3, -4], [-2, 5], [5, -2], [-5, 2]];
-function pickCoverVariant() {
+const COVER_FONTS = ['Noto Sans Devanagari Black']; // always the heavy face (my rule); variety comes from layout/colour/photo
+const TAPE_WORDS = ['FACT CHECK', 'BREAKING', 'EXPOSED', 'REALITY CHECK', 'TRUTH', 'ALERT', 'INSIDE STORY'];
+// highlight colours for the spoken word in subtitles (BGR), one per reel
+const SUB_HIGHLIGHTS = ['&H000AD6FF&', '&H0000E5FF&', '&H004DE3FF&', '&H0066F2B7&', '&H00F5D33C&', '&H00FFFFFF&'];
+const rnd = (n) => Math.floor(Math.random() * n);
+function pickCoverVariant(th) {
   const f = path.join(DIR.logs, 'cover-variant.json');
-  const last = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
-  const rnd = (n) => Math.floor(Math.random() * n);
+  let hist = {};
+  try { hist = JSON.parse(fs.readFileSync(f, 'utf8')); } catch { /* first run */ }
+  const recent = hist.recentStyles || [];
+  const wanted = (th.styles || []).filter((s) => STYLES.includes(s));
+  const pool = [...wanted, ...STYLES.filter((s) => !wanted.includes(s)).sort(() => Math.random() - 0.5)];
+  const style = pool.find((s) => !recent.slice(0, 2).includes(s)) || pool[0];
   let theme = rnd(COVER_THEMES.length);
-  if (theme === last.theme) theme = (theme + 1 + rnd(COVER_THEMES.length - 1)) % COVER_THEMES.length;
-  const v = { theme, tilt: rnd(CARD_TILTS.length), titleBox: Math.random() < 0.5, tagBox: Math.random() < 0.5, bw: Math.random() < 0.7 };
-  fs.writeFileSync(f, JSON.stringify(v));
+  if (theme === hist.theme) theme = (theme + 1 + rnd(COVER_THEMES.length - 1)) % COVER_THEMES.length;
+  const v = {
+    style, theme, tilt: rnd(CARD_TILTS.length), titleBox: Math.random() < 0.5, tagBox: Math.random() < 0.5, bw: Math.random() < 0.7,
+    align: ['poster', 'vintage', 'polaroid'].includes(style) || Math.random() < 0.6 ? 'center' : 'left',
+    font: COVER_FONTS[rnd(COVER_FONTS.length)], photo: rnd(3), flip: Math.random() < 0.4,
+    zoom: 1 + Math.random() * 0.18, ox: Math.random(), oy: 0.2 + Math.random() * 0.6,
+    tapeText: TAPE_WORDS[rnd(TAPE_WORDS.length)], seed: 1 + rnd(9999), subHi: SUB_HIGHLIGHTS[rnd(SUB_HIGHLIGHTS.length)],
+  };
+  fs.writeFileSync(f, JSON.stringify({ ...v, recentStyles: [style, ...recent].slice(0, 4) }));
   return v;
 }
 function buildThumbnail(dir, th, imgs, outFile, title, variant) {
-  const v = variant || pickCoverVariant(), T = COVER_THEMES[v.theme], tilt = CARD_TILTS[v.tilt];
-  const clean = (x) => String(x || '').replace(/[{}\\]/g, '').trim();
-  const fit = (txt, base, maxChars) => { const n = [...clean(txt)].length; return n > maxChars ? Math.round(base * maxChars / n) : base; };
-  const cards = [{ cx: 275, cy: 920, deg: tilt[0] }, { cx: 805, cy: 910, deg: tilt[1] }];
-  const ev = [];
-  const dlg = (style, x, y, text, extra = '') => ev.push(`Dialogue: 0,0:00:00.00,0:00:05.00,${style},,0,0,0,,{\\an5\\pos(${x},${y})${extra}}${clean(text)}`);
-  // big text = the reel title itself: "question? call!" -> question in 1-3 lines (last line accent), call below
-  const plain = String(title || '').replace(/[\p{Extended_Pictographic}️‍]/gu, '').replace(/\s+/g, ' ').trim();
-  const m = plain.match(/^(.*?[?!।|:])\s*(.+)$/);
-  const head = plain ? (m ? m[1] : plain) : `${th.title_top || ''} ${th.title_bottom || ''}`.trim();
-  let tail = m ? m[2] : (th.tagline || []).join(' ');
-  if (tail && !/[!?।]$/.test(tail)) tail += '!';
-  const len = (x) => [...x].length, words = head.split(' ');
-  const nl = len(head) <= 16 ? 1 : len(head) <= 34 ? 2 : 3, target = len(head) / nl;
-  const lines = [''];
-  for (const w of words) {
-    const cur = lines[lines.length - 1], next = cur ? cur + ' ' + w : w;
-    if (cur && len(next) > target * 1.15 && lines.length < nl) lines.push(w); else lines[lines.length - 1] = next;
-  }
-  const fsz = Math.min(170, Math.floor(960 / (0.27 * Math.max(...lines.map(len)))), Math.floor(450 / (lines.length * 1.1)));
-  const lh = Math.round(fsz * 1.1), y0 = Math.round(370 - ((lines.length - 1) * lh) / 2);
-  lines.forEach((l, i) => dlg(lines.length > 1 && i === lines.length - 1 ? 'TBot' : 'TTop', 540, y0 + i * lh, l, `\\fs${fsz}`));
-  (th.cards || []).slice(0, 2).forEach((c, i) => {
-    const k = cards[i], a = (k.deg * Math.PI) / 180;
-    const at = (d) => [Math.round(k.cx - d * Math.sin(a)), Math.round(k.cy + d * Math.cos(a))];
-    const [lx, ly] = at(205), [sx, sy] = at(262);
-    dlg('CLab', lx, ly, String(c.label).toUpperCase(), `\\frz${-k.deg}\\fscx${Math.min(100, Math.round(100 * 11 / Math.max(11, String(c.label).length)))}`);
-    dlg('CSub', sx, sy, String(c.sub).toUpperCase(), `\\frz${-k.deg}`);
-  });
-  if (tail) dlg('Tag', 540, 1450, tail, `\\fs${fit(tail, 120, 12)}`);
-  const ac = `&H00${T.accent}`;
-  const tBot = v.titleBox
-    ? `Style: TBot,Mukta ExtraBold,170,&H00FFFFFF,&H00FFFFFF,${ac},${ac},0,0,0,0,100,100,0,0,3,14,0,5,0,0,0,1`
-    : `Style: TBot,Mukta ExtraBold,170,${ac},&H00FFFFFF,&H00FFFFFF,&H99000000,0,0,0,0,100,100,0,0,1,6,9,5,0,0,0,1`;
-  const tag = v.tagBox
-    ? 'Style: Tag,Mukta ExtraBold,120,&H00101010,&H00FFFFFF,&H0000D2FF,&H0000D2FF,0,0,0,0,100,100,0,0,3,18,0,5,0,0,0,1'
-    : 'Style: Tag,Mukta ExtraBold,120,&H0000D2FF,&H00FFFFFF,&H00000000,&H99000000,0,0,0,0,100,100,0,0,1,6,6,5,0,0,0,1';
-  fs.writeFileSync(path.join(dir, 'thumb.ass'), `[Script Info]
-ScriptType: v4.00+
-PlayResX: ${W}
-PlayResY: ${H}
-ScaledBorderAndShadow: yes
-
-[V4+ Styles]
-Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: TTop,Mukta ExtraBold,170,&H00F4F4F4,&H00FFFFFF,&H00202020,&H99000000,0,0,0,0,100,100,0,0,1,5,9,5,0,0,0,1
-${tBot}
-Style: CLab,Poppins Black,64,&H00161616,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
-Style: CSub,Poppins Black,27,${ac},&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,4,0,1,0,0,5,0,0,0,1
-${tag}
-
-[Events]
-Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-${ev.join('\n')}
-`, 'utf8');
-  const card = (i, deg) => `[${i}:v]scale=420:430:force_original_aspect_ratio=increase:flags=lanczos,crop=420:430,` +
-    (v.bw ? 'hue=s=0,eq=contrast=1.12,' : 'eq=contrast=1.06:saturation=1.1,') +
-    `format=rgba,pad=460:600:20:20:color=0xF1ECE2,drawbox=x=150:y=0:w=160:h=42:color=0x${T.tape}@0.95:t=fill,` +
-    `rotate=${deg}*PI/180:ow=rotw(${deg}*PI/180):oh=roth(${deg}*PI/180):c=none,split[c${i}][k${i}];[k${i}]colorchannelmixer=rr=0:gg=0:bb=0:aa=0.6,gblur=sigma=12[s${i}]`;
-  const logo = logoFile();
-  const g = [
-    '[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,gblur=sigma=7,eq=brightness=-0.22:contrast=1.15:saturation=0.6,' +
-      `colorchannelmixer=${T.mix},vignette=PI/2.6,format=rgba[bg]`,
-    card(1, cards[0].deg), card(2, cards[1].deg),
-    `[bg][s1]overlay=x=${cards[0].cx + 14}-w/2:y=${cards[0].cy + 20}-h/2[a1]`, `[a1][c1]overlay=x=${cards[0].cx}-w/2:y=${cards[0].cy}-h/2[b1]`,
-    `[b1][s2]overlay=x=${cards[1].cx + 14}-w/2:y=${cards[1].cy + 20}-h/2[a2]`, `[a2][c2]overlay=x=${cards[1].cx}-w/2:y=${cards[1].cy}-h/2[b2]`,
-  ];
-  const inputs = ['-i', imgs[0], '-i', imgs[1], '-i', imgs[2]];
-  let last = 'b2';
-  if (logo) { inputs.push('-i', logo); g.push('[3:v]scale=130:130:flags=lanczos,format=rgba[lg]', '[b2][lg]overlay=40:40[b3]'); last = 'b3'; }
-  g.push(`[${last}]subtitles=thumb.ass:fontsdir=${path.relative(dir, DIR.fonts).replace(/\\/g, '/')},format=rgb24[out]`);
-  fs.writeFileSync(path.join(dir, 'thumb_graph.txt'), g.join(';\n'), 'utf8');
-  const r = run('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', ...inputs, '-/filter_complex', 'thumb_graph.txt', '-map', '[out]', '-frames:v', '1', outFile], dir);
-  if (r.code !== 0 || !fs.existsSync(outFile)) throw new Error('thumbnail render failed: ' + r.stderr.slice(-300));
-  log(`cover variant: ${T.name}, tilt ${tilt.join('/')}, title ${v.titleBox ? 'box' : 'outline'}, tagline ${v.tagBox ? 'box' : 'text'}, cards ${v.bw ? 'b&w' : 'colour'}`);
+  const v = variant || pickCoverVariant(th || {});
+  const T = COVER_THEMES[v.theme] || COVER_THEMES[0];
+  makeCover({ ...v, dir, th: th || {}, imgs, outFile, title, theme: T, tilt: CARD_TILTS[v.tilt] || CARD_TILTS[0],
+    logo: logoFile(), fontsDir: DIR.fonts, run });
+  log(`cover: ${v.style}, ${T.name}, ${v.align}, ${v.font}, photo ${v.photo + 1}${v.flip ? ' mirrored' : ''}, zoom ${v.zoom.toFixed(2)}`);
   return outFile;
 }
 function kenBurns(i, nf) {
@@ -638,6 +601,9 @@ function pickMusic() {
 }
 function stepRender(s) {
   const rd = runDir(s.runId);
+  // one look per reel: cover style/colours and the subtitle highlight + font are picked together
+  const cv = pickCoverVariant(s.gen.thumbnail || {});
+  s.subHi = cv.subHi; s.subFont = ['Mukta ExtraBold', 'Mukta ExtraBold', 'Poppins Black', 'Khand'][Math.floor(Math.random() * 4)];
   fs.writeFileSync(path.join(rd, 'subs.ass'), buildAss(s), 'utf8');
   const D = s.voiceDur, L = (D + (N_IMAGES - 1) * XFADE) / N_IMAGES, nf = Math.ceil(L * FPS) + 2;
   const trans = ['fade', 'smoothleft', 'smoothup', 'circleopen', 'zoomin', 'slideleft', 'dissolve'];
@@ -660,7 +626,7 @@ function stepRender(s) {
   if (logo) { g.push(`[${li}:v]scale=${ls}:${ls}:flags=lanczos,format=rgba[lg]`); g.push(`[${prev}][lg]overlay=40:40:format=auto[wl]`); prev = 'wl'; }
   g.push(`[${prev}]subtitles=subs.ass:fontsdir=../../fonts[sb]`);
   // cover card (thumbnail) for the first ~1.5 s, so every app picks it as the reel cover
-  const thumb = buildThumbnail(rd, s.gen.thumbnail, ['img0.png', 'img1.png', 'img2.png'], path.join(rd, 'thumb.png'), s.gen.title);
+  const thumb = buildThumbnail(rd, s.gen.thumbnail, ['img0.png', 'img1.png', 'img2.png'], path.join(rd, 'thumb.png'), s.gen.title, cv);
   const ti = li + (logo ? 1 : 0), TH = 1.5;
   g.push(`[${ti}:v]format=rgba,fade=t=out:st=${TH - 0.35}:d=0.35:alpha=1,setpts=PTS-STARTPTS[th]`);
   g.push(`[sb][th]overlay=0:0:eof_action=pass:format=auto,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv,format=FMT[vout]`);
@@ -875,6 +841,7 @@ async function stepFinish(s) {
   s.status = s.posted ? 'posted' : 'dry-run-ok';
   // a topic counts as used only once its reel was made (posted, or approved as a dry run)
   fs.appendFileSync(path.join(DIR.logs, 'used-topics.txt'), s.topic + '\n', 'utf8');
+  rememberTitle(s.gen?.title);
   if (s.sheetRow) await sheetCall({ action: 'done', row: s.sheetRow, fb: s.postUrl || '', ig: s.igUrl || '', dry: s.posted ? '0' : '1' });
   const t = istStamp();
   csvAppend('reels.csv', 'date_ist,time_ist,run_id,status,topic,topic_source,image_sources,cartesia_account,encoder,music,output,post_url,note',
