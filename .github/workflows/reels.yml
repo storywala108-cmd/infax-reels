@@ -33,10 +33,10 @@ jobs:
         with:
           node-version: 24
 
-      # Ubuntu's own FFmpeg is too old for the script (needs 7+ with libass/harfbuzz)
-      - name: Install FFmpeg 7.1 (static)
+      # Ubuntu's own FFmpeg is too old for the script (needs 7+ with libass/harfbuzz; same 9.0 line as the laptop)
+      - name: Install FFmpeg 9.0 (static)
         run: |
-          curl -sSL -o /tmp/ff.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n7.1-latest-linux64-gpl-7.1.tar.xz
+          curl -fsSL -o /tmp/ff.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.0-latest-linux64-gpl-9.0.tar.xz
           mkdir -p /tmp/ff && tar -xf /tmp/ff.tar.xz -C /tmp/ff --strip-components=1
           echo "/tmp/ff/bin" >> "$GITHUB_PATH"
           /tmp/ff/bin/ffmpeg -hide_banner -version | head -1
