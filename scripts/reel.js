@@ -193,7 +193,7 @@ ${news ? 'Only state facts that are in the headline or widely known; never inven
 async function gemini(model, body) {
   return httpJson(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': ENV.GEMINI_API_KEY }, body: JSON.stringify(body),
-  }, 180000);
+  }, 90000).catch((e) => ({ ok: false, status: 0, body: { error: e.message } })); // a hung model just counts as failed
 }
 async function stepScript(s) {
   need('GEMINI_API_KEY');
