@@ -562,7 +562,7 @@ function buildAss(s) {
     if (!clean(w.w)) continue;
     cur.push(w);
     const chars = cur.map((x) => x.w).join(' ').length;
-    if (cur.length >= 3 || chars >= 16 || /[।,.?!]$/.test(w.w)) { chunks.push(cur); cur = []; }
+    if (cur.length >= (s.chunkWords || 3) || chars >= 16 || /[।,.?!]$/.test(w.w)) { chunks.push(cur); cur = []; }
   }
   if (cur.length) chunks.push(cur);
   // a lone short word (e.g. "है,") joins the previous line instead of flashing alone
@@ -590,7 +590,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,${s.subFont || 'Mukta ExtraBold'},104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,0,0,1,8,4,2,60,60,600,1
+Style: Sub,${s.subFont || 'Mukta ExtraBold'},104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,0,0,1,8,4,2,60,60,${s.subMargin || 600},1
 Style: Hook,Mukta ExtraBold,140,&H000AD6FF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,0,0,1,10,5,8,60,60,330,1
 
 [Events]
@@ -667,9 +667,12 @@ function stepRender(s) {
   const rd = runDir(s.runId);
   // one look per reel: cover style/colours and the subtitle highlight + font are picked together
   const cv = pickCoverVariant(s.gen.thumbnail || {});
+  s.xfade = 0.35 + Math.random() * 0.55; s.subMargin = 520 + Math.floor(Math.random() * 180); s.chunkWords = 2 + Math.floor(Math.random() * 3);
   s.subHi = cv.subHi; s.subFont = ['Mukta ExtraBold', 'Mukta ExtraBold', 'Poppins Black', 'Khand'][Math.floor(Math.random() * 4)];
   fs.writeFileSync(path.join(rd, 'subs.ass'), buildAss(s), 'utf8');
-  const D = s.voiceDur, L = (D + (N_IMAGES - 1) * XFADE) / N_IMAGES, nf = Math.ceil(L * FPS) + 2;
+  // a little structural variety per reel (transition length) so reels never look machine-identical
+  const XF = s.xfade || XFADE;
+  const D = s.voiceDur, L = (D + (N_IMAGES - 1) * XF) / N_IMAGES, nf = Math.ceil(L * FPS) + 2;
   const trans = ['fade', 'smoothleft', 'smoothup', 'circleopen', 'zoomin', 'slideleft', 'dissolve'];
   const music = pickMusic();
   const vol = Math.min(1, Math.max(0, parseFloat(ENV.MUSIC_VOLUME || '0.18')));
@@ -681,7 +684,7 @@ function stepRender(s) {
   let prev = 'v0';
   for (let i = 1; i < N_IMAGES; i++) {
     const t = trans[Math.floor(Math.random() * trans.length)];
-    g.push(`[${prev}][v${i}]xfade=transition=${t}:duration=${XFADE}:offset=${(i * (L - XFADE)).toFixed(3)}[x${i}]`);
+    g.push(`[${prev}][v${i}]xfade=transition=${t}:duration=${XF.toFixed(2)}:offset=${(i * (L - XF)).toFixed(3)}[x${i}]`);
     prev = `x${i}`;
   }
   // channel logo top-left, same spot and size as on the cover card so it doesn't jump when the cover fades
@@ -766,7 +769,16 @@ function postText(gen) {
   const title = (gen.title || '').trim().slice(0, 100);
   return [title, gen.caption.trim(), ENV.CAPTION_FOOTER || '', hashtagLine(gen.hashtags)].filter(Boolean).join('\n\n');
 }
-// Facebook first (main page); Instagram and YouTube are extra, so their failures are logged but don't undo the Facebook post
+// YouTube gets fewer, chosen uploads than Facebook (YouTube punishes mass-produced channels): scheduled runs upload
+// only at the IST hours in YT_HOURS (default 18 = the 6 PM reel); hand-started runs (topic / own voice) always upload.
+function youtubeSlot() {
+  if (process.env.GITHUB_EVENT_NAME && process.env.GITHUB_EVENT_NAME !== 'schedule') return true;
+  const hours = String(ENV.YT_HOURS || '18').split(',').map((h) => parseInt(h, 10));
+  const ist = new Date(Date.now() + 5.5 * 3600e3).getUTCHours();
+  if (hours.includes(ist)) return true;
+  log(`youtube: skipped (only at IST hours ${hours.join(',')} on scheduled runs)`);
+  return false;
+}// Facebook first (main page); Instagram and YouTube are extra, so their failures are logged but don't undo the Facebook post
 async function postEverywhere(file, gen, done = {}) {
   const r = { fb: done.fb || null, ig: done.ig || null, yt: done.yt || null, igError: null, ytError: null };
   if (!r.fb) r.fb = await publishReel(file, gen);
@@ -776,7 +788,7 @@ async function postEverywhere(file, gen, done = {}) {
       fs.appendFileSync(path.join(DIR.logs, 'errors.log'), `${new Date().toISOString()} [${CURRENT_RUN}] instagram: ${r.igError}\n`, 'utf8');
     }
   }
-  if (on('YT_ENABLED') && !r.yt) {
+  if (on('YT_ENABLED') && !r.yt && youtubeSlot()) {
     try { r.yt = await publishYouTube(file, gen); } catch (e) {
       r.ytError = mask(e.message); log('YOUTUBE FAILED: ' + r.ytError);
       fs.appendFileSync(path.join(DIR.logs, 'errors.log'), `${new Date().toISOString()} [${CURRENT_RUN}] youtube: ${r.ytError}\n`, 'utf8');
