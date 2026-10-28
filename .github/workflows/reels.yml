@@ -2,8 +2,8 @@ name: Infax Reels
 
 on:
   schedule:
-    # GitHub cron is UTC: 20:30, 00:30, 04:30, 08:30, 12:30, 16:30 UTC = 2, 6, 10 AM and 2, 6, 10 PM IST
-    - cron: '30 20,0,4,8,12,16 * * *'
+    # every 6 hours. GitHub cron is UTC: 18:30, 00:30, 06:30, 12:30 UTC = 12 AM, 6 AM, 12 PM, 6 PM IST
+    - cron: '30 18,0,6,12 * * *'
   workflow_dispatch:
     inputs:
       dry_run:

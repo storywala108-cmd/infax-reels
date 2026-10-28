@@ -18,6 +18,8 @@ const YEL = '&H0000D2FF&', WHITE = '&H00FFFFFF&';
 // every cover word is written in this very bold face (like the Bihar "बाहुबल की सियासत" Short)
 const BOLD = 'Noto Sans Devanagari Black';
 
+// English words get Poppins Black (the Devanagari Black face has no Latin, which fell back to a thin font)
+const latinBold = (s) => s.replace(/([A-Za-z][A-Za-z0-9'&.\-]*(?: [A-Za-z][A-Za-z0-9'&.\-]*)*)/g, '{\\fnPoppins Black}$1{\\fn}');
 const clean = (x) => String(x || '').replace(/[{}\\]/g, '').replace(/\s+/g, ' ').trim();
 const len = (x) => [...x].length;
 // greedy word wrap into lines of about maxChars
@@ -71,7 +73,7 @@ ${events.join('\n')}
 // style line: name, font, size, primary, outline colour, back colour, borderStyle, outline, shadow, spacing, bold
 const S = (name, font, size, prim, outl, back, bs, ol, sh, sp = 0, bold = 0) =>
   `Style: ${name},${font},${size},${prim},&H00FFFFFF,${outl},${back},${bold},0,0,0,100,100,${sp},0,${bs},${ol},${sh},5,0,0,0,1`;
-const text = (layer, style, x, y, t, extra = '', an = 5) => `Dialogue: ${layer},0:00:00.00,0:00:05.00,${style},,0,0,0,,{\\an${an}\\pos(${x},${y})${extra}}${String(t).split('\\N').map(clean).join('\\N')}`; // keeps \N line breaks
+const text = (layer, style, x, y, t, extra = '', an = 5) => `Dialogue: ${layer},0:00:00.00,0:00:05.00,${style},,0,0,0,,{\\an${an}\\pos(${x},${y})${extra}}${latinBold(String(t).split('\\N').map(clean).join('\\N'))}`; // keeps \N line breaks
 const shape = (layer, x, y, colour, pathStr, extra = '') =>
   `Dialogue: ${layer},0:00:00.00,0:00:05.00,Draw,,0,0,0,,{\\an7\\pos(${x},${y})\\1c${colour}\\bord0\\shad0${extra}\\p1}${pathStr}{\\p0}`;
 const rect = (w, h) => `m 0 0 l ${w} 0 ${w} ${h} 0 ${h}`;

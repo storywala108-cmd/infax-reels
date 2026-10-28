@@ -201,7 +201,7 @@ Return JSON only. Language rule for title, thumbnail and caption: Hindi words in
 - script: a 100-115 word voiceover (it must stay under 43 seconds when spoken; Instagram rejects longer API reels) in natural spoken Hinglish, written fully in Devanagari script (English words also in Devanagari, e.g. वीडियो, मोबाइल). The first sentence is a strong hook (max 8 words) that grabs attention in the first 3 seconds. Sounds like you are talking to a friend, ends with a natural ask to follow the page (different wording every time). No emojis, no stage directions, no hashtags.
 - caption: Facebook caption, 2-3 short lines in Hindi written in Devanagari, in your own casual voice; only genuinely English words stay in English letters; never Hindi in Roman letters. Include one question to drive comments. No hashtags inside.
 - hashtags: 5-8 relevant hashtags (vary the number), each starting with #, no spaces.
-- image_prompts: exactly 5 detailed English prompts for realistic VERTICAL 9:16 photos, one for each part of the script in order. Mix the looks like a human picture editor would (e.g. documentary photo, old news photo, phone snapshot, dramatic night shot, archival print) instead of the same glossy cinematic style every time. Describe subject, setting, lighting, camera angle, mood. No text, letters, logos or watermarks in the image. Never depict real identifiable people (no celebrities, politicians, named persons); use anonymous people, objects, places or symbolic scenes instead. If the topic is about real people, prompt #1 (often used as the cover) must show NO human face at all: use a place, object, document, newspaper, silhouette from behind or symbolic scene.
+- image_prompts: exactly 5 detailed English prompts for realistic VERTICAL 9:16 photos, one for each part of the script in order. Mix the looks like a human picture editor would (e.g. documentary photo, old news photo, phone snapshot, dramatic night shot, archival print) instead of the same glossy cinematic style every time. Describe subject, setting, lighting, camera angle, mood. Absolutely no text, numbers, digits, letters, scoreboards, screens, signs, banners, jerseys with numbers, logos or watermarks anywhere in the image (AI images write wrong numbers) — show scores and facts only through people, places and objects. Never depict real identifiable people (no celebrities, politicians, named persons); use anonymous people, objects, places or symbolic scenes instead. If the topic is about real people, prompt #1 (often used as the cover) must show NO human face at all: use a place, object, document, newspaper, silhouette from behind or symbolic scene.
 - stock_keywords: exactly 3 short, simple English stock-photo search keywords (1-2 words each, e.g. "taj mahal", "indian parliament").
 ${news ? 'Only state facts that are in the headline or widely known; never invent numbers, names or quotes; say "रिपोर्ट्स के मुताबिक" for news claims.' : 'Only use well-established facts; never invent numbers or quotes.'}`;
 }
@@ -316,11 +316,75 @@ function wavHeader(dataLen, rate) {
   b.writeUInt32LE(rate * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(dataLen, 40);
   return b;
 }
+// ---------- numbers are spoken in English (my rule): 2020 -> "two thousand twenty", T20 -> "T twenty" ----------
+const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
+  'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+function under1000(n) {
+  const h = Math.floor(n / 100), r = n % 100, out = [];
+  if (h) out.push(ONES[h], 'hundred');
+  if (r >= 20) { out.push(TENS[Math.floor(r / 10)]); if (r % 10) out.push(ONES[r % 10]); } else if (r || !h) out.push(ONES[r]);
+  return out.join(' ');
+}
+// Indian grouping (lakh, crore), as people say it in India
+function intWords(n) {
+  if (n === 0) return 'zero';
+  const parts = [];
+  for (const [v, w] of [[1e7, 'crore'], [1e5, 'lakh'], [1e3, 'thousand']]) {
+    if (n >= v) { parts.push(intWords(Math.floor(n / v)) + ' ' + w); n %= v; }
+  }
+  if (n) parts.push(under1000(n));
+  return parts.join(' ');
+}
+function numberWords(raw) {
+  const s = raw.replace(/,/g, '');
+  if (/^\d+\.\d+$/.test(s)) { const [a, b] = s.split('.'); return intWords(+a) + ' point ' + [...b].map((d) => ONES[+d]).join(' '); }
+  const n = parseInt(s, 10);
+  if (!/^\d+$/.test(s) || !Number.isFinite(n)) return raw;
+  if (s.length === 4 && n >= 2000 && n <= 2099) return n === 2000 ? 'two thousand' : 'two thousand ' + intWords(n - 2000); // years
+  if (s.length === 4 && n >= 1100 && n <= 1999) {
+    const hi = Math.floor(n / 100), lo = n % 100;
+    return intWords(hi) + (lo === 0 ? ' hundred' : lo < 10 ? ' oh ' + ONES[lo] : ' ' + intWords(lo));
+  }
+  return n > 999999999 ? [...s].map((d) => ONES[+d]).join(' ') : intWords(n);
+}
+function ordinalWords(n) {
+  const w = intWords(n), last = w.split(' ').pop();
+  const special = { one: 'first', two: 'second', three: 'third', five: 'fifth', eight: 'eighth', nine: 'ninth', twelve: 'twelfth' };
+  const ord = special[last] || (last.endsWith('y') ? last.slice(0, -1) + 'ieth' : last + 'th');
+  return w.slice(0, w.length - last.length) + ord;
+}
+// script -> { tts, tokens:[{orig, n}] }: every token with digits is rewritten in English words for the voice;
+// n = how many spoken words it became, so the timestamps can be folded back into the original token for subtitles
+function spokenNumbers(script) {
+  const tokens = [], spoken = [];
+  for (const tok of script.split(/\s+/).filter(Boolean)) {
+    let say = tok;
+    const ord = tok.match(/^(\d+)(?:वीं|वां|वाँ|वें)([^\d]*)$/); // 10वीं -> tenth
+    if (ord) say = ordinalWords(+ord[1]) + (ord[2] ? ' ' + ord[2] : '');
+    else if (/\d/.test(tok)) {
+      say = tok.replace(/(\d[\d,]*(?:\.\d+)?)(%?)/g, (m, num, pct) => ' ' + numberWords(num) + (pct ? ' percent' : '') + ' ')
+        .replace(/^टी(?=\s)/, 'T').replace(/\s+/g, ' ').trim();
+    }
+    tokens.push({ orig: tok, n: say.split(' ').filter(Boolean).length });
+    spoken.push(say);
+  }
+  return { tts: spoken.join(' '), tokens };
+}
+function foldNumberWords(words, tokens) {
+  const total = tokens.reduce((a, t) => a + t.n, 0);
+  if (!tokens.some((t) => t.n > 1)) return words;
+  if (words.length !== total) { log(`number words: timing count ${words.length} vs ${total}, subtitles keep the spoken words`); return words; }
+  const out = []; let i = 0;
+  for (const t of tokens) { const grp = words.slice(i, i + t.n); i += t.n; out.push({ w: t.orig, s: grp[0].s, e: grp[grp.length - 1].e }); }
+  return out;
+}
 async function stepVoice(s) {
   if (s.ownVoice) { log('own voice used: Cartesia skipped'); return; }
+  const spoken = spokenNumbers(s.gen.script);
   const RATE = 44100;
   const body = (voice) => JSON.stringify({
-    model_id: ENV.CARTESIA_MODEL || 'sonic-3.6', transcript: s.gen.script, voice: { mode: 'id', id: voice }, language: 'hi',
+    model_id: ENV.CARTESIA_MODEL || 'sonic-3.6', transcript: spoken.tts, voice: { mode: 'id', id: voice }, language: 'hi',
     output_format: { container: 'raw', encoding: 'pcm_s16le', sample_rate: RATE }, add_timestamps: true,
   });
   let result = null, lastErr = '';
@@ -362,7 +426,7 @@ async function stepVoice(s) {
   run('ffmpeg', ['-y', '-v', 'error', '-i', 'voice.wav', '-c:a', 'libmp3lame', '-b:a', '192k', 'voice.mp3'], rd);
   const dur = result.pcm.length / 2 / RATE;
   if (dur < 5 || dur > 88) throw new Error(`voice length ${dur.toFixed(1)} s is outside 5-88 s (Reels max 90 s)`);
-  Object.assign(s, { voiceDur: dur, words: result.words, cartesiaAccount: result.account });
+  Object.assign(s, { voiceDur: dur, words: foldNumberWords(result.words, spoken.tokens), cartesiaAccount: result.account });
   log(`voice ok: ${dur.toFixed(2)} s, ${result.words.length} timed words, Cartesia account ${result.account}`);
 }
 
@@ -430,7 +494,7 @@ async function stepImages(s) {
   let geminiOk = /^true$/i.test(ENV.GEMINI_IMAGE_ENABLED || '');
   for (let i = 0; i < N_IMAGES; i++) {
     const file = path.join(rd, `img${i}.png`);
-    const prompt = prompts[i] + ', photorealistic, cinematic lighting, highly detailed, vertical 9:16, no text, no watermark';
+    const prompt = prompts[i] + ', photorealistic, highly detailed, vertical 9:16, no text, no numbers, no digits, no letters, no scoreboard, no signs, no watermark';
     if (hasCF && !b.exhausted) {
       for (const m of CF_MODELS) {
         if (b.used + m.neurons > CF_SAFETY) { log(`cloudflare: skipping ${m.label}, daily neurons ~${b.used}/${CF_DAILY_FREE}`); continue; }
@@ -918,7 +982,7 @@ async function doStep(step, runId) {
     return s;
   } catch (e) { e.state = s; throw e; }
 }
-module.exports = { buildThumbnail, publishInstagram, publishYouTube, postText, ENV, GRAPH };
+module.exports = { buildThumbnail, publishInstagram, publishYouTube, postText, spokenNumbers, ENV, GRAPH };
 if (require.main === module) (async () => {
   const [step, runId] = process.argv.slice(2);
   let s = null, cur = step;
