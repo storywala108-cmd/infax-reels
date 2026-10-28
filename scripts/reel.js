@@ -748,6 +748,7 @@ function stepRender(s) {
   fs.renameSync(tmp, final);
   fs.copyFileSync(path.join(rd, 'thumb.png'), final.replace(/\.mp4$/, '_thumb.png'));
   Object.assign(s, { output: final, encoder: used, music: music ? path.basename(music) : '', verified: true, renderDur: dur });
+  s.gen.music = s.music; // the caption footer depends on it (AI music tag only for AI tracks)
   log(`reel verified: ${final} (${dur.toFixed(2)} s, music: ${s.music || 'none'})`);
 }
 
@@ -765,9 +766,17 @@ function hashtagLine(list) {
 }
 const POSTS_HEADER = 'date_ist,time_ist,run_id,topic,image_sources,duration_s,video_id,post_url,instagram_url,youtube_url';
 const on = (k) => /^true$/i.test(ENV[k] || '');
-function postText(gen) {
+// The footer's "🎵 Music: made with Google Flow AI" part only when the reel's music is one of my AI (Flow) tracks;
+// with human-made music (Mixkit) the music part is dropped and the rest (e.g. "🎙️my own") stays.
+function captionFooter(gen) {
+  const footer = ENV.CAPTION_FOOTER || '';
+  const aiTracks = (ENV.AI_MUSIC_TRACKS || 'Lethal High Speed Force').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+  const music = String(gen.music || '').toLowerCase();
+  if (music && aiTracks.some((a) => music.includes(a))) return footer;
+  return footer.split('|').map((p) => p.trim()).filter((p) => p && !/music/i.test(p)).join(' | ');
+}function postText(gen) {
   const title = (gen.title || '').trim().slice(0, 100);
-  return [title, gen.caption.trim(), ENV.CAPTION_FOOTER || '', hashtagLine(gen.hashtags)].filter(Boolean).join('\n\n');
+  return [title, gen.caption.trim(), captionFooter(gen), hashtagLine(gen.hashtags)].filter(Boolean).join('\n\n');
 }
 // YouTube gets fewer, chosen uploads than Facebook (YouTube punishes mass-produced channels): scheduled runs upload
 // only at the IST hours in YT_HOURS (default 18 = the 6 PM reel); hand-started runs (topic / own voice) always upload.
@@ -849,7 +858,7 @@ async function youtubeToken() {
 async function publishYouTube(file, gen) {
   const tok = await youtubeToken();
   const title = String(gen.title || '').replace(/[<>]/g, '').slice(0, 100);
-  const description = [gen.caption.trim(), ENV.CAPTION_FOOTER || '', hashtagLine(gen.hashtags), '#Shorts']
+  const description = [gen.caption.trim(), captionFooter(gen), hashtagLine(gen.hashtags), '#Shorts']
     .filter(Boolean).join('\n\n').replace(/[<>]/g, '').slice(0, 4900);
   const meta = {
     snippet: { title, description, tags: (gen.hashtags || []).map((h) => h.replace(/^#/, '')).slice(0, 15),
@@ -963,7 +972,7 @@ async function stepFinish(s) {
   csvAppend('reels.csv', 'date_ist,time_ist,run_id,status,topic,topic_source,image_sources,cartesia_account,encoder,music,output,post_url,note',
     [t.date, t.time, s.runId, s.status, s.topic, s.topicSource, s.imageSources.join('|'), s.cartesiaAccount, s.encoder, s.music, s.output, s.postUrl || '', s.igError ? 'instagram failed: ' + s.igError : (s.igUrl ? 'instagram: ' + s.igUrl : '')]);
   if (s.imageCredits?.length) fs.appendFileSync(path.join(ROOT, 'CREDITS.md'), `\n## ${s.runId}\n` + s.imageCredits.map((c) => '- ' + c).join('\n') + '\n', 'utf8');
-  fs.writeFileSync(path.join(DIR.output, `reel_${s.runId}.json`), JSON.stringify({ topic: s.topic, title: s.gen.title, caption: s.gen.caption, hashtags: s.gen.hashtags, script: s.gen.script, imageSources: s.imageSources, postUrl: s.postUrl || null, videoId: s.videoId || null, igUrl: s.igUrl || null, ytUrl: s.ytUrl || null, sheetRow: s.sheetRow || null }, null, 2), 'utf8');
+  fs.writeFileSync(path.join(DIR.output, `reel_${s.runId}.json`), JSON.stringify({ topic: s.topic, title: s.gen.title, caption: s.gen.caption, hashtags: s.gen.hashtags, music: s.music || '', script: s.gen.script, imageSources: s.imageSources, postUrl: s.postUrl || null, videoId: s.videoId || null, igUrl: s.igUrl || null, ytUrl: s.ytUrl || null, sheetRow: s.sheetRow || null }, null, 2), 'utf8');
   fs.rmSync(runDir(s.runId), { recursive: true, force: true });
   const oldReels = rmOld(DIR.output, 7 * 864e5, (f) => /^reel_.*\.(mp4|json|png)$/.test(f));
   const oldTemp = rmOld(DIR.temp, 2 * 864e5); // failed runs kept 2 days for debugging
