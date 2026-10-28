@@ -797,6 +797,7 @@ async function postEverywhere(file, gen, done = {}) {
       fs.appendFileSync(path.join(DIR.logs, 'errors.log'), `${new Date().toISOString()} [${CURRENT_RUN}] instagram: ${r.igError}\n`, 'utf8');
     }
   }
+  if (on('YT_ENABLED') && !r.yt && !youtubeSlot()) r.ytNote = '⏭️ not today (YouTube gets 1 reel a day, the 6 PM one)';
   if (on('YT_ENABLED') && !r.yt && youtubeSlot()) {
     try { r.yt = await publishYouTube(file, gen); } catch (e) {
       r.ytError = mask(e.message); log('YOUTUBE FAILED: ' + r.ytError);
@@ -809,7 +810,7 @@ async function stepPost(s) {
   if (!on('POST_ENABLED')) { s.posted = false; s.dryRun = true; log('DRY RUN: posting is off (POST_ENABLED=false), reel not posted'); return; }
   if (!s.verified || !s.output || !fs.existsSync(s.output)) throw new Error('No verified reel to post');
   const r = await postEverywhere(s.output, s.gen);
-  Object.assign(s, { posted: true, videoId: r.fb.videoId, postUrl: r.fb.url, igUrl: r.ig?.url || '', igError: r.igError, ytUrl: r.yt?.url || '', ytError: r.ytError });
+  Object.assign(s, { posted: true, videoId: r.fb.videoId, postUrl: r.fb.url, igUrl: r.ig?.url || '', igError: r.igError, ytUrl: r.yt?.url || '', ytError: r.ytError, ytNote: r.ytNote || '' });
   const t = istStamp();
   csvAppend('posts.csv', POSTS_HEADER,
     [t.date, t.time, s.runId, s.topic, s.imageSources.join('|'), s.renderDur.toFixed(1), r.fb.videoId, r.fb.url, r.ig?.url || (r.igError ? 'FAILED' : ''), r.yt?.url || (r.ytError ? 'FAILED' : '')]);
@@ -823,7 +824,8 @@ async function postFile(runId) {
   if (on('IG_ENABLED') && !j.igUrl) { j.igTries = (j.igTries || 0) + 1; fs.writeFileSync(meta, JSON.stringify(j, null, 2), 'utf8'); }
   const r = await postEverywhere(file, j, { fb: j.postUrl ? { url: j.postUrl, videoId: j.videoId || '' } : null, ig: j.igUrl ? { url: j.igUrl } : null, yt: j.ytUrl ? { url: j.ytUrl } : null });
   j.postUrl = r.fb.url; if (r.fb.videoId) j.videoId = r.fb.videoId; if (r.ig) j.igUrl = r.ig.url; if (r.yt) j.ytUrl = r.yt.url;
-  if (r.ig && j.sheetRow) await sheetCall({ action: 'ig', row: j.sheetRow, ig: r.ig.url });
+  if (r.ig && j.sheetRow) await sheetCall({ action: 'ig', row: j.sheetRow, url: r.ig.url });
+  if (r.yt && j.sheetRow) await sheetCall({ action: 'yt', row: j.sheetRow, url: r.yt.url });
   fs.writeFileSync(meta, JSON.stringify(j, null, 2), 'utf8');
   const t = istStamp();
   csvAppend('posts.csv', POSTS_HEADER,
@@ -967,7 +969,11 @@ async function stepFinish(s) {
   // a topic counts as used only once its reel was made (posted, or approved as a dry run)
   fs.appendFileSync(path.join(DIR.logs, 'used-topics.txt'), s.topic + '\n', 'utf8');
   rememberTitle(s.gen?.title);
-  if (s.sheetRow) await sheetCall({ action: 'done', row: s.sheetRow, fb: s.postUrl || '', ig: s.igUrl || '', dry: s.posted ? '0' : '1' });
+  // every platform gets its own cell in the Sheet: "✅ link", or why it was skipped / failed
+  const why = (e) => (/up to ~45 s|is \d+(\.\d+)? s/.test(e || '') ? '⏭️ longer than 45 s (Instagram API limit)' : '❌ ' + String(e || '').slice(0, 90));
+  if (s.sheetRow) await sheetCall({ action: 'done', row: s.sheetRow, dry: s.posted ? '0' : '1', fb: s.postUrl || '',
+    ig: s.igUrl || '', igNote: s.igUrl ? '' : s.igError ? why(s.igError) : on('IG_ENABLED') ? '' : '⏭️ Instagram off',
+    yt: s.ytUrl || '', ytNote: s.ytUrl ? '' : s.ytError ? '❌ ' + s.ytError.slice(0, 90) : s.ytNote || (on('YT_ENABLED') ? '' : '⏭️ YouTube off') });
   const t = istStamp();
   csvAppend('reels.csv', 'date_ist,time_ist,run_id,status,topic,topic_source,image_sources,cartesia_account,encoder,music,output,post_url,note',
     [t.date, t.time, s.runId, s.status, s.topic, s.topicSource, s.imageSources.join('|'), s.cartesiaAccount, s.encoder, s.music, s.output, s.postUrl || '', s.igError ? 'instagram failed: ' + s.igError : (s.igUrl ? 'instagram: ' + s.igUrl : '')]);
