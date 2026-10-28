@@ -17,7 +17,7 @@ const { ENV } = require('./reel.js');
   const info = {
     run: process.env.GITHUB_RUN_ID, n: process.env.GITHUB_RUN_NUMBER, ok: Boolean(metaFile),
     dry: /^true$/i.test(process.env.DRY_RUN || ''), ownVoice: Boolean(process.env.VOICE_URL),
-    title: meta.title || '', topic: meta.topic || '', postUrl: meta.postUrl || '', igUrl: meta.igUrl || '', log: log.slice(-700),
+    title: meta.title || '', topic: meta.topic || '', postUrl: meta.postUrl || '', igUrl: meta.igUrl || '', ytUrl: meta.ytUrl || '', log: log.slice(-700),
   };
   const body = mp4 && fs.existsSync(mp4) ? fs.readFileSync(mp4) : Buffer.alloc(0);
   const r = await fetch(ENV.STUDIO_URL.replace(/\/$/, '') + '/reels/result', {

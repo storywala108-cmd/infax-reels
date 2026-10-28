@@ -696,20 +696,26 @@ function hashtagLine(list) {
   }
   return out.join(' ');
 }
-const POSTS_HEADER = 'date_ist,time_ist,run_id,topic,image_sources,duration_s,video_id,post_url,instagram_url';
+const POSTS_HEADER = 'date_ist,time_ist,run_id,topic,image_sources,duration_s,video_id,post_url,instagram_url,youtube_url';
 const on = (k) => /^true$/i.test(ENV[k] || '');
 function postText(gen) {
   const title = (gen.title || '').trim().slice(0, 100);
   return [title, gen.caption.trim(), ENV.CAPTION_FOOTER || '', hashtagLine(gen.hashtags)].filter(Boolean).join('\n\n');
 }
-// Facebook first (main page); Instagram is extra, so its failure is logged but doesn't undo the Facebook post
+// Facebook first (main page); Instagram and YouTube are extra, so their failures are logged but don't undo the Facebook post
 async function postEverywhere(file, gen, done = {}) {
-  const r = { fb: done.fb || null, ig: done.ig || null, igError: null };
+  const r = { fb: done.fb || null, ig: done.ig || null, yt: done.yt || null, igError: null, ytError: null };
   if (!r.fb) r.fb = await publishReel(file, gen);
   if (on('IG_ENABLED') && !r.ig) {
     try { r.ig = await publishInstagram(file, gen); } catch (e) {
       r.igError = mask(e.message); log('INSTAGRAM FAILED: ' + r.igError);
       fs.appendFileSync(path.join(DIR.logs, 'errors.log'), `${new Date().toISOString()} [${CURRENT_RUN}] instagram: ${r.igError}\n`, 'utf8');
+    }
+  }
+  if (on('YT_ENABLED') && !r.yt) {
+    try { r.yt = await publishYouTube(file, gen); } catch (e) {
+      r.ytError = mask(e.message); log('YOUTUBE FAILED: ' + r.ytError);
+      fs.appendFileSync(path.join(DIR.logs, 'errors.log'), `${new Date().toISOString()} [${CURRENT_RUN}] youtube: ${r.ytError}\n`, 'utf8');
     }
   }
   return r;
@@ -718,10 +724,10 @@ async function stepPost(s) {
   if (!on('POST_ENABLED')) { s.posted = false; s.dryRun = true; log('DRY RUN: posting is off (POST_ENABLED=false), reel not posted'); return; }
   if (!s.verified || !s.output || !fs.existsSync(s.output)) throw new Error('No verified reel to post');
   const r = await postEverywhere(s.output, s.gen);
-  Object.assign(s, { posted: true, videoId: r.fb.videoId, postUrl: r.fb.url, igUrl: r.ig?.url || '', igError: r.igError });
+  Object.assign(s, { posted: true, videoId: r.fb.videoId, postUrl: r.fb.url, igUrl: r.ig?.url || '', igError: r.igError, ytUrl: r.yt?.url || '', ytError: r.ytError });
   const t = istStamp();
   csvAppend('posts.csv', POSTS_HEADER,
-    [t.date, t.time, s.runId, s.topic, s.imageSources.join('|'), s.renderDur.toFixed(1), r.fb.videoId, r.fb.url, r.ig?.url || (r.igError ? 'FAILED' : '')]);
+    [t.date, t.time, s.runId, s.topic, s.imageSources.join('|'), s.renderDur.toFixed(1), r.fb.videoId, r.fb.url, r.ig?.url || (r.igError ? 'FAILED' : ''), r.yt?.url || (r.ytError ? 'FAILED' : '')]);
 }
 // post a reel that was already made (e.g. an approved dry run): node reel.js post-file <runId>
 // already-done platforms are skipped, so it can also add Instagram to a reel that is only on Facebook
@@ -730,15 +736,15 @@ async function postFile(runId) {
   if (!fs.existsSync(meta) || !fs.existsSync(file)) throw new Error('reel files not found in output for ' + runId);
   const j = JSON.parse(fs.readFileSync(meta, 'utf8'));
   if (on('IG_ENABLED') && !j.igUrl) { j.igTries = (j.igTries || 0) + 1; fs.writeFileSync(meta, JSON.stringify(j, null, 2), 'utf8'); }
-  const r = await postEverywhere(file, j, { fb: j.postUrl ? { url: j.postUrl, videoId: j.videoId || '' } : null, ig: j.igUrl ? { url: j.igUrl } : null });
-  j.postUrl = r.fb.url; if (r.fb.videoId) j.videoId = r.fb.videoId; if (r.ig) j.igUrl = r.ig.url;
+  const r = await postEverywhere(file, j, { fb: j.postUrl ? { url: j.postUrl, videoId: j.videoId || '' } : null, ig: j.igUrl ? { url: j.igUrl } : null, yt: j.ytUrl ? { url: j.ytUrl } : null });
+  j.postUrl = r.fb.url; if (r.fb.videoId) j.videoId = r.fb.videoId; if (r.ig) j.igUrl = r.ig.url; if (r.yt) j.ytUrl = r.yt.url;
   if (r.ig && j.sheetRow) await sheetCall({ action: 'ig', row: j.sheetRow, ig: r.ig.url });
   fs.writeFileSync(meta, JSON.stringify(j, null, 2), 'utf8');
   const t = istStamp();
   csvAppend('posts.csv', POSTS_HEADER,
-    [t.date, t.time, runId, j.topic, (j.imageSources || []).join('|'), parseFloat(ffprobe(file).format.duration).toFixed(1), j.videoId || '', j.postUrl, j.igUrl || (r.igError ? 'FAILED' : '')]);
+    [t.date, t.time, runId, j.topic, (j.imageSources || []).join('|'), parseFloat(ffprobe(file).format.duration).toFixed(1), j.videoId || '', j.postUrl, j.igUrl || (r.igError ? 'FAILED' : ''), j.ytUrl || (r.ytError ? 'FAILED' : '')]);
   if (r.igError) throw new Error('Instagram failed: ' + r.igError);
-  return { runId, ok: true, postUrl: j.postUrl, igUrl: j.igUrl || null };
+  return { runId, ok: true, postUrl: j.postUrl, igUrl: j.igUrl || null, ytUrl: j.ytUrl || null };
 }
 // Instagram sometimes rejects an upload for a while (Meta-side errors): retry reels that are on Facebook but not yet on IG
 async function retryInstagram() {
@@ -752,6 +758,40 @@ async function retryInstagram() {
     try { const r = await postFile(runId); done.push({ runId, igUrl: r.igUrl }); } catch (e) { done.push({ runId, error: mask(e.message).slice(0, 120) }); }
   }
   return { retried: done.length, results: done };
+}
+// YouTube Shorts upload (YouTube Data API v3, OAuth refresh token of my channel, from scripts/yt_auth.js).
+// YT_PRIVACY = private | unlisted | public. AI voice/images -> containsSyntheticMedia (YouTube's AI disclosure).
+async function youtubeToken() {
+  need('YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN');
+  const r = await httpJson('https://oauth2.googleapis.com/token', {
+    method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ client_id: ENV.YT_CLIENT_ID, client_secret: ENV.YT_CLIENT_SECRET, refresh_token: ENV.YT_REFRESH_TOKEN, grant_type: 'refresh_token' }),
+  }, 30000);
+  if (!r.ok || !r.body.access_token) throw new Error('YouTube token refresh failed: ' + JSON.stringify(r.body).slice(0, 200));
+  return r.body.access_token;
+}
+async function publishYouTube(file, gen) {
+  const tok = await youtubeToken();
+  const title = String(gen.title || '').replace(/[<>]/g, '').slice(0, 100);
+  const description = [gen.caption.trim(), ENV.CAPTION_FOOTER || '', hashtagLine(gen.hashtags), '#Shorts']
+    .filter(Boolean).join('\n\n').replace(/[<>]/g, '').slice(0, 4900);
+  const meta = {
+    snippet: { title, description, tags: (gen.hashtags || []).map((h) => h.replace(/^#/, '')).slice(0, 15),
+      categoryId: ENV.YT_CATEGORY || '25', defaultLanguage: 'hi', defaultAudioLanguage: 'hi' },
+    status: { privacyStatus: ENV.YT_PRIVACY || 'private', selfDeclaredMadeForKids: false, containsSyntheticMedia: true },
+  };
+  const size = fs.statSync(file).size;
+  const init = await http('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', {
+    method: 'POST', body: JSON.stringify(meta),
+    headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': String(size) },
+  }, 60000);
+  const loc = init.headers.get('location');
+  if (!init.ok || !loc) throw new Error(`YouTube upload start failed: HTTP ${init.status} ${(await init.text()).slice(0, 200)}`);
+  const up = await httpJson(loc, { method: 'PUT', headers: { 'Content-Type': 'video/mp4' }, body: fs.readFileSync(file) }, 600000);
+  if (!up.ok || !up.body.id) throw new Error('YouTube upload failed: ' + JSON.stringify(up.body).slice(0, 200));
+  const url = `https://youtube.com/shorts/${up.body.id}`;
+  log(`youtube uploaded (${up.body.status?.privacyStatus || meta.status.privacyStatus}): ${url}`);
+  return { id: up.body.id, url };
 }
 async function publishInstagram(file, gen) {
   need('FB_PAGE_ACCESS_TOKEN', 'IG_USER_ID');
@@ -847,7 +887,7 @@ async function stepFinish(s) {
   csvAppend('reels.csv', 'date_ist,time_ist,run_id,status,topic,topic_source,image_sources,cartesia_account,encoder,music,output,post_url,note',
     [t.date, t.time, s.runId, s.status, s.topic, s.topicSource, s.imageSources.join('|'), s.cartesiaAccount, s.encoder, s.music, s.output, s.postUrl || '', s.igError ? 'instagram failed: ' + s.igError : (s.igUrl ? 'instagram: ' + s.igUrl : '')]);
   if (s.imageCredits?.length) fs.appendFileSync(path.join(ROOT, 'CREDITS.md'), `\n## ${s.runId}\n` + s.imageCredits.map((c) => '- ' + c).join('\n') + '\n', 'utf8');
-  fs.writeFileSync(path.join(DIR.output, `reel_${s.runId}.json`), JSON.stringify({ topic: s.topic, title: s.gen.title, caption: s.gen.caption, hashtags: s.gen.hashtags, script: s.gen.script, imageSources: s.imageSources, postUrl: s.postUrl || null, videoId: s.videoId || null, igUrl: s.igUrl || null, sheetRow: s.sheetRow || null }, null, 2), 'utf8');
+  fs.writeFileSync(path.join(DIR.output, `reel_${s.runId}.json`), JSON.stringify({ topic: s.topic, title: s.gen.title, caption: s.gen.caption, hashtags: s.gen.hashtags, script: s.gen.script, imageSources: s.imageSources, postUrl: s.postUrl || null, videoId: s.videoId || null, igUrl: s.igUrl || null, ytUrl: s.ytUrl || null, sheetRow: s.sheetRow || null }, null, 2), 'utf8');
   fs.rmSync(runDir(s.runId), { recursive: true, force: true });
   const oldReels = rmOld(DIR.output, 7 * 864e5, (f) => /^reel_.*\.(mp4|json|png)$/.test(f));
   const oldTemp = rmOld(DIR.temp, 2 * 864e5); // failed runs kept 2 days for debugging
