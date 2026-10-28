@@ -36,7 +36,7 @@
       "typeVersion": 1,
       "position": [240, 420],
       "notes": "Re-tries Instagram for reels already on Facebook but not yet on Instagram (max 4 tries, 7 days).",
-      "parameters": { "command": "node C:\\reel-automation\\scripts\\reel.js retry-ig" }
+      "parameters": { "command": "node \"C:\\Users\\errk2\\Desktop\\Infax Reels Automation\\scripts\\reel.js\" retry-ig" }
     },
     {
       "id": "a1000000-0000-4000-8000-000000000003",
@@ -44,7 +44,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [240, 100],
-      "parameters": { "command": "node C:\\reel-automation\\scripts\\reel.js init" }
+      "parameters": { "command": "node \"C:\\Users\\errk2\\Desktop\\Infax Reels Automation\\scripts\\reel.js\" init" }
     },
     {
       "id": "a1000000-0000-4000-8000-000000000004",
@@ -52,7 +52,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [460, 100],
-      "parameters": { "command": "=node C:\\reel-automation\\scripts\\reel.js script {{ JSON.parse($('Init').first().json.stdout).runId }}" }
+      "parameters": { "command": "=node \"C:\\Users\\errk2\\Desktop\\Infax Reels Automation\\scripts\\reel.js\" script {{ JSON.parse($('Init').first().json.stdout).runId }}" }
     },
     {
       "id": "a1000000-0000-4000-8000-000000000005",
@@ -60,7 +60,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [680, 100],
-      "parameters": { "command": "=node C:\\reel-automation\\scripts\\reel.js voice {{ JSON.parse($('Init').first().json.stdout).runId }}" }
+      "parameters": { "command": "=node \"C:\\Users\\errk2\\Desktop\\Infax Reels Automation\\scripts\\reel.js\" voice {{ JSON.parse($('Init').first().json.stdout).runId }}" }
     },
     {
       "id": "a1000000-0000-4000-8000-000000000006",
@@ -68,7 +68,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [900, 100],
-      "parameters": { "command": "=node C:\\reel-automation\\scripts\\reel.js images {{ JSON.parse($('Init').first().json.stdout).runId }}" }
+      "parameters": { "command": "=node \"C:\\Users\\errk2\\Desktop\\Infax Reels Automation\\scripts\\reel.js\" images {{ JSON.parse($('Init').first().json.stdout).runId }}" }
     },
     {
       "id": "a1000000-0000-4000-8000-000000000007",
@@ -76,7 +76,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [1120, 100],
-      "parameters": { "command": "=node C:\\reel-automation\\scripts\\reel.js render {{ JSON.parse($('Init').first().json.stdout).runId }}" }
+      "parameters": { "command": "=node \"C:\\Users\\errk2\\Desktop\\Infax Reels Automation\\scripts\\reel.js\" render {{ JSON.parse($('Init').first().json.stdout).runId }}" }
     },
     {
       "id": "a1000000-0000-4000-8000-000000000008",
@@ -84,8 +84,8 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [1340, 100],
-      "notes": "Posts only when POST_ENABLED=true in C:\\reel-automation\\.env (otherwise DRY RUN).",
-      "parameters": { "command": "=node C:\\reel-automation\\scripts\\reel.js post {{ JSON.parse($('Init').first().json.stdout).runId }}" }
+      "notes": "Posts only when POST_ENABLED=true in .env (otherwise DRY RUN).",
+      "parameters": { "command": "=node \"C:\\Users\\errk2\\Desktop\\Infax Reels Automation\\scripts\\reel.js\" post {{ JSON.parse($('Init').first().json.stdout).runId }}" }
     },
     {
       "id": "a1000000-0000-4000-8000-000000000009",
@@ -93,7 +93,7 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [1560, 100],
-      "parameters": { "command": "=node C:\\reel-automation\\scripts\\reel.js finish {{ JSON.parse($('Init').first().json.stdout).runId }}" }
+      "parameters": { "command": "=node \"C:\\Users\\errk2\\Desktop\\Infax Reels Automation\\scripts\\reel.js\" finish {{ JSON.parse($('Init').first().json.stdout).runId }}" }
     }
   ],
   "connections": {

@@ -1,4 +1,4 @@
-// Infax Reel Topics — web app used by C:\reel-automation\scripts\reel.js (and the Oracle server)
+// Infax Reel Topics — web app used by scripts/reel.js (GitHub Actions and the laptop)
 // action=next            -> first row with a Topic and empty Status; marks it "In progress"
 // action=done&row=&fb=&ig=&dry=1 -> marks Posted / Dry run with links
 // action=ig&row=&ig=     -> fills the Instagram link later (retry)

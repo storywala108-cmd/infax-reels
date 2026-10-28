@@ -2,13 +2,13 @@
 //   node reel.js init                -> prints {"runId": "..."}
 //   node reel.js <step> <runId>      -> step = script | voice | images | render | post | finish
 //   node reel.js all                 -> whole pipeline in one go (manual test)
-// API keys are read only from C:\reel-automation\.env and are masked in every log line.
+// API keys are read only from the project's .env and are masked in every log line.
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 
-// project folder: C:\reel-automation on the laptop, the repo checkout on GitHub Actions
+// project folder: Desktop\Infax Reels Automation on the laptop, the repo checkout on GitHub Actions
 const ROOT = process.env.REEL_ROOT || path.resolve(__dirname, '..');
 const DIR = {
   temp: path.join(ROOT, 'temp'), output: path.join(ROOT, 'output'), logs: path.join(ROOT, 'logs'),
