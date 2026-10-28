@@ -918,7 +918,7 @@ async function doStep(step, runId) {
     return s;
   } catch (e) { e.state = s; throw e; }
 }
-module.exports = { buildThumbnail, publishInstagram, postText, ENV, GRAPH };
+module.exports = { buildThumbnail, publishInstagram, publishYouTube, postText, ENV, GRAPH };
 if (require.main === module) (async () => {
   const [step, runId] = process.argv.slice(2);
   let s = null, cur = step;
