@@ -19,7 +19,7 @@ const YEL = '&H0000D2FF&', WHITE = '&H00FFFFFF&';
 const BOLD = 'Noto Sans Devanagari Black';
 
 // English words get Poppins Black (the Devanagari Black face has no Latin, which fell back to a thin font)
-const latinBold = (s) => s.replace(/([A-Za-z][A-Za-z0-9'&.\-]*(?: [A-Za-z][A-Za-z0-9'&.\-]*)*)/g, '{\\fnPoppins Black}$1{\\fn}');
+const latinBold = (s) => s.replace(/(?<!\\)([A-Za-z][A-Za-z0-9'&.\-]*(?: [A-Za-z][A-Za-z0-9'&.\-]*)*)/g, '{\\fnPoppins Black}$1{\\fn}');
 const clean = (x) => String(x || '').replace(/[{}\\]/g, '').replace(/\s+/g, ' ').trim();
 const len = (x) => [...x].length;
 // greedy word wrap into lines of about maxChars
@@ -42,7 +42,7 @@ function wrapN(text, n) {
 }
 // "question? call!" -> { head, tail }
 function splitTitle(title, th) {
-  const plain = clean(String(title || '').replace(/[\p{Extended_Pictographic}️‍]/gu, ''));
+  const plain = clean(String(title || '').replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}️‍]/gu, ''));
   const m = plain.match(/^(.*?[?!।|:])\s*(.+)$/);
   const head = plain ? (m ? m[1] : plain) : clean(`${th.title_top || ''} ${th.title_bottom || ''}`);
   let tail = m ? m[2] : (th.tagline || []).join(' ');
@@ -284,7 +284,8 @@ function makeCover(o) {
   const { head, tail } = splitTitle(o.title, o.th || {});
   const c = { th: o.th || {}, head, tail, ac: `&H00${o.theme.accent}&`, mix: o.theme.mix, tape: o.theme.tape,
     tilt: o.tilt || [-4, 3], titleBox: o.titleBox, tagBox: o.tagBox, bw: o.bw, seed: o.seed || 11,
-    font: BOLD, fw: FONT_WIDTH[BOLD], left: o.align === 'left', flip: o.flip, zoom: o.zoom, ox: o.ox, oy: o.oy,
+    font: BOLD, fw: /[ऀ-ॿ]/.test(o.title || '') ? FONT_WIDTH[BOLD] : 0.34, // English titles render in Poppins Black (much wider)
+    left: o.align === 'left', flip: o.flip, zoom: o.zoom, ox: o.ox, oy: o.oy,
     tapeText: o.tapeText || 'FACT CHECK' };
   // title line at y: centred, or left-aligned at x=70 (same fit width)
   c.T = (layer, style, y, t, extra = '') => c.left ? text(layer, style, 70, y, t, extra, 4) : text(layer, style, 540, y, t, extra, 5);
