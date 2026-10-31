@@ -10,3 +10,4 @@
 2026-10-28T13:31:32.420Z [20261028-190129] script: Google Sheet: no unused topic in the sheet
 2026-10-30T13:36:45.530Z [20261030-190113] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
 2026-10-30T19:24:58.059Z [20261031-004900] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+2026-10-31T13:25:58.125Z [20261031-185127] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
