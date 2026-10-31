@@ -3,6 +3,7 @@
 // action=next            -> first row with a Topic and empty Status; marks it "In progress"
 // action=done&row=&fb=&ig=&yt=&igNote=&ytNote=&dry=1 -> Posted / Dry run; each platform cell gets "✅ link" or its note
 // action=ig|yt&row=&url= -> fills one platform's link later (retries)
+// action=ytlog&topic=&title=&yt=&fb=&ig= -> adds the 6 PM reel to the "YouTube" tab
 // action=fail&row=&note= -> marks Failed (clear the Status cell to use the topic again)
 // action=list            -> all rows that have a topic (for the Rahul Studio app)
 // action=add&topics=     -> writes topics (one per line) into the first empty Topic cells
@@ -48,6 +49,24 @@ function doGet(e) {
         if (!String(col[i][0]).trim()) { sh.getRange(i + 2, 2).setValue(topics[added]); added++; }
       }
       return json({ ok: true, added: added });
+    }
+    if (p.action === 'ytlog') {
+      // "YouTube" tab: one row per 6 PM reel (the same reel that went to Facebook/Instagram)
+      const ss = SpreadsheetApp.getActive();
+      let yt = ss.getSheetByName('YouTube');
+      if (!yt) {
+        yt = ss.insertSheet('YouTube');
+        yt.getRange(1, 1, 1, 6).setValues([['Date (IST)', 'Topic', 'Title', 'YouTube', 'Facebook', 'Instagram']])
+          .setFontWeight('bold').setFontColor('#ffffff').setBackground('#b91c1c').setHorizontalAlignment('center');
+        yt.setFrozenRows(1);
+        [140, 380, 380, 300, 300, 300].forEach((w, i) => yt.setColumnWidth(i + 1, w));
+      }
+      const r = yt.getLastRow() + 1;
+      yt.getRange(r, 1, 1, 3).setValues([[p.date || now, p.topic || '', p.title || '']]);
+      platformCell(yt.getRange(r, 4), p.yt, '');
+      platformCell(yt.getRange(r, 5), p.fb, '');
+      platformCell(yt.getRange(r, 6), p.ig, '');
+      return json({ ok: true, row: r });
     }
     const row = parseInt(p.row, 10);
     if (!row || row < 2) return json({ ok: false, error: 'bad row' });

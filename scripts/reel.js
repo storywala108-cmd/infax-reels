@@ -123,7 +123,9 @@ async function sheetCall(params) {
 }
 async function sheetTopic() {
   if ((ENV.TOPIC_SOURCE || '').toLowerCase() !== 'sheet') return null;
-  const r = await sheetCall({ action: 'next' });
+  let r = await sheetCall({ action: 'next' });
+  // no topic left from me: add today's trending topic to the Sheet and use it
+  if (r && !r.ok && /no unused topic/i.test(r.error || '') && await addTrendingTopic()) r = await sheetCall({ action: 'next' });
   if (r && r.ok && r.topic) return { topic: r.topic, source: 'google-sheet', row: r.row };
   if (r && r.error) throw new Error('Google Sheet: ' + r.error);
   log('Google Sheet unreachable, falling back to topics.txt');
@@ -141,6 +143,40 @@ function pickTopic() {
     if (mode === 'file' || mode === 'sheet') throw new Error('No unused topic left (Google Sheet / topics.txt)');
   }
   return null; // caller fetches news
+}
+// latest trending topic: Google Trends India (highest traffic first, a Hindi or English headline), then Google News Hindi
+const xmlText = (s) => s.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
+async function trendingTopic() {
+  const usedFile = path.join(DIR.logs, 'used-topics.txt');
+  const used = fs.existsSync(usedFile) ? fs.readFileSync(usedFile, 'utf8') : '';
+  try {
+    const res = await http('https://trends.google.com/trending/rss?geo=IN', { headers: { 'User-Agent': 'Mozilla/5.0 reel-automation' } }, 30000);
+    if (res.ok) {
+      const items = [...(await res.text()).matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => {
+        const traffic = parseInt(((m[1].match(/<ht:approx_traffic>([\d,]+)/) || [])[1] || '0').replace(/,/g, ''), 10);
+        const heads = [...m[1].matchAll(/<ht:news_item_title>([\s\S]*?)<\/ht:news_item_title>/g)].map((x) => xmlText(x[1]));
+        // only Hindi or English headlines (the feed also has Kannada, Tamil, Bengali…)
+        const head = heads.find((h) => /[\u0900-\u097F]/.test(h)) || heads.find((h) => /^[\x20-\x7E‘’“”–—]+$/.test(h));
+        return { traffic, head, hindi: /[ऀ-ॿ]/.test(head || '') };
+      }).filter((x) => x.head && x.head.length > 25 && !used.includes(x.head)).sort((a, b) => (b.hindi - a.hindi) || (b.traffic - a.traffic)); // Hindi headlines first (my page is Hindi)
+      if (items.length) return { topic: items[0].head, source: 'google-trends' };
+    } else log('Google Trends RSS HTTP ' + res.status);
+  } catch (e) { log('Google Trends: ' + e.message); }
+  return newsTopic();
+}
+async function addTrendingTopic() {
+  try {
+    const t = await trendingTopic();
+    const r = await sheetCall({ action: 'add', topics: t.topic });
+    if (r && r.ok && r.added) { log(`sheet: added trending topic (${t.source}): ${t.topic}`); return true; }
+  } catch (e) { log('trending topic: ' + e.message); }
+  return false;
+}
+// after a run: if I left no unused topic in the Sheet, queue a trending one for the next reel (I can still edit it)
+async function ensureNextTopic() {
+  if ((ENV.TOPIC_SOURCE || '').toLowerCase() !== 'sheet') return;
+  const l = await sheetCall({ action: 'list' });
+  if (l && l.ok && !l.rows.some((r) => !String(r.status || '').trim())) await addTrendingTopic();
 }
 async function newsTopic() {
   const usedFile = path.join(DIR.logs, 'used-topics.txt');
@@ -198,7 +234,7 @@ Return JSON only. Language rule for title, thumbnail and caption: Hindi words in
   - quote: 2-5 Hindi words for a speech bubble, like a voice from the public, e.g. "देश जानना चाहता है...".
   - note: one short Hindi line (max 9 words) adding one hard fact, for a small note box.
   - cards: exactly 2 photo cards for image_prompts #2 and #3: label = 1-3 ENGLISH words in CAPS naming what that photo shows; sub = 2-3 English words of context in CAPS (e.g. "AGRA · 1653").
-- script: a 100-115 word voiceover (it must stay under 43 seconds when spoken; Instagram rejects longer API reels) in natural spoken Hinglish, written fully in Devanagari script (English words also in Devanagari, e.g. वीडियो, मोबाइल). The first sentence is a strong hook (max 8 words) that grabs attention in the first 3 seconds. Sounds like you are talking to a friend, ends with a natural ask to follow the page (different wording every time). No emojis, no stage directions, no hashtags.
+- script: a 112-125 word voiceover (it is spoken at 1.1x speed and must stay under 43 seconds; Instagram rejects longer API reels) in natural spoken Hinglish, written fully in Devanagari script (English words also in Devanagari, e.g. वीडियो, मोबाइल). The first sentence is a strong hook (max 8 words) that grabs attention in the first 3 seconds. Sounds like you are talking to a friend, ends with a natural ask to follow the page (different wording every time). No emojis, no stage directions, no hashtags.
 - caption: Facebook caption, 2-3 short lines in Hindi written in Devanagari, in your own casual voice; only genuinely English words stay in English letters; never Hindi in Roman letters. Include one question to drive comments. No hashtags inside.
 - hashtags: 5-8 relevant hashtags (vary the number), each starting with #, no spaces.
 - image_prompts: exactly 5 detailed English prompts for realistic VERTICAL 9:16 photos, one for each part of the script in order. Mix the looks like a human picture editor would (e.g. documentary photo, old news photo, phone snapshot, dramatic night shot, archival print) instead of the same glossy cinematic style every time. Describe subject, setting, lighting, camera angle, mood. Absolutely no text, numbers, digits, letters, scoreboards, screens, signs, banners, jerseys with numbers, logos or watermarks anywhere in the image (AI images write wrong numbers) — show scores and facts only through people, places and objects. Never depict real identifiable people (no celebrities, politicians, named persons); use anonymous people, objects, places or symbolic scenes instead. If the topic is about real people, prompt #1 (often used as the cover) must show NO human face at all: use a place, object, document, newspaper, silhouette from behind or symbolic scene.
@@ -268,7 +304,7 @@ function voicePrompt(t, v) {
       try {
         const j = JSON.parse(r.body.candidates[0].content.parts.map((p) => p.text || '').join(''));
         const words = j.script.trim().split(/\s+/).length;
-        if (!voice && (words < 90 || words > 122)) { lastErr = `script ${words} words`; log('gemini: ' + lastErr + ', retrying'); break; }
+        if (!voice && (words < 100 || words > 132)) { lastErr = `script ${words} words`; log('gemini: ' + lastErr + ', retrying'); break; }
         if (j.image_prompts.length < N_IMAGES) { lastErr = 'too few image prompts'; break; }
         j.model = model; j.words = words; data = asciiDigits(j); break;
       } catch (e) { lastErr = 'bad JSON from ' + model; log('gemini: ' + lastErr); }
@@ -320,6 +356,34 @@ function wavHeader(dataLen, rate) {
 const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
   'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
 const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+// numbers are spoken in Hindi (my rule 2026-10-31): 2020 -> "दो हज़ार बीस", 1996 -> "उन्नीस सौ छियानवे"
+const HI = ('शून्य एक दो तीन चार पांच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस ' +
+  'इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस सैंतीस अड़तीस उनतालीस चालीस ' +
+  'इकतालीस बयालीस तैंतालीस चवालीस पैंतालीस छियालीस सैंतालीस अड़तालीस उनचास पचास इक्यावन बावन तिरेपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ ' +
+  'इकसठ बासठ तिरसठ चौंसठ पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उन्यासी अस्सी ' +
+  'इक्यासी बयासी तिरासी चौरासी पचासी छियासी सत्तासी अट्ठासी नवासी नब्बे इक्यानवे बानवे तिरानवे चौरानवे पंचानवे छियानवे सत्तानवे अट्ठानवे निन्यानवे').split(' ');
+function hiInt(n) {
+  if (n < 100) return HI[n];
+  const parts = [];
+  for (const [v, w] of [[1e7, 'करोड़'], [1e5, 'लाख'], [1e3, 'हज़ार'], [100, 'सौ']]) {
+    if (n >= v) { parts.push(hiInt(Math.floor(n / v)) + ' ' + w); n %= v; }
+  }
+  if (n) parts.push(HI[n]);
+  return parts.join(' ');
+}
+function hiNumber(raw) {
+  const s = raw.replace(/,/g, '');
+  if (/^\d+\.\d+$/.test(s)) { const [a, b] = s.split('.'); return hiInt(+a) + ' पॉइंट ' + [...b].map((d) => HI[+d]).join(' '); }
+  const n = parseInt(s, 10);
+  if (!/^\d+$/.test(s) || !Number.isFinite(n)) return raw;
+  if (s.length === 4 && n >= 1100 && n <= 1999) { const lo = n % 100; return HI[Math.floor(n / 100)] + ' सौ' + (lo ? ' ' + HI[lo] : ''); } // years
+  return n > 999999999 ? [...s].map((d) => HI[+d]).join(' ') : hiInt(n);
+}
+const HI_ORD = { 1: ['पहली', 'पहला', 'पहले'], 2: ['दूसरी', 'दूसरा', 'दूसरे'], 3: ['तीसरी', 'तीसरा', 'तीसरे'], 4: ['चौथी', 'चौथा', 'चौथे'], 6: ['छठी', 'छठा', 'छठे'] };
+function hiOrdinal(n, suf) {
+  const k = suf === 'वीं' ? 0 : suf === 'वें' ? 2 : 1;
+  return HI_ORD[n] ? HI_ORD[n][k] : hiInt(n) + suf;
+}
 function under1000(n) {
   const h = Math.floor(n / 100), r = n % 100, out = [];
   if (h) out.push(ONES[h], 'hundred');
@@ -354,17 +418,19 @@ function ordinalWords(n) {
   const ord = special[last] || (last.endsWith('y') ? last.slice(0, -1) + 'ieth' : last + 'th');
   return w.slice(0, w.length - last.length) + ord;
 }
-// script -> { tts, tokens:[{orig, n}] }: every token with digits is rewritten in English words for the voice;
+// script -> { tts, tokens:[{orig, n}] }: every token with digits is rewritten in Hindi words for the voice;
 // n = how many spoken words it became, so the timestamps can be folded back into the original token for subtitles
 function spokenNumbers(script) {
   const tokens = [], spoken = [];
   for (const tok of script.split(/\s+/).filter(Boolean)) {
     let say = tok;
     const ord = tok.match(/^(\d+)(?:वीं|वां|वाँ|वें)([^\d]*)$/); // 10वीं -> tenth
-    if (ord) say = ordinalWords(+ord[1]) + (ord[2] ? ' ' + ord[2] : '');
+    const ordS = tok.match(/^\d+(वीं|वां|वाँ|वें)/);
+    if (/^(टी|T)-?20/i.test(tok)) say = tok.replace(/^(टी|T)-?20/i, 'टी ट्वेंटी ').trim(); // cricket format name, said as people say it
+    else if (ord) say = hiOrdinal(+ord[1], ordS[1]) + (ord[2] ? ' ' + ord[2] : '');
     else if (/\d/.test(tok)) {
-      say = tok.replace(/(\d[\d,]*(?:\.\d+)?)(%?)/g, (m, num, pct) => ' ' + numberWords(num) + (pct ? ' percent' : '') + ' ')
-        .replace(/^टी(?=\s)/, 'T').replace(/\s+/g, ' ').trim();
+      say = tok.replace(/(\d[\d,]*(?:\.\d+)?)(%?)/g, (m, num, pct) => ' ' + hiNumber(num) + (pct ? ' प्रतिशत' : '') + ' ')
+        .replace(/\s+/g, ' ').trim();
     }
     tokens.push({ orig: tok, n: say.split(' ').filter(Boolean).length });
     spoken.push(say);
@@ -422,12 +488,16 @@ async function stepVoice(s) {
   }
   if (!result) throw new Error('All Cartesia accounts failed: ' + lastErr);
   const rd = runDir(s.runId);
-  fs.writeFileSync(path.join(rd, 'voice.wav'), Buffer.concat([wavHeader(result.pcm.length, RATE), result.pcm]));
+  // my voice at 1.1x (my rule 2026-10-31): atempo keeps the pitch; timestamps are scaled to match
+  const speed = Math.min(1.3, Math.max(1, parseFloat(ENV.VOICE_SPEED || '1.1')));
+  fs.writeFileSync(path.join(rd, 'voice_raw.wav'), Buffer.concat([wavHeader(result.pcm.length, RATE), result.pcm]));
+  run('ffmpeg', ['-y', '-v', 'error', '-i', 'voice_raw.wav', '-af', `atempo=${speed}`, '-ar', String(RATE), '-ac', '1', '-c:a', 'pcm_s16le', 'voice.wav'], rd);
+  result.words = result.words.map((w) => ({ ...w, s: w.s / speed, e: w.e / speed }));
   run('ffmpeg', ['-y', '-v', 'error', '-i', 'voice.wav', '-c:a', 'libmp3lame', '-b:a', '192k', 'voice.mp3'], rd);
-  const dur = result.pcm.length / 2 / RATE;
+  const dur = parseFloat(ffprobe(path.join(rd, 'voice.wav')).format.duration);
   if (dur < 5 || dur > 88) throw new Error(`voice length ${dur.toFixed(1)} s is outside 5-88 s (Reels max 90 s)`);
   Object.assign(s, { voiceDur: dur, words: foldNumberWords(result.words, spoken.tokens), cartesiaAccount: result.account });
-  log(`voice ok: ${dur.toFixed(2)} s, ${result.words.length} timed words, Cartesia account ${result.account}`);
+  log(`voice ok: ${dur.toFixed(2)} s at ${speed}x, ${result.words.length} timed words, Cartesia account ${result.account}`);
 }
 
 // ---------- step: images (Cloudflare FLUX -> Gemini image -> Pixabay) ----------
@@ -974,6 +1044,10 @@ async function stepFinish(s) {
   if (s.sheetRow) await sheetCall({ action: 'done', row: s.sheetRow, dry: s.posted ? '0' : '1', fb: s.postUrl || '',
     ig: s.igUrl || '', igNote: s.igUrl ? '' : s.igError ? why(s.igError) : on('IG_ENABLED') ? '' : '⏭️ Instagram off',
     yt: s.ytUrl || '', ytNote: s.ytUrl ? '' : s.ytError ? '❌ ' + s.ytError.slice(0, 90) : s.ytNote || (on('YT_ENABLED') ? '' : '⏭️ YouTube off') });
+  // the daily 6 PM reel also goes into the Sheet's "YouTube" tab (same reel as Facebook/Instagram)
+  if (s.ytUrl) await sheetCall({ action: 'ytlog', topic: s.topic, title: s.gen.title, fb: s.postUrl || '', ig: s.igUrl || '', yt: s.ytUrl });
+  // no topic left from me: queue today's trending topic for the next reel
+  if (s.posted) await ensureNextTopic();
   const t = istStamp();
   csvAppend('reels.csv', 'date_ist,time_ist,run_id,status,topic,topic_source,image_sources,cartesia_account,encoder,music,output,post_url,note',
     [t.date, t.time, s.runId, s.status, s.topic, s.topicSource, s.imageSources.join('|'), s.cartesiaAccount, s.encoder, s.music, s.output, s.postUrl || '', s.igError ? 'instagram failed: ' + s.igError : (s.igUrl ? 'instagram: ' + s.igUrl : '')]);
@@ -1009,7 +1083,7 @@ async function doStep(step, runId) {
     return s;
   } catch (e) { e.state = s; throw e; }
 }
-module.exports = { buildThumbnail, publishInstagram, publishYouTube, postText, spokenNumbers, ENV, GRAPH };
+module.exports = { buildThumbnail, publishInstagram, publishYouTube, postText, spokenNumbers, trendingTopic, ENV, GRAPH };
 if (require.main === module) (async () => {
   const [step, runId] = process.argv.slice(2);
   let s = null, cur = step;
