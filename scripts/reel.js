@@ -955,6 +955,17 @@ async function publishInstagram(file, gen) {
   // @infaxinsta's API uploads fail above ~45 s (42 s OK, 48 s fails, tested 2026-10-27)
   const secs = parseFloat(ffprobe(file).format.duration);
   if (secs > 44.5) throw new Error(`reel is ${secs.toFixed(1)} s; Instagram API accepts up to ~45 s on this account`);
+  // Instagram's upload server fails at random ("ProcessingFailedError", seen 2026-10-30/31: the same file failed,
+  // then passed minutes later) -> try up to 4 times, each with a fresh container and a longer wait
+  for (let attempt = 1; ; attempt++) {
+    try { return await instagramOnce(file, gen); } catch (e) {
+      if (attempt >= 4 || !/IG (container|upload|processing)/.test(e.message)) throw e; // never retry after a publish call (no double posts)
+      log(`instagram attempt ${attempt} failed (${e.message.slice(0, 90)}), retrying in ${attempt * 45} s`);
+      await sleep(attempt * 45000);
+    }
+  }
+}
+async function instagramOnce(file, gen) {
   const tok = ENV.FB_PAGE_ACCESS_TOKEN, ig = ENV.IG_USER_ID;
   const c = await httpJson(`${GRAPH}/${ig}/media`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ media_type: 'REELS', upload_type: 'resumable', caption: postText(gen).slice(0, 2200), share_to_feed: true, thumb_offset: 600, access_token: tok }) }, 60000);
