@@ -1,11 +1,17 @@
 name: Infax Reels
 
 on:
+  # Reels are MADE 2 hours early (GitHub's own timer starts up to ~1 h late) and saved in the release "ready-reels";
+  # the Cloudflare Worker's on-time timer starts mode=post exactly at 12 AM, 6 AM, 12 PM and 6 PM IST.
   schedule:
-    # every 6 hours. GitHub cron is UTC: 18:30, 00:30, 06:30, 12:30 UTC = 12 AM, 6 AM, 12 PM, 6 PM IST
-    - cron: '30 18,0,6,12 * * *'
+    # GitHub cron is UTC: 16:30, 22:30, 04:30, 10:30 UTC = 10 PM, 4 AM, 10 AM, 4 PM IST
+    - cron: '30 16,22,4,10 * * *'
   workflow_dispatch:
     inputs:
+      mode:
+        description: 'post = post the reel made ahead, check = 2 h later make sure it went out everywhere (the timer uses both), make = only make one, empty = make and post now'
+        type: string
+        default: ''
       dry_run:
         description: 'Dry run: make the reel but do not post'
         type: boolean
@@ -29,7 +35,7 @@ permissions:
 jobs:
   reel:
     # the app's "Pause auto-posting" switch sets the AUTO_POST variable to off; hand-started runs always go
-    if: github.event_name != 'schedule' || vars.AUTO_POST != 'off'
+    if: (github.event_name != 'schedule' && inputs.mode != 'post' && inputs.mode != 'check') || vars.AUTO_POST != 'off'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -69,13 +75,23 @@ jobs:
           if [ "$DRY" = "true" ]; then sed -i 's/^POST_ENABLED=.*/POST_ENABLED=false/' .env; fi
           mkdir -p temp output logs
 
-      # a YouTube upload that failed earlier is retried from its saved copy (release "youtube-reels")
-      - name: Fetch saved YouTube reels to retry
+      # a YouTube / Instagram upload that failed earlier is retried from its saved copy (release "youtube-reels")
+      - name: Fetch saved reels to retry
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for id in $(node -e "try{for(const p of require('./logs/youtube.json').pending||[])console.log(p.runId)}catch(e){}"); do
+          ids=$(node -e "const r=(f)=>{try{return require(f)}catch(e){return null}};const y=r('./logs/youtube.json');const i=r('./logs/instagram.json');new Set([...((y&&y.pending)||[]).map(p=>p.runId),...(i||[])]).forEach(x=>console.log(x))")
+          for id in $ids; do
             gh release download youtube-reels -p "reel_${id}.mp4" -p "reel_${id}.json" -D output --clobber || echo "saved reel $id not found"
+          done
+
+      - name: Fetch the reels made ahead
+        if: inputs.mode == 'post' || inputs.mode == 'check'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in $(node -e "try{for(const id of require('./logs/ready.json'))console.log(id)}catch(e){}"); do
+            gh release download ready-reels -p "ready_${id}.json" -p "reel_${id}.mp4" -p "reel_${id}_thumb.png" -D output --clobber || echo "ready reel $id not found"
           done
 
       - name: Make and post the reel
@@ -84,7 +100,32 @@ jobs:
           TOPIC_OVERRIDE: ${{ inputs.topic }}
           VOICE_URL: ${{ inputs.voice_url }}
           DRY_RUN: ${{ inputs.dry_run }}
-        run: node scripts/reel.js all
+          REEL_MODE: ${{ github.event_name == 'schedule' && 'make' || inputs.mode }}
+        run: |
+          case "$REEL_MODE" in
+            make) node scripts/reel.js make ;;
+            post) node scripts/reel.js post-ready ;;
+            check) node scripts/reel.js check ;;
+            *) node scripts/reel.js all ;;
+          esac
+
+      # made-ahead reels wait in the release "ready-reels"; posted ones are removed from there
+      - name: Save or clear the reels made ahead
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f output/ready-save.txt ]; then
+            gh release view ready-reels >/dev/null 2>&1 || gh release create ready-reels --title "Ready reels" --notes "Reels made ahead, waiting for their posting slot."
+            for id in $(sort -u output/ready-save.txt); do
+              gh release upload ready-reels "output/ready_${id}.json" "output/reel_${id}.mp4" "output/reel_${id}_thumb.png" --clobber
+            done
+          fi
+          if [ -f output/ready-posted.txt ]; then
+            for id in $(sort -u output/ready-posted.txt); do
+              for a in "ready_${id}.json" "reel_${id}.mp4" "reel_${id}_thumb.png"; do gh release delete-asset ready-reels "$a" -y || true; done
+            done
+          fi
 
       # the day's YouTube reel is kept for good in the release "youtube-reels" (MP4 + its title/caption JSON)
       - name: Save the YouTube reel

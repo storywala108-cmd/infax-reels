@@ -857,8 +857,9 @@ const RUN_START_IST = new Date(Date.now() + 5.5 * 3600e3);
 const YT_STATE = () => path.join(DIR.logs, 'youtube.json');
 function ytState() { try { return JSON.parse(fs.readFileSync(YT_STATE(), 'utf8')); } catch { return { lastDate: '', pending: [] }; } }
 function saveYtState(st) { fs.writeFileSync(YT_STATE(), JSON.stringify(st, null, 1)); }
+const SCHEDULED = () => process.env.GITHUB_EVENT_NAME === 'schedule' || ['post', 'check', 'make'].includes(process.env.REEL_MODE);
 function youtubeSlot() {
-  if (process.env.GITHUB_EVENT_NAME && process.env.GITHUB_EVENT_NAME !== 'schedule') return true;
+  if (process.env.GITHUB_EVENT_NAME && !SCHEDULED()) return true;
   const hours = String(ENV.YT_HOURS || '18').split(',').map((h) => parseInt(h, 10));
   const h = RUN_START_IST.getUTCHours(), today = RUN_START_IST.toISOString().slice(0, 10);
   if (!hours.some((x) => h >= x - 1 && h <= x + 4)) { log(`youtube: skipped (only the run that starts around ${hours.join(',')}:00 IST)`); return false; }
@@ -900,6 +901,7 @@ async function postEverywhere(file, gen, done = {}) {
   if (on('IG_ENABLED') && !r.ig) {
     try { r.ig = await publishInstagram(file, gen); } catch (e) {
       r.igError = mask(e.message); log('INSTAGRAM FAILED: ' + r.igError);
+      if (SCHEDULED()) { const q = igPending(); if (!q.includes(CURRENT_RUN)) saveIgPending([...q, CURRENT_RUN]); fs.appendFileSync(path.join(DIR.output, 'youtube-save.txt'), CURRENT_RUN + '\n'); }
       fs.appendFileSync(path.join(DIR.logs, 'errors.log'), `${new Date().toISOString()} [${CURRENT_RUN}] instagram: ${r.igError}\n`, 'utf8');
     }
   }
@@ -916,7 +918,7 @@ async function postEverywhere(file, gen, done = {}) {
         r.ytNote = '⏳ saved, YouTube upload will be retried';
       }
     }
-    if (process.env.GITHUB_EVENT_NAME === 'schedule' || !process.env.GITHUB_EVENT_NAME) noteYouTube(CURRENT_RUN, !!r.yt);
+    if (SCHEDULED() || !process.env.GITHUB_EVENT_NAME) noteYouTube(CURRENT_RUN, !!r.yt);
   }
   return r;
 }
@@ -1138,6 +1140,79 @@ async function doStep(step, runId) {
     return s;
   } catch (e) { e.state = s; throw e; }
 }
+// ---------- made ahead, posted on time ----------
+// "make" (2 h before a slot): script -> voice -> images -> render, then the reel waits in logs/ready.json and the
+// workflow saves output/ready_<id>.json + reel_<id>.mp4 (+ thumb) to the release "ready-reels".
+// "post-ready" (exactly at the slot, started by the Cloudflare timer): posts the oldest ready reel; if none is ready
+// it makes one on the spot, so a slot is never missed.
+const READY = () => path.join(DIR.logs, 'ready.json');
+const readyQueue = () => { try { return JSON.parse(fs.readFileSync(READY(), 'utf8')); } catch { return []; } };
+const saveReady = (q) => fs.writeFileSync(READY(), JSON.stringify(q, null, 1));
+async function makeAhead() {
+  const { runId: id } = stepInit();
+  let s;
+  for (const step of ['script', 'voice', 'images', 'render']) s = await doStep(step, id);
+  fs.writeFileSync(path.join(DIR.output, `ready_${id}.json`), JSON.stringify(s, null, 1));
+  saveReady([...readyQueue().filter((x) => x !== id), id]);
+  fs.appendFileSync(path.join(DIR.output, 'ready-save.txt'), id + '\n');
+  log(`reel made ahead and waiting for its slot: ${id} (${s.renderDur.toFixed(1)} s)`);
+  return { runId: id, status: 'ready', output: s.output };
+}
+async function postReady() {
+  for (const id of readyQueue()) {
+    const meta = path.join(DIR.output, `ready_${id}.json`), mp4 = path.join(DIR.output, `reel_${id}.mp4`);
+    if (!fs.existsSync(meta) || !fs.existsSync(mp4)) { log(`ready reel ${id}: files not found, skipped`); saveReady(readyQueue().filter((x) => x !== id)); continue; }
+    const s = JSON.parse(fs.readFileSync(meta, 'utf8'));
+    s.output = mp4; s.status = 'ok:render';
+    fs.mkdirSync(runDir(id), { recursive: true });
+    saveState(s);
+    CURRENT_RUN = id;
+    log('posting the reel made ahead: ' + id);
+    let st;
+    for (const step of ['post', 'finish']) st = await doStep(step, id);
+    saveReady(readyQueue().filter((x) => x !== id));
+    fs.appendFileSync(path.join(DIR.output, 'ready-posted.txt'), id + '\n');
+    return { runId: id, status: st.status, output: st.output, postUrl: st.postUrl || null, igUrl: st.igUrl || null, ytUrl: st.ytUrl || null };
+  }
+  log('no reel was ready: making one now');
+  return null;
+}
+// ---------- check run, 2 hours after every slot (started by the Cloudflare timer) ----------
+// Makes sure the slot's reel is really out: retries YouTube / Instagram from the saved copies (release "youtube-reels"),
+// posts a made-ahead reel that is still waiting, and if nothing at all was posted in the last 3 hours, makes and posts one.
+const IG_PENDING = () => path.join(DIR.logs, 'instagram.json');
+function igPending() { try { return JSON.parse(fs.readFileSync(IG_PENDING(), 'utf8')); } catch { return []; } }
+function saveIgPending(q) { fs.writeFileSync(IG_PENDING(), JSON.stringify(q, null, 1)); }
+async function retryInstagramPending() {
+  const res = [];
+  for (const id of igPending()) {
+    const file = path.join(DIR.output, `reel_${id}.mp4`), meta = file.replace(/\.mp4$/, '.json');
+    if (!fs.existsSync(file) || !fs.existsSync(meta)) { res.push({ id, error: 'saved copy not found' }); continue; }
+    const j = JSON.parse(fs.readFileSync(meta, 'utf8'));
+    try {
+      const ig = await publishInstagram(file, { title: j.title, caption: j.caption, hashtags: j.hashtags, music: j.music });
+      saveIgPending(igPending().filter((x) => x !== id));
+      if (j.sheetRow) await sheetCall({ action: 'ig', row: j.sheetRow, url: ig.url });
+      res.push({ id, igUrl: ig.url });
+    } catch (e) { res.push({ id, error: mask(e.message).slice(0, 120) }); }
+  }
+  return res;
+}
+function hoursSinceLastPost() {
+  try {
+    const rows = fs.readFileSync(path.join(DIR.logs, 'posts.csv'), 'utf8').trim().split(/\n(?=")/);
+    const [d, tm] = rows[rows.length - 1].match(/^"([\d-]+)","([\d:]+)"/).slice(1);
+    return (Date.now() - new Date(`${d}T${tm.padStart(8, '0')}+05:30`).getTime()) / 3600e3;
+  } catch { return 99; }
+}
+async function checkRun() {
+  const report = { youtube: await retryYouTube(), instagram: await retryInstagramPending() };
+  if (readyQueue().length) { log('check: a made-ahead reel was never posted, posting it now'); report.posted = await postReady(); }
+  if (!report.posted && hoursSinceLastPost() > 3) { log('check: nothing was posted in the last 3 hours, making and posting a reel now'); report.posted = 'make-now'; }
+  else if (!report.posted) log('check: the last slot\'s reel is out');
+  log('check: ' + JSON.stringify(report).slice(0, 400));
+  return report;
+}
 module.exports = { buildThumbnail, publishInstagram, publishYouTube, postText, spokenNumbers, trendingTopic, ENV, GRAPH };
 if (require.main === module) (async () => {
   const [step, runId] = process.argv.slice(2);
@@ -1147,8 +1222,16 @@ if (require.main === module) (async () => {
     if (step === 'post-file') { CURRENT_RUN = runId; return out(await postFile(runId)); }
     if (step === 'retry-ig') return out(await retryInstagram());
     if (step === 'retry-yt') return out(await retryYouTube());
-    if (step === 'all') {
+    if (step === 'make') { cur = 'make'; return out(await makeAhead()); }
+    let makeNow = false;
+    if (step === 'check') { const r = await checkRun(); if (r.posted !== 'make-now') return out(r); makeNow = true; }
+    if (step === 'post-ready') {
       try { const ry = await retryYouTube(); if (ry.retried) log('youtube retries: ' + JSON.stringify(ry.results)); } catch (e) { log('youtube retry: ' + e.message); }
+      const r = await postReady();
+      if (r) return out(r);
+    }
+    if (step === 'all' || step === 'post-ready' || makeNow) {
+      if (step === 'all') try { const ry = await retryYouTube(); if (ry.retried) log('youtube retries: ' + JSON.stringify(ry.results)); } catch (e) { log('youtube retry: ' + e.message); }
       const { runId: id } = stepInit();
       for (cur of Object.keys(STEPS)) s = await doStep(cur, id);
       return out({ runId: id, status: s.status, output: s.output, postUrl: s.postUrl || null, igUrl: s.igUrl || null });
