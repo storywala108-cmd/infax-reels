@@ -850,13 +850,49 @@ function captionFooter(gen) {
 }
 // YouTube gets fewer, chosen uploads than Facebook (YouTube punishes mass-produced channels): scheduled runs upload
 // only at the IST hours in YT_HOURS (default 18 = the 6 PM reel); hand-started runs (topic / own voice) always upload.
+// YouTube gets 1 reel a day: the 6 PM one. GitHub starts the 6 PM run 50-70 min late (the reel was ready at ~7 PM,
+// so the old "is it 6 PM now?" check skipped YouTube every day after 31 Oct). Now: the run that STARTED between
+// 5 PM and 11 PM IST is the YouTube run, once per day. The state lives in logs/youtube.json (committed by the workflow).
+const RUN_START_IST = new Date(Date.now() + 5.5 * 3600e3);
+const YT_STATE = () => path.join(DIR.logs, 'youtube.json');
+function ytState() { try { return JSON.parse(fs.readFileSync(YT_STATE(), 'utf8')); } catch { return { lastDate: '', pending: [] }; } }
+function saveYtState(st) { fs.writeFileSync(YT_STATE(), JSON.stringify(st, null, 1)); }
 function youtubeSlot() {
   if (process.env.GITHUB_EVENT_NAME && process.env.GITHUB_EVENT_NAME !== 'schedule') return true;
   const hours = String(ENV.YT_HOURS || '18').split(',').map((h) => parseInt(h, 10));
-  const ist = new Date(Date.now() + 5.5 * 3600e3).getUTCHours();
-  if (hours.includes(ist)) return true;
-  log(`youtube: skipped (only at IST hours ${hours.join(',')} on scheduled runs)`);
-  return false;
+  const h = RUN_START_IST.getUTCHours(), today = RUN_START_IST.toISOString().slice(0, 10);
+  if (!hours.some((x) => h >= x - 1 && h <= x + 4)) { log(`youtube: skipped (only the run that starts around ${hours.join(',')}:00 IST)`); return false; }
+  if (ytState().lastDate === today) { log('youtube: skipped (today\'s YouTube reel is already done)'); return false; }
+  return true;
+}
+// remember the day's YouTube reel; a failed upload stays "pending" and is retried by the next runs from the saved copy
+function noteYouTube(runId, ok, extra = {}) {
+  const st = ytState();
+  st.lastDate = RUN_START_IST.toISOString().slice(0, 10);
+  st.pending = (st.pending || []).filter((p) => p.runId !== runId);
+  if (!ok) st.pending.push({ runId, ...extra, since: new Date().toISOString() });
+  saveYtState(st);
+  // the workflow saves this reel to the GitHub release "youtube-reels" (a permanent folder) and fetches it back for retries
+  fs.appendFileSync(path.join(DIR.output, 'youtube-save.txt'), runId + '\n');
+}
+// upload YouTube reels that failed earlier (their MP4 + JSON are fetched from the "youtube-reels" release first)
+async function retryYouTube() {
+  const st = ytState();
+  if (!on('YT_ENABLED') || !(st.pending || []).length) return { retried: 0 };
+  const res = [];
+  for (const p of [...st.pending]) {
+    const file = path.join(DIR.output, `reel_${p.runId}.mp4`), meta = file.replace(/\.mp4$/, '.json');
+    if (!fs.existsSync(file) || !fs.existsSync(meta)) { log(`youtube retry: saved reel ${p.runId} not found`); res.push({ runId: p.runId, error: 'file missing' }); continue; }
+    const j = JSON.parse(fs.readFileSync(meta, 'utf8'));
+    try {
+      const yt = await publishYouTube(file, { title: j.title, caption: j.caption, hashtags: j.hashtags, music: j.music });
+      const now = ytState(); now.pending = now.pending.filter((x) => x.runId !== p.runId); saveYtState(now);
+      if (j.sheetRow) await sheetCall({ action: 'yt', row: j.sheetRow, url: yt.url });
+      await sheetCall({ action: 'ytlog', topic: j.topic, title: j.title, fb: j.postUrl || '', ig: j.igUrl || '', yt: yt.url });
+      log(`youtube retry ok: ${p.runId} -> ${yt.url}`); res.push({ runId: p.runId, ytUrl: yt.url });
+    } catch (e) { log(`youtube retry failed for ${p.runId}: ${mask(e.message).slice(0, 150)}`); res.push({ runId: p.runId, error: mask(e.message).slice(0, 120) }); }
+  }
+  return { retried: res.length, results: res };
 }// Facebook first (main page); Instagram and YouTube are extra, so their failures are logged but don't undo the Facebook post
 async function postEverywhere(file, gen, done = {}) {
   const r = { fb: done.fb || null, ig: done.ig || null, yt: done.yt || null, igError: null, ytError: null };
@@ -867,12 +903,20 @@ async function postEverywhere(file, gen, done = {}) {
       fs.appendFileSync(path.join(DIR.logs, 'errors.log'), `${new Date().toISOString()} [${CURRENT_RUN}] instagram: ${r.igError}\n`, 'utf8');
     }
   }
-  if (on('YT_ENABLED') && !r.yt && !youtubeSlot()) r.ytNote = '⏭️ not today (YouTube gets 1 reel a day, the 6 PM one)';
-  if (on('YT_ENABLED') && !r.yt && youtubeSlot()) {
+  const slot = on('YT_ENABLED') && !r.yt && youtubeSlot();
+  if (on('YT_ENABLED') && !r.yt && !slot) r.ytNote = '⏭️ not today (YouTube gets 1 reel a day, the 6 PM one)';
+  if (slot) {
     try { r.yt = await publishYouTube(file, gen); } catch (e) {
-      r.ytError = mask(e.message); log('YOUTUBE FAILED: ' + r.ytError);
-      fs.appendFileSync(path.join(DIR.logs, 'errors.log'), `${new Date().toISOString()} [${CURRENT_RUN}] youtube: ${r.ytError}\n`, 'utf8');
+      // one quick retry, then it is saved and retried by the next runs
+      log('youtube attempt 1 failed: ' + mask(e.message).slice(0, 120) + ', retrying in 60 s');
+      await sleep(60000);
+      try { r.yt = await publishYouTube(file, gen); } catch (e2) {
+        r.ytError = mask(e2.message); log('YOUTUBE FAILED: ' + r.ytError);
+        fs.appendFileSync(path.join(DIR.logs, 'errors.log'), `${new Date().toISOString()} [${CURRENT_RUN}] youtube: ${r.ytError}\n`, 'utf8');
+        r.ytNote = '⏳ saved, YouTube upload will be retried';
+      }
     }
+    if (process.env.GITHUB_EVENT_NAME === 'schedule' || !process.env.GITHUB_EVENT_NAME) noteYouTube(CURRENT_RUN, !!r.yt);
   }
   return r;
 }
@@ -1102,7 +1146,9 @@ if (require.main === module) (async () => {
     if (step === 'init') return out(stepInit());
     if (step === 'post-file') { CURRENT_RUN = runId; return out(await postFile(runId)); }
     if (step === 'retry-ig') return out(await retryInstagram());
+    if (step === 'retry-yt') return out(await retryYouTube());
     if (step === 'all') {
+      try { const ry = await retryYouTube(); if (ry.retried) log('youtube retries: ' + JSON.stringify(ry.results)); } catch (e) { log('youtube retry: ' + e.message); }
       const { runId: id } = stepInit();
       for (cur of Object.keys(STEPS)) s = await doStep(cur, id);
       return out({ runId: id, status: s.status, output: s.output, postUrl: s.postUrl || null, igUrl: s.igUrl || null });

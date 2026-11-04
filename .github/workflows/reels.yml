@@ -69,6 +69,15 @@ jobs:
           if [ "$DRY" = "true" ]; then sed -i 's/^POST_ENABLED=.*/POST_ENABLED=false/' .env; fi
           mkdir -p temp output logs
 
+      # a YouTube upload that failed earlier is retried from its saved copy (release "youtube-reels")
+      - name: Fetch saved YouTube reels to retry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in $(node -e "try{for(const p of require('./logs/youtube.json').pending||[])console.log(p.runId)}catch(e){}"); do
+            gh release download youtube-reels -p "reel_${id}.mp4" -p "reel_${id}.json" -D output --clobber || echo "saved reel $id not found"
+          done
+
       - name: Make and post the reel
         env:
           REEL_ROOT: ${{ github.workspace }}
@@ -76,6 +85,18 @@ jobs:
           VOICE_URL: ${{ inputs.voice_url }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: node scripts/reel.js all
+
+      # the day's YouTube reel is kept for good in the release "youtube-reels" (MP4 + its title/caption JSON)
+      - name: Save the YouTube reel
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f output/youtube-save.txt ] || exit 0
+          gh release view youtube-reels >/dev/null 2>&1 || gh release create youtube-reels --title "YouTube reels" --notes "The daily 6 PM reel, saved for YouTube. Failed uploads are retried from here."
+          for id in $(sort -u output/youtube-save.txt); do
+            gh release upload youtube-reels "output/reel_${id}.mp4" "output/reel_${id}.json" --clobber || echo "could not save $id"
+          done
 
       - name: Send the result to Rahul Studio
         if: always()
