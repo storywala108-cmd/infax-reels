@@ -1119,7 +1119,10 @@ async function stepFinish(s) {
 // ---------- main ----------
 const STEPS = { script: stepScript, voice: stepVoice, images: stepImages, render: stepRender, post: stepPost, finish: stepFinish };
 async function fail(s, step, e) {
-  if (s && s.sheetRow) await sheetCall({ action: 'fail', row: s.sheetRow, note: `: `+ mask(e.message) });
+  // a temporary failure before anything was posted (voice credits, AI server busy) must not use up the topic: it goes back
+  // in the queue (my rule 2026-11-10). Failures while posting stay "Failed", so a reel is never made twice.
+  const temporary = !['post', 'finish', 'post-ready', 'check'].includes(step) && /Cartesia|quota|Gemini script failed|HTTP (429|50[0234])|aborted due to timeout|fetch failed/i.test(e.message);
+  if (s && s.sheetRow) await sheetCall(temporary ? { action: 'requeue', row: s.sheetRow } : { action: 'fail', row: s.sheetRow, note: `: `+ mask(e.message) });
   log(`FAILED at ${step}: ${e.message}`);
   if (s) {
     s.status = 'failed'; s.failedStep = step; s.error = mask(e.message); saveState(s);

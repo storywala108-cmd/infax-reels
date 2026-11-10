@@ -4,6 +4,7 @@
 // action=done&row=&fb=&ig=&yt=&igNote=&ytNote=&dry=1 -> Posted / Dry run; each platform cell gets "✅ link" or its note
 // action=ig|yt&row=&url= -> fills one platform's link later (retries)
 // action=ytlog&topic=&title=&yt=&fb=&ig= -> adds the 6 PM reel to the "YouTube" tab
+// action=requeue&row=   -> clears the row so the topic is used again
 // action=fail&row=&note= -> marks Failed (clear the Status cell to use the topic again)
 // action=list            -> all rows that have a topic (for the Rahul Studio app)
 // action=add&topics=     -> writes topics (one per line) into the first empty Topic cells
@@ -70,6 +71,11 @@ function doGet(e) {
     }
     const row = parseInt(p.row, 10);
     if (!row || row < 2) return json({ ok: false, error: 'bad row' });
+    if (p.action === 'requeue') {
+      // a temporary failure (voice credits, AI server busy): the topic goes back in the queue
+      sh.getRange(row, COL.status, 1, 6).clearContent();
+      return json({ ok: true });
+    }
     if (p.action === 'done') {
       sh.getRange(row, COL.status, 1, 2).setValues([[p.dry === '1' ? 'Dry run 🧪' : 'Posted ✅', now]]);
       platformCell(sh.getRange(row, COL.fb), p.fb, p.dry === '1' ? '🧪 dry run' : '');
