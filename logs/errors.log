@@ -29,3 +29,4 @@
 2026-11-10T11:21:30.603Z [20261110-165110] make: All Cartesia accounts failed: account 1 HTTP 402 {"error_code":"quota_exceeded","message":"This request requires approximately 516 credits but you have 156 remaining. Please upgrade your subscription or enable overages at https://play.cartesia.ai/su
 2026-11-10T17:25:56.758Z [20261110-225322] make: Gemini script failed: gemini-3.5-flash-lite HTTP 503 {"error":{"code":503,"message":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.","status":"UNAVAILABLE"}}
 2026-11-12T18:38:35.777Z [20261112-225538] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+2026-11-13T12:38:56.480Z [20261113-165601] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
