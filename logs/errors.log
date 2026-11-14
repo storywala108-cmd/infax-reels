@@ -32,3 +32,4 @@
 2026-11-13T12:38:56.480Z [20261113-165601] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
 2026-11-13T18:38:59.195Z [20261113-225510] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
 2026-11-14T00:38:53.621Z [20261114-044450] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+2026-11-14T12:38:50.203Z [20261114-164330] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
