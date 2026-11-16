@@ -36,3 +36,11 @@
 2026-11-14T18:38:57.484Z [20261114-224227] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
 2026-11-15T12:38:57.924Z [20261115-164434] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
 2026-11-16T06:39:03.103Z [20261116-112102] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+2026-11-16T12:38:50.241Z [20261116-171621] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+2026-11-16T12:39:50.671Z [20261116-171621] youtube: YouTube upload start failed: HTTP 400 {
+  "error": {
+    "code": 400,
+    "message": "The request metadata specifies invalid video keywords.",
+    "errors": [
+      {
+        "message": "The request metadata specifies invalid video keywor
