@@ -44,3 +44,4 @@
     "errors": [
       {
         "message": "The request metadata specifies invalid video keywor
+2026-11-16T18:38:48.775Z [20261116-231113] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
