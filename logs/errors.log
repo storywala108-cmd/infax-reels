@@ -45,3 +45,4 @@
       {
         "message": "The request metadata specifies invalid video keywor
 2026-11-16T18:38:48.775Z [20261116-231113] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+2026-11-24T15:11:35.826Z [20261124-204051] make: Gemini script failed: gemini-3.5-flash-lite HTTP 503 {"error":{"code":503,"message":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.","status":"UNAVAILABLE"}}
