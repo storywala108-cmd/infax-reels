@@ -994,13 +994,26 @@ async function youtubeToken() {
   if (!r.ok || !r.body.access_token) throw new Error('YouTube token refresh failed: ' + JSON.stringify(r.body).slice(0, 200));
   return r.body.access_token;
 }
+// YouTube rejects the whole upload ("invalid video keywords", 2026-11-16 reel stuck for weeks) for tags with <>",
+// characters, very long tags or > 500 characters in total: clean, dedupe and cap them
+function ytTags(list) {
+  const out = []; let total = 0;
+  for (const h of list || []) {
+    const t = String(h).replace(/^#+/, '').replace(/[<>",#]/g, '').replace(/\s+/g, ' ').trim();
+    if (!t || t.length > 30 || out.some((x) => x.toLowerCase() === t.toLowerCase())) continue;
+    const cost = t.length + (t.includes(' ') ? 2 : 0) + 1;
+    if (total + cost > 450 || out.length >= 15) break;
+    out.push(t); total += cost;
+  }
+  return out;
+}
 async function publishYouTube(file, gen) {
   const tok = await youtubeToken();
   const title = String(gen.title || '').replace(/[<>]/g, '').slice(0, 100);
   const description = [gen.caption.trim(), captionFooter(gen), hashtagLine(gen.hashtags), '#Shorts']
     .filter(Boolean).join('\n\n').replace(/[<>]/g, '').slice(0, 4900);
   const meta = {
-    snippet: { title, description, tags: (gen.hashtags || []).map((h) => h.replace(/^#/, '')).slice(0, 15),
+    snippet: { title, description, tags: ytTags(gen.hashtags),
       categoryId: ENV.YT_CATEGORY || '25', defaultLanguage: 'hi', defaultAudioLanguage: 'hi' },
     status: { privacyStatus: ENV.YT_PRIVACY || 'private', selfDeclaredMadeForKids: false, containsSyntheticMedia: true },
   };
