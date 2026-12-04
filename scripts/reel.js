@@ -121,11 +121,26 @@ async function sheetCall(params) {
     return r.body;
   } catch (e) { log(`sheet ${params.action}: ${e.message}`); return null; }
 }
+// my rule (2026-12-04): never a reel on astrology — राशिफल, ज्योतिष, कुंडली, पंचांग, मुहूर्त, horoscope, tarot…
+const BLOCKED_TOPIC = new RegExp([
+  'राशिफल', 'राशियों', '(मेष|वृषभ|मिथुन|कर्क|सिंह|कन्या|तुला|वृश्चिक|धनु|मकर|कुंभ|मीन)\\s*राशि', 'ज्योतिष', 'कुंडली', 'कुण्डली',
+  'पंचांग', 'मुहूर्त', 'गोचर', 'साढ़े ?साती', 'भविष्यफल', 'लकी (नंबर|कलर|रंग)', 'टैरो', 'अंक ?शास्त्र',
+  'horoscope', 'rashi ?fal', 'rashifal', 'zodiac', 'astrolog', 'panchang', 'kundl?i', 'kundali', 'tarot', 'numerolog',
+  'muhurat', 'lucky (number|colou?r)', '(sun|moon) sign',
+].join('|'), 'i');
+const isBlockedTopic = (t) => BLOCKED_TOPIC.test(String(t || ''));
 async function sheetTopic() {
   if ((ENV.TOPIC_SOURCE || '').toLowerCase() !== 'sheet') return null;
   let r = await sheetCall({ action: 'next' });
-  // no topic left from me: add today's trending topic to the Sheet and use it
+  // no topic left from me: add one of today's top-10 trending topics to the Sheet and use it
   if (r && !r.ok && /no unused topic/i.test(r.error || '') && await addTrendingTopic()) r = await sheetCall({ action: 'next' });
+  // an astrology topic in the Sheet is never made: mark it and take the next one
+  for (let i = 0; r && r.ok && r.topic && isBlockedTopic(r.topic) && i < 10; i++) {
+    log(`sheet: skipped blocked topic (astrology): ${r.topic}`);
+    await sheetCall({ action: 'fail', row: r.row, note: '⛔ राशिफल/ज्योतिष topics are not made' });
+    r = await sheetCall({ action: 'next' });
+    if (r && !r.ok && /no unused topic/i.test(r.error || '') && await addTrendingTopic()) r = await sheetCall({ action: 'next' });
+  }
   if (r && r.ok && r.topic) return { topic: r.topic, source: 'google-sheet', row: r.row };
   if (r && r.error) throw new Error('Google Sheet: ' + r.error);
   log('Google Sheet unreachable, falling back to topics.txt');
@@ -139,12 +154,14 @@ function pickTopic() {
     const tf = path.join(ROOT, 'topics.txt');
     const topics = fs.existsSync(tf) ? fs.readFileSync(tf, 'utf8').split(/\r?\n/).map((s) => s.trim())
       .filter((s) => s && !s.startsWith('#') && !used.has(s)) : [];
-    if (topics.length) return { topic: topics[0], source: 'topics.txt' };
+    const ok = topics.filter((t) => !isBlockedTopic(t));
+    if (ok.length) return { topic: ok[0], source: 'topics.txt' };
     if (mode === 'file' || mode === 'sheet') throw new Error('No unused topic left (Google Sheet / topics.txt)');
   }
   return null; // caller fetches news
 }
-// latest trending topic: Google Trends India (highest traffic first, a Hindi or English headline), then Google News Hindi
+// trending topic = one of the TOP 10 only (my rule 2026-12-04): Google Trends India's 10 highest-traffic searches
+// (a Hindi headline preferred among those 10), then Google News Hindi's top 10 stories; never astrology
 const xmlText = (s) => s.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
 async function trendingTopic() {
   const usedFile = path.join(DIR.logs, 'used-topics.txt');
@@ -157,8 +174,11 @@ async function trendingTopic() {
         const heads = [...m[1].matchAll(/<ht:news_item_title>([\s\S]*?)<\/ht:news_item_title>/g)].map((x) => xmlText(x[1]));
         // only Hindi or English headlines (the feed also has Kannada, Tamil, Bengali…)
         const head = heads.find((h) => /[\u0900-\u097F]/.test(h)) || heads.find((h) => /^[\x20-\x7E‘’“”–—]+$/.test(h));
-        return { traffic, head, hindi: /[ऀ-ॿ]/.test(head || '') };
-      }).filter((x) => x.head && x.head.length > 25 && !used.includes(x.head)).sort((a, b) => (b.hindi - a.hindi) || (b.traffic - a.traffic)); // Hindi headlines first (my page is Hindi)
+        const name = xmlText((m[1].match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '');
+        return { traffic, head, name, hindi: /[ऀ-ॿ]/.test(head || '') };
+      }).sort((a, b) => b.traffic - a.traffic).slice(0, 10) // only the top 10 trending searches
+        .filter((x) => x.head && x.head.length > 25 && !used.includes(x.head) && !isBlockedTopic(x.head) && !isBlockedTopic(x.name))
+        .sort((a, b) => (b.hindi - a.hindi) || (b.traffic - a.traffic)); // Hindi headlines first (my page is Hindi)
       if (items.length) return { topic: items[0].head, source: 'google-trends' };
     } else log('Google Trends RSS HTTP ' + res.status);
   } catch (e) { log('Google Trends: ' + e.message); }
@@ -186,8 +206,9 @@ async function newsTopic() {
   const xml = await res.text();
   const titles = [...xml.matchAll(/<item>[\s\S]*?<title>([\s\S]*?)<\/title>/g)]
     .map((m) => m[1].replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim())
-    .filter((t) => t && !used.includes(t));
-  if (!titles.length) throw new Error('No new trending headline found');
+    .slice(0, 10) // only the top 10 stories
+    .filter((t) => t && !used.includes(t) && !isBlockedTopic(t));
+  if (!titles.length) throw new Error('No usable topic in the top 10 trending headlines');
   return { topic: titles[0], source: 'google-news' };
 }
 
