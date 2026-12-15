@@ -19,7 +19,8 @@ const YEL = '&H0000D2FF&', WHITE = '&H00FFFFFF&';
 const BOLD = 'Noto Sans Devanagari Black';
 
 // English words get Poppins Black (the Devanagari Black face has no Latin, which fell back to a thin font)
-const latinBold = (s) => s.replace(/([A-Za-z][A-Za-z0-9'&.\-]*(?: [A-Za-z][A-Za-z0-9'&.\-]*)*)/g, '{\\fnPoppins Black}$1{\\fn}');
+// the N of a \N line break is not a Latin word (it printed "{\fnPoppins Black}N" on speech bubbles)
+const latinBold = (s) => s.replace(/(?<!\\)([A-Za-z][A-Za-z0-9'&.\-]*(?: [A-Za-z][A-Za-z0-9'&.\-]*)*)/g, '{\\fnPoppins Black}$1{\\fn}');
 const clean = (x) => String(x || '').replace(/[{}\\]/g, '').replace(/\s+/g, ' ').trim();
 const len = (x) => [...x].length;
 // greedy word wrap into lines of about maxChars
@@ -49,6 +50,9 @@ function splitTitle(title, th) {
   if (tail && !/[!?।.]$/.test(tail)) tail += '!';
   return { head, tail: clean(tail) };
 }
+// line length for fitSize: English letters and digits are wider than the average Hindi sign (too wide a line wrapped
+// by itself and printed over the next one)
+const vlen = (x, factor) => [...x].reduce((n, ch) => n + (/[A-Za-z0-9]/.test(ch) ? Math.max(1, 0.5 / factor) : 1), 0);
 // font size so a line of `chars` characters fits `width` px (rough per-font width factor)
 const fitSize = (chars, width, factor, max) => Math.min(max, Math.floor(width / (factor * Math.max(chars, 1))));
 
@@ -56,6 +60,7 @@ const fitSize = (chars, width, factor, max) => Math.min(max, Math.floor(width / 
 function assDoc(styles, events) {
   return `[Script Info]
 ScriptType: v4.00+
+WrapStyle: 2
 PlayResX: ${W}
 PlayResY: ${H}
 ScaledBorderAndShadow: yes
@@ -127,7 +132,7 @@ function layoutStack(lines, top, bottom, normalMax, bigMax, factor, width = 980)
   for (let tries = 0; tries < 6; tries++) {
     let y = top; out = [];
     for (const l of lines) {
-      const fs = Math.round(fitSize(len(l.t), width, factor, l.big ? bigMax : normalMax) * scale);
+      const fs = Math.round(fitSize(vlen(l.t, factor), width, factor, l.big ? bigMax : normalMax) * scale);
       out.push({ ...l, fs, y: y + fs * 0.5 });
       y += fs * (l.big ? 0.98 : 1.02);
     }
@@ -192,7 +197,7 @@ const STYLE_BUILDERS = {
   },
   poster(c) {
     const ev = [], lines = wrapN(c.head, len(c.head) <= 14 ? 1 : len(c.head) <= 30 ? 2 : 3);
-    const fs = Math.min(250, ...lines.map((l) => fitSize(len(l), 990, c.fw, 250)));
+    const fs = Math.min(250, ...lines.map((l) => fitSize(vlen(l, c.fw), 990, c.fw, 250)));
     const y0 = 1480 - (lines.length - 1) * fs * 1.05;
     lines.forEach((l, i) => {
       ev.push(text(1, 'Glow', 540, Math.round(y0 + i * fs * 1.05), l, `\\fs${fs}\\blur14`));
@@ -212,7 +217,7 @@ const STYLE_BUILDERS = {
   },
   brush(c) {
     const ev = [], lines = wrapN(c.head, len(c.head) <= 16 ? 1 : 2);
-    const fs = Math.min(225, ...lines.map((l) => fitSize(len(l), 880, c.fw, 225)));
+    const fs = Math.min(225, ...lines.map((l) => fitSize(vlen(l, c.fw), 880, c.fw, 225)));
     const h = Math.round(lines.length * fs * 1.05 + 70), top = 1560 - Math.round(h / 2);
     ev.push(shape(0, 40, top, c.ac, brushPath(1000, h, c.seed), '\\1a&H10&'));
     lines.forEach((l, i) => ev.push(text(2, i === lines.length - 1 && lines.length > 1 ? 'Y' : 'Wb', 540, Math.round(top + 35 + fs * 0.52 + i * fs * 1.05), l, `\\fs${fs}`)));
@@ -227,7 +232,7 @@ const STYLE_BUILDERS = {
   },
   vintage(c) {
     const ev = [], lines = wrapN(c.head, len(c.head) <= 14 ? 1 : len(c.head) <= 30 ? 2 : 3);
-    const fs = Math.min(210, ...lines.map((l) => fitSize(len(l), 860, c.fw, 210)));
+    const fs = Math.min(210, ...lines.map((l) => fitSize(vlen(l, c.fw), 860, c.fw, 210)));
     const panelH = Math.round(lines.length * fs * 1.05 + 150);
     ev.push(shape(0, 80, 150, '&H00D2E9F3&', rect(920, panelH), '\\1a&H28&'));
     lines.forEach((l, i) => ev.push(text(2, i === lines.length - 1 && lines.length > 1 ? 'VRed' : 'VBrown', 540, Math.round(210 + fs * 0.55 + i * fs * 1.05), l, `\\fs${fs}`)));

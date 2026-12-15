@@ -228,6 +228,7 @@ const SCRIPT_SCHEMA = {
     caption: { type: 'STRING' }, hashtags: { type: 'ARRAY', items: { type: 'STRING' } },
     image_prompts: { type: 'ARRAY', items: { type: 'STRING' } },
     stock_keywords: { type: 'ARRAY', items: { type: 'STRING' } },
+    abroad: { type: 'BOOLEAN' },
   },
   required: ['title', 'thumbnail', 'script', 'caption', 'hashtags', 'image_prompts', 'stock_keywords'],
 };
@@ -258,9 +259,11 @@ Return JSON only. Language rule for title, thumbnail and caption: Hindi words in
 - script: a 112-125 word voiceover (it is spoken at 1.1x speed and must stay under 43 seconds; Instagram rejects longer API reels) in natural spoken Hinglish, written fully in Devanagari script (English words also in Devanagari, e.g. वीडियो, मोबाइल). The first sentence is a strong hook (max 8 words) that grabs attention in the first 3 seconds. Sounds like you are talking to a friend, ends with a natural ask to follow the page (different wording every time). No emojis, no stage directions, no hashtags.
 - caption: Facebook caption, 2-3 short lines in Hindi written in Devanagari, in your own casual voice; only genuinely English words stay in English letters; never Hindi in Roman letters. Include one question to drive comments. No hashtags inside.
 - hashtags: 5-8 relevant hashtags (vary the number), each starting with #, no spaces.
-- image_prompts: exactly 5 detailed English prompts for realistic VERTICAL 9:16 photos, one for each part of the script in order. Mix the looks like a human picture editor would (e.g. documentary photo, old news photo, phone snapshot, dramatic night shot, archival print) instead of the same glossy cinematic style every time. Describe subject, setting, lighting, camera angle, mood. Absolutely no text, numbers, digits, letters, scoreboards, screens, signs, banners, jerseys with numbers, logos or watermarks anywhere in the image (AI images write wrong numbers) — show scores and facts only through people, places and objects. Never depict real identifiable people (no celebrities, politicians, named persons); use anonymous people, objects, places or symbolic scenes instead. If the topic is about real people, prompt #1 (often used as the cover) must show NO human face at all: use a place, object, document, newspaper, silhouette from behind or symbolic scene.
-- stock_keywords: exactly 3 short, simple English stock-photo search keywords (1-2 words each, e.g. "taj mahal", "indian parliament").
-${news ? 'Only state facts that are in the headline or widely known; never invent numbers, names or quotes; say "रिपोर्ट्स के मुताबिक" for news claims.' : 'Only use well-established facts; never invent numbers or quotes.'}`;
+- image_prompts: exactly 5 detailed English prompts for realistic VERTICAL 9:16 photos, one for each part of the script in order. Mix the looks like a human picture editor would (e.g. documentary photo, old news photo, phone snapshot, dramatic night shot, archival print) instead of the same glossy cinematic style every time. Describe subject, setting, lighting, camera angle, mood. Unless the topic itself is about another country, every person must look Indian (Indian faces, Indian clothes) and every place must look like India: write "Indian" and the Indian setting in each prompt. Absolutely no text, numbers, digits, letters, scoreboards, screens, signs, banners, jerseys with numbers, logos or watermarks anywhere in the image (AI images write wrong numbers) — show scores and facts only through people, places and objects. Never depict real identifiable people (no celebrities, politicians, named persons); use anonymous people, objects, places or symbolic scenes instead. If the topic is about real people, prompt #1 (often used as the cover) must show NO human face at all: use a place, object, document, newspaper, silhouette from behind or symbolic scene.
+- stock_keywords: exactly 3 different, simple English stock-photo search keywords (1-2 words each) for things a camera can see in India (e.g. "farmer", "wheat field", "village woman", "rupee notes", "parliament"); never abstract words such as "registration" or "scheme".
+- abroad: true only if the topic itself happens outside India; otherwise false.
+${news ? 'Only state facts that are in the headline or widely known; never invent numbers, names or quotes; say "रिपोर्ट्स के मुताबिक" for news claims.' : 'Only use well-established facts; never invent numbers or quotes.'}
+Never claim that we, the page or "हमने" checked, investigated, called or visited anything (no "हमने जांच की", "हमारी पड़ताल में"): nobody did. If you are not sure a claim is true or false, say that it is not confirmed and tell viewers to check the official website.`;
 }
 async function gemini(model, body) {
   return httpJson(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
@@ -559,20 +562,60 @@ async function geminiImage(prompt, file) {
   if (!part) { const e = new Error(`HTTP ${r.status} ${JSON.stringify(r.body).slice(0, 200)}`); e.tierBlocked = [400, 403, 429].includes(r.status); throw e; }
   fs.writeFileSync(file, Buffer.from(part.inlineData.data, 'base64'));
 }
-async function pixabayImages(keywords, count) {
+// my rule (2026-12-15): the people and places in the reels must be Indian. Pixabay's popular photos are mostly foreign,
+// so every search asks for India and only photos TAGGED as India are used (unless the topic itself is about abroad).
+const INDIA_TAG = /\b(india|indian|bharat|hindu|hinduism|sikh|delhi|mumbai|kolkata|chennai|bangalore|hyderabad|rajasthan|jaipur|udaipur|varanasi|banaras|agra|taj mahal|kerala|punjab|bihar|tamil ?nadu|gujarat|bengal|maharashtra|himachal|kashmir|ladakh|saree|sari|rupees?)\b/i;
+const NOT_INDIA = /runner duck|indian corn|paintbrush|native american|american indian|red indian|indian summer|feather headdress|chieftain|tipi|wild west|cowboy|indian motorcycle|indian ocean|indonesia|bali\b|vietnam|thailand|nepal|pakistan|bangladesh|sri lanka|illustration|ai generated/i;
+const FESTIVE = /\b(hinduism|cremation|funeral|pyre|ghats?|holi|diwali|festival|wedding|bride|temple|statue|sculpture|tourism)\b/i; // only when the topic asks for it
+const ANIMAL = /\b(birds?|heron|duck|peacock|animals?|wildlife|insects?|butterfly|monkey|tiger|elephants?|cows?|cattle|buffalo|dogs?|goats?|camels?|macro)\b/i; // only when asked for
+const PEOPLE = /\b(people|person|man|men|woman|women|girls?|boys?|child|children|kids?|farmers?|workers?|labou?r|crowd|doctor|police|constable|students?|vendor|seller|villagers?|family|portrait)\b/i;
+const INDIA_FALLBACK = ['village people', 'man', 'woman', 'worker', 'people', 'market'];
+const PHOTOS_FILE = () => path.join(DIR.logs, 'recent-photos.json'); // photos of the last reels are not used again
+function recentPhotos() { try { return JSON.parse(fs.readFileSync(PHOTOS_FILE(), 'utf8')); } catch { return []; } }
+async function pixabaySearch(q) {
+  const r = await httpJson(`https://pixabay.com/api/?key=${ENV.PIXABAY_API_KEY}&q=${encodeURIComponent(q)}` +
+    '&image_type=photo&orientation=vertical&safesearch=true&order=popular&min_height=1200&per_page=100', {}, 30000);
+  if (!r.ok) { log(`pixabay "${q}": HTTP ${r.status}`); return []; }
+  return r.body.hits || [];
+}
+async function pixabayImages(keywords, count, abroad = false) {
   need('PIXABAY_API_KEY');
-  const lists = [];
-  for (const kw of keywords) {
-    const r = await httpJson(`https://pixabay.com/api/?key=${ENV.PIXABAY_API_KEY}&q=${encodeURIComponent(kw)}` +
-      '&image_type=photo&orientation=vertical&safesearch=true&order=popular&min_height=1200&per_page=30', {}, 30000);
-    if (!r.ok) { log(`pixabay "${kw}": HTTP ${r.status}`); continue; }
-    lists.push(r.body.hits || []);
-  }
+  const recent = new Set(recentPhotos()), found = [], seen = new Set();
+  const fresh = (p) => !recent.has(p.id);
+  const list = async (kw) => {
+    if (abroad) return pixabaySearch(kw);
+    const words = kw.toLowerCase().replace(/\b(india|indian)\b/g, ' ').split(/\s+/).filter((w) => w.length > 2);
+    const hits = [];
+    for (const q of [`indian ${words.join(' ')}`, `india ${words.join(' ')}`]) hits.push(...await pixabaySearch(q.trim()));
+    const score = (p) => words.filter((w) => p.tags.toLowerCase().includes(w.replace(/s$/, ''))).length;
+    return hits.filter((p) => INDIA_TAG.test(p.tags) && !NOT_INDIA.test(p.tags) && (FESTIVE.test(kw) || !FESTIVE.test(p.tags)))
+      .filter((p) => ANIMAL.test(kw) || !ANIMAL.test(p.tags))
+      .filter((p) => !words.length || score(p) === words.length) // every word of the search must be in the tags
+      .sort((x, y) => PEOPLE.test(y.tags) - PEOPLE.test(x.tags)); // photos with Indian people first
+  };
   // take photos round-robin across keywords so the reel isn't 5 shots of one thing
-  const found = [], seen = new Set();
-  for (let k = 0; found.length < count && lists.some((l) => l.length > k); k++) {
-    for (const l of lists) { const p = l[k]; if (p && !seen.has(p.id) && found.length < count) { seen.add(p.id); found.push(p); } }
+  const take = (lists) => {
+    for (let k = 0; found.length < count && lists.some((l) => l.length > k); k++) {
+      for (const l of lists) { const p = l[k]; if (p && !seen.has(p.id) && found.length < count) { seen.add(p.id); found.push(p); } }
+    }
+  };
+  const main = [];
+  for (const kw of keywords) {
+    let l = await list(kw);
+    if (!abroad && l.length < 2 && kw.trim().includes(' ')) l = [...l, ...await list(kw.trim().split(/\s+/).pop())]; // "protest crowd" -> "crowd"
+    main.push(l);
   }
+  // Indian people first, then Indian people from the general searches, then places and things
+  const withPeople = (l) => l.filter((p) => fresh(p) && (abroad || PEOPLE.test(p.tags)));
+  take(main.map(withPeople));
+  if (found.length < count && !abroad) {
+    const extra = [];
+    for (const kw of INDIA_FALLBACK) extra.push(await list(kw));
+    take(extra.map(withPeople));
+    take(main.map((l) => l.filter(fresh)));
+    take(extra);
+  }
+  take(main);
   return found;
 }
 async function stepImages(s) {
@@ -607,21 +650,26 @@ async function stepImages(s) {
   }
   const missing = sources.map((v, i) => (v ? -1 : i)).filter((i) => i >= 0);
   if (missing.length) {
-    const photos = await pixabayImages(s.gen.stock_keywords, missing.length);
+    const photos = await pixabayImages(s.gen.stock_keywords, missing.length + 4, s.gen.abroad === true);
     if (photos.length < missing.length) throw new Error(`Only ${N_IMAGES - missing.length + photos.length}/${N_IMAGES} images available`);
     for (let k = 0; k < missing.length; k++) {
-      const p = photos[k], i = missing[k];
+      const i = missing[k];
       // Pixabay rate-limits bursts (HTTP 429): space downloads out and back off on 429
-      let res = null;
-      for (let attempt = 0; attempt < 4; attempt++) {
+      // a photo that still cannot be downloaded is replaced by the next spare one
+      let res = null, p = null;
+      while (!res?.ok && photos.length) {
+       p = photos.shift();
+       for (let attempt = 0; attempt < 4; attempt++) {
         await sleep(attempt === 0 ? 1500 : 10000 * attempt);
         res = await http(p.largeImageURL, { headers: { 'User-Agent': 'reel-automation/1.0 (personal Facebook page)' } }, 60000);
         if (res.status !== 429) break;
         log(`pixabay download 429, retrying (${attempt + 1}/3)`);
+       }
       }
-      if (!res.ok) throw new Error('Pixabay download HTTP ' + res.status);
+      if (!res?.ok) throw new Error('Pixabay download HTTP ' + (res ? res.status : '-'));
       fs.writeFileSync(path.join(rd, `img${i}.png`), Buffer.from(await res.arrayBuffer()));
       sources[i] = 'pixabay';
+      fs.writeFileSync(PHOTOS_FILE(), JSON.stringify([p.id, ...recentPhotos()].slice(0, 150)), 'utf8');
       credits.push(`Pixabay photo ${p.id} by ${p.user} — ${p.pageURL} (Pixabay Content License)`);
     }
   }
@@ -1250,7 +1298,7 @@ async function checkRun() {
   log('check: ' + JSON.stringify(report).slice(0, 400));
   return report;
 }
-module.exports = { buildThumbnail, publishInstagram, publishYouTube, postText, spokenNumbers, trendingTopic, ENV, GRAPH };
+module.exports = { buildThumbnail, pixabayImages, publishInstagram, publishYouTube, postText, spokenNumbers, trendingTopic, ENV, GRAPH };
 if (require.main === module) (async () => {
   const [step, runId] = process.argv.slice(2);
   let s = null, cur = step;
