@@ -165,3 +165,4 @@
 2026-12-15T04:45:21.022Z [20261215-101516] make: Gemini script failed: gemini-3.5-flash-lite HTTP 403 {"error":{"code":403,"message":"Permission denied on the service.","status":"PERMISSION_DENIED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"ACCESS_DENIED","domain":"google
 2026-12-15T12:42:07.229Z [20261215-180116] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
 2026-12-16T18:40:30.271Z [20261217-000115] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+2026-12-18T18:42:37.634Z [20261219-000121] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
