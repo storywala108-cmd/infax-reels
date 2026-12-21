@@ -171,3 +171,4 @@
 2026-12-19T06:41:53.899Z [20261219-120122] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
 2026-12-20T06:41:32.841Z [20261220-120137] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
 2026-12-21T12:39:13.493Z [20261221-174428] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+2026-12-21T18:35:12.855Z [20261222-000138] script: Gemini script failed: gemini-3.5-flash-lite HTTP 503 {"error":{"code":503,"message":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.","status":"UNAVAILABLE"}}
