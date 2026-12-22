@@ -6,7 +6,7 @@ const { askJson } = require('./ai.js');
 const WORDS = { min: 135, target: '145-165', max: 178 }; // ~48-58 s at my 1.1x voice; Instagram's API takes reels up to 60 s
 const VISUALS = ['photo', 'scene', 'broll', 'map', 'stat', 'timeline', 'quote', 'text'];
 const HOOKS = ['paradox', 'question', 'in-the-action', 'shocking-number', 'object', 'direct-address'];
-const STOCK = /आइए जानते हैं|क्या आप जानते हैं|क्या आपको पता है|दोस्तों|रोचक तथ्य|दिलचस्प|हैरान रह जा|पूरा सच यहाँ|कोई नहीं बताएगा|हमने जांच|हमारी पड़ताल|मुझे लगता है|मेरे हिसाब से|आपको बता दें|गौरतलब|उल्लेखनीय|तत्पश्चात|किंतु|अतः|एवं|हेतु|द्वारा किया गया|साबित हो रह|नमस्कार/;
+const STOCK = /आइए जानते हैं|दोस्तों|रोचक तथ्य|दिलचस्प|हैरान रह जा|पूरा सच यहाँ|कोई नहीं बताएगा|हमने जांच|हमारी पड़ताल|मुझे लगता है|मेरे हिसाब से|आपको बता दें|गौरतलब|उल्लेखनीय|तत्पश्चात|किंतु|अतः|एवं|हेतु|द्वारा किया गया|साबित हो रह|नमस्कार/;
 const count = (s) => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 const clean = (s) => String(s || '').replace(/[\u0966-\u096F]/g, (d) => String(d.charCodeAt(0) - 0x0966)).replace(/\p{Extended_Pictographic}|\uFE0F/gu, '').replace(/[*_#`"“”]/g, '').replace(/\s+/g, ' ').trim();
 
@@ -20,13 +20,14 @@ const CRIME = `IF THIS IS A CRIME CASE: tell it like a cinematic crime documenta
 const RULES = `HOW TO WRITE (this decides whether people stay)
 - Voice: one Indian friend telling another a true story at night, in everyday spoken Hindi, written in Devanagari (common English words also in Devanagari: मिशन, फोटो, प्लान, पुलिस). Short sentences, 4 to 12 words. Active verbs. No bookish, newsreader or translated Hindi. Read it aloud in your head: if a person would not SAY it, rewrite it.
 - Present tense for scenes ("रात के 2 बजे हैं। दरवाज़े पर दस्तक होती है।") so the viewer is inside the moment. Use concrete things you can see and hear, not adjectives.
-- Beat 1 = HOOK, at most 11 words, no greeting, no topic announcement: drop into the strangest true moment or the contradiction. It must make sense to someone who has never heard of the subject, and leave a hole ("why? how?").
-- Beat 2 deepens the hook with one more impossible detail; the main question stays OPEN until near the end.
+- Beat 1 = HOOK (8 to 16 words): a suspense QUESTION spoken straight to the viewer, built on the strangest true fact with the real name or place in it, that nobody can answer without watching. Openings to rotate (never the same one as in the recent hooks): "क्या आप जानते हैं, ...?", "सोचिए, अगर ... तो?", "आखिर ऐसा क्या हुआ कि ...?", "वो कौन था, जिसने ...?", "क्यों ... , जबकि ...?", "कैसे ... , और किसी को पता तक नहीं चला?". Never a flat question whose answer is yes/no or already obvious; the fact inside it must itself be a shock.
+- Beat 2 makes it worse: one more detail that seems impossible, then the promise of the secret ("और वजह सुनकर यकीन नहीं होगा" only if the sources really hold a surprise).
+- The whole story is told like a suspense storyteller: every 2-3 beats a new small question opens BEFORE the last one is answered (क्या, क्यों, कैसे, कौन, फिर क्या हुआ?), at least 4 such questions in the script, each followed by a reveal, not by another question. Hold back the key fact, give clues, pause before the reveal ("लेकिन असली झटका अभी बाकी था"). The first question gets its full answer only in the last quarter.
 - Then: who is this / what was at stake (only what is needed) -> trouble grows step by step, each beat linked with लेकिन / इसलिए / तभी / और यहीं, never "और फिर... और फिर" -> one small surprise around the middle to re-hook -> the TURN -> the answer/payoff -> what remained afterwards (human, emotional or thought-provoking).
 - The last beat ties back to the first line, then one short natural reason to follow the page for the next true story (max 12 words, new wording each time, no begging). Viewers should feel "one more".
 - Facts carry the drama: exact names, year, number, place. No exaggeration, no invented dialogue, thoughts, weather or scenes; if sources disagree say "कहा जाता है". For unproven allegations say "आरोप है". Never claim we investigated.
 - Every number with 0-9 digits, at most 6 numbers in the script. Say "करीब 400 साल पहले" when that is easier to feel than a date.
-- FORBIDDEN phrases: आइए जानते हैं, क्या आप जानते हैं, दोस्तों, रोचक, दिलचस्प, हैरान रह जाएंगे, आपको बता दें, मुझे लगता है, हमने जांच की, गौरतलब, एवं, हेतु, द्वारा.`;
+- FORBIDDEN phrases: आइए जानते हैं, दोस्तों, रोचक, दिलचस्प, हैरान रह जाएंगे, आपको बता दें, मुझे लगता है, हमने जांच की, गौरतलब, एवं, हेतु, द्वारा.`;
 
 const visualRules = (art) => `VISUALS: for every beat decide what the viewer must SEE while that exact line is spoken.
 - "photo": a REAL photo / painting / document of the exact person, place, object or event. subject = exact English name. must_show = one English sentence a picture checker can verify. place, era = country/city and year or period. wiki = exact English Wikipedia article title of what is pictured (empty if none). queries = 2 precise English search phrases for Wikimedia Commons (e.g. "Chandrayaan-3 lander Vikram", never "space rocket"). 
@@ -59,7 +60,11 @@ function normalise(j, minWords = WORDS.min, maxWords = WORDS.max) {
   j.script = j.beats.map((b) => b.text).join(' ');
   const n = count(j.script);
   if (n < minWords || n > maxWords) throw new Error(`script has ${n} words, it must have ${WORDS.target} (count them)`);
-  if (count(j.beats[0].text) > 14) throw new Error('the first beat (hook) must be at most 11 words');
+  if (maxWords < 300 && count(j.beats[0].text) > 18) throw new Error('the first beat (hook) must be at most 16 words');
+  if (minWords >= WORDS.min) {
+    if (!/\?/.test(j.beats[0].text) || !/(क्या|क्यों|कैसे|कौन|किस|कहां|कहाँ|सोचिए|आखिर)/.test(j.beats[0].text)) throw new Error('beat 1 must be a suspense question with क्या / क्यों / कैसे / कौन');
+    if ((j.script.match(/\?/g) || []).length < 3) throw new Error('the script needs at least 4 curiosity questions (?) spread through the story');
+  }
   const bad = j.script.match(STOCK); if (bad) throw new Error(`the script uses the forbidden phrase "${bad[0]}"`);
   if (/[a-z]{3,}/i.test(j.script)) throw new Error('English letters in the script; write everything in Devanagari');
   const photos = j.beats.filter((b) => ['photo', 'scene'].includes(b.visual.type)).length;
@@ -119,8 +124,8 @@ ${SHAPE}`,
     best = await askJson(env, log, {
       name: 'editor', temperature: 0.6, check, rounds: 2,
       parts: `You are the senior editor of a hit Hindi documentary Shorts channel. Below is a draft and its sources. Return an improved version in the same JSON shape.
-1. HOOK: would a stranger stop within 1 second? If not, write a stronger TRUE one (max 11 words).
-2. Is the main question kept open until the last third? Does every line make the next one necessary? Cut anything that only informs.
+1. HOOK: would a stranger stop within 1 second? If not, write a stronger TRUE suspense question (8-16 words, क्या/क्यों/कैसे/कौन, with the shocking fact inside).
+2. Does it feel like a master storyteller holding back a secret: at least 4 curiosity questions, each opened before the last is closed, clues before reveals? Is the main question kept open until the last quarter? Does every line make the next one necessary? Cut anything that only informs.
 3. Read each line aloud: replace every stiff, translated, vague or repeated line with what a real Hindi speaker would say. Check grammar and gender agreement (का/की/के, था/थी) and names' spelling.
 4. Delete or correct every statement the sources do not support. Nothing invented.
 5. Does the ending pay off the hook, land emotionally, and give a natural reason to follow?

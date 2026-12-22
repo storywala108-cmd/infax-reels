@@ -951,6 +951,10 @@ function saveYtState(st) { fs.writeFileSync(YT_STATE(), JSON.stringify(st, null,
 const SCHEDULED = () => process.env.GITHUB_EVENT_NAME === 'schedule' || ['post', 'check', 'make', 'bulletin'].includes(process.env.REEL_MODE);
 function youtubeSlot() {
   if (process.env.GITHUB_EVENT_NAME && !SCHEDULED()) return true;
+  if (STORY()) { // story engine: every finished reel is a good one, at most 3 a day (2 stories + the evening news)
+    const st = ytState(), day = RUN_START_IST.toISOString().slice(0, 10);
+    return !(st.lastDate === day && (st.count || 1) >= 3);
+  }
   const hours = String(ENV.YT_HOURS || '18').split(',').map((h) => parseInt(h, 10));
   const h = RUN_START_IST.getUTCHours(), today = RUN_START_IST.toISOString().slice(0, 10);
   if (!hours.some((x) => h >= x - 1 && h <= x + 4)) { log(`youtube: skipped (only the run that starts around ${hours.join(',')}:00 IST)`); return false; }
@@ -960,7 +964,8 @@ function youtubeSlot() {
 // remember the day's YouTube reel; a failed upload stays "pending" and is retried by the next runs from the saved copy
 function noteYouTube(runId, ok, extra = {}) {
   const st = ytState();
-  st.lastDate = RUN_START_IST.toISOString().slice(0, 10);
+  const day = RUN_START_IST.toISOString().slice(0, 10);
+  st.count = st.lastDate === day ? (st.count || 1) + 1 : 1; st.lastDate = day;
   st.pending = (st.pending || []).filter((p) => p.runId !== runId);
   if (!ok) st.pending.push({ runId, ...extra, since: new Date().toISOString() });
   saveYtState(st);
@@ -1332,6 +1337,11 @@ if (require.main === module) (async () => {
     if (step === 'post-file') { CURRENT_RUN = runId; return out(await postFile(runId)); }
     if (step === 'retry-ig') return out(await retryInstagram());
     if (step === 'retry-yt') return out(await retryYouTube());
+    // two strong story reels a day (12 PM and 6 PM); the timer's old midnight / 6 AM calls end here
+    if (STORY() && ['make', 'post-ready', 'check'].includes(step)) {
+      const h = new Date(Date.now() + 5.5 * 3600e3).getUTCHours(), ok = step === 'make' ? h >= 8 && h < 18 : h >= 11 && h < 22;
+      if (!ok) { log(`${step}: no story reel at this hour (2 a day: 12 PM and 6 PM)`); return out({ status: 'not-this-hour' }); }
+    }
     if (step === 'make') { cur = 'make'; return out(await makeAhead()); }
     let makeNow = false;
     if (step === 'check') { const r = await checkRun(); if (r.posted !== 'make-now') return out(r); makeNow = true; }
