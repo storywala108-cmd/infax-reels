@@ -1353,11 +1353,16 @@ if (require.main === module) (async () => {
     // started at ~6:50 PM: made with the latest news, posted at 7:30 PM sharp (or right away when it is already later)
     if (step === 'bulletin') {
       process.env.REEL_KIND = 'bulletin';
+      // two timers may start it (Cloudflare on the minute, GitHub later as a backup): once a day only
+      const bf = path.join(DIR.logs, 'bulletin.json'), today = RUN_START_IST.toISOString().slice(0, 10);
+      let last = ''; try { last = JSON.parse(fs.readFileSync(bf, 'utf8')).date; } catch { /* first */ }
+      if (on('POST_ENABLED') && last === today) { log('bulletin: today\'s is already out'); return out({ status: 'already-done' }); }
+      if (on('POST_ENABLED') && SCHEDULED() && RUN_START_IST.getUTCHours() >= 22) { log('bulletin: too late today'); return out({ status: 'too-late' }); }
       const { runId: id } = stepInit();
       for (cur of ['script', 'voice', 'images', 'render']) s = await doStep(cur, id);
       const n = new Date(Date.now() + 5.5 * 3600e3), wait = (19 * 60 + 30 - n.getUTCHours() * 60 - n.getUTCMinutes()) * 60000;
       if (on('POST_ENABLED') && wait > 0 && wait < 45 * 60000) { log(`bulletin ready, waiting ${Math.round(wait / 60000)} min for 7:30 PM`); await sleep(wait); }
-      for (cur of ['post', 'finish']) s = await doStep(cur, id);
+      for (cur of ['post', 'finish']) { s = await doStep(cur, id); if (s.posted) fs.writeFileSync(bf, JSON.stringify({ date: today, runId: id })); }
       return out({ runId: id, status: s.status, output: s.output, postUrl: s.postUrl || null });
     }
     if (step === 'all' || step === 'post-ready' || makeNow) {

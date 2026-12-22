@@ -4,8 +4,10 @@ on:
   # Reels are MADE 2 hours early (GitHub's own timer starts up to ~1 h late) and saved in the release "ready-reels";
   # the Cloudflare Worker's on-time timer starts mode=post exactly at 12 AM, 6 AM, 12 PM and 6 PM IST.
   schedule:
-    # GitHub cron is UTC: 16:30, 22:30, 04:30, 10:30 UTC = 10 PM, 4 AM, 10 AM, 4 PM IST
-    - cron: '30 16,22,4,10 * * *'
+    # UTC: 02:30 and 08:30 = 8 AM and 2 PM IST (4 h early, GitHub can be up to 3 h late) for the 12 PM and 6 PM reels
+    - cron: '30 2,8 * * *'
+    # 13:20 UTC = 6:50 PM IST: the 7:30 PM news summary (backup of the Cloudflare timer; it is posted once a day only)
+    - cron: '20 13 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -108,7 +110,7 @@ jobs:
           TOPIC_OVERRIDE: ${{ inputs.topic }}
           VOICE_URL: ${{ inputs.voice_url }}
           DRY_RUN: ${{ inputs.dry_run }}
-          REEL_MODE: ${{ github.event_name == 'schedule' && 'make' || inputs.mode }}
+          REEL_MODE: ${{ github.event_name == 'schedule' && (github.event.schedule == '20 13 * * *' && 'bulletin' || 'make') || inputs.mode }}
         run: |
           case "$REEL_MODE" in
             make) node scripts/reel.js make ;;
