@@ -15,6 +15,13 @@ const PALETTES = {
   viral: [{ a: '#ffe11a', g1: '#2c1144', g2: '#08040f', grade: '#3c1f63' }, { a: '#ff5f8f', g1: '#3b0f2a', g2: '#0b040a', grade: '#4c1a3c' }],
 };
 const MAPS = { sea1: '#16202c', sea2: '#070b11', land0: '#263140', land1: '#46526a' };
+// four looks, one after the other, so no two reels in a row share a template (owner's rule, 2026-12-22); styles are in stage.html
+const TEMPLATES = ['cinema', 'news', 'paper', 'glow'];
+const nextTemplate = (last) => TEMPLATES[(TEMPLATES.indexOf(last) + 1) % TEMPLATES.length];
+const LOOK = { // colours a template needs whatever the subject is
+  paper: { a: '#c4281c', g1: '#f4ecd9', g2: '#dccdab', grade: '#8a6a34', sea1: '#cfc4a6', sea2: '#b9ab88', land0: '#e6dcc2', land1: '#fbf5e4' },
+  glow: { g3: '#5b2bd8', g4: '#0a86b8', grade: '#2b1f6e', sea1: '#141030', sea2: '#07060f', land0: '#2a2456', land1: '#4b3f96' },
+};
 // music is always action / war (owner's rule, 2026-12-22); the mood only decides which of these tracks fits best
 const MOODS = {
   epic: ['Epical Drums 01', 'Epical Drums 02', 'Epical Drums 03', 'Epical Drums 04', 'Epical Drums 05', 'Epical Drums 06', 'Lethal High Speed Force'],
@@ -38,7 +45,7 @@ function buildPlan(story, timed, dur, { category, seed, logo, dir, previous = {}
   const all = story.beats.flatMap((b) => b.text.split(/\s+/).filter(Boolean));
   const words = alignWords(all, timed, dur);
   let k = 0;
-  const pals = PALETTES[category] || PALETTES.news, pal = { ...pals[seed % pals.length], ...MAPS };
+  const pals = PALETTES[category] || PALETTES.news, tpl = nextTemplate(previous.tpl), pal = { ...pals[seed % pals.length], ...MAPS, ...LOOK[tpl] };
   const rnd = (n) => { const x = Math.sin((seed + n) * 91.7) * 43758.5; return x - Math.floor(x); };
   const TR = ['whip', 'zoom', 'cut', 'flash', 'zoom', 'cut', 'rise'];
   const beats = story.beats.map((b, i) => {
@@ -76,7 +83,7 @@ function buildPlan(story, timed, dur, { category, seed, logo, dir, previous = {}
   const cover = pickCover({ beats }, story, seed, coverArt);
   const endT = Math.max(dur - 2.5, beats[beats.length - 1].t0 + 0.4);
   const music = (MOODS[story.mood] || MOODS.serious).filter((m) => m !== previous.music);
-  return { fps: FPS, dur, coverT: COVER_T, endT, seed, pal, logo: logo ? pathToFileURL(logo).href : '', beats, caps, cover, mood: story.mood, musicName: music[seed % music.length], dir };
+  return { fps: FPS, dur, coverT: COVER_T, endT, seed, tpl, pal, logo: logo ? pathToFileURL(logo).href : '', beats, caps, cover, mood: story.mood, musicName: music[seed % music.length], dir };
 }
 
 // cover picture = the most striking picture of the REAL subject; one that may not be cropped stands framed over a mood background
@@ -183,4 +190,4 @@ function mixArgs(plan, { voice, music, sfxDir, volume, frames, outFile, encoder 
   return ['-y', '-hide_banner', '-loglevel', 'error', ...inp, '-filter_complex', g.join(';'), '-map', '0:v', '-map', '[aout]', '-t', D.toFixed(3), '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-r', String(FPS), ...encoder,
     '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-movflags', '+faststart', '-f', 'mp4', outFile];
 }
-module.exports = { pickCover, buildPlan, alignWords, coverImage, stills, prepareClips, renderFrames, mixArgs, FPS, COVER_T };
+module.exports = { TEMPLATES, LOOK, PALETTES, MAPS, nextTemplate, pickCover, buildPlan, alignWords, coverImage, stills, prepareClips, renderFrames, mixArgs, FPS, COVER_T };
