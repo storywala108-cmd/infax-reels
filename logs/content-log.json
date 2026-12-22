@@ -1,0 +1,110 @@
+[
+ {
+  "at": "2026-12-22T12:46:02.231Z",
+  "runId": "20261222-170600",
+  "topic": "शेख हसीना की वतन वापसी का ऐलान और दिल्ली में हाई-लेवल सीक्रेट बैठक: 25 दिसंबर से पहले क्या पक रहा है?",
+  "entity": "Sheikh Hasina",
+  "category": "news",
+  "score": 80,
+  "hook": "question",
+  "mood": "suspense",
+  "dur": 46.2,
+  "hour": "18:00",
+  "title": "मौत की सज़ा के बाद भी शेख हसीना 25-27 दिसंबर को क्यों लौटना चाहती हैं?",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sheikh_Hasina",
+   "https://www.oneindia.com/international/bangladesh-dismisses-sheikh-hasinas-return-announcement-seeks-extradition-8296385.html",
+   "https://www.indiatvnews.com/news/world/sheikh-hasina-announces-possible-date-of-her-return-to-bangladesh-2026-12-22-1062502",
+   "https://www.deccanchronicle.com/world/neighbours/sheikh-hasina-announces-return-to-bangladesh-between-december-25-and-27-amid-rising-tensions-2016336",
+   "https://news.abplive.com/news/world/sheikh-hasina-plans-bangladesh-return-what-awaits-the-former-pm-1881274",
+   "https://www.worldometers.info/countries/india/",
+   "https://indianexpress.com/article/world/bangladesh-former-pm-sheikh-hasina-december-25-to-27-11015770/"
+  ],
+  "pictures": [
+   {
+    "line": "क्या आप जानते हैं, मौत की सज़ा के बावजूद",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Sheikh_Hasina_meets_Editors%27_Guild_Bangladesh_and_Journalists%27_Union_Ganabhaban_2024-01-03_(PID-0011626)_(cropped).jpg"
+   },
+   {
+    "line": "क्या आप जानते हैं, मौत की सज़ा के बावजूद",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sheikh_Hasina.jpg"
+   },
+   {
+    "line": "उनके पास पासपोर्ट नहीं है और उनकी पार्टी",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Bd_passport_2.jpg"
+   },
+   {
+    "line": "अमेरिकी रैली के उस वीडियो में हसीना खुद ",
+    "score": 92,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Shoirachar_Nipat_Jaak_-_Noor_Hossain_@_Awami_League_Rally_on_Nov_10_1987.jpg"
+   },
+   {
+    "line": "अगस्त 2024 में आंदोलन के बाद उन्हें भारत",
+    "score": 88,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Ambassador_of_Japan_IWAMA_Kiminori_Calls_on_Prime_Minister_Sheikh_Hasina_2024-07-27_(PID-0007144).jpg"
+   },
+   {
+    "line": "अगस्त 2024 में आंदोलन के बाद उन्हें भारत",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Bangladesh_International_Aquaculture_And_Seafood_Show_2024_Inauguration_2024-07-18_(PID-0007151).jpg"
+   },
+   {
+    "line": "इस माहौल में उन्होंने आखिर यही तीन दिन क",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:BSF_and_BGB.JPG"
+   },
+   {
+    "line": "इस माहौल में उन्होंने आखिर यही तीन दिन क",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Border_Guards_Bangladesh.jpg"
+   },
+   {
+    "line": "ढाका सरकार ने वापसी का ऐलान खारिज कर दिय",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Bangladesh_Secretariat_gate.jpg"
+   },
+   {
+    "line": "दिल्ली कहती है, प्रत्यर्पण की मांग अभी क",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Delhi_India_Government.jpg"
+   },
+   {
+    "line": "दिल्ली कहती है, प्रत्यर्पण की मांग अभी क",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Rashtrapati_Bhavan-Delhi-India4445.JPG"
+   },
+   {
+    "line": "सज़ा के बीच क्या वे लौटेंगी? अगली कहानी ",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:HSIA_Terminal_3.jpg"
+   },
+   {
+    "line": "सज़ा के बीच क्या वे लौटेंगी? अगली कहानी ",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:ZiaAirport-05.jpg"
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/1047760810993018/",
+   "fbId": "1047760810993018",
+   "ig": "https://www.instagram.com/reel/DhQFVNetPfT/",
+   "yt": "https://youtube.com/shorts/GVvKa_H_ayQ"
+  }
+ }
+]
