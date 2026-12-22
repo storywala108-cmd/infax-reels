@@ -36,9 +36,9 @@ permissions:
 jobs:
   reel:
     # the app's "Pause auto-posting" switch sets the AUTO_POST variable to off; hand-started runs always go
-    if: (github.event_name != 'schedule' && inputs.mode != 'post' && inputs.mode != 'check') || vars.AUTO_POST != 'off'
+    if: (github.event_name != 'schedule' && inputs.mode != 'post' && inputs.mode != 'check' && inputs.mode != 'bulletin') || vars.AUTO_POST != 'off'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -114,6 +114,7 @@ jobs:
             make) node scripts/reel.js make ;;
             post) node scripts/reel.js post-ready ;;
             check) node scripts/reel.js check ;;
+            bulletin) node scripts/reel.js bulletin ;;
             *) node scripts/reel.js all ;;
           esac
 

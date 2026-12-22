@@ -343,14 +343,6 @@ function voicePrompt(t, v) {
     Object.assign(s, { ownVoice: true, voiceDur: voice.dur, words: voice.words, cartesiaAccount: 'own voice' });
     if (!manual) t.topic = String(data.title || t.topic).replace(/[\p{Extended_Pictographic}\uFE0F]/gu, '').trim();
   }
-  if (voice) {
-    // Gemini's spelling fixes replace the recognised words only if the word count still matches the timings
-    const fixed = data.script.trim().split(/\s+/);
-    if (fixed.length === voice.words.length) voice.words.forEach((w, i) => { w.w = fixed[i]; });
-    else { log(`transcript fixes skipped (${fixed.length} vs ${voice.words.length} words)`); data.script = voice.text; }
-    Object.assign(s, { ownVoice: true, voiceDur: voice.dur, words: voice.words, cartesiaAccount: 'own voice' });
-    if (!manual) t.topic = String(data.title || t.topic).replace(/[\p{Extended_Pictographic}\uFE0F]/gu, '').trim();
-  }
   Object.assign(s, { topic: t.topic, topicSource: t.source, gen: data });
   fs.writeFileSync(path.join(runDir(s.runId), 'script.txt'), data.script, 'utf8');
   log(`script ok (${data.model}, ${data.words} words)`);
@@ -891,6 +883,36 @@ function stepRender(s) {
   log(`reel verified: ${final} (${dur.toFixed(2)} s, music: ${s.music || 'none'})`);
 }
 
+// ---------- story engine (2026-12-22): ENGINE=classic in .env switches back to the old script/images/render steps ----------
+const engine = require('./engine.js');
+const STORY = () => (ENV.ENGINE || 'story').toLowerCase() !== 'classic';
+const kit = () => ({ ENV, log, ROOT, DIR, run, ffprobe, runDir, sheetCall, logoFile, cloudflareImage, cfBudget, CF_MODELS, CF_SAFETY, recentTitles });
+// my unused topic from the Sheet, or null when I left none (the engine then finds one itself)
+async function mySheetTopic() {
+  if ((ENV.TOPIC_SOURCE || '').toLowerCase() !== 'sheet') return null;
+  for (let i = 0; i < 10; i++) {
+    const r = await sheetCall({ action: 'next' });
+    if (!r || !r.ok || !r.topic) return null;
+    const waste = isBlockedTopic(r.topic) ? 'राशिफल/ज्योतिष' : topicsLib.wasteReason(r.topic);
+    if (!waste) return r;
+    log(`sheet: skipped blocked topic (${waste}): ${r.topic}`);
+    await sheetCall({ action: 'fail', row: r.row, note: `⛔ ${waste}: ऐसे topics पर reel नहीं बनती` });
+  }
+  return null;
+}
+const topicsLib = require('./topics.js');
+async function storyScript(s) {
+  if (!STORY()) return stepScript(s);
+  need('GEMINI_API_KEY');
+  if (process.env.REEL_KIND === 'bulletin') return engine.bulletinScript(s, kit());
+  const manual = (process.env.TOPIC_OVERRIDE || '').trim(), voiceUrl = (process.env.VOICE_URL || '').trim();
+  const voice = voiceUrl ? await prepareOwnVoice(s, voiceUrl) : null;
+  await engine.script(s, kit(), { manual, voice, sheetTopic: mySheetTopic, isBlocked: isBlockedTopic });
+  if (voice) Object.assign(s, { ownVoice: true, voiceDur: voice.dur, words: voice.words, cartesiaAccount: 'own voice' });
+}
+const storyImages = (s) => (s.engine === 'story' ? engine.images(s, kit()) : stepImages(s));
+const storyRender = (s) => (s.engine === 'story' ? engine.render(s, kit()) : stepRender(s));
+
 // ---------- step: post (Facebook Graph API, Reels) ----------
 const GRAPH = 'https://graph.facebook.com/v26.0';
 // relevant hashtags from Gemini + my fixed ones on every post, without duplicates
@@ -926,7 +948,7 @@ const RUN_START_IST = new Date(Date.now() + 5.5 * 3600e3);
 const YT_STATE = () => path.join(DIR.logs, 'youtube.json');
 function ytState() { try { return JSON.parse(fs.readFileSync(YT_STATE(), 'utf8')); } catch { return { lastDate: '', pending: [] }; } }
 function saveYtState(st) { fs.writeFileSync(YT_STATE(), JSON.stringify(st, null, 1)); }
-const SCHEDULED = () => process.env.GITHUB_EVENT_NAME === 'schedule' || ['post', 'check', 'make'].includes(process.env.REEL_MODE);
+const SCHEDULED = () => process.env.GITHUB_EVENT_NAME === 'schedule' || ['post', 'check', 'make', 'bulletin'].includes(process.env.REEL_MODE);
 function youtubeSlot() {
   if (process.env.GITHUB_EVENT_NAME && !SCHEDULED()) return true;
   const hours = String(ENV.YT_HOURS || '18').split(',').map((h) => parseInt(h, 10));
@@ -1057,7 +1079,7 @@ function ytTags(list) {
 }
 async function publishYouTube(file, gen) {
   const tok = await youtubeToken();
-  const title = String(gen.title || '').replace(/[<>]/g, '').slice(0, 100);
+  const title = String((gen.seo_title || '').length > 20 && gen.seo_title.length <= 100 ? gen.seo_title : gen.title || '').replace(/[<>]/g, '').slice(0, 100);
   const description = [gen.caption.trim(), captionFooter(gen), hashtagLine(gen.hashtags), '#Shorts']
     .filter(Boolean).join('\n\n').replace(/[<>]/g, '').slice(0, 4900);
   const meta = {
@@ -1082,14 +1104,14 @@ async function publishInstagram(file, gen) {
   need('FB_PAGE_ACCESS_TOKEN', 'IG_USER_ID');
   // @infaxinsta's API uploads fail above ~45 s (42 s OK, 48 s fails, tested 2026-10-27)
   const secs = parseFloat(ffprobe(file).format.duration);
-  if (secs > 44.5) throw new Error(`reel is ${secs.toFixed(1)} s; Instagram API accepts up to ~45 s on this account`);
+  if (secs > 60) throw new Error(`reel is ${secs.toFixed(1)} s; Instagram API reels are kept under 60 s`);
   // Instagram's upload server fails at random ("ProcessingFailedError", seen 2026-10-30/31: the same file failed,
   // then passed minutes later) -> try up to 4 times, each with a fresh container and a longer wait
   for (let attempt = 1; ; attempt++) {
     try { return await instagramOnce(file, gen); } catch (e) {
-      if (attempt >= 4 || !/IG (container|upload|processing)/.test(e.message)) throw e; // never retry after a publish call (no double posts)
-      log(`instagram attempt ${attempt} failed (${e.message.slice(0, 90)}), retrying in ${attempt * 45} s`);
-      await sleep(attempt * 45000);
+      if (attempt >= 6 || !/IG (container|upload|processing)/.test(e.message)) throw e; // never retry after a publish call (no double posts)
+      log(`instagram attempt ${attempt} failed (${e.message.slice(0, 90)}), retrying in ${Math.min(attempt, 4) * 45} s`);
+      await sleep(Math.min(attempt, 4) * 45000);
     }
   }
 }
@@ -1179,19 +1201,20 @@ async function stepFinish(s) {
   fs.appendFileSync(path.join(DIR.logs, 'used-topics.txt'), s.topic + '\n', 'utf8');
   rememberTitle(s.gen?.title);
   // every platform gets its own cell in the Sheet: "✅ link", or why it was skipped / failed
-  const why = (e) => (/up to ~45 s|is \d+(\.\d+)? s/.test(e || '') ? '⏭️ longer than 45 s (Instagram API limit)' : '❌ ' + String(e || '').slice(0, 90));
+  const why = (e) => (/kept under 60 s/.test(e || '') ? '⏭️ longer than 60 s (Instagram API limit)' : '❌ ' + String(e || '').slice(0, 90));
   if (s.sheetRow) await sheetCall({ action: 'done', row: s.sheetRow, dry: s.posted ? '0' : '1', fb: s.postUrl || '',
     ig: s.igUrl || '', igNote: s.igUrl ? '' : s.igError ? why(s.igError) : on('IG_ENABLED') ? '' : '⏭️ Instagram off',
     yt: s.ytUrl || '', ytNote: s.ytUrl ? '' : s.ytError ? '❌ ' + s.ytError.slice(0, 90) : s.ytNote || (on('YT_ENABLED') ? '' : '⏭️ YouTube off') });
   // the daily 6 PM reel also goes into the Sheet's "YouTube" tab (same reel as Facebook/Instagram)
   if (s.ytUrl) await sheetCall({ action: 'ytlog', topic: s.topic, title: s.gen.title, fb: s.postUrl || '', ig: s.igUrl || '', yt: s.ytUrl });
   // no topic left from me: queue today's trending topic for the next reel
-  if (s.posted) await ensureNextTopic();
+  if (s.posted && s.engine !== 'story') await ensureNextTopic(); // the story engine picks a fresh topic when it makes the reel
+  if (s.engine === 'story' && s.posted) engine.remember(s, kit());
   const t = istStamp();
   csvAppend('reels.csv', 'date_ist,time_ist,run_id,status,topic,topic_source,image_sources,cartesia_account,encoder,music,output,post_url,note',
     [t.date, t.time, s.runId, s.status, s.topic, s.topicSource, s.imageSources.join('|'), s.cartesiaAccount, s.encoder, s.music, s.output, s.postUrl || '', s.igError ? 'instagram failed: ' + s.igError : (s.igUrl ? 'instagram: ' + s.igUrl : '')]);
   if (s.imageCredits?.length) fs.appendFileSync(path.join(ROOT, 'CREDITS.md'), `\n## ${s.runId}\n` + s.imageCredits.map((c) => '- ' + c).join('\n') + '\n', 'utf8');
-  fs.writeFileSync(path.join(DIR.output, `reel_${s.runId}.json`), JSON.stringify({ topic: s.topic, title: s.gen.title, caption: s.gen.caption, hashtags: s.gen.hashtags, music: s.music || '', script: s.gen.script, imageSources: s.imageSources, postUrl: s.postUrl || null, videoId: s.videoId || null, igUrl: s.igUrl || null, ytUrl: s.ytUrl || null, sheetRow: s.sheetRow || null }, null, 2), 'utf8');
+  fs.writeFileSync(path.join(DIR.output, `reel_${s.runId}.json`), JSON.stringify({ topic: s.topic, title: s.gen.title, seo_title: s.gen.seo_title || "", caption: s.gen.caption, hashtags: s.gen.hashtags, music: s.music || '', script: s.gen.script, imageSources: s.imageSources, postUrl: s.postUrl || null, videoId: s.videoId || null, igUrl: s.igUrl || null, ytUrl: s.ytUrl || null, sheetRow: s.sheetRow || null }, null, 2), 'utf8');
   fs.rmSync(runDir(s.runId), { recursive: true, force: true });
   const oldReels = rmOld(DIR.output, 7 * 864e5, (f) => /^reel_.*\.(mp4|json|png)$/.test(f));
   const oldTemp = rmOld(DIR.temp, 2 * 864e5); // failed runs kept 2 days for debugging
@@ -1199,11 +1222,11 @@ async function stepFinish(s) {
 }
 
 // ---------- main ----------
-const STEPS = { script: stepScript, voice: stepVoice, images: stepImages, render: stepRender, post: stepPost, finish: stepFinish };
+const STEPS = { script: storyScript, voice: stepVoice, images: storyImages, render: storyRender, post: stepPost, finish: stepFinish };
 async function fail(s, step, e) {
   // a temporary failure before anything was posted (voice credits, AI server busy) must not use up the topic: it goes back
   // in the queue (my rule 2026-11-10). Failures while posting stay "Failed", so a reel is never made twice.
-  const temporary = !['post', 'finish', 'post-ready', 'check'].includes(step) && /Cartesia|quota|Gemini script failed|HTTP (429|50[0234])|aborted due to timeout|fetch failed/i.test(e.message);
+  const temporary = !['post', 'finish', 'post-ready', 'check'].includes(step) && /Cartesia|quota|Gemini script failed|every free model|Chrome|HTTP (429|50[0234])|aborted due to timeout|fetch failed/i.test(e.message);
   if (s && s.sheetRow) await sheetCall(temporary ? { action: 'requeue', row: s.sheetRow } : { action: 'fail', row: s.sheetRow, note: `: `+ mask(e.message) });
   log(`FAILED at ${step}: ${e.message}`);
   if (s) {
@@ -1234,6 +1257,8 @@ const READY = () => path.join(DIR.logs, 'ready.json');
 const readyQueue = () => { try { return JSON.parse(fs.readFileSync(READY(), 'utf8')); } catch { return []; } };
 const saveReady = (q) => fs.writeFileSync(READY(), JSON.stringify(q, null, 1));
 async function makeAhead() {
+  // GitHub starts this up to 3 h late, sometimes after its slot; then a reel was already waiting or made on the spot
+  if (readyQueue().length) { log('a reel is already waiting for the next slot: nothing to make'); return { status: 'already-ready' }; }
   const { runId: id } = stepInit();
   let s;
   for (const step of ['script', 'voice', 'images', 'render']) s = await doStep(step, id);
@@ -1292,7 +1317,7 @@ function hoursSinceLastPost() {
 }
 async function checkRun() {
   const report = { youtube: await retryYouTube(), instagram: await retryInstagramPending() };
-  if (readyQueue().length) { log('check: a made-ahead reel was never posted, posting it now'); report.posted = await postReady(); }
+  if (readyQueue().length && hoursSinceLastPost() > 3) { log('check: a made-ahead reel was never posted, posting it now'); report.posted = await postReady(); }
   if (!report.posted && hoursSinceLastPost() > 3) { log('check: nothing was posted in the last 3 hours, making and posting a reel now'); report.posted = 'make-now'; }
   else if (!report.posted) log('check: the last slot\'s reel is out');
   log('check: ' + JSON.stringify(report).slice(0, 400));
@@ -1314,6 +1339,16 @@ if (require.main === module) (async () => {
       try { const ry = await retryYouTube(); if (ry.retried) log('youtube retries: ' + JSON.stringify(ry.results)); } catch (e) { log('youtube retry: ' + e.message); }
       const r = await postReady();
       if (r) return out(r);
+    }
+    // started at ~6:50 PM: made with the latest news, posted at 7:30 PM sharp (or right away when it is already later)
+    if (step === 'bulletin') {
+      process.env.REEL_KIND = 'bulletin';
+      const { runId: id } = stepInit();
+      for (cur of ['script', 'voice', 'images', 'render']) s = await doStep(cur, id);
+      const n = new Date(Date.now() + 5.5 * 3600e3), wait = (19 * 60 + 30 - n.getUTCHours() * 60 - n.getUTCMinutes()) * 60000;
+      if (on('POST_ENABLED') && wait > 0 && wait < 45 * 60000) { log(`bulletin ready, waiting ${Math.round(wait / 60000)} min for 7:30 PM`); await sleep(wait); }
+      for (cur of ['post', 'finish']) s = await doStep(cur, id);
+      return out({ runId: id, status: s.status, output: s.output, postUrl: s.postUrl || null });
     }
     if (step === 'all' || step === 'post-ready' || makeNow) {
       if (step === 'all') try { const ry = await retryYouTube(); if (ry.retried) log('youtube retries: ' + JSON.stringify(ry.results)); } catch (e) { log('youtube retry: ' + e.message); }
