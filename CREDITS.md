@@ -13,3 +13,10 @@ Source: Mixkit (https://mixkit.co/free-stock-music/tag/action/), **Mixkit Stock 
 - Rought and Ready - Ahjay Stelino — https://assets.mixkit.co/music/50/50.mp3
 - Sports Highlights - Ahjay Stelino — https://assets.mixkit.co/music/51/51.mp3
 - Lethal High Speed Force — my own track made with Google Flow (my paid plan)
+
+## Story engine (added 2026-12-22)
+- `assets/map/world.json` — country outlines from Natural Earth (public domain), India point of view (https://www.naturalearthdata.com).
+- `assets/sfx/*.wav` (boom, riser, whoosh, tick, chime) — synthesised by us with FFmpeg; no third-party sound.
+- Facebook / YouTube / Instagram glyphs — Simple Icons (CC0).
+- Photos and clips are chosen per reel: Wikimedia Commons / Openverse / NASA (public domain, CC0, CC BY, GODL; CC BY-SA only as a whole framed picture), Pixabay Content License. Author, licence and page of every one are written to `logs/content-log.json`, credited on screen and in the caption where the licence asks for it.
+- Animated scenes — made by us with FLUX on Cloudflare Workers AI, marked "AI चित्रण" on screen.
