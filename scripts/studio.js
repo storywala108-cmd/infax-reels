@@ -45,7 +45,7 @@ function buildPlan(story, timed, dur, { category, seed, logo, dir, previous = {}
     const n = b.text.split(/\s+/).filter(Boolean).length, ws = words.slice(k, k + n).map((w) => ({ ...w })); k += n;
     const keys = (b.key || []).flatMap((x) => x.split(/\s+/)).map(norm).filter((x) => x.length > 1);
     ws.forEach((w) => { w.k = keys.includes(norm(w.w)); });
-    return { num: b.num, of: b.of, type: ['broll', 'scene'].includes(b.visual.type) ? 'photo' : b.visual.type, fxKind: b.visual.fx || '', text: b.text, words: ws, label: b.visual.label, sub: b.visual.sub, stat: b.stat, map: b.map, timeline: b.timeline, quote: b.quote,
+    return { num: b.num, of: b.of, type: ['broll', 'scene'].includes(b.visual.type) ? 'photo' : b.visual.type, fxKind: b.visual.fx || '', text: b.text, words: ws, label: b.visual.label, sub: /\d/.test(b.visual.sub || '') ? '' : b.visual.sub, stat: b.stat, map: b.map, timeline: b.timeline, quote: b.quote,
       shots: (b.shots || []).map((s) => ({ ...s })), tr: i ? TR[Math.floor(rnd(i) * TR.length)] : 'cut', dir: rnd(i + 50) > 0.5 ? 1 : -1 };
   });
   beats.forEach((b, i) => { b.t0 = i ? Math.max(0, b.words[0].s - 0.1) : 0; });
@@ -73,13 +73,21 @@ function buildPlan(story, timed, dur, { category, seed, logo, dir, previous = {}
     flush(); caps[caps.length - 1].limit = b.t1;
   });
   caps.forEach((c, i) => { const n = caps[i + 1]; c.e = Math.min(c.w[c.w.length - 1].e + 0.35, n ? n.s : dur, c.limit || 1e9); if (c.s < COVER_T) c.s = Math.min(COVER_T, c.e); });
-  // cover picture = the most striking verified still (never an unverified one)
-  const stills = beats.flatMap((b, bi) => b.shots.filter((s) => !s.video && !s.whole).map((s) => ({ ...s, bi }))).sort((a, b) => (b.score + b.quality * 5 + (b.face ? 12 : 0) - (b.illustration ? 15 : 0) - b.bi) - (a.score + a.quality * 5 + (a.face ? 12 : 0) - (a.illustration ? 15 : 0) - a.bi));
-  const h = stills[0] || coverArt || [...(story.back || [])].sort((a, b) => b.score + b.quality * 5 - a.score - a.quality * 5)[0] || { file: '', x: 0.5, y: 0.4 }; // no usable picture: a purely typographic cover
-  const cover = { ...story.cover, file: h.file, x: h.x, y: h.y, low: h.y <= 0.56, box: seed % 3 === 0, left: seed % 4 === 1 };
+  const cover = pickCover({ beats }, story, seed, coverArt);
   const endT = Math.max(dur - 2.5, beats[beats.length - 1].t0 + 0.4);
   const music = (MOODS[story.mood] || MOODS.serious).filter((m) => m !== previous.music);
   return { fps: FPS, dur, coverT: COVER_T, endT, seed, pal, logo: logo ? pathToFileURL(logo).href : '', beats, caps, cover, mood: story.mood, musicName: music[seed % music.length], dir };
+}
+
+// cover picture = the most striking picture of the REAL subject; one that may not be cropped stands framed over a mood background
+function pickCover(plan, story, seed, coverArt = null) {
+  const val = (s) => s.score + s.quality * 5 + (s.face ? 12 : 0) - (s.illustration ? 10 : 0) - s.bi;
+  const all = plan.beats.flatMap((b, bi) => b.shots.filter((s) => !s.video && !s.symbolic && s.score >= 85).map((s) => ({ ...s, bi }))).sort((a, b) => val(b) - val(a));
+  const back = [...(story.back || [])].sort((a, b) => b.score + b.quality * 5 - a.score - a.quality * 5)[0];
+  const full = all.find((s) => !s.whole), framed = all.find((s) => s.whole);
+  const h = full || (framed ? back : coverArt || back) || { file: '', x: 0.5, y: 0.4 };
+  const f = !full && framed ? { file: framed.file, credit: `${framed.by} · ${framed.licence}` } : null;
+  return { ...story.cover, file: h.file, x: h.x, y: h.y, frame: f, low: f ? true : h.y <= 0.56, box: seed % 3 === 0, left: !f && seed % 4 === 1 };
 }
 
 // ---------- Chrome ----------
@@ -109,7 +117,7 @@ async function openPage(plan, tag) {
     const url = (f) => pathToFileURL(path.join(plan.dir, f)).href;
     const p = JSON.parse(JSON.stringify({ ...plan, dir: undefined }));
     p.beats.forEach((b) => { b.shots.forEach((s) => { if (s.frames) s.frames = s.frames.map(url); s.file = url(s.file); }); if (b.under) b.under.file = url(b.under.file); });
-    if (p.cover.file) p.cover.file = url(p.cover.file);
+    if (p.cover.file) p.cover.file = url(p.cover.file); if (p.cover.frame) p.cover.frame.file = url(p.cover.frame.file);
     if (p.beats.some((b) => b.type === 'map')) await evalJs('window.WORLD=' + fs.readFileSync(path.resolve(__dirname, '..', 'assets', 'map', 'world.json'), 'utf8') + ';1');
     await evalJs(`init(${JSON.stringify(p)})`);
   } catch (e) { close(); throw e; }
@@ -175,4 +183,4 @@ function mixArgs(plan, { voice, music, sfxDir, volume, frames, outFile, encoder 
   return ['-y', '-hide_banner', '-loglevel', 'error', ...inp, '-filter_complex', g.join(';'), '-map', '0:v', '-map', '[aout]', '-t', D.toFixed(3), '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-r', String(FPS), ...encoder,
     '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-movflags', '+faststart', '-f', 'mp4', outFile];
 }
-module.exports = { buildPlan, alignWords, coverImage, stills, prepareClips, renderFrames, mixArgs, FPS, COVER_T };
+module.exports = { pickCover, buildPlan, alignWords, coverImage, stills, prepareClips, renderFrames, mixArgs, FPS, COVER_T };

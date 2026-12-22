@@ -86,7 +86,7 @@ const load=(src)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>i.decod
 async function shotEl(s,b0){
   const e=$('<div class="shot"></div>');s.el=e;const im=await load(s.frames?s.frames[0]:s.file);s.w=im.naturalWidth;s.h=im.naturalHeight;
   const up=Math.max(1080/s.w,1920/s.h);s.mode=s.whole?'card':s.frames?'full':(up>2.6||(s.k%2===1&&s.w/s.h>.9)||(s.w/s.h>1.9))?'card':'full';
-  if(s.mode==='card'){if(s.whole)e.append($(`<div class="shade" style="background:radial-gradient(ellipse 95% 60% at 50% 40%,${P.pal.g1},${P.pal.g2} 80%)"></div>`));if(s.whole&&b0){const b=await load(b0.file);b.className='bg';b.style.filter='blur(9px) brightness(.48) saturate(.85)';e.append(b)}else if(!s.whole){const b=await load(s.file);b.className='bg';e.append(b)}const f=$('<div class="frame"></div>');const r=s.w/s.h;let w=930,h=w/r;if(h>1000){h=1000;w=h*r}w=Math.round(w);h=Math.round(h);
+  if(s.mode==='card'){if(s.whole)e.append($(`<div class="shade" style="background:radial-gradient(ellipse 95% 60% at 50% 40%,${P.pal.g1},${P.pal.g2} 80%)"></div>`));if(s.whole&&b0){const b=await load(b0.file);b.className='bg';b.style.filter='blur(7px) brightness(.68) saturate(.95)';e.append(b)}else if(!s.whole){const b=await load(s.file);b.className='bg';e.append(b)}const f=$('<div class="frame"></div>');const r=s.w/s.h;let w=930,h=w/r;if(h>1000){h=1000;w=h*r}w=Math.round(w);h=Math.round(h);
     Object.assign(f.style,{width:w+28+'px',height:h+28+'px',marginLeft:-(w+28)/2+'px',marginTop:-(h+28)/2-60+'px'});f.append(im);e.append(f);s.f=f}
   else{e.append(im);s.im=im;const k=Math.max(1080/s.w,1920/s.h)*1.02;s.k0=k;im.style.width=s.w*k+'px';im.style.height=s.h*k+'px'}
   return e}
@@ -126,7 +126,7 @@ async function sceneEl(b,i){const e=$('<div class="scene"></div>');b.el=e;b.fx=[
   if(b.type==='map'){b.fx.push(mapScene(b,e))}
   else if(b.shots.length){for(const s of b.shots)e.append(await shotEl(s,b.under))}
   else{e.append($(`<div class="shade" style="background:radial-gradient(ellipse 90% 60% at 50% 40%,${P.pal.g1},${P.pal.g2} 75%)"></div>`));
-    if(back0){const im=await load(back0.file);Object.assign(im.style,{position:'absolute',inset:'-60px',width:'1200px',height:'2040px',objectFit:'cover',filter:'blur(5px) brightness(.5) saturate(.85)'});e.append(im);b.fx.push(t=>{im.style.transform=`scale(${1.05+.12*P01(t,b.t0,b.t1-b.t0)})`})}}
+    if(back0){const im=await load(back0.file);Object.assign(im.style,{position:'absolute',inset:'-60px',width:'1200px',height:'2040px',objectFit:'cover',filter:'blur(4px) brightness(.72) saturate(.95)'});e.append(im);b.fx.push(t=>{im.style.transform=`scale(${1.05+.12*P01(t,b.t0,b.t1-b.t0)})`})}}
   e.append($(`<div class="grade" style="background:${P.pal.grade}"></div>`));e.append($('<div class="vig"></div>'));
   if(b.fxKind||b.shots.length){const a=airEl(b.fxKind||'dust');e.append(a.c);b.fx.push(t=>a.draw(t))}
   if(b.type==='text'){const g=$('<div class="giant"></div>');const ws=b.words.map(w=>{const s=$(`<span class="${w.k?'k':''}">${esc(w.w)}</span>`);g.append(s);return[s,w]});e.append(g);b.post=()=>fitBox(g,1000);
@@ -145,16 +145,17 @@ function coverEl(){const c=P.cover,e=$('<div id="cover"></div>');const im=c.im;i
   const vx=(W-1080)/2,vy=(H-1920)/2,low=c.low;const fx=cl((.5-c.x)*W,-vx,vx),fy=cl(((low?.33:.66)-c.y)*H+ (H/2-960)*0,-vy,vy);const bx=540-W/2+fx,by=960-H/2+fy;e.append(im);
   e.append($(`<div class="grade" style="background:${P.pal.grade};opacity:.6"></div>`));
   e.append($(`<div class="abs" style="inset:0;background:${low?'linear-gradient(180deg,rgba(0,0,0,.5) 0,transparent 18%,transparent 38%,rgba(0,0,0,.72) 60%,rgba(0,0,0,.95) 88%)':'linear-gradient(180deg,rgba(0,0,0,.93) 0,rgba(0,0,0,.78) 36%,transparent 60%,transparent 78%,rgba(0,0,0,.8) 100%)'}"></div>`));
+  let fr=null;if(c.frame){const r=c.fim.naturalWidth/c.fim.naturalHeight;let w=960,h=w/r;if(h>690){h=690;w=h*r}fr=$('<div class="frame"></div>');Object.assign(fr.style,{width:w+28+'px',height:h+28+'px',marginLeft:-(w+28)/2+'px',top:Math.max(200,540-h/2)+'px',transform:'rotate(-2deg)'});c.fim.style.objectFit='contain';fr.append(c.fim);e.append(fr);e.append($(`<div class="credit" style="top:90px">${esc(c.frame.credit)}</div>`))}
   const t=$(`<div class="txt ${c.box?'box':''} ${c.left?'left':''}">${c.small?`<span class="r s"><em>${esc(c.small)}</em></span>`:''}<span class="r g"><em>${esc(c.big)}</em></span>${c.end?`<span class="r e"><em>${esc(c.end)}</em></span>`:''}</div>`);e.append(t);
   if(P.logo)e.append($(`<img class="lg" src="${P.logo}">`));if(c.tag)e.append($(`<div class="tag">${esc(c.tag)}</div>`));e.append($(handles('top:1590px')));
-  const post=()=>{t.querySelectorAll('.r').forEach(r=>{let f=parseFloat(getComputedStyle(r).fontSize);const m=r.firstElementChild;while(f>40&&m.offsetWidth>940){f-=4;r.style.fontSize=f+'px'}});const h=t.offsetHeight;t.style.top=(low?1540-h:250)+'px';if(low&&1540-h<700)t.style.top=1540-h+'px'};
+  const post=()=>{t.querySelectorAll('.r').forEach(r=>{let f=parseFloat(getComputedStyle(r).fontSize);const m=r.firstElementChild;while(f>40&&m.offsetWidth>940){f-=4;r.style.fontSize=f+'px'}});const h=t.offsetHeight;if(c.frame&&h>620){t.querySelectorAll('.r').forEach(r=>{r.style.fontSize=parseFloat(getComputedStyle(r).fontSize)*620/h+'px'})}const h2=t.offsetHeight;t.style.top=(low?1550-h2:250)+'px';return;if(low&&1540-h<700)t.style.top=1540-h+'px'};
   const rows=[...t.querySelectorAll('em')];
-  return{e,post,seek(x){const q=x/P.coverT;im.style.transform=`translate(${bx}px,${by}px) scale(${1+.07*q})`;rows.forEach((r,i)=>{const p=P01(x,.02+i*.09,.26);r.style.opacity=cl(.15+p*3);r.style.transform=`${c.box&&r.parentNode.classList.contains('g')?'rotate(-2.5deg) ':''}translateY(${(1-expo(p))*30}px) scale(${1.12-.12*expo(p)})`})}}}
+  return{e,post,seek(x){const q=x/P.coverT;if(fr)fr.style.transform=`rotate(-2deg) scale(${1+.05*q})`;im.style.transform=`translate(${bx}px,${by}px) scale(${1+.07*q})`;rows.forEach((r,i)=>{const p=P01(x,.02+i*.09,.26);r.style.opacity=cl(.15+p*3);r.style.transform=`${c.box&&r.parentNode.classList.contains('g')?'rotate(-2.5deg) ':''}translateY(${(1-expo(p))*30}px) scale(${1.12-.12*expo(p)})`})}}}
 let cover,cap,capSp=[],curCap=-1,grain,gx,tiles=[],endEl,flash,prog;
 async function init(p){P=p;document.documentElement.style.setProperty('--a',P.pal.a);const st=document.getElementById('stage');
   await Promise.all(['NotoBlack','Mukta','Tiro','Pop'].map(f=>document.fonts.load('60px '+f,'कA')));
   if(P.beats.some(b=>b.type==='map'))world=WORLD;
-  P.cover.im=await load(P.cover.file||`data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920"><defs><radialGradient id="g" cx=".5" cy=".36" r=".7"><stop offset="0" stop-color="${P.pal.g1}"/><stop offset="1" stop-color="${P.pal.g2}"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#g)"/></svg>`)}`);cover=coverEl();
+  P.cover.im=await load(P.cover.file||`data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920"><defs><radialGradient id="g" cx=".5" cy=".36" r=".7"><stop offset="0" stop-color="${P.pal.g1}"/><stop offset="1" stop-color="${P.pal.g2}"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#g)"/></svg>`)}`);if(P.cover.frame)P.cover.fim=await load(P.cover.frame.file);cover=coverEl();
   if(!P.coverOnly){for(let i=0;i<P.beats.length;i++){const e=await sceneEl(P.beats[i],i);st.append(e);P.beats[i].post?.()}
     st.append($(`<div class="abs" style="inset:0;pointer-events:none"></div>`));
     if(P.logo)st.append($(`<img id="logo" src="${P.logo}">`));if(P.cover.tag)st.append($(`<div id="kick">${esc(P.cover.tag)}</div>`));

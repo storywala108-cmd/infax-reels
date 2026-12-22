@@ -132,18 +132,22 @@ async function render(s, c) {
   await studio.coverImage(plan, thumb);
   // look at one frame of every line BEFORE the long render; a faulty picture is swapped for a designed card
   const mids = plan.beats.map((b, i) => Math.min(b.t1 - 0.15, Math.max(i ? 0 : studio.COVER_T + 0.3, b.t0 + (b.t1 - b.t0) * 0.62)));
-  let frames = await studio.stills(plan, mids, 'q'), v = await quality.viewer(c.ENV, log, frames, plan, s.story, thumb, c.run);
-  const faulty = v.frames.filter((f) => f.ok === false && plan.beats[f.n - 1]);
-  faulty.forEach((f) => log(`  viewer: line ${f.n}: ${f.fault}`));
-  if (v.cover_ok === false) log('  viewer: cover: ' + v.cover_fault);
-  if (faulty.length > plan.beats.length / 3) throw new Error(`topic rejected by the final viewer: ${faulty.length} faulty frames (${faulty[0].fault})`.slice(0, 200));
-  if (faulty.length) {
-    for (const f of faulty) { const b = plan.beats[f.n - 1]; if (b.shots.length && plan.beats.filter((x) => x.shots.length).length > 5) { b.shots = b.shots.length > 1 ? [{ ...b.shots[1], t0: b.shots[0].t0, k: 0 }] : []; if (!b.shots.length) b.type = 'text'; } }
+  let v, gone = 0; const total = plan.beats.length;
+  for (let look = 1; ; look++) {
+    v = await quality.viewer(c.ENV, log, await studio.stills(plan, mids, 'q'), plan, s.story, thumb, c.run);
+    const faulty = v.frames.filter((f) => f.ok === false && plan.beats[f.n - 1]);
+    faulty.forEach((f) => log(`  viewer, look ${look}: line ${f.n}: ${f.fault}`.slice(0, 220)));
+    if (v.cover_ok === false) log('  viewer: cover: ' + v.cover_fault);
+    if (!faulty.length) break;
+    const pics = faulty.filter((f) => f.picture_wrong !== false && plan.beats[f.n - 1].shots.length); gone += pics.length;
+    if (faulty.length > total / 3 || gone > total / 2) throw new Error(`topic rejected by the final viewer: ${faulty[0].fault}`.slice(0, 200));
+    if (look >= 4 || !pics.length) { if (faulty.length > 1) throw new Error('topic rejected by the final viewer: ' + faulty[0].fault.slice(0, 150)); break; }
+    // the wrong picture goes out: the line's second verified picture takes over, otherwise a designed card
+    for (const f of pics) { const b = plan.beats[f.n - 1]; b.shots = b.shots.length > 1 ? [{ ...b.shots[1], t0: b.shots[0].t0, k: 0 }] : []; if (!b.shots.length) b.type = 'text'; }
     plan.caps = plan.caps.filter((x) => !plan.beats.some((b) => b.type === 'text' && x.s >= b.t0 - 0.05 && x.s < b.t1 - 0.05));
-    frames = await studio.stills(plan, mids, 'q'); v = await quality.viewer(c.ENV, log, frames, plan, s.story, thumb, c.run);
-    const still = v.frames.filter((f) => f.ok === false); still.forEach((f) => log(`  viewer, second look: line ${f.n}: ${f.fault}`));
-    if (still.length > 1) throw new Error('topic rejected by the final viewer: ' + still[0].fault.slice(0, 150));
   }
+  const cov = studio.pickCover(plan, s.story, seed, s.coverArt);
+  if (cov.file !== plan.cover.file || cov.frame?.file !== plan.cover.frame?.file) { plan.cover = cov; await studio.coverImage(plan, thumb); }
   if (v.cover_ok === false && /cut|unread|कट|illegible|meaning/i.test(v.cover_fault || '')) throw new Error('cover rejected: ' + v.cover_fault.slice(0, 150));
   const bad = quality.content(plan, s.story); if (bad.length) throw new Error('quality check failed: ' + bad.join('; '));
   await studio.renderFrames(plan, log);

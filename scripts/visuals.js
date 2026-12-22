@@ -118,7 +118,7 @@ async function candidates(env, log, beat, topic, used) {
   }
   const lists = await Promise.all(jobs), out = [], seen = new Set();
   // round-robin over the sources so one of them cannot fill all the places
-  for (let k = 0; k < 14 && out.length < 12; k++) for (const l of lists) { const c = l[k]; if (c && !c.ai && !seen.has(c.id) && !used.has(c.id) && out.length < 12) { seen.add(c.id); out.push(c); } }
+  for (let k = 0; k < 14 && out.length < 9; k++) for (const l of lists) { const c = l[k]; if (c && !c.ai && !seen.has(c.id) && !used.has(c.id) && out.length < 9) { seen.add(c.id); out.push(c); } }
   return out;
 }
 const smallUrl = (c) => c.thumb || (/(upload|thumb)\.wikimedia\.org/.test(c.url) ? c.url.replace(/\/\d+px-/, '/500px-') : c.url);
@@ -133,18 +133,18 @@ async function bytes(url, ms = 45000) {
 
 // the picture checker: same person? same event? right country, right period? then where to point the camera
 const small = new Map(); // previews are fetched once, also when several lines share a candidate
-async function judge(env, log, beat, topic, list, pass = PASS) {
+async function judge(env, log, beat, topic, list, pass = beat.visual.generic || beat.visual.type === 'broll' ? 80 : PASS) {
   const shown = [], parts = [];
   await Promise.all(list.map(async (c) => { try { const u = smallUrl(c); if (!small.has(u)) small.set(u, bytes(u, 20000)); const b = await small.get(u); if (/^image\//.test(b.type) && b.buf.length > 3000 && b.buf.length < 4e6) c._b = b; } catch { /* unreachable picture: not a candidate */ } }));
   for (const c of list) if (c._b) { shown.push(c); parts.push({ text: `PICTURE ${shown.length} — archive caption: ${c.info.slice(0, 330)}` }, { inlineData: { mimeType: c._b.type, data: c._b.buf.toString('base64') } }); delete c._b; }
   if (!shown.length) return [];
   const v = beat.visual;
   const r = await askJson(env, log, {
-    name: 'picture check', role: 'eyes', temperature: 0.1, rounds: 3,
+    name: 'picture check', role: 'eyes', temperature: 0.1, rounds: 2,
     check: (j) => { if (Array.isArray(j)) j = { pictures: j }; if (!Array.isArray(j.pictures) || !j.pictures.length) throw new Error('pictures list missing'); return j; },
     parts: [{ text: `You are the picture editor of a serious Hindi documentary channel. Story: "${topic.topic}" (${topic.angle || topic.entity || ''}).
 Voice line: "${beat.text}"
-Wanted on screen: ${v.subject}. ${v.must_show || ''} Place: ${v.place || 'any'}. Period: ${v.era || 'any'}.${v.generic || v.type === 'broll' ? ' This is generic mood footage; it must fit the line, and people/places must look Indian unless the story is abroad.' : ' It must be THE named subject, not something similar.'}
+Wanted on screen: ${v.subject}. ${v.must_show || ''} Place: ${v.place || 'any'}. Period: ${v.era || 'any'}.${v.generic || v.type === 'broll' ? ' This is generic mood footage; it must fit the line, and people/places must look Indian unless the story is abroad (Western soldiers, foreign streets, modern factories etc. score below 50).' : ' It must be THE named subject, not something similar.'}
 For each picture judge with the caption AND what you see:
 score 0-100 = how right it is for THIS line. 90+ exactly the named subject/event; 75-89 clearly the right subject, place and period; below 60 if it is another person/king/country/mission/event, wrong period or clothes, a modern photo standing in for an old event without being the actual place, a re-enactment, a tourist selfie, a sign, a graph, or only vaguely related. If the caption does not confirm the identity of a named person or event, the score is at most 60.
 quality 0-10 = sharp, attractive, dramatic full-screen in a vertical video. text = true if there is big text, a watermark, a collage or borders. x,y 0-1 = centre of the main subject (the face for people). face = true if a face is the subject. what = 3-6 words.
@@ -180,7 +180,7 @@ async function pickVisuals(env, log, topic, story, dir, { recent = [], illustrat
     while (next < todo.length) {
       const { b, i } = todo[next++];
       try { ranked[i] = await judge(env, log, b, topic, await candidates(env, log, b, topic, used)); } catch (e) {
-        if (/out of quota|Gemini script failed/.test(e.message)) throw e;
+        if (/out of quota/.test(e.message)) throw e;
         log(`  beat ${i + 1}: ${e.message}`.slice(0, 150)); ranked[i] = [];
       }
     }
