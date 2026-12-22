@@ -8,7 +8,7 @@ function technical(file, plan, run, ffprobe) {
   if (!v || v.width !== 1080 || v.height !== 1920) bad.push('wrong size');
   if (!a || a.codec_name !== 'aac') bad.push('no AAC audio');
   if (Math.abs(dur - plan.dur) > 0.25) bad.push(`length ${dur.toFixed(2)} s instead of ${plan.dur.toFixed(2)} s`);
-  if (dur < 20 || dur > 60) bad.push(`length ${dur.toFixed(1)} s is outside 20-60 s`);
+  if (dur < 20 || dur > 88) bad.push(`length ${dur.toFixed(1)} s is outside 20-88 s`);
   const vid = run('ffmpeg', ['-hide_banner', '-i', file, '-vf', 'scale=270:-2,blackdetect=d=0.3:pix_th=0.06:pic_th=0.98,freezedetect=n=-62dB:d=2.5', '-an', '-f', 'null', '-']).stderr;
   if (/black_start/.test(vid)) bad.push('black frames at ' + (vid.match(/black_start:([\d.]+)/) || [])[1] + ' s');
   if (/freeze_start/.test(vid)) bad.push('frozen picture at ' + (vid.match(/freeze_start: ([\d.]+)/) || [])[1] + ' s');

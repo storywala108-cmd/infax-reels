@@ -1109,33 +1109,57 @@ async function publishInstagram(file, gen) {
   need('FB_PAGE_ACCESS_TOKEN', 'IG_USER_ID');
   // @infaxinsta's API uploads fail above ~45 s (42 s OK, 48 s fails, tested 2026-10-27)
   const secs = parseFloat(ffprobe(file).format.duration);
-  if (secs > 60) throw new Error(`reel is ${secs.toFixed(1)} s; Instagram API reels are kept under 60 s`);
+  // Meta's own limit is 15 minutes (docs, 2026-12-22); a 46 s reel went through on 2026-12-22; ours end at 88 s for Facebook
+  if (secs > 90) throw new Error(`reel is ${secs.toFixed(1)} s; reels are kept under 90 s`);
   // Instagram's upload server fails at random ("ProcessingFailedError", seen 2026-10-30/31: the same file failed,
   // then passed minutes later) -> try up to 4 times, each with a fresh container and a longer wait
   for (let attempt = 1; ; attempt++) {
-    try { return await instagramOnce(file, gen); } catch (e) {
+    try { return await instagramOnce(file, gen, attempt > 3); } catch (e) {
       if (attempt >= 6 || !/IG (container|upload|processing)/.test(e.message)) throw e; // never retry after a publish call (no double posts)
       log(`instagram attempt ${attempt} failed (${e.message.slice(0, 90)}), retrying in ${Math.min(attempt, 4) * 45} s`);
       await sleep(Math.min(attempt, 4) * 45000);
     }
   }
 }
-async function instagramOnce(file, gen) {
+// Instagram's direct upload refuses many longer files (ProcessingFailedError: 55.8 s, 2026-12-22), a link always worked on Rahul Blogs.
+// The repo is private, so the file waits as a draft-like release asset and Instagram gets GitHub's signed link, valid for a few minutes.
+async function tempLink(file) {
+  const tok = process.env.GH_TOKEN, repo = process.env.GITHUB_REPOSITORY; if (!tok || !repo) return null;
+  const api = `https://api.github.com/repos/${repo}`, h = { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'User-Agent': 'reel-automation' };
+  let rel = await httpJson(`${api}/releases/tags/ig-temp`, { headers: h }, 30000);
+  if (!rel.ok) rel = await httpJson(`${api}/releases`, { method: 'POST', headers: { ...h, 'Content-Type': 'application/json' }, body: JSON.stringify({ tag_name: 'ig-temp', name: 'Instagram pick-up', body: 'A reel waits here for a few minutes while Instagram fetches it.', prerelease: true }) }, 30000);
+  if (!rel.ok || !rel.body.id) throw new Error('IG upload link: release ' + JSON.stringify(rel.body).slice(0, 150));
+  const up = await httpJson(`https://uploads.github.com/repos/${repo}/releases/${rel.body.id}/assets?name=ig_${Date.now()}.mp4`, { method: 'POST', headers: { ...h, 'Content-Type': 'video/mp4' }, body: fs.readFileSync(file) }, 300000);
+  if (!up.ok || !up.body.id) throw new Error('IG upload link: asset ' + JSON.stringify(up.body).slice(0, 150));
+  const asset = `${api}/releases/assets/${up.body.id}`;
+  const drop = async () => { try { await http(asset, { method: 'DELETE', headers: h }, 30000); } catch { /* removed next time */ } };
+  const g = await fetch(asset, { headers: { ...h, Accept: 'application/octet-stream' }, redirect: 'manual', signal: AbortSignal.timeout(30000) });
+  const url = g.headers.get('location'); if (!url) { await drop(); throw new Error('IG upload link: no signed link (HTTP ' + g.status + ')'); }
+  return { url, drop };
+}
+async function instagramOnce(file, gen, direct = false) {
+  const link = direct ? null : await tempLink(file);
+  try { return await instagramSend(file, gen, link); } finally { if (link) await link.drop(); }
+}
+async function instagramSend(file, gen, link) {
   const tok = ENV.FB_PAGE_ACCESS_TOKEN, ig = ENV.IG_USER_ID;
   const c = await httpJson(`${GRAPH}/${ig}/media`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ media_type: 'REELS', upload_type: 'resumable', caption: postText(gen).slice(0, 2200), share_to_feed: true, thumb_offset: 600, access_token: tok }) }, 60000);
+    body: JSON.stringify({ media_type: 'REELS', ...(link ? { video_url: link.url } : { upload_type: 'resumable' }), caption: postText(gen).slice(0, 2200), share_to_feed: true, thumb_offset: 600, access_token: tok }) }, 60000);
   if (!c.ok || !c.body.id) throw new Error('IG container failed: ' + JSON.stringify(c.body).slice(0, 300));
   const id = c.body.id, size = fs.statSync(file).size;
+  if (link) log(`instagram is fetching the reel (container ${id})`);
+  else {
   const up = await httpJson(`https://rupload.facebook.com/ig-api-upload/v26.0/${id}`, {
     method: 'POST', body: fs.readFileSync(file), headers: { Authorization: 'OAuth ' + tok, offset: '0', file_size: String(size) },
   }, 600000);
   if (!up.ok || !up.body.success) throw new Error('IG upload failed: ' + JSON.stringify(up.body).slice(0, 300));
   log(`instagram upload ok (container ${id})`);
+  }
   let st = '';
   for (let k = 0; k < 40 && st !== 'FINISHED'; k++) { // up to ~10 min
     await sleep(15000);
     st = (await httpJson(`${GRAPH}/${id}?fields=status_code,status&access_token=${encodeURIComponent(tok)}`, {}, 30000)).body.status_code || '';
-    if (st === 'ERROR' || st === 'EXPIRED') throw new Error('IG processing ' + st);
+    if (st === 'ERROR' || st === 'EXPIRED') throw new Error(`IG processing ${st} ${link ? '(link)' : ''}`);
   }
   if (st !== 'FINISHED') throw new Error('IG processing did not finish in 10 min');
   const pub = await httpJson(`${GRAPH}/${ig}/media_publish`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -1206,7 +1230,7 @@ async function stepFinish(s) {
   fs.appendFileSync(path.join(DIR.logs, 'used-topics.txt'), s.topic + '\n', 'utf8');
   rememberTitle(s.gen?.title);
   // every platform gets its own cell in the Sheet: "✅ link", or why it was skipped / failed
-  const why = (e) => (/kept under 60 s/.test(e || '') ? '⏭️ longer than 60 s (Instagram API limit)' : '❌ ' + String(e || '').slice(0, 90));
+  const why = (e) => (/kept under 90 s/.test(e || '') ? '⏭️ longer than 90 s' : '❌ ' + String(e || '').slice(0, 90));
   if (s.sheetRow) await sheetCall({ action: 'done', row: s.sheetRow, dry: s.posted ? '0' : '1', fb: s.postUrl || '',
     ig: s.igUrl || '', igNote: s.igUrl ? '' : s.igError ? why(s.igError) : on('IG_ENABLED') ? '' : '⏭️ Instagram off',
     yt: s.ytUrl || '', ytNote: s.ytUrl ? '' : s.ytError ? '❌ ' + s.ytError.slice(0, 90) : s.ytNote || (on('YT_ENABLED') ? '' : '⏭️ YouTube off') });
