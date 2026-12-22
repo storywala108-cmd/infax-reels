@@ -54,6 +54,8 @@ function normalise(j, minWords = WORDS.min, maxWords = WORDS.max) {
     v.queries = (v.queries || []).filter(Boolean).slice(0, 3);
     if (v.type === 'map') { b.map = (b.map || []).filter((p) => Number.isFinite(+p.lat) && Number.isFinite(+p.lon) && p.name && (+p.lat || +p.lon)).map((p) => ({ name: clean(p.name), lat: +p.lat, lon: +p.lon })).slice(0, 3); if (!b.map.length) v.type = 'photo'; }
     if (v.type === 'stat' && !(Number(b.stat?.value) > 0)) v.type = 'text';
+    // the big number on screen must be the number that is spoken
+    if (v.type === 'stat' && !(b.text.replace(/,/g, '').match(/\d+(\.\d+)?/g) || []).map(Number).includes(Number(b.stat.value))) v.type = 'text';
     if (v.type === 'timeline' && !(b.timeline?.length >= 2)) v.type = 'text';
     if (v.type === 'quote' && !(b.quote?.text && b.quote?.by)) v.type = 'text';
   }

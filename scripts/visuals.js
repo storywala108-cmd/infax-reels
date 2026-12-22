@@ -165,6 +165,11 @@ async function pickVisuals(env, log, topic, story, dir, { recent = [], illustrat
     const jpg = path.join(dir, `${name}.jpg`);
     const r = run('ffmpeg', ['-y', '-v', 'error', '-i', raw, '-vf', "scale='if(gt(iw,ih),min(2600,iw),-2)':'if(gt(iw,ih),-2,min(2600,ih))':flags=lanczos,format=yuvj420p", '-frames:v', '1', '-q:v', '2', jpg], dir);
     if (r.code !== 0 || !fs.existsSync(jpg)) throw new Error('picture does not decode');
+    // a transparent logo turns black on black, and a nearly black photo shows an empty screen: neither is used
+    const avg = (src, vf) => parseFloat((run('ffmpeg', ['-hide_banner', '-i', src, '-vf', `${vf}scale=160:-2,signalstats,metadata=print:key=lavfi.signalstats.YAVG`, '-frames:v', '1', '-f', 'null', '-'], dir).stderr.match(/YAVG=([\d.]+)/) || [])[1]);
+    const solid = avg(raw, 'format=rgba,alphaextract,');
+    if (solid < 225) throw new Error('transparent picture (logo or cut-out)');
+    if (avg(jpg, '') < 18) throw new Error('picture is almost black');
     return jpg;
   };
   const take = async (c, name) => {
