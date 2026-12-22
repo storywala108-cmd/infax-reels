@@ -1,5 +1,142 @@
 [
  {
+  "at": "2026-12-22T14:15:06.153Z",
+  "runId": "20261222-185101",
+  "topic": "आज की 10 बड़ी खबरें (22 दिसंबर)",
+  "entity": "",
+  "category": "bulletin",
+  "score": null,
+  "hook": "bulletin",
+  "mood": "serious",
+  "dur": 55.842,
+  "hour": "19:00",
+  "title": "22 दिसंबर: दिल्ली में बड़ा कानून और शारजाह में भारतीय मजदूरों की मौत",
+  "sources": [
+   "https://www.etvbharat.com/en/bharat/rajya-sabha-passes-bill-to-protect-unauthorised-developments-in-delhi-from-punitive-action-enn26122205911",
+   "https://www.etnownews.com/news/parliament-winter-session-2026-day-2-live-priyanka-slams-curbs-on-opposition-debates-gst-amendment-bills-liveblog-156710570",
+   "https://www.thehindu.com/news/national/parliament-winter-session-live-updates-december-22-2026/article71843743.ece",
+   "https://theprint.in/judiciary/justices-ashwini-kumar-mishra-km-nataraj-take-oath-as-judges-of-supreme-court/3133400/",
+   "https://www.barandbench.com/news/litigation/justices-ashwani-kumar-mishra-km-nataraj-take-oath-as-supreme-court-judges-apex-court-at-full-strength",
+   "https://www.awazthevoice.in/india-news/justices-ashwini-kumar-mishra-km-nataraj-join-supreme-court-72961.html",
+   "https://www.thehindu.com/news/cities/Delhi/the-bus-just-wouldnt-stop-eyewitnesses-recount-horror-as-dtc-bus-ploughs-into-vehicles-pedestrians-in-delhi/article71841909.ece",
+   "https://www.thehansindia.com/news/national/delhi-dtc-bus-accident-cctv-shows-driver-without-seat-belt-as-bus-speeds-into-crowd-1154510",
+   "https://www.freepressjournal.in/india/cctv-captures-moment-dtc-bus-ploughs-into-commuters-in-delhi-passengers-flee-in-panic",
+   "https://www.oneindia.com/india/centre-summons-meta-officials-over-removal-of-posts-from-facebook-and-instagram-8296945.html",
+   "https://www.news18.com/india/centre-summons-meta-officials-over-post-takedowns-on-facebook-instagram-ws-l-10478753.html",
+   "https://www.indiablooms.com/news/meta-in-fresh-trouble-centre-summons-officials-over-facebook-instagram-post-blocks/details",
+   "https://www.freepressjournal.in/india/ajmer-court-firing-attackers-disguised-as-lawyers-caught-chasing-victims-with-guns-on-camera-2-killed",
+   "https://theprint.in/india/gangster-associate-shot-dead-on-ajmer-district-court-premises-assailants-came-in-guise-of-lawyers/3133552/",
+   "https://www.zoomnews.in/en/news-detail/two-killed-in-ajmer-court-firing-as-gunmen-disguised-as-lawyers-open-indiscriminate-fire.html",
+   "https://www.wionews.com/india-news/india-bars-foreigners-and-oci-holders-from-anti-government-protests-in-new-immigration-laws-1797875893422",
+   "https://www.outlookindia.com/national/india-new-immigration-rules-foreigners-oci-protests",
+   "https://www.indiaweekly.biz/india-oci-cardholders-protest-restrictions/",
+   "https://www.asianage.com/nation/fm-nirmala-sitharaman-introduces-three-gst-amendment-bills-in-lok-sabha-2016121",
+   "https://www.republicworld.com/india/finance-minister-nirmala-sitharaman-introduces-three-gst-amendment-bills-in-lok-sabha-2026-12-21-143794",
+   "https://www.business-standard.com/finance/news/fm-introduces-three-gst-amendment-bills-in-lok-sabha-to-ease-norms-126122101036_1.html",
+   "https://www.etvbharat.com/en/state/jsw-group-to-set-up-ev-plant-other-projects-in-singur-plans-to-invest-rs-45000-crore-says-bengal-cmsuvendu-adhikari-enn26122204039",
+   "https://www.indiatoday.in/india/story/west-bengal-news-cm-suvendu-adhikari-jsw-group-new-car-brand-singur-land-movement-factory-itspc-3066662-2026-12-22",
+   "https://www.moneycontrol.com/news/india/jsw-group-to-set-up-ev-plant-other-projects-in-singur-plans-to-invest-rs-45-000-cr-bengal-cm-14109355.html",
+   "https://www.outlookindia.com/international/iran-missile-strike-us-patriot-system-kuwait-air-base",
+   "https://www.indiatvnews.com/news/world/iran-claims-attack-on-us-missile-defence-system-deployed-at-kuwait-airbase-amid-escalating-tensions-2026-12-22-1062500",
+   "https://freepresskashmir.news/2026/12/22/kuwait-condemns-iranian-attacks-after-irgc-claims-strike-on-us-patriot-site/",
+   "https://www.deccanchronicle.com/nation/several-indians-among-12-killed-in-sharjah-road-accident-2016323",
+   "https://thelogicalindian.com/several-indian-workers-killed-138064/",
+   "https://www.news18.com/world/12-killed-31-injured-in-bus-truck-collision-in-uaes-sharjah-several-indians-among-dead-ws-l-10477475.html"
+  ],
+  "pictures": [
+   {
+    "line": "राज्यसभा ने दिल्ली में अनधिकृत निर्माण क",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:New_Rajya_Sabha_chamber_in_the_New_Parliament_building.jpg"
+   },
+   {
+    "line": "सुप्रीम कोर्ट में दो नए जजों ने शपथ ली, ",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Building_of_The_Supreme_Court_of_India.jpg"
+   },
+   {
+    "line": "सुप्रीम कोर्ट में दो नए जजों ने शपथ ली, ",
+    "score": 80,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:D_gate_Entrance_of_the_Supreme_Court,_New_Delhi.jpg"
+   },
+   {
+    "line": "केंद्र सरकार ने फेसबुक और इंस्टाग्राम से",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Meta_Platforms_Headquarters_Menlo_Park_California.jpg"
+   },
+   {
+    "line": "केंद्र सरकार ने फेसबुक और इंस्टाग्राम से",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Meta_HQ_2023.png"
+   },
+   {
+    "line": "भारत ने नए नियमों के तहत विदेशियों और ओस",
+    "score": 92,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Ministry_of_Home_Affairs_office_as_seen_from_Secretary_Kerry%27s_motorcade_in_New_Delhi.jpg"
+   },
+   {
+    "line": "भारत ने नए नियमों के तहत विदेशियों और ओस",
+    "score": 80,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Union_Minister_for_Home_Affairs_and_Cooperation,_Shri_Amit_Shah_presents_12th_Volume_of_the_Official_Language_Committee%E2%80%99s_Report_to_the_President_of_India,_Smt._Droupadi_Murmu.jpg"
+   },
+   {
+    "line": "वित्त मंत्री निर्मला सीतारमण ने जीएसटी क",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Smt._Nirmala_Sitharaman_taking_charge_as_the_Union_Minister_for_Defence,_in_New_Delhi_on_September_07,_2017.jpg"
+   },
+   {
+    "line": "वित्त मंत्री निर्मला सीतारमण ने जीएसटी क",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Am_11._April_2025_empfing_Au%C3%9Fenministerin_Beate_Meinl-Reisinger_die_indische_Finanzministerin_Nirmala_Sitharaman_in_Wien_(54445397025)_(cropped).jpg"
+   },
+   {
+    "line": "पश्चिम बंगाल के सिंगूर में जेएसडब्ल्यू ग",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Asian_Highway_1_-_Singur_-_Hooghly_2014-06-28_5003.JPG"
+   },
+   {
+    "line": "पश्चिम बंगाल के सिंगूर में जेएसडब्ल्यू ग",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Asian_Highway_1_-_Singur_-_Hooghly_2014-06-28_5000.JPG"
+   },
+   {
+    "line": "ईरान ने कुवैत में अमेरिकी एयरबेस पर मिसा",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:BMP-3_and_M1_Abrams_of_Kuwaiti_Land_Forces.jpg"
+   },
+   {
+    "line": "शारजाह में ट्रक और बस की टक्कर में 12 लो",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Al_Qasba.jpg"
+   },
+   {
+    "line": "शारजाह में ट्रक और बस की टक्कर में 12 लो",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Sharjah_Skyline_on_Noor_Mosque_road.jpg"
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/3160114107661425/",
+   "fbId": "3160114107661425",
+   "ig": "",
+   "yt": "https://youtube.com/shorts/jwWJPZA_94c"
+  }
+ },
+ {
   "at": "2026-12-22T12:46:02.231Z",
   "runId": "20261222-170600",
   "topic": "शेख हसीना की वतन वापसी का ऐलान और दिल्ली में हाई-लेवल सीक्रेट बैठक: 25 दिसंबर से पहले क्या पक रहा है?",
