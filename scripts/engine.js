@@ -161,12 +161,12 @@ async function render(s, c) {
   if (q.bad.length) throw new Error('quality check failed: ' + q.bad.join('; '));
   const final = path.join(c.DIR.output, `reel_${s.runId}.mp4`);
   fs.renameSync(tmp, final); fs.copyFileSync(thumb, final.replace(/\.mp4$/, '_thumb.png'));
-  fs.writeFileSync(pf, JSON.stringify({ music: plan.musicName, seed }));
+  fs.writeFileSync(pf, JSON.stringify({ music: plan.musicName, seed, tpl: plan.tpl }));
   const rf = path.join(c.DIR.logs, 'recent-photos.json'); let old = []; try { old = JSON.parse(fs.readFileSync(rf, 'utf8')); } catch { /* first */ }
   fs.writeFileSync(rf, JSON.stringify([...(s.usedPhotos || []), ...old].slice(0, 300)), 'utf8');
   Object.assign(s, { output: final, encoder: 'libx264', music: music || '', verified: true, renderDur: q.dur, viewerScore: v.score });
   s.gen.music = s.music;
-  log(`reel verified: ${final} (${q.dur.toFixed(1)} s, ${q.lufs} LUFS, viewer score ${v.score}, music ${plan.musicName})`);
+  log(`reel verified: ${final} (${q.dur.toFixed(1)} s, ${q.lufs} LUFS, viewer score ${v.score}, music ${plan.musicName}, template ${plan.tpl})`);
 }
 // after posting: 30-day memory + data for the learning loop
 function remember(s, c) {
