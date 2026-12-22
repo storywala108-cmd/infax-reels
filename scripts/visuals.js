@@ -232,8 +232,10 @@ async function pickVisuals(env, log, topic, story, dir, { recent = [], illustrat
   const back = [];
   await Promise.all((story.backdrops || []).filter(Boolean).slice(0, 3).map(async (q, i) => {
     try {
-      const l = (await pixabay(env, q, false)).filter((c) => !c.ai && !used.has(c.id) && Math.min(c.w, c.h) > 900).slice(0, 7);
-      const ok = await judge(env, log, { text: `${topic.topic}: mood background`, visual: { type: 'broll', generic: true, subject: q, must_show: 'A dark, dramatic picture without a recognisable face, right for the world, country and period of this story.', place: 'fits India unless the story is abroad' } }, topic, l, 60);
+      // the last words of a long search are dropped until the stock library has something
+      let q2 = q; while (q2.split(' ').length > 1 && (await pixabay(env, q2, false)).length < 4) q2 = q2.split(' ').slice(0, -1).join(' ');
+      const l = (await pixabay(env, q2, false)).filter((c) => !c.ai && !used.has(c.id) && Math.min(c.w, c.h) > 900).slice(0, 7);
+      const ok = await judge(env, log, { text: `${topic.topic}: mood background`, visual: { type: 'broll', generic: true, subject: q, must_show: 'A dark, dramatic picture without a recognisable face, right for the world, country and period of this story.', place: 'fits India unless the story is abroad' } }, topic, l, 45);
       if (ok[0]) back.push(await take(ok[0], `back${i}`));
     } catch (e) { log(`  backdrop "${q}": ${e.message}`.slice(0, 140)); }
   }));
