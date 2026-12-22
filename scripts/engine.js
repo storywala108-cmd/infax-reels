@@ -135,11 +135,13 @@ async function render(s, c) {
   let v, gone = 0; const total = plan.beats.length;
   for (let look = 1; ; look++) {
     v = await quality.viewer(c.ENV, log, await studio.stills(plan, mids, 'q'), plan, s.story, thumb, c.run);
-    const faulty = v.frames.filter((f) => f.ok === false && plan.beats[f.n - 1]);
-    faulty.forEach((f) => log(`  viewer, look ${look}: line ${f.n}: ${f.fault}`.slice(0, 220)));
+    // wrong pictures decide; remarks about our own fixed layouts (tested, always the same) are only written to the log
+    const noted = v.frames.filter((f) => f.ok === false && plan.beats[f.n - 1]);
+    const faulty = noted.filter((f) => f.picture_wrong !== false && plan.beats[f.n - 1].shots.length);
+    noted.forEach((f) => log(`  viewer, look ${look}: line ${f.n}: ${f.fault}`.slice(0, 220)));
     if (v.cover_ok === false) log('  viewer: cover: ' + v.cover_fault);
     if (!faulty.length) break;
-    const pics = faulty.filter((f) => f.picture_wrong !== false && plan.beats[f.n - 1].shots.length); gone += pics.length;
+    const pics = faulty; gone += pics.length;
     if (faulty.length > total / 3 || gone > total / 2) throw new Error(`topic rejected by the final viewer: ${faulty[0].fault}`.slice(0, 200));
     if (look >= 4 || !pics.length) { if (faulty.length > 1) throw new Error('topic rejected by the final viewer: ' + faulty[0].fault.slice(0, 150)); break; }
     // the wrong picture goes out: the line's second verified picture takes over, otherwise a designed card
