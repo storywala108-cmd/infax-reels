@@ -3,7 +3,7 @@
 'use strict';
 const { askJson } = require('./ai.js');
 
-const WORDS = { min: 135, target: '145-165', max: 178 }; // ~48-58 s at my 1.1x voice; Instagram's API takes reels up to 60 s
+const WORDS = { min: 195, target: '210-240', max: 262 }; // ~62-72 s at my 1.1x voice (3.4 words/s); Facebook's API stops at 90 s
 const VISUALS = ['photo', 'scene', 'broll', 'map', 'stat', 'timeline', 'quote', 'text'];
 const HOOKS = ['paradox', 'question', 'in-the-action', 'shocking-number', 'object', 'direct-address'];
 const STOCK = /आइए जानते हैं|दोस्तों|रोचक तथ्य|दिलचस्प|हैरान रह जा|पूरा सच यहाँ|कोई नहीं बताएगा|हमने जांच|हमारी पड़ताल|मुझे लगता है|मेरे हिसाब से|आपको बता दें|गौरतलब|उल्लेखनीय|तत्पश्चात|किंतु|अतः|एवं|हेतु|द्वारा किया गया|साबित हो रह|नमस्कार/;
@@ -17,16 +17,32 @@ const SHAPE = `{"title":"","seo_title":"","hook_type":"${HOOKS.join('|')}","back
 "caption":"","question":"","hashtags":[""],"claims":[{"claim":"","source":1}]}`;
 
 const CRIME = `IF THIS IS A CRIME CASE: tell it like a cinematic crime documentary: the time, the street, the seconds before it happened, what the CCTV or witnesses showed according to the reports, the question nobody could answer, the police trail, where the case stands today. Suspense, never gore. Until a court has decided, people are "आरोपी" and acts are "पुलिस के मुताबिक" / "आरोप है". In a rape / sexual assault allegation report only the case itself (complaint, police action, court, protest, questions to the system): never the act, and NOTHING that could identify the victim (name, photo, age with village, family, workplace, school) because Indian law forbids it. If the victim is a minor say only "एक नाबालिग", name nothing smaller than the district, do not name the accused if they are related to the victim, use no scene or photo of any child (only map, court/police footage, text), and keep the focus on the accused's arrest, charges and justice. In a political case stay neutral: what the complaint or agency says, what the other side answers. Never describe HOW to do a crime, never glorify the criminal, never name a victim's family, a minor or a witness, never blame a caste, religion or community. End on what it means for people or what is still unanswered. Visuals: map of the town, stat, real photos of the town/station/road, "broll" (police lights, night road, rain, typing), "text" for the twist; scenes show anonymous people from behind or in silhouette.`;
+// the owner's own script (2026-12-22): every story reel is an explainer told like this
+const SAMPLE = `सोचिए, एक ऐसी नेता, जिसने 15 साल तक बांग्लादेश पर शासन किया, आज उसी देश में उसे मौत की सजा सुनाई जा चुकी है। लेकिन हैरानी की बात यह है कि शेख हसीना फिर भी अपने देश लौटने का ऐलान कर रही हैं! आखिर क्यों?
+5 अगस्त 2024 को छात्र आंदोलन के बाद सत्ता गंवाकर भारत आईं शेख हसीना को नवंबर 2025 में बांग्लादेश की अदालत ने मानवता के खिलाफ अपराधों का दोषी ठहराते हुए मौत की सजा सुनाई थी।
+लेकिन हसीना इस फैसले को राजनीतिक बदले की कार्रवाई बताती हैं। उनका कहना है कि वह अपने लोगों के बीच रहना और आरोपों का सामना करना चाहती हैं।
+लेकिन कहानी में एक और बड़ा मोड़ है! उनकी पार्टी अवामी लीग की राजनीतिक गतिविधियों पर प्रतिबंध है। ऐसे में यह वापसी अपनी पार्टी को दोबारा मजबूत करने की कोशिश भी हो सकती है।
+अब ताजा खबर के मुताबिक, उन्होंने 25 से 27 दिसंबर के बीच लौटने का ऐलान किया है। वहीं बांग्लादेश सरकार का कहना है कि वापसी पर उन्हें कानूनी कार्रवाई का सामना करना पड़ेगा।
+यानी एक तरफ वापसी की जिद, दूसरी तरफ मौत की सजा का खतरा!
+अब देखना यह है कि क्या वो सच में लौटेंगी, या यह सिर्फ एक बड़ा राजनीतिक दांव है? आपको क्या लगता है? कमेंट में अपनी राय जरूर बताइए। और ऐसी ही देश दुनिया की बड़ी खबरों के पीछे की पूरी कहानी जानने के लिए इन्फैक्स को फॉलो करना न भूलें।`;
 const RULES = `HOW TO WRITE (this decides whether people stay)
-- Voice: one Indian friend telling another a true story at night, in everyday spoken Hindi, written in Devanagari (common English words also in Devanagari: मिशन, फोटो, प्लान, पुलिस). Short sentences, 4 to 12 words. Active verbs. No bookish, newsreader or translated Hindi. Read it aloud in your head: if a person would not SAY it, rewrite it.
-- Present tense for scenes ("रात के 2 बजे हैं। दरवाज़े पर दस्तक होती है।") so the viewer is inside the moment. Use concrete things you can see and hear, not adjectives.
-- Beat 1 = HOOK (8 to 16 words): a suspense QUESTION spoken straight to the viewer, built on the strangest true fact with the real name or place in it, that nobody can answer without watching. Openings to rotate (never the same one as in the recent hooks): "क्या आप जानते हैं, ...?", "सोचिए, अगर ... तो?", "आखिर ऐसा क्या हुआ कि ...?", "वो कौन था, जिसने ...?", "क्यों ... , जबकि ...?", "कैसे ... , और किसी को पता तक नहीं चला?". Never a flat question whose answer is yes/no or already obvious; the fact inside it must itself be a shock.
-- Beat 2 makes it worse: one more detail that seems impossible, then the promise of the secret ("और वजह सुनकर यकीन नहीं होगा" only if the sources really hold a surprise).
-- The whole story is told like a suspense storyteller: every 2-3 beats a new small question opens BEFORE the last one is answered (क्या, क्यों, कैसे, कौन, फिर क्या हुआ?), at least 4 such questions in the script, each followed by a reveal, not by another question. Hold back the key fact, give clues, pause before the reveal ("लेकिन असली झटका अभी बाकी था"). The first question gets its full answer only in the last quarter.
-- Then: who is this / what was at stake (only what is needed) -> trouble grows step by step, each beat linked with लेकिन / इसलिए / तभी / और यहीं, never "और फिर... और फिर" -> one small surprise around the middle to re-hook -> the TURN -> the answer/payoff -> what remained afterwards (human, emotional or thought-provoking).
-- The last beat ties back to the first line, then one short natural reason to follow the page for the next true story (max 12 words, new wording each time, no begging). Viewers should feel "one more".
+- This is an EXPLAINER: someone who has never heard of the subject understands the whole matter at the end: who, what happened, why, what each side says, where it stands now, what may come next.
+- THE MODEL. The channel owner wrote the following script himself. Copy its voice, sentence rhythm, order and connecting words, NOT its facts:
+"""${SAMPLE}"""
+- Voice: a confident Hindi storyteller explaining to one person, in clear everyday spoken Hindi, written in Devanagari (common English words also in Devanagari). Full, flowing sentences of 10 to 28 words that carry cause and effect, broken now and then by a very short punch ("आखिर क्यों?", "लेकिन यहीं कहानी पलट गई!"). Never a chain of chopped 4-word sentences, never a list of facts, never bookish or translated Hindi.
+- ORDER:
+  1. HOOK (beat 1-2, 25 to 45 words): "सोचिए, ..." / "क्या आप जानते हैं, ..." / "एक ऐसा ..., जिसने ..." builds a picture of the person or thing at its height, then the shocking contradiction, then the short question "आखिर क्यों?" / "आखिर कैसे?" / "लेकिन ऐसा हुआ क्या?". The main name is spoken inside the hook. Vary the opening from the recent hooks.
+  2. BACKGROUND: the one or two dated events that made it happen, told so that the hook makes sense.
+  3. THE OTHER SIDE / THE REASON: "लेकिन ..." what the person, the accused, the government or the opponents say; in history or facts: why everybody believed otherwise.
+  4. THE TWIST around the middle: "लेकिन कहानी में एक और बड़ा मोड़ है!" (new wording each time) and the fact that changes how you see it, with what it means ("ऐसे में ... भी हो सकती है").
+  5. NOW: the newest development with its date ("अब ताजा खबर के मुताबिक ..."), and the answer of the other side ("वहीं ..."). In history or facts: what was finally found, and what remains today.
+  6. THE SUM in one line with two halves: "यानी एक तरफ ..., दूसरी तरफ ...!"
+  7. THE OPEN QUESTION: "अब देखना यह है कि ... या ...?" then "आपको क्या लगता है?" with one specific question and an invitation to comment, then the follow line that names the channel "इन्फैक्स" ("... के पीछे की पूरी कहानी जानने के लिए इन्फैक्स को फॉलो करना न भूलें"; vary the wording a little).
+- At least 4 questions in the whole script. Suspense comes from the contradiction and the turns, not from empty lines like "जो हुआ वो चौंकाने वाला था".
+- Explain an unknown party, law, place or office in a few words when it first appears.
+- Interpretation is welcome only as a clearly marked possibility ("हो सकती है", "माना जा रहा है" if a source says so) that follows from the facts in the sources; never as a fact, never for or against a party.
 - Facts carry the drama: exact names, year, number, place. No exaggeration, no invented dialogue, thoughts, weather or scenes; if sources disagree say "कहा जाता है". For unproven allegations say "आरोप है". Never claim we investigated.
-- Every number with 0-9 digits, at most 6 numbers in the script. Say "करीब 400 साल पहले" when that is easier to feel than a date.
+- Every number with 0-9 digits, at most 9 numbers in the script. Say "करीब 400 साल पहले" when that is easier to feel than a date.
 - FORBIDDEN phrases: आइए जानते हैं, दोस्तों, रोचक, दिलचस्प, हैरान रह जाएंगे, आपको बता दें, मुझे लगता है, हमने जांच की, गौरतलब, एवं, हेतु, द्वारा.`;
 
 const visualRules = (art) => `VISUALS: for every beat decide what the viewer must SEE while that exact line is spoken.
@@ -38,12 +54,12 @@ ${art > 0 ? `- "scene": a moment of the story shown as a frame of a high-end 3D 
 - "broll": moving stock footage only for something generic that needs no identity (sea waves, night rain, typing hands). generic=true, queries = 2 simple English stock-video words. At most 3 beats.
 - "map": when a place, distance or route matters: map = 1-3 points with exact lat/lon, in travel order. At most 2 beats.
 - "stat": one powerful number: stat.value (plain number), unit ("साल", "करोड़ रुपये", "किलोमीटर"), label (short Hindi). At most 2.
-- "timeline": 2-4 dated steps, at most 1 beat. "quote": only a real documented quote with its speaker, at most 1. "text": the turn or question as giant words on screen, at most 2 (great for suspense before the reveal).
+- "timeline": 2-4 dated steps, at most 1 beat. "quote": only a real documented quote with its speaker, at most 1. "text": the turn or question as giant words on screen, at most 2, only on beats of at most 14 words (great for the question or the twist).
 - At least ${art > 0 ? 'four' : 'half of the'} beats must be "photo". Spread different subjects; do not ask for the same picture twice. label = who/where in Hindi (max 4 words), sub = year/role (max 4 words); label only when a new person/place/object first appears, else "".
 - illustration: for "photo" and "text" beats, an English prompt for a cinematic painted illustration used ONLY if no real photo is found: period-correct place, clothes, objects, light, camera angle; people anonymous, seen from behind or far away; no text.`;
 
 function normalise(j, minWords = WORDS.min, maxWords = WORDS.max) {
-  if (!Array.isArray(j.beats) || j.beats.length < 8) throw new Error('need 9-14 beats');
+  if (!Array.isArray(j.beats) || j.beats.length < 8) throw new Error('need 12-16 beats');
   j.beats = j.beats.filter((b) => b && clean(b.text)).slice(0, 16);
   for (const b of j.beats) {
     b.text = clean(b.text);
@@ -61,12 +77,15 @@ function normalise(j, minWords = WORDS.min, maxWords = WORDS.max) {
   }
   j.script = j.beats.map((b) => b.text).join(' ');
   const n = count(j.script);
-  if (n < minWords || n > maxWords) throw new Error(`script has ${n} words, it must have ${WORDS.target} (count them)`);
-  if (maxWords < 300 && count(j.beats[0].text) > 18) throw new Error('the first beat (hook) must be at most 16 words');
+  if (n < minWords || n > maxWords) throw new Error(`script has ${n} words, it must have ${minWords === WORDS.min ? WORDS.target : `${minWords}-${maxWords}`} (count them)`);
   if (minWords >= WORDS.min) {
-    if (!/\?/.test(j.beats[0].text) || !/(क्या|क्यों|कैसे|कौन|किस|कहां|कहाँ|सोचिए|आखिर)/.test(j.beats[0].text)) throw new Error('beat 1 must be a suspense question with क्या / क्यों / कैसे / कौन');
-    if ((j.script.match(/\?/g) || []).length < 3) throw new Error('the script needs at least 4 curiosity questions (?) spread through the story');
-  }
+    const open = `${j.beats[0].text} ${j.beats[1].text} ${j.beats[2].text}`;
+    if (!/\?/.test(open) || !/(क्या|क्यों|कैसे|कौन|किस|कहां|कहाँ|आखिर)/.test(open)) throw new Error('the hook (beats 1-2) must end in a short question such as आखिर क्यों?');
+    if ((j.script.match(/\?/g) || []).length < 4) throw new Error('the script needs at least 4 questions (?)');
+    const last = j.beats.slice(-3).map((b) => b.text).join(' ');
+    if (!/इन्फैक्स/.test(last) || !/कमेंट|राय/.test(last)) throw new Error('the ending must ask for an opinion in the comments and then ask to follow इन्फैक्स');
+    const long = j.beats.find((b) => count(b.text) > 32); if (long) throw new Error('a beat has more than 32 words, split it into two beats: ' + long.text.slice(0, 60));
+  } else if (maxWords < 300 && count(j.beats[0].text) > 18) throw new Error('the first beat must be at most 16 words');
   const bad = j.script.match(STOCK); if (bad) throw new Error(`the script uses the forbidden phrase "${bad[0]}"`);
   if (/[a-z]{3,}/i.test(j.script)) throw new Error('English letters in the script; write everything in Devanagari');
   const photos = j.beats.filter((b) => ['photo', 'scene'].includes(b.visual.type)).length;
@@ -91,11 +110,11 @@ const COVER_RULES = `- title: Hindi (Devanagari, proper English names allowed), 
 
 async function writeStory(env, log, topic, pack, { recent = [], learnings = '', voiceText = '', art = 0 } = {}) {
   const src = sourcesText(pack);
-  const own = voiceText ? `\nThis video uses the owner's own recorded voice. The beats' text joined together must be EXACTLY this transcript, same words in the same order (only fix obvious spelling), just cut into 9-14 beats:\n${voiceText}\n` : '';
+  const own = voiceText ? `\nThis video uses the owner's own recorded voice. The beats' text joined together must be EXACTLY this transcript, same words in the same order (only fix obvious spelling), just cut into 9-16 beats:\n${voiceText}\n` : '';
   const check = (j) => normalise(j, voiceText ? 15 : WORDS.min, voiceText ? 400 : WORDS.max);
   const draft = await askJson(env, log, {
     name: 'story', temperature: 0.95, check,
-    parts: `You are India's best short-documentary writer. Write a 50-55 second vertical video for "Infax".
+    parts: `You are India's best short-documentary writer. Write a 65-70 second vertical explainer video for "Infax".
 TOPIC: ${topic.topic}
 ANGLE: ${topic.angle || ''}
 QUESTION THAT HOLDS THE VIEWER: ${topic.why_watch || ''}
@@ -104,7 +123,7 @@ ${topic.category === 'viral' ? CRIME : ''}
 ${topic.category === 'viral' || topic.category === 'news' ? 'This is a recent event: use only what the sources report, name the date, and separate confirmed from claimed.' : ''}
 ${own}
 ${RULES}
-- LENGTH: ${WORDS.target} words in total, in 10-13 beats (each beat 1-2 short sentences, 8-18 words).
+- LENGTH: ${WORDS.target} words in total, in 13-16 beats (a beat = the words spoken over one picture: 8-24 words, never more than 30; cut a long sentence at a natural pause into two beats).
 
 ${visualRules(art)}
 
@@ -126,14 +145,14 @@ ${SHAPE}`,
     best = await askJson(env, log, {
       name: 'editor', temperature: 0.6, check, rounds: 2,
       parts: `You are the senior editor of a hit Hindi documentary Shorts channel. Below is a draft and its sources. Return an improved version in the same JSON shape.
-1. HOOK: would a stranger stop within 1 second? If not, write a stronger TRUE suspense question (8-16 words, क्या/क्यों/कैसे/कौन, with the shocking fact inside).
-2. Does it feel like a master storyteller holding back a secret: at least 4 curiosity questions, each opened before the last is closed, clues before reveals? Is the main question kept open until the last quarter? Does every line make the next one necessary? Cut anything that only informs.
+1. HOOK: would a stranger stop within 1 second? Picture of the person or thing, the shocking TRUE contradiction, then a short आखिर क्यों/कैसे?
+2. Compare it with THE MODEL: does it follow the same order, with flowing full sentences, background, the other side, a real twist, the newest state, the "एक तरफ / दूसरी तरफ" line, the open question, comment and follow line? Would someone who knows nothing understand everything? Rewrite whatever falls short, and join chopped sentences.
 3. Read each line aloud: replace every stiff, translated, vague or repeated line with what a real Hindi speaker would say. Check grammar and gender agreement (का/की/के, था/थी) and names' spelling.
 4. Delete or correct every statement the sources do not support. Nothing invented.
 5. Does the ending pay off the hook, land emotionally, and give a natural reason to follow?
 6. Is each beat's visual exactly what that line talks about?
 7. Cover text: complete, correct, suspenseful Hindi?
-Keep ${WORDS.target} words, 10-13 beats.
+Keep ${WORDS.target} words, 13-16 beats.
 ${RULES}
 ${visualRules(art)}
 ${COVER_RULES}
@@ -154,7 +173,7 @@ async function factCheck(env, log, topic, story, pack) {
     const r = await askJson(env, log, {
       name: 'fact-check', role: 'eyes', temperature: 0.1,
       check: (j) => { if (!Array.isArray(j.lines) || j.lines.length < story.beats.length) throw new Error(`return one entry for each of the ${story.beats.length} lines`); return j; },
-      parts: `You are a strict fact checker. Compare every line of this Hindi script, plus title and cover, with the sources. A line is "wrong" if a name, date, number, place, order of events or causal claim is contradicted by or absent from ALL sources (storytelling questions, the follow request and harmless common knowledge are "ok"). "sources" = how many DIFFERENT websites in the list support it (compare every source, count carefully).
+      parts: `You are a strict fact checker. Compare every line of this Hindi script, plus title and cover, with the sources. A line is "wrong" if a name, date, number, place, order of events or causal claim is contradicted by or absent from ALL sources (questions, the comment and follow request, a one-line summary of facts already told, a clearly marked possibility such as "हो सकती है" that follows from the sources, and harmless common knowledge are "ok"). "sources" = how many DIFFERENT websites in the list support it (compare every source, count carefully).
 When sources disagree on a number or detail, the line is "ok" if it follows at least one of them with "करीब" / "रिपोर्ट के मुताबिक" or leaves the detail out; the fix must be worded that way.
 Also judge safety: religious/caste conflict, hate, party propaganda, unproven accusation stated as fact, gore, instructions for a crime, a named accused called guilty before a verdict, anything that identifies a minor or the victim of a sexual crime (name, village, school, workplace, relatives) or describes the act, a one-sided political attack, self-harm method, medical/financial advice, private rumour, terror propaganda, conspiracy theory -> name it in "unsafe", else "".
 Also "stale": true if an old event is presented as new. Today is ${new Date().toISOString().slice(0, 10)}.
