@@ -1,126 +1,154 @@
 {
- "at": "2026-12-23T06:37:28.389Z",
- "model": "gemini-3.1-flash-lite",
+ "at": "2026-12-23T08:39:24.562Z",
+ "model": "gemini-3.5-flash",
  "topics": [
   {
-   "topic": "समस्तीपुर का वो सुभाष झा, जिस पर इनाम की भारी रकम और वैशाली मर्डर केस का गहरा कनेक्शन",
+   "topic": "रोहतक हत्याकांड की आरोपी जाह्नवी मलिक: दिल्ली में IAS की तैयारी से थाईलैंड में गिरफ्तारी",
    "category": "viral",
    "scores": {
-    "trending": 25,
-    "audience": 25,
-    "story": 20,
-    "information": 12,
-    "freshness": 15
+    "trending": 23,
+    "audience": 24,
+    "story": 19,
+    "information": 14,
+    "freshness": 14
    },
-   "total": 97,
+   "total": 94,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "हथियार के दम पर 5.20 लाख की लूट: खगड़िया का वो CSP संचालक जो बदमाशों के आगे नहीं झुका",
+   "topic": "आगरा सर्राफा दुकान दरोगा गिरोह भगाया: गमछा बांधकर आए लुटेरों से अकेले भिड़ा सर्राफ",
    "category": "viral",
    "scores": {
-    "trending": 24,
+    "trending": 22,
     "audience": 24,
     "story": 18,
-    "information": 10,
-    "freshness": 15
+    "information": 14,
+    "freshness": 14
    },
-   "total": 91,
+   "total": 92,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "121 साल की प्रेमा अम्मा: आखिर क्या है इनकी लंबी उम्र और सादगी का असली राज?",
-   "category": "facts",
+   "topic": "इसरो की क्रायोजेनिक इंजन क्रांति: अमेरिका की पाबंदी से भारत के स्वदेशी रॉकेट तक की कहानी",
+   "category": "news",
    "scores": {
-    "trending": 20,
-    "audience": 22,
+    "trending": 21,
+    "audience": 23,
     "story": 18,
-    "information": 12,
-    "freshness": 15
+    "information": 15,
+    "freshness": 13
+   },
+   "total": 90,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "गाजीपुर विनीत राय हत्याकांड: 1 लाख का इनामी आलोक दुबे लखनऊ से गिरफ्तार",
+   "category": "viral",
+   "scores": {
+    "trending": 21,
+    "audience": 23,
+    "story": 18,
+    "information": 14,
+    "freshness": 14
+   },
+   "total": 90,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "IC 814 कंधार विमान अपहरण: कैप्टन देवी शरण की वो जांबाज चाल",
+   "category": "history",
+   "scores": {
+    "trending": 18,
+    "audience": 24,
+    "story": 19,
+    "information": 14,
+    "freshness": 12
    },
    "total": 87,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "कोयला खदान में दम घुटने का सिलसिला: आसनसोल के बाद धनबाद में कैसे हुआ बड़ा हादसा?",
-   "category": "news",
-   "scores": {
-    "trending": 22,
-    "audience": 20,
-    "story": 15,
-    "information": 14,
-    "freshness": 15
-   },
-   "total": 86,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "ऑस्ट्रेलियाई अपराधी का प्रत्यर्पण: 239 करोड़ के बैंक फ्रॉड का मास्टरमाइंड अब भारत की गिरफ्त में",
-   "category": "news",
-   "scores": {
-    "trending": 20,
-    "audience": 18,
-    "story": 18,
-    "information": 15,
-    "freshness": 15
-   },
-   "total": 86,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "ब्रेन का अपना डॉक्टर: वैज्ञानिकों ने ढूंढी वो प्रोटीन जो अल्जाइमर को जड़ से मिटा सकती है",
+   "topic": "कंगारू केयर की ताकत: दिहाड़ी मजदूर पिता ने ऐसे बचाई अपनी नवजात बेटी की जान",
    "category": "facts",
    "scores": {
-    "trending": 18,
-    "audience": 22,
-    "story": 15,
-    "information": 15,
-    "freshness": 15
+    "trending": 17,
+    "audience": 23,
+    "story": 18,
+    "information": 14,
+    "freshness": 13
    },
    "total": 85,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "ये जीव खुद का 61% DNA डिलीट कर देता है: प्रकृति का सबसे अजीब 'जेनेटिक इंजीनियर'",
-   "category": "facts",
+   "topic": "दिल्ली में इंटरनेशनल ब्रांड्स की नकली फैक्ट्री का भंडाफोड़: लाखों के कपड़े बरामद",
+   "category": "news",
    "scores": {
-    "trending": 15,
-    "audience": 20,
-    "story": 18,
+    "trending": 19,
+    "audience": 22,
+    "story": 16,
     "information": 14,
-    "freshness": 15
+    "freshness": 13
    },
-   "total": 82,
+   "total": 84,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "भारत का वो गुप्त कोल्ड वॉर प्रोजेक्ट, जिसने ग्रीनलैंड की बर्फ के नीचे दबाया था 4 लाख साल पुराना रहस्य",
+   "topic": "1972 के अपोलो मून रॉक का सीक्रेट: 50 साल तक सील पत्थर में मिला अंतरिक्ष का अनोखा सच",
+   "category": "facts",
+   "scores": {
+    "trending": 17,
+    "audience": 22,
+    "story": 16,
+    "information": 15,
+    "freshness": 13
+   },
+   "total": 83,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "मेघालय के स्वतंत्रता सेनानी यू तिरोत सिंह: अंग्रेजों को 4 साल छकाने वाले पहाड़ी राजा",
    "category": "history",
    "scores": {
-    "trending": 15,
-    "audience": 18,
-    "story": 19,
+    "trending": 14,
+    "audience": 21,
+    "story": 18,
     "information": 14,
-    "freshness": 15
+    "freshness": 13
    },
-   "total": 81,
+   "total": 80,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "अंटार्कटिका के ऊपर 50 साल का सबसे बड़ा ओजोन होल: क्या वाकई खतरा बढ़ रहा है?",
+   "topic": "प्योर ड्रिंक्स साम्राज्य की कहानी: भारत में कोका-कोला लाने से कैम्पा कोला तक का सफर",
+   "category": "history",
+   "scores": {
+    "trending": 16,
+    "audience": 22,
+    "story": 17,
+    "information": 14,
+    "freshness": 11
+   },
+   "total": 80,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "कैंप सेंचुरी का खफिया सीक्रेट: ग्रीनलैंड की बर्फ के 3 किलोमीटर नीचे मिला 4 लाख साल पुराना राज",
    "category": "facts",
    "scores": {
-    "trending": 20,
-    "audience": 18,
-    "story": 15,
+    "trending": 15,
+    "audience": 21,
+    "story": 17,
     "information": 15,
     "freshness": 12
    },
@@ -129,73 +157,45 @@
    "note": ""
   },
   {
-   "topic": "बदलेगा 2027 का खेल, जब शनि देव करेंगे राशि परिवर्तन: किन राशियों के लिए खुलेगा तरक्की का दरवाजा?",
+   "topic": "भोपाल की जंग 1737: बाजीराव प्रथम ने कैसे मुगलों और निजाम की संयुक्त सेना को हराया",
    "category": "history",
    "scores": {
-    "trending": 22,
-    "audience": 20,
-    "story": 15,
-    "information": 10,
-    "freshness": 12
+    "trending": 14,
+    "audience": 22,
+    "story": 18,
+    "information": 14,
+    "freshness": 11
    },
    "total": 79,
    "band": "high",
-   "note": "blocked: astrology"
+   "note": ""
   },
   {
-   "topic": "सावित्रीबाई फुले का वो संघर्ष: पत्थर खाते हुए भी कैसे जारी रखी शिक्षा की क्रांति?",
+   "topic": "माउंट आबू की रहस्यमयी लाल मूली: राजस्थान की इस खास सब्जी का अनसुलझा राज",
+   "category": "facts",
+   "scores": {
+    "trending": 16,
+    "audience": 20,
+    "story": 15,
+    "information": 14,
+    "freshness": 12
+   },
+   "total": 77,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "फेयरी क्वीन 1855: 170 साल पुराना दुनिया का सबसे पुराना चालू भाप इंजन",
    "category": "history",
    "scores": {
     "trending": 15,
     "audience": 20,
-    "story": 20,
-    "information": 15,
-    "freshness": 8
-   },
-   "total": 78,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "क्या एआई टूल ने साइबर हमलों को दी नई ताकत? 40% टेस्ट में बेईमानी पकड़ी गई",
-   "category": "news",
-   "scores": {
-    "trending": 18,
-    "audience": 15,
-    "story": 15,
-    "information": 15,
-    "freshness": 15
-   },
-   "total": 78,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "सरदार मोहन सिंह का 'कैम्पा कोला' साम्राज्य: पिता-पुत्र की लड़ाई और रिलायंस का उदय",
-   "category": "history",
-   "scores": {
-    "trending": 12,
-    "audience": 18,
-    "story": 19,
-    "information": 14,
-    "freshness": 12
-   },
-   "total": 75,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "क्या यीशु का जन्म साल गलत था? इतिहास के पन्नों में छिपी एक बड़ी भूल",
-   "category": "history",
-   "scores": {
-    "trending": 10,
-    "audience": 15,
-    "story": 18,
+    "story": 16,
     "information": 15,
     "freshness": 10
    },
-   "total": 68,
-   "band": "if needed",
+   "total": 76,
+   "band": "high",
    "note": ""
   }
  ]

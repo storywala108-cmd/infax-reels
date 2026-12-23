@@ -178,3 +178,4 @@
 2026-12-22T14:15:01.263Z [20261222-185101] instagram: IG upload failed: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
 2026-12-22T20:04:36.085Z [20261223-012720] render: quality check failed: only 4 of 12 beats have a verified picture
 2026-12-23T06:39:33.930Z [20261223-120109] script: no topic passed research and fact-check: topic rejected (safety): Unproven accusation stated as fact regarding the age claim.
+2026-12-23T08:50:39.887Z [20261223-140052] script: no topic passed research and fact-check: topic rejected: fewer than two independent sources
