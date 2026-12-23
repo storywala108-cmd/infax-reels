@@ -1,201 +1,201 @@
 {
- "at": "2026-12-23T08:39:24.562Z",
- "model": "gemini-3.5-flash",
+ "at": "2026-12-23T09:01:47.680Z",
+ "model": "gemini-4-helium",
  "topics": [
   {
-   "topic": "रोहतक हत्याकांड की आरोपी जाह्नवी मलिक: दिल्ली में IAS की तैयारी से थाईलैंड में गिरफ्तारी",
-   "category": "viral",
-   "scores": {
-    "trending": 23,
-    "audience": 24,
-    "story": 19,
-    "information": 14,
-    "freshness": 14
-   },
-   "total": 94,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "आगरा सर्राफा दुकान दरोगा गिरोह भगाया: गमछा बांधकर आए लुटेरों से अकेले भिड़ा सर्राफ",
-   "category": "viral",
-   "scores": {
-    "trending": 22,
-    "audience": 24,
-    "story": 18,
-    "information": 14,
-    "freshness": 14
-   },
-   "total": 92,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "इसरो की क्रायोजेनिक इंजन क्रांति: अमेरिका की पाबंदी से भारत के स्वदेशी रॉकेट तक की कहानी",
+   "topic": "अमेरिका ने बैन किया, फिर भी ISRO ने कैसे बनाया अपना क्रायोजेनिक इंजन?",
    "category": "news",
    "scores": {
     "trending": 21,
     "audience": 23,
     "story": 18,
-    "information": 15,
-    "freshness": 13
-   },
-   "total": 90,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "गाजीपुर विनीत राय हत्याकांड: 1 लाख का इनामी आलोक दुबे लखनऊ से गिरफ्तार",
-   "category": "viral",
-   "scores": {
-    "trending": 21,
-    "audience": 23,
-    "story": 18,
     "information": 14,
-    "freshness": 14
-   },
-   "total": 90,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "IC 814 कंधार विमान अपहरण: कैप्टन देवी शरण की वो जांबाज चाल",
-   "category": "history",
-   "scores": {
-    "trending": 18,
-    "audience": 24,
-    "story": 19,
-    "information": 14,
-    "freshness": 12
-   },
-   "total": 87,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "कंगारू केयर की ताकत: दिहाड़ी मजदूर पिता ने ऐसे बचाई अपनी नवजात बेटी की जान",
-   "category": "facts",
-   "scores": {
-    "trending": 17,
-    "audience": 23,
-    "story": 18,
-    "information": 14,
-    "freshness": 13
-   },
-   "total": 85,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "दिल्ली में इंटरनेशनल ब्रांड्स की नकली फैक्ट्री का भंडाफोड़: लाखों के कपड़े बरामद",
-   "category": "news",
-   "scores": {
-    "trending": 19,
-    "audience": 22,
-    "story": 16,
-    "information": 14,
-    "freshness": 13
+    "freshness": 8
    },
    "total": 84,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "1972 के अपोलो मून रॉक का सीक्रेट: 50 साल तक सील पत्थर में मिला अंतरिक्ष का अनोखा सच",
+   "topic": "कैंप सेंचुरी: बर्फ के नीचे अमेरिका का सीक्रेट बेस और 4 लाख साल पुराना खतरनाक सच",
    "category": "facts",
+   "scores": {
+    "trending": 13,
+    "audience": 21,
+    "story": 19,
+    "information": 14,
+    "freshness": 14
+   },
+   "total": 81,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "सरदार मोहन सिंह: जो कोका-कोला लाए, फिर Campa बनाया और बिखर गया साम्राज्य",
+   "category": "history",
+   "scores": {
+    "trending": 14,
+    "audience": 22,
+    "story": 18,
+    "information": 13,
+    "freshness": 13
+   },
+   "total": 80,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "अजमेर कोर्ट गोलीकांड: 24 घंटे में 4 शूटर हिरासत में, साजिश का बड़ा खुलासा",
+   "category": "viral",
    "scores": {
     "trending": 17,
-    "audience": 22,
-    "story": 16,
-    "information": 15,
-    "freshness": 13
-   },
-   "total": 83,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "मेघालय के स्वतंत्रता सेनानी यू तिरोत सिंह: अंग्रेजों को 4 साल छकाने वाले पहाड़ी राजा",
-   "category": "history",
-   "scores": {
-    "trending": 14,
-    "audience": 21,
-    "story": 18,
-    "information": 14,
-    "freshness": 13
-   },
-   "total": 80,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "प्योर ड्रिंक्स साम्राज्य की कहानी: भारत में कोका-कोला लाने से कैम्पा कोला तक का सफर",
-   "category": "history",
-   "scores": {
-    "trending": 16,
-    "audience": 22,
-    "story": 17,
-    "information": 14,
-    "freshness": 11
-   },
-   "total": 80,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "कैंप सेंचुरी का खफिया सीक्रेट: ग्रीनलैंड की बर्फ के 3 किलोमीटर नीचे मिला 4 लाख साल पुराना राज",
-   "category": "facts",
-   "scores": {
-    "trending": 15,
-    "audience": 21,
-    "story": 17,
-    "information": 15,
-    "freshness": 12
-   },
-   "total": 80,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "भोपाल की जंग 1737: बाजीराव प्रथम ने कैसे मुगलों और निजाम की संयुक्त सेना को हराया",
-   "category": "history",
-   "scores": {
-    "trending": 14,
-    "audience": 22,
-    "story": 18,
-    "information": 14,
-    "freshness": 11
-   },
-   "total": 79,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "माउंट आबू की रहस्यमयी लाल मूली: राजस्थान की इस खास सब्जी का अनसुलझा राज",
-   "category": "facts",
-   "scores": {
-    "trending": 16,
     "audience": 20,
-    "story": 15,
-    "information": 14,
-    "freshness": 12
+    "story": 16,
+    "information": 11,
+    "freshness": 13
    },
    "total": 77,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "फेयरी क्वीन 1855: 170 साल पुराना दुनिया का सबसे पुराना चालू भाप इंजन",
+   "topic": "IC-814 कंधार हाईजैक: अमृतसर के उस 45 मिनट के मौके की पूरी कहानी",
    "category": "history",
    "scores": {
-    "trending": 15,
-    "audience": 20,
+    "trending": 14,
+    "audience": 22,
+    "story": 19,
+    "information": 14,
+    "freshness": 6
+   },
+   "total": 75,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "चौधरी चरण सिंह: भारत के वो प्रधानमंत्री जिन्होंने कुर्सी के बजाय सिद्धांत चुना",
+   "category": "history",
+   "scores": {
+    "trending": 16,
+    "audience": 19,
     "story": 16,
-    "information": 15,
+    "information": 14,
     "freshness": 10
    },
-   "total": 76,
+   "total": 75,
    "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "1972 से सील चांद की चट्टानें: 50 साल बाद खुलने पर मिला पृथ्वी से बिल्कुल अलग राज",
+   "category": "facts",
+   "scores": {
+    "trending": 13,
+    "audience": 19,
+    "story": 16,
+    "information": 14,
+    "freshness": 13
+   },
+   "total": 75,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "वैशाली ट्रिपल मर्डर का रहस्य: कौन है 2 लाख का इनामी सुभाष झा?",
+   "category": "viral",
+   "scores": {
+    "trending": 16,
+    "audience": 20,
+    "story": 16,
+    "information": 10,
+    "freshness": 13
+   },
+   "total": 75,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "चिनाकुरी खदान हादसा: सुप्रीम कोर्ट में याचिका और खूनी इतिहास की जांच",
+   "category": "news",
+   "scores": {
+    "trending": 19,
+    "audience": 17,
+    "story": 14,
+    "information": 11,
+    "freshness": 13
+   },
+   "total": 74,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "भोपाल की लड़ाई (1737): जब बाजीराव ने बिना बड़े हमले के पूरी मुगल-निजाम फौज को घेर लिया",
+   "category": "history",
+   "scores": {
+    "trending": 10,
+    "audience": 20,
+    "story": 17,
+    "information": 13,
+    "freshness": 12
+   },
+   "total": 72,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "SNR G156.2+5.7 का रहस्य: एक महातारा फटा, लेकिन अंतरिक्ष से उसकी 'लाश' गायब हो गई",
+   "category": "facts",
+   "scores": {
+    "trending": 10,
+    "audience": 17,
+    "story": 15,
+    "information": 14,
+    "freshness": 14
+   },
+   "total": 70,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "फेयरी क्वीन (1855): भारत की पटरियों पर आज भी जिंदा दुनिया का सबसे पुराना इंजन",
+   "category": "history",
+   "scores": {
+    "trending": 11,
+    "audience": 18,
+    "story": 15,
+    "information": 14,
+    "freshness": 11
+   },
+   "total": 69,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "हापुड़ कपड़ा व्यापारी लूट का खुलासा: 3 बदमाश गिरफ्तार, 8.50 लाख और जेवर बरामद",
+   "category": "viral",
+   "scores": {
+    "trending": 13,
+    "audience": 18,
+    "story": 15,
+    "information": 11,
+    "freshness": 12
+   },
+   "total": 69,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "खगड़िया CSP लूटकांड: हथियार के दम पर 5.20 लाख की लूट और पुलिस की जांच",
+   "category": "viral",
+   "scores": {
+    "trending": 14,
+    "audience": 17,
+    "story": 13,
+    "information": 10,
+    "freshness": 12
+   },
+   "total": 66,
+   "band": "if needed",
    "note": ""
   }
  ]
