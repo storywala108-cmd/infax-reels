@@ -1,0 +1,9 @@
+{
+ "at": "2026-12-23T06:31:18.759Z",
+ "measured": 2,
+ "missingPermissions": [
+  "YouTube retention/subscribers (yt-analytics.readonly)",
+  "Instagram views/watch time (instagram_manage_insights)"
+ ],
+ "summary": ""
+}
