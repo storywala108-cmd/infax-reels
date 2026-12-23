@@ -1,5 +1,127 @@
 [
  {
+  "at": "2026-12-23T12:35:26.583Z",
+  "runId": "20261223-142837",
+  "topic": "IC-814 कंधार हाईजैक: अमृतसर के उस 45 मिनट के मौके की पूरी कहानी",
+  "entity": "Indian Airlines Flight 814",
+  "category": "history",
+  "score": 75,
+  "hook": "paradox",
+  "mood": "suspense",
+  "dur": 86.108,
+  "hour": "18:00",
+  "title": "IC-814 हाईजैक: भारत के अमृतसर से कंधार कैसे उड़ गया विमान?",
+  "sources": [
+   "https://hi.wikipedia.org/wiki/%E0%A4%87%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%BF%E0%A4%AF%E0%A4%A8_%E0%A4%8F%E0%A4%AF%E0%A4%B0%E0%A4%B2%E0%A4%BE%E0%A4%87%E0%A4%82%E0%A4%B8_%E0%A4%AB%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%87%E0%A4%9F_%E0%A5%AE%E0%A5%A7%E0%A5%AA",
+   "https://en.wikipedia.org/wiki/Indian_Airlines_Flight_814",
+   "https://www.webmd.com/urinary-incontinence-oab/interstitial-cystitis"
+  ],
+  "pictures": [
+   {
+    "line": "क्या आप जानते हैं, एक अपहृत भारतीय विमान",
+    "score": 85,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/airplane-landing-runway-city-night-10381742/"
+   },
+   {
+    "line": "बात 1999 के IC-814 हाईजैक की है! आखिर भा",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-131432/"
+   },
+   {
+    "line": "ईंधन घटने पर कैप्टन देवी शरण ने विमान को",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Entrance_to_departures_area_at_Amritsar_Airport.jpg"
+   },
+   {
+    "line": "ईंधन घटने पर कैप्टन देवी शरण ने विमान को",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Amritsar_Airport_2024.jpg"
+   },
+   {
+    "line": "उन्हें उम्मीद थी कि भारतीय एजेंसियां यही",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Atal_Bihari_Vajpayee_(crop_2).jpg"
+   },
+   {
+    "line": "उन्हें उम्मीद थी कि भारतीय एजेंसियां यही",
+    "score": 80,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Shri_Atal_Bihari_Vajpayee_speaking_at_a_special_session_to_commorate_200th_session_of_Rajya_Sabha_in_the_Centre_Hall_of_Parliament_on_11_December,_2003.jpg"
+   },
+   {
+    "line": "लेकिन दिल्ली में आपदा प्रबंधन टीम की देर",
+    "score": 88,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Bharat_Ratna_Shri_Lal_Krishna_Advani.jpg"
+   },
+   {
+    "line": "लेकिन दिल्ली में आपदा प्रबंधन टीम की देर",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Lkadvani.jpg"
+   },
+   {
+    "line": "कंधार में तालिबान लड़ाकों ने विमान को घे",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Kandahar_Airport_in_2005.jpg"
+   },
+   {
+    "line": "कंधार में तालिबान लड़ाकों ने विमान को घे",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Defense.gov_News_Photo_100101-F-0692M-050.jpg"
+   },
+   {
+    "line": "तालिबान ने उन सभी आतंकियों को सुरक्षित प",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Afghan_Muja_crossing_from_Saohol_Sar_pass_in_Durand_border_region_of_Pakistan,_August_1985.png"
+   },
+   {
+    "line": "यानी एक तरफ अमृतसर में फैसले की देरी, दू",
+    "score": 82,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/plane-aircraft-airbase-jet-170272/"
+   },
+   {
+    "line": "अब देखना यह है कि अगर अमृतसर में समय पर ",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Indian_NSG_Operator_during_Republic_Day_parade_in_2021.jpg"
+   },
+   {
+    "line": "अब देखना यह है कि अगर अमृतसर में समय पर ",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Indian_NSG_Sniper_during_2021_Republic_Day_parade.jpg"
+   },
+   {
+    "line": "कमेंट में बताइए, और देश-दुनिया की बड़ी घ",
+    "score": 88,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Aircraft_lights_with_long_exposure.JPG"
+   },
+   {
+    "line": "कमेंट में बताइए, और देश-दुनिया की बड़ी घ",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:2024-12-14-00_00_2024-12-14-23_59_Sentinel-2_L2A_True_color_(cropped).jpg"
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/1177745138332437/",
+   "fbId": "1177745138332437",
+   "ig": "https://www.instagram.com/reel/DhSoy-1CPux/",
+   "yt": "https://youtube.com/shorts/Le0pPhfe73s"
+  }
+ },
+ {
   "at": "2026-12-22T14:15:06.153Z",
   "runId": "20261222-185101",
   "topic": "आज की 10 बड़ी खबरें (22 दिसंबर)",
