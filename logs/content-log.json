@@ -1,5 +1,106 @@
 [
  {
+  "at": "2026-12-23T14:02:57.300Z",
+  "runId": "20261223-185100",
+  "topic": "आज की 10 बड़ी खबरें (23 दिसंबर)",
+  "entity": "",
+  "category": "bulletin",
+  "score": null,
+  "hook": "bulletin",
+  "mood": "epic",
+  "dur": 51.773,
+  "hour": "19:00",
+  "title": "23 दिसंबर की 10 बड़ी खबरें: मोदी की हापुड़ रैली और चंडीगढ़ एनकाउंटर",
+  "sources": [
+   "https://www.news18.com/india/nehru-blamed-korean-war-we-shield-farmers-from-global-shocks-pm-modis-hapur-rally-pitch-ws-lrt-10480436.html",
+   "https://www.newindianexpress.com/states/uttar-pradesh/2026/Dec/23/sp-congress-abandoned-you-now-they-mock-make-in-india-pm-modi-at-farmers-rally-in-hapur",
+   "https://www.tribuneindia.com/news/uttar-pradesh/pm-modi-hugs-shami-at-hapur-rally-pacer-keeps-cards-close-on-contesting-up-election/",
+   "https://www.outlookindia.com/national/rahul-to-visit-chinakuri-mine-on-dec-23-may-meet-families-of-blast-victims",
+   "https://telanganatoday.com/kulti-under-heavy-security-cover-ahead-of-rahul-gandhi-s-visit-to-chinakuri",
+   "https://www.business-standard.com/india-news/rahul-gandhi-meets-chinakuri-victims-families-demands-probe-into-blast-126122300773_1.html",
+   "https://www.india.com/news/india/up-shocker-20-year-old-pregnant-woman-gang-raped-beheaded-over-suspected-infidelity-husband-father-in-law-among-accused-8556141/",
+   "https://www.freepressjournal.in/india/up-horror-7-month-pregnant-woman-gang-raped-beheaded-in-hamirpur-husband-among-2-arrested",
+   "https://www.thedailyjagran.com/india/news/up-horror-pregnant-woman-beheaded-after-husband-fatherinlaw-two-others-gangrape-her-over-cheating-suspicion-two-arrested-10341017",
+   "https://www.outlookindia.com/national/9-workers-suffocate-to-death-after-generator-smoke-fills-house-in-odisha-news",
+   "https://www.news18.com/india/workers-die-of-suffocation-after-generator-smoke-fills-house-in-odishas-kandhamal-10479778.html",
+   "https://www.nktv.in/generator-smoke-turns-deadly-9-workers-suffocate-to-death-inside-house/",
+   "https://www.ibtimes.co.in/dense-fog-disrupts-flight-operations-delhi-airport-over-150-flights-delayed-20-cancelled-909384",
+   "https://www.moneycontrol.com/city/flying-from-delhi-today-airport-issues-advisory-as-dense-fog-affects-visibility-article-14109814.html",
+   "https://www.indiatvnews.com/delhi/flight-operations-at-delhi-airport-take-a-hit-due-dense-fog-over-national-capital-airlines-issue-advisory-2026-12-23-1062606",
+   "https://english.mathrubhumi.com/news/india/did-sheikh-hasina-try-to-return-to-bangladesh-via-petrapole-border-what-we-know-g86l3lks",
+   "https://www.oneindia.com/international/no-movement-so-far-india-rejects-bangladesh-pm-aides-claim-on-sheikh-hasina-8297897.html",
+   "https://www.firstpost.com/world/exclusive-sheikh-hasinas-plan-to-return-to-dhaka-is-real-india-will-not-stand-in-her-way-14068641.html",
+   "https://www.thehindu.com/news/national/parliament-winter-session-lok-sabha-rajya-sabha-live-updates-december-23-2026/article71847610.ece",
+   "https://www.thequint.com/news/breaking-news/six-bills-tabled-parliament-winter-session-2026",
+   "https://economictimes.indiatimes.com/news/newsblogs/parliament-winter-session-2026-live-updates-lok-sabha-rajya-sabha-bjp-congress-3-gst-bills-rahul-gandhi-modi-sitharaman-amit-shah-akhilesh-yadav-delhi-laws-amendment-adivasi-issues/liveblog/136968134.cms",
+   "https://www.freepressjournal.in/business/sebi-eases-fpi-disclosure-rules-cuts-sme-ipo-minimum-application-size-to-1-lakh-from-2-lakh",
+   "https://www.moneycontrol.com/news/business/markets/sebi-revamps-sme-ipo-norms-minimum-application-size-reduced-to-rs-1-lakh-14109241.html",
+   "https://money.rediff.com/news/market/sebi-cuts-sme-ipo-minimum-bid-to-1-lakh-overhauls-rules/60602620261222",
+   "https://www.news18.com/cities/new-delhi-news/delhi-airline-employee-stabbed-to-death-after-resisting-robbery-bid-attackers-flee-with-wallet-ws-l-10480231.html",
+   "https://www.freepressjournal.in/india/delhi-crime-27-year-old-airline-employee-stabbed-to-death-after-allegedly-resisting-robbery-in-mahavir-enclave",
+   "https://www.etvbharat.com/en/state/airline-employee-stabbed-to-death-in-delhi-mahavir-enclave-area-police-said-two-minors-identified-as-suspects-enn26122301940",
+   "https://www.news18.com/india/main-shooter-in-congress-leader-kamal-kishore-sharma-murder-case-arrested-after-encounter-suffers-bullet-injuries-10479395.html",
+   "https://www.outlookindia.com/national/main-shooter-kamal-kishore-sharma-murder-arrested-chandigarh-encounter",
+   "https://www.moneycontrol.com/city/punjab-congress-leader-murder-main-shooter-arrested-shot-in-legs-during-chandigarh-encounter-article-14109780.html"
+  ],
+  "pictures": [
+   {
+    "line": "दिल्ली हवाई अड्डे पर घने कोहरे के कारण 1",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Indira_Gandhi_International_Airport.JPG"
+   },
+   {
+    "line": "दिल्ली हवाई अड्डे पर घने कोहरे के कारण 1",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Domestic_Terminal_of_IGI.jpg"
+   },
+   {
+    "line": "सरकारी सूत्रों ने शेख हसीना के भारत से ब",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Prime_Minister_of_Bangladesh,_Ms._Sheikh_Hasina_meeting_the_President,_Shri_Pranab_Mukherjee,_at_Rashtrapati_Bhavan,_in_New_Delhi_on_August_19,_2015.jpg"
+   },
+   {
+    "line": "सरकारी सूत्रों ने शेख हसीना के भारत से ब",
+    "score": 80,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:First_Minister_Nicola_Sturgeon_meets_with_Bangladesh_Prime_Minister_Sheikh_Hasina_(51650701244).jpg"
+   },
+   {
+    "line": "लोकसभा ने दिल्ली राष्ट्रीय राजधानी क्षेत",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:View_of_Lok_Sabha_chamber_in_the_New_Parliament_building,_New_Delhi.jpg"
+   },
+   {
+    "line": "लोकसभा ने दिल्ली राष्ट्रीय राजधानी क्षेत",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Glimpses_of_the_new_Parliament_Building,_in_New_Delhi_(2).jpg"
+   },
+   {
+    "line": "सेबी ने एसएमई आईपीओ के लिए न्यूनतम आवेदन",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:SEBI_Bhavan.jpg"
+   },
+   {
+    "line": "सेबी ने एसएमई आईपीओ के लिए न्यूनतम आवेदन",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:The_New_SEBI_building_in_BKC_(305802417).jpg"
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/1702906771536172/",
+   "fbId": "1702906771536172",
+   "ig": "https://www.instagram.com/reel/DhSy60yBPYl/",
+   "yt": "https://youtube.com/shorts/Hg6u2f0FLdA"
+  }
+ },
+ {
   "at": "2026-12-23T12:35:26.583Z",
   "runId": "20261223-142837",
   "topic": "IC-814 कंधार हाईजैक: अमृतसर के उस 45 मिनट के मौके की पूरी कहानी",
