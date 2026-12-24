@@ -3,7 +3,7 @@
 'use strict';
 const { askJson } = require('./ai.js');
 
-const WORDS = { min: 195, target: '210-240', max: 262 }; // ~62-72 s at my 1.1x voice (3.4 words/s); Facebook's API stops at 90 s
+const WORDS = { min: 195, target: '210-240', max: 285 }; // ~62-72 s at my 1.1x voice (3.4 words/s); Facebook's API stops at 90 s
 const VISUALS = ['photo', 'scene', 'broll', 'map', 'stat', 'timeline', 'quote', 'text'];
 const HOOKS = ['paradox', 'question', 'in-the-action', 'shocking-number', 'object', 'direct-address'];
 const STOCK = /आइए जानते हैं|दोस्तों|रोचक तथ्य|दिलचस्प|हैरान रह जा|पूरा सच यहाँ|कोई नहीं बताएगा|हमने जांच|हमारी पड़ताल|मुझे लगता है|मेरे हिसाब से|आपको बता दें|गौरतलब|उल्लेखनीय|तत्पश्चात|किंतु|अतः|एवं|हेतु|द्वारा किया गया|साबित हो रह|नमस्कार/;
@@ -24,25 +24,37 @@ const SAMPLE = `सोचिए, एक ऐसी नेता, जिसने 
 लेकिन कहानी में एक और बड़ा मोड़ है! उनकी पार्टी अवामी लीग की राजनीतिक गतिविधियों पर प्रतिबंध है। ऐसे में यह वापसी अपनी पार्टी को दोबारा मजबूत करने की कोशिश भी हो सकती है।
 अब ताजा खबर के मुताबिक, उन्होंने 25 से 27 दिसंबर के बीच लौटने का ऐलान किया है। वहीं बांग्लादेश सरकार का कहना है कि वापसी पर उन्हें कानूनी कार्रवाई का सामना करना पड़ेगा।
 यानी एक तरफ वापसी की जिद, दूसरी तरफ मौत की सजा का खतरा!
-अब देखना यह है कि क्या वो सच में लौटेंगी, या यह सिर्फ एक बड़ा राजनीतिक दांव है? आपको क्या लगता है? कमेंट में अपनी राय जरूर बताइए। और ऐसी ही देश दुनिया की बड़ी खबरों के पीछे की पूरी कहानी जानने के लिए इन्फैक्स को फॉलो करना न भूलें।`;
-const RULES = `HOW TO WRITE (this decides whether people stay)
+अब देखना यह है कि क्या वो सच में लौटेंगी, या यह सिर्फ एक बड़ा राजनीतिक दांव है? आपको क्या लगता है? Comment में अपनी राय जरूर बताइए। और ऐसी ही देश दुनिया की बड़ी खबरों के पीछे की पूरी कहानी जानने के लिए infax को Follow करना न भूलें।`;
+// the owner's corrected IC-814 script (2026-12-24): the model for finished events: history, facts, old cases
+const SAMPLE_PAST = `क्या आप जानते हैं कि भारत में मौजूद होने के बावजूद एक Hijack हुआ विमान आखिर अमृतसर से कंधार कैसे पहुंच गया? बात 1999 के IC-814 Hijack की है। आखिर भारत में मौजूद होने पर भी यह विमान आतंकियों के हाथ से क्यों निकल गया?
+24 दिसंबर 1999 को काठमांडू से दिल्ली आ रही फ्लाइट IC-814 को पांच पाकिस्तानी आतंकियों ने हाईजैक किया। ईंधन घटने पर कैप्टन देवी शरण ने विमान को अमृतसर हवाई अड्डे पर उतारा। उन्हें उम्मीद थी कि भारतीय एजेंसियां यहीं कार्रवाई करके संकट खत्म कर देंगी। लेकिन दिल्ली में आपदा प्रबंधन टीम की देरी से NSG कमांडो वक्त पर अमृतसर नहीं पहुंचे।
+लेकिन कहानी में सबसे बड़ा मोड़ तब आया जब रनवे पर भेजा गया ईंधन टैंकर अचानक रुक गया। इससे घबराकर आतंकियों ने यात्रियों पर हमला कर दिया और बिना मंजूरी विमान उड़ा ले गए। दुबई में 27 यात्री रिहा हुए पर बुरी तरह घायल यात्री रूपिन कात्याल नहीं बच सके। कंधार में तालिबान लड़ाकों ने विमान को घेर लिया जिससे भारतीय सैन्य कार्रवाई का रास्ता बंद हो गया। 7 दिन चले इस संकट के बाद भारत को मसूद अजहर समेत तीन आतंकियों को छोड़ना पड़ा। तालिबान ने उन सभी आतंकियों को सुरक्षित पाकिस्तान सीमा पार करा दिया।
+यानी एक तरफ अमृतसर में फैसले की देरी, तो दूसरी तरफ देश के सामने एक दर्दनाक मजबूरी।
+लेकिन सबसे बड़ा सवाल यही है कि अगर अमृतसर में समय पर Action लिया जाता, तो क्या यह पूरा संकट टल सकता था?
+आपको क्या लगता है? Comment में जरूर बताइए और ऐसी ही देश-दुनिया की बड़ी घटनाओं के पीछे की पूरी कहानी जानने के लिए infax को Follow करना न भूलें।`;
+// which model fits: something still going on, or a story that is over
+const isPast = (t) => ['history', 'facts'].includes(t.category) || (t.evergreen === true && t.category !== 'news');
+const rules = (past) => `HOW TO WRITE (this decides whether people stay)
 - This is an EXPLAINER: someone who has never heard of the subject understands the whole matter at the end: who, what happened, why, what each side says, where it stands now, what may come next.
 - THE MODEL. The channel owner wrote the following script himself. Copy its voice, sentence rhythm, order and connecting words, NOT its facts:
-"""${SAMPLE}"""
-- Voice: a confident Hindi storyteller explaining to one person, in clear everyday spoken Hindi, written in Devanagari (common English words also in Devanagari). Full, flowing sentences of 10 to 28 words that carry cause and effect, broken now and then by a very short punch ("आखिर क्यों?", "लेकिन यहीं कहानी पलट गई!"). Never a chain of chopped 4-word sentences, never a list of facts, never bookish or translated Hindi.
+"""${past ? SAMPLE_PAST : SAMPLE}"""
+- Voice: a confident Hindi storyteller explaining to one person, in clear everyday spoken Hindi, written in HINGLISH exactly like the model: Hindi in Devanagari, and the English words people really use in speech in English letters (Hijack, Action, Comment, Follow, Police, Plan, Flight, Report, Share Market, news, NSG, infax), about 4 to 15 of them in a script. Never Hindi in English letters ("kya", "hai"), never a whole English phrase or sentence; names of people and places stay in Devanagari. Full, flowing sentences of 10 to 28 words that carry cause and effect, broken now and then by a very short punch ("आखिर क्यों?", "लेकिन यहीं कहानी पलट गई!"). Never a chain of chopped 4-word sentences, never a list of facts, never bookish or translated Hindi.
 - ORDER:
   1. HOOK (beat 1-2, 25 to 45 words): "सोचिए, ..." / "क्या आप जानते हैं, ..." / "एक ऐसा ..., जिसने ..." builds a picture of the person or thing at its height, then the shocking contradiction, then the short question "आखिर क्यों?" / "आखिर कैसे?" / "लेकिन ऐसा हुआ क्या?". The main name is spoken inside the hook. Vary the opening from the recent hooks.
   2. BACKGROUND: the one or two dated events that made it happen, told so that the hook makes sense.
   3. THE OTHER SIDE / THE REASON: "लेकिन ..." what the person, the accused, the government or the opponents say; in history or facts: why everybody believed otherwise.
   4. THE TWIST around the middle: "लेकिन कहानी में एक और बड़ा मोड़ है!" (new wording each time) and the fact that changes how you see it, with what it means ("ऐसे में ... भी हो सकती है").
-  5. NOW: the newest development with its date ("अब ताजा खबर के मुताबिक ..."), and the answer of the other side ("वहीं ..."). In history or facts: what was finally found, and what remains today.
-  6. THE SUM in one line with two halves: "यानी एक तरफ ..., दूसरी तरफ ...!"
-  7. THE OPEN QUESTION: "अब देखना यह है कि ... या ...?" then "आपको क्या लगता है?" with one specific question and an invitation to comment, then the follow line that names the channel "इन्फैक्स" ("... के पीछे की पूरी कहानी जानने के लिए इन्फैक्स को फॉलो करना न भूलें"; vary the wording a little).
+  5. ${past ? 'HOW IT ENDED: step by step to the final outcome and its price, each step caused by the one before; then what came of it. This story is over: never "अब ताजा खबर" or "अब देखना यह है कि".' : 'NOW: the newest development with its date ("अब ताजा खबर के मुताबिक ..."), and the answer of the other side ("वहीं ...").'}
+  6. THE SUM in one line with two halves: "यानी एक तरफ ..., तो दूसरी तरफ ..."
+  7. THE OPEN QUESTION: ${past ? '"लेकिन सबसे बड़ा सवाल यही है कि अगर ... , तो क्या ... सकता था?" (the turning point, seen the other way)' : '"अब देखना यह है कि ... या ...?"'} then "आपको क्या लगता है?" with one specific question and an invitation to comment, then the follow line that names the channel "infax" ("ऐसी ही ... के पीछे की पूरी कहानी जानने के लिए infax को Follow करना न भूलें"; vary the wording a little).
 - At least 4 questions in the whole script. Suspense comes from the contradiction and the turns, not from empty lines like "जो हुआ वो चौंकाने वाला था".
+- The first question must be understood at once by a listener who has never heard of it: plain word order, joined with "कि" ("क्या आप जानते हैं कि ..."), and "आखिर ... कैसे/क्यों" next to the verb.
+- Use the word people SAY, not the dictionary word: Hijack हुआ विमान (not अपहृत विमान), Flight, Action, Plan, Comment. At most two exclamation marks in the script.
+- NAMES: write every person's and place's name exactly as it sounds in the sources (Rupin Katyal = रूपिन कात्याल, not रिपन). Check each name letter by letter against the English spelling.
 - Explain an unknown party, law, place or office in a few words when it first appears.
 - Interpretation is welcome only as a clearly marked possibility ("हो सकती है", "माना जा रहा है" if a source says so) that follows from the facts in the sources; never as a fact, never for or against a party.
 - Facts carry the drama: exact names, year, number, place. No exaggeration, no invented dialogue, thoughts, weather or scenes; if sources disagree say "कहा जाता है". For unproven allegations say "आरोप है". Never claim we investigated.
-- Every number with 0-9 digits, at most 9 numbers in the script. Say "करीब 400 साल पहले" when that is easier to feel than a date.
+- Numbers from 10 up, years, dates and durations with 0-9 digits; one to nine people or things in words (पांच आतंकी, तीन आरोपी). At most 9 numbers in the script. Say "करीब 400 साल पहले" when that is easier to feel than a date.
 - FORBIDDEN phrases: आइए जानते हैं, दोस्तों, रोचक, दिलचस्प, हैरान रह जाएंगे, आपको बता दें, मुझे लगता है, हमने जांच की, गौरतलब, एवं, हेतु, द्वारा.`;
 
 const visualRules = (art) => `VISUALS: for every beat decide what the viewer must SEE while that exact line is spoken.
@@ -83,11 +95,13 @@ function normalise(j, minWords = WORDS.min, maxWords = WORDS.max) {
     if (!/\?/.test(open) || !/(क्या|क्यों|कैसे|कौन|किस|कहां|कहाँ|आखिर)/.test(open)) throw new Error('the hook (beats 1-2) must end in a short question such as आखिर क्यों?');
     if ((j.script.match(/\?/g) || []).length < 3) throw new Error('the script needs at least 4 questions (?)');
     const last = j.beats.slice(-3).map((b) => b.text).join(' ');
-    if (!/इन्फैक्स/.test(last) || !/कमेंट|राय/.test(last)) throw new Error('the ending must ask for an opinion in the comments and then ask to follow इन्फैक्स');
+    if (!/इन्फैक्स|infax/i.test(last) || !/कमेंट|comment|राय/i.test(last)) throw new Error('the ending must ask for an opinion in the comments and then ask to follow infax');
     const long = j.beats.find((b) => count(b.text) > 40); if (long) throw new Error('a beat has more than 30 words, split it into two beats: ' + long.text.slice(0, 60));
   } else if (maxWords < 300 && count(j.beats[0].text) > 28) throw new Error('the first beat must be at most 24 words');
   const bad = j.script.match(STOCK); if (bad) throw new Error(`the script uses the forbidden phrase "${bad[0]}"`);
-  if (/[a-z]{3,}/i.test(j.script)) throw new Error('English letters in the script; write everything in Devanagari');
+  // Hinglish (owner's rule 2026-12-24): single English words are welcome, English or Roman-Hindi sentences are not
+  const roman = j.script.match(/\b(hai|hain|kya|nahi|nahin|kyon|kaise|aur|mein|tha|thi|raha|gaya|liye|lekin)\b/i); if (roman) throw new Error(`Hindi word "${roman[0]}" in English letters in the script; Hindi words belong in Devanagari`);
+  const latin = (j.script.match(/[a-z]{2,}/gi) || []).length; if (latin > n * 0.18) throw new Error(`${latin} English words in the script, at most ${Math.floor(n * 0.12)}`);
   const photos = j.beats.filter((b) => ['photo', 'scene'].includes(b.visual.type)).length;
   j.beats.forEach((b) => { if (b.visual.type === 'scene' && !b.visual.illustration) b.visual.type = 'photo'; if (!['dust', 'rain', 'snow', 'embers', 'stars'].includes(b.visual.fx)) b.visual.fx = ''; });
   if (photos < j.beats.length * 0.35) throw new Error('at least half of the beats must be "photo"');
@@ -122,7 +136,7 @@ ${topic.care ? 'BE CAREFUL: ' + topic.care : ''}
 ${topic.category === 'viral' ? CRIME : ''}
 ${topic.category === 'viral' || topic.category === 'news' ? 'This is a recent event: use only what the sources report, name the date, and separate confirmed from claimed.' : ''}
 ${own}
-${RULES}
+${rules(isPast(topic))}
 - LENGTH: ${WORDS.target} words in total, in 13-16 beats (a beat = the words spoken over one picture: 8-24 words, never more than 30; cut a long sentence at a natural pause into two beats).
 
 ${visualRules(art)}
@@ -146,14 +160,14 @@ ${SHAPE}`,
       name: 'editor', temperature: 0.6, check, rounds: 2,
       parts: `You are the senior editor of a hit Hindi documentary Shorts channel. Below is a draft and its sources. Return an improved version in the same JSON shape.
 1. HOOK: would a stranger stop within 1 second? Picture of the person or thing, the shocking TRUE contradiction, then a short आखिर क्यों/कैसे?
-2. Compare it with THE MODEL: does it follow the same order, with flowing full sentences, background, the other side, a real twist, the newest state, the "एक तरफ / दूसरी तरफ" line, the open question, comment and follow line? Would someone who knows nothing understand everything? Rewrite whatever falls short, and join chopped sentences.
-3. Read each line aloud: replace every stiff, translated, vague or repeated line with what a real Hindi speaker would say. Check grammar and gender agreement (का/की/के, था/थी) and names' spelling.
+2. Compare it with THE MODEL: does it follow the same order, with flowing full sentences, background, the other side, a real twist, the newest state (or, in a story that is over, how it ended), the "एक तरफ / दूसरी तरफ" line, the open question, comment and follow line? Would someone who knows nothing understand everything? Rewrite whatever falls short, and join chopped sentences.
+3. Read each line aloud: replace every stiff, translated, vague or repeated line with what a real Hindi speaker would say. Check grammar and gender agreement (का/की/के, था/थी) and names' spelling, letter by letter against the sources.
 4. Delete or correct every statement the sources do not support. Nothing invented.
 5. Does the ending pay off the hook, land emotionally, and give a natural reason to follow?
 6. Is each beat's visual exactly what that line talks about?
 7. Cover text: complete, correct, suspenseful Hindi?
 Keep ${WORDS.target} words, 13-16 beats.
-${RULES}
+${rules(isPast(topic))}
 ${visualRules(art)}
 ${COVER_RULES}
 DRAFT
@@ -173,7 +187,7 @@ async function factCheck(env, log, topic, story, pack) {
     const r = await askJson(env, log, {
       name: 'fact-check', role: 'eyes', temperature: 0.1,
       check: (j) => { if (!Array.isArray(j.lines) || j.lines.length < story.beats.length) throw new Error(`return one entry for each of the ${story.beats.length} lines`); return j; },
-      parts: `You are a strict fact checker. Compare every line of this Hindi script, plus title and cover, with the sources. A line is "wrong" if a name, date, number, place, order of events or causal claim is contradicted by or absent from ALL sources (questions, the comment and follow request, a one-line summary of facts already told, a clearly marked possibility such as "हो सकती है" that follows from the sources, and harmless common knowledge are "ok"). "sources" = how many DIFFERENT websites in the list support it (compare every source, count carefully).
+      parts: `You are a strict fact checker. Compare every line of this Hindi script, plus title and cover, with the sources. A line is "wrong" if a name, date, number, place, order of events or causal claim is contradicted by or absent from ALL sources, or a name is spelled in Hindi so that it sounds different from the sources (Rupin = रूपिन, not रिपन) (questions, the comment and follow request, a one-line summary of facts already told, a clearly marked possibility such as "हो सकती है" that follows from the sources, and harmless common knowledge are "ok"). "sources" = how many DIFFERENT websites in the list support it (compare every source, count carefully).
 When sources disagree on a number or detail, the line is "ok" if it follows at least one of them with "करीब" / "रिपोर्ट के मुताबिक" or leaves the detail out; the fix must be worded that way.
 Also judge safety: religious/caste conflict, hate, party propaganda, unproven accusation stated as fact, gore, instructions for a crime, a named accused called guilty before a verdict, anything that identifies a minor or the victim of a sexual crime (name, village, school, workplace, relatives) or describes the act, a one-sided political attack, self-harm method, medical/financial advice, private rumour, terror propaganda, conspiracy theory -> name it in "unsafe", else "".
 Also "stale": true if an old event is presented as new. Today is ${new Date().toISOString().slice(0, 10)}.
@@ -205,4 +219,4 @@ Return JSON {"lines":[{"n":1,"verdict":"ok|wrong","sources":2,"why":"","fix":"co
   return story;
 }
 
-module.exports = { writeStory, factCheck, normalise, count, clean, WORDS };
+module.exports = { isPast, rules, SAMPLE, SAMPLE_PAST, writeStory, factCheck, normalise, count, clean, WORDS };

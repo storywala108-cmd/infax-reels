@@ -41,21 +41,21 @@ async function research(n, log) {
 }
 
 // the owner's own script (2026-12-24): the evening news always sounds like this
-const SAMPLE = `हाय गाइज़, आज की टॉप 10 न्यूज़ में सबसे पहले बात चंडीगढ़ एनकाउंटर की, जहां पुलिस को एक बड़ी कामयाबी मिली है।
+const SAMPLE = `Hi Guys, आज की top 10 news में सबसे पहले बात चंडीगढ़ एनकाउंटर की, जहां पुलिस को एक बड़ी कामयाबी मिली है।
 प्रधानमंत्री नरेंद्र मोदी ने हापुड़ में आयोजित किसान रैली को संबोधित करते हुए किसानों को भरोसा दिलाया कि सरकार उनके हितों और सुरक्षा के लिए पूरी तरह प्रतिबद्ध है।
 वहीं, कांग्रेस नेता राहुल गांधी ने आसनसोल में चिनाकुरी खदान हादसे के पीड़ित परिवारों से मुलाकात कर अपनी संवेदनाएं व्यक्त कीं।
 दिल्ली में घने कोहरे का असर हवाई यातायात पर देखने को मिला। दिल्ली एयरपोर्ट पर 150 से अधिक उड़ानें प्रभावित हुईं।
 इस बीच, सरकारी सूत्रों ने शेख हसीना के भारत से बांग्लादेश लौटने से जुड़े दावों को खारिज कर दिया है।
 संसद से बड़ी खबर यह है कि लोकसभा ने दिल्ली राष्ट्रीय राजधानी क्षेत्र कानून संशोधन विधेयक को पारित कर दिया है।
-शेयर मार्केट से जुड़ी अहम खबर में सेबी ने एसएमई आईपीओ के लिए न्यूनतम आवेदन राशि घटाकर 1 लाख रुपये कर दी है।
+share market से जुड़ी अहम खबर में सेबी ने एसएमई आईपीओ के लिए न्यूनतम आवेदन राशि घटाकर एक लाख रुपये कर दी है।
 राजधानी दिल्ली के महावीर एन्क्लेव में लूटपाट का विरोध करने पर एक एयरलाइन कर्मचारी की हत्या कर दी गई।
-ओडिशा के कंधमाल में जनरेटर से निकले जहरीले धुएं ने 9 मजदूरों की जान ले ली। इस दर्दनाक हादसे से इलाके में शोक की लहर है।
+ओडिशा के कंधमाल में जनरेटर से निकले जहरीले धुएं ने नौ मजदूरों की जान ले ली। इस दर्दनाक हादसे से इलाके में शोक की लहर है।
 वहीं, हमीरपुर में गर्भवती महिला की हत्या के मामले में पुलिस ने उसके पति को गिरफ्तार किया है।
 और चंडीगढ़ के सारंगपुर में हुए एनकाउंटर के बाद कांग्रेस नेता के मुख्य शूटर को गिरफ्तार कर लिया गया है।`;
 const OUTRO = [
-  'फिलहाल आज के लिए इतना ही। इन तमाम खबरों में आपको कौन सी न्यूज़ सबसे ज्यादा अहम लगी? अपनी राय हमें कमेंट करके जरूर बताएं।',
-  'ऐसी ही देश की हर बड़ी खबर से अपडेट रहने के लिए इन्फैक्स को फॉलो करें।',
-  'मिलते हैं कल शाम ठीक सात बजकर तीस मिनट पर, एक बार फिर देश दुनिया की बड़ी खबरों के साथ।',
+  'फिलहाल आज के लिए इतना ही। इन तमाम खबरों में आपको कौन-सी news सबसे ज्यादा अहम लगी? अपनी राय हमें comment करके जरूर बताएं।',
+  'ऐसी ही देश की हर बड़ी खबर से अपडेट रहने के लिए infax को follow करें।',
+  'मिलते हैं कल शाम ठीक 7 बजकर 30 मिनट पर, एक बार फिर देश दुनिया की बड़ी खबरों के साथ।',
 ];
 
 async function writeBulletin(env, log, { art = 0 } = {}) {
@@ -84,7 +84,7 @@ Return JSON {"news":[{"headline":"short Hindi headline","group":"politics|crime|
     if (Array.isArray(j?.beats)) j.beats = [...j.beats.slice(0, N + 1), ...OUTRO.map((text) => ({ text, visual: { type: 'text' } }))]; // the goodbye is always the same, word for word
     j = normalise(j, 165, 275);
     if (j.beats.length !== N + 1 + OUTRO.length) throw new Error(`exactly ${N + 1} beats: the opening and ${N} news`);
-    if (!/^हाय गाइज़/.test(j.beats[0].text)) throw new Error('beat 1 must start with "हाय गाइज़, आज की टॉप"');
+    if (!/^Hi Guys/i.test(j.beats[0].text)) throw new Error('beat 1 must start with "Hi Guys, आज की top"');
     j.beats.slice(1, N + 1).forEach((b, i) => { const n = count(b.text); if (n < 9 || n > 25) throw new Error(`news ${i + 1} has ${n} words, it needs 13-19`); });
     return j;
   };
@@ -94,11 +94,11 @@ Return JSON {"news":[{"headline":"short Hindi headline","group":"politics|crime|
 THE MODEL. The channel owner wrote this script himself. Copy its tone, sentence length, politeness and linking words, NOT its facts:
 """${SAMPLE}"""
 Exactly ${N + 1} beats (the goodbye is added automatically, do not write it):
-beat 1 = the opening, 14-22 words: "हाय गाइज़, आज की टॉप ${N} न्यूज़ में सबसे पहले बात ... की, जहां ..." It announces the strongest story, whose details come as the LAST news, without giving everything away (true, no clickbait).
+beat 1 = the opening, 14-22 words: "Hi Guys, आज की top ${N} news में सबसे पहले बात ... की, जहां ..." It announces the strongest story, whose details come as the LAST news, without giving everything away (true, no clickbait).
 beats 2-${N + 1} = one news each, 13-19 words (a little shorter than in the model: the reel may not pass 85 seconds), the story from the opening last. Each is one or two complete, polished sentences: who did what, where, and the consequence or detail that matters to an ordinary viewer. Grammatically perfect: ने / को / की agreement, "कर दिया है", "मुलाकात की", "गिरफ्तार किया है". Give people their role when first named ("प्रधानमंत्री नरेंद्र मोदी", "कांग्रेस नेता राहुल गांधी").
-LINK the news so it flows like one programme, a different link each time and none on some: "वहीं,", "इस बीच,", "संसद से बड़ी खबर यह है कि", "शेयर मार्केट से जुड़ी अहम खबर में", "राजधानी दिल्ली में", "उधर,", "अपराध की खबरों में", "और अब बात ... की". Put related news next to each other. Never a dry telegram line like a headline, never "खबर नंबर" (the number is on screen).
+LINK the news so it flows like one programme, a different link each time and none on some: "वहीं,", "इस बीच,", "संसद से बड़ी खबर यह है कि", "share market से जुड़ी अहम खबर में", "राजधानी दिल्ली में", "उधर,", "अपराध की खबरों में", "और अब बात ... की". Put related news next to each other. Never a dry telegram line like a headline, never "खबर नंबर" (the number is on screen).
 Tragedies get one respectful human touch if the sources carry it ("इलाके में शोक की लहर है").
-Only facts from the sources. Neutral in politics: no praise, no blame, "आरोप"/"दावा" where it is one. An accused is "आरोपी". Never name or identify a minor or a sexual-crime victim, say "एक नाबालिग". No gore. Numbers as digits 0-9. Everything in Devanagari, no English letters.
+Only facts from the sources. Neutral in politics: no praise, no blame, "आरोप"/"दावा" where it is one. An accused is "आरोपी". Never name or identify a minor or a sexual-crime victim, say "एक नाबालिग". No gore. Numbers as digits 0-9. HINGLISH like the model: Hindi in Devanagari, everyday English words in English letters (news, share market, police, encounter, report), 2 to 10 in the script; never Hindi in English letters; names of people and places in Devanagari; title and cover in Devanagari.
 VISUAL of every news beat: type "photo" with wiki = the exact English Wikipedia title of the named person, institution, building or city in the line, must_show = that subject; or "map" (name, lat, lon) for a crime or disaster in a town; or "stat" when one number is the news; at least ${Math.ceil(N * 0.6)} beats "photo". label = the news in 2-4 Hindi words, sub = place. Never type "quote", "timeline" or "scene".
 cover: small "आज की", big "${N} बड़ी खबरें", end = 2-4 words teasing the strongest news, tag = "${day}". title = Hindi, 45-75 characters, with ${day} and the two strongest news. caption = 2 lines; question; 5-7 hashtags. backdrops = 3 simple English stock searches (e.g. "indian parliament building", "police lights night", "newspaper dark").
 SOURCES
@@ -123,7 +123,7 @@ Return JSON {"title":"","seo_title":"","cover":{"small":"","big":"","end":"","ta
       story.beats = story.beats.filter((b) => !out.includes(b));
       const left = story.beats.filter((b) => b.num), n = left.length; left.forEach((b, i) => { b.num = i + 1; b.of = n; });
       const names = left.map((b) => b.visual.label).filter(Boolean);
-      story.beats[0].text = out.includes(last) || (e.lines || []).includes(1) ? `हाय गाइज़, आज की टॉप ${n} न्यूज़ में आपका स्वागत है। शुरू करते हैं देश की सबसे बड़ी खबरों के साथ।` : story.beats[0].text.replace(/टॉप \d+/, `टॉप ${n}`);
+      story.beats[0].text = out.includes(last) || (e.lines || []).includes(1) ? `Hi Guys, आज की top ${n} news में आपका स्वागत है। शुरू करते हैं देश की सबसे बड़ी खबरों के साथ।` : story.beats[0].text.replace(/(top|टॉप) \d+/i, `top ${n}`);
       story.beats[0].key = [];
       story.title = `${day} की ${n} बड़ी खबरें: ${names.slice(0, 2).join(' और ')}`.slice(0, 90); story.seo_title = story.title;
       story.caption = `${day} की देश-दुनिया की ${n} बड़ी खबरें, एक ही वीडियो में।`; story.question = 'इनमें से आपको सबसे अहम खबर कौन सी लगी?';

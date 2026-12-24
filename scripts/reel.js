@@ -442,20 +442,21 @@ function spokenNumbers(script) {
     let say = tok;
     const ord = tok.match(/^(\d+)(?:वीं|वां|वाँ|वें)([^\d]*)$/); // 10वीं -> tenth
     const ordS = tok.match(/^\d+(वीं|वां|वाँ|वें)/);
-    if (/^(टी|T)-?20/i.test(tok)) say = tok.replace(/^(टी|T)-?20/i, 'टी ट्वेंटी ').trim(); // cricket format name, said as people say it
+    if (/^infax/i.test(tok)) say = tok.replace(/^infax/i, 'इन्फैक्स'); // the channel name, always said the same way
+    else if (/^(टी|T)-?20/i.test(tok)) say = tok.replace(/^(टी|T)-?20/i, 'टी ट्वेंटी ').trim(); // cricket format name, said as people say it
     else if (ord) say = hiOrdinal(+ord[1], ordS[1]) + (ord[2] ? ' ' + ord[2] : '');
     else if (/\d/.test(tok)) {
       say = tok.replace(/(\d[\d,]*(?:\.\d+)?)(%?)/g, (m, num, pct) => ' ' + hiNumber(num) + (pct ? ' प्रतिशत' : '') + ' ')
         .replace(/\s+/g, ' ').trim();
     }
-    tokens.push({ orig: tok, n: say.split(' ').filter(Boolean).length });
+    tokens.push({ orig: tok, same: say === tok, n: say.split(' ').filter(Boolean).length });
     spoken.push(say);
   }
   return { tts: spoken.join(' '), tokens };
 }
 function foldNumberWords(words, tokens) {
   const total = tokens.reduce((a, t) => a + t.n, 0);
-  if (!tokens.some((t) => t.n > 1)) return words;
+  if (!tokens.some((t) => t.n > 1 || t.same === false)) return words;
   if (words.length !== total) { log(`number words: timing count ${words.length} vs ${total}, subtitles keep the spoken words`); return words; }
   const out = []; let i = 0;
   for (const t of tokens) { const grp = words.slice(i, i + t.n); i += t.n; out.push({ w: t.orig, s: grp[0].s, e: grp[grp.length - 1].e }); }
