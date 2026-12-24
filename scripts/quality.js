@@ -23,7 +23,8 @@ function content(plan, story) {
   plan.beats.forEach((b, i) => { for (const s of b.shots) if (!(s.score >= 75)) bad.push(`beat ${i + 1}: picture score ${s.score}`); });
   if (story.factCheck && story.factCheck.supported < story.factCheck.lines - 1) bad.push('unsupported facts');
   const real = plan.beats.filter((b) => b.shots.length || b.type === 'map').length;
-  if (real < Math.ceil(plan.beats.length * 0.4)) bad.push(`only ${real} of ${plan.beats.length} beats have a verified picture`);
+  const news = plan.beats.filter((b) => b.num).length;
+  if (real < Math.ceil(news ? news * 0.3 : plan.beats.length * 0.4)) bad.push(`only ${real} of ${plan.beats.length} beats have a verified picture`);
   if (plan.caps.some((c, i) => plan.caps[i + 1] && c.e > plan.caps[i + 1].s + 0.01)) bad.push('subtitles overlap');
   return bad;
 }
@@ -32,7 +33,7 @@ async function viewer(env, log, frames, plan, story, coverFile, run) {
   const small = (f) => { const o = f.replace(/\.\w+$/, '_q.jpg'); run('ffmpeg', ['-y', '-v', 'error', '-i', f, '-vf', 'scale=432:-2', '-q:v', '4', o]); return { inlineData: { mimeType: 'image/jpeg', data: fs.readFileSync(o).toString('base64') } }; };
   const parts = [{ text: `You check a Hindi documentary short before publishing. Topic: ${story.title}. First the cover, then one frame per spoken line. Report only REAL faults a viewer would notice:
 - cover: Hindi text cut off, unreadable or meaningless.
-- frame: a clearly WRONG person/place/period for its line, broken or cut-off Devanagari text, text covering text, an empty or ugly frame, deformed people. Cards with only text, numbers, maps or a blurred background are intended designs. The subtitle at the bottom shows only the 1-4 words spoken at that moment and big text appears word by word: that is intended, never a fault. "सांकेतिक" marks a symbolic stock picture and is correct when it fits the action. "AI चित्रण" marks an illustration and is correct.
+- frame: a clearly WRONG person/place/period for its line, broken or cut-off Devanagari text, text covering text, an empty or ugly frame, deformed people. Cards with only text, numbers, maps or a blurred background are intended designs. The subtitle at the bottom shows only the 1-4 words spoken at that moment and big text appears word by word: that is intended, never a fault. Offices change hands: never judge from memory who holds an office today, and a normal archive photo of the named person is correct for any news about them. A big number may still be counting up. "सांकेतिक" marks a symbolic stock picture and is correct when it fits the action. "AI चित्रण" marks an illustration and is correct.
 Return JSON {"cover_ok":true,"cover_fault":"","frames":[{"n":1,"ok":true,"picture_wrong":false,"fault":""}],"score":0-100} (score = would you, as head of the channel, publish it).` }, { text: 'COVER' }, small(coverFile)];
   frames.forEach((f, i) => parts.push({ text: `FRAME ${i + 1}, line: "${plan.beats[i].text}"` }, small(f)));
   return askJson(env, log, { name: 'final viewer', role: 'eyes', temperature: 0.1, parts, check: (j) => { if (!Array.isArray(j.frames)) throw new Error('frames missing'); return j; } });

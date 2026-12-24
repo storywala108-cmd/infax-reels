@@ -65,7 +65,7 @@ async function script(s, c, { manual, voice, sheetTopic, isBlocked }) {
     if (mine) { s.sheetRow = mine.row; list = [await understand(c, mine.topic)]; source = 'google-sheet'; } else { list = (await topics.discover(c.ENV, c.log, logs, learnings)).filter((t) => !isBlocked(t.topic)); source = 'discovery'; }
   }
   const recent = c.recentTitles(); let why = '';
-  for (const t of list.slice(0, 4)) {
+  for (const t of list.slice(0, 8)) {
     try {
       c.log(`topic (${source}${t.total ? ', score ' + t.total : ''}, ${t.category}): ${t.topic}`);
       const pack = await topics.research(t, c.log);
@@ -97,12 +97,13 @@ async function bulletinScript(s, c) {
   Object.assign(s, { engine: 'story', kind: 'bulletin', topic: topic.topic, topicSource: 'bulletin', topicInfo: { ...topic, sources: pack.sources.map((x) => x.url) }, story,
     gen: { title: story.title, seo_title: story.seo_title, script: story.script, caption: [story.caption, story.question].filter(Boolean).join('\n\n'), hashtags: (story.hashtags || []).map((h) => '#' + String(h).replace(/^#+/, '').replace(/\s+/g, '')).slice(0, 7), model: story._model, words: story.words } });
   fs.writeFileSync(path.join(c.runDir(s.runId), 'script.txt'), story.beats.map((b) => b.text).join('\n'), 'utf8');
-  c.log(`bulletin ok: ${story.words} words, ${story.beats.length - 2} news`);
+  c.log(`bulletin ok: ${story.words} words, ${story.beats.filter((b) => b.num).length} news`);
 }
 
 async function images(s, c) {
   const dir = c.runDir(s.runId); let recent = [];
   const f = path.join(c.DIR.logs, 'recent-photos.json'); try { recent = JSON.parse(fs.readFileSync(f, 'utf8')); } catch { /* first run */ }
+  if (s.kind === 'bulletin') recent = []; // the same ministers and buildings are in the news every day
   const r = await pickVisuals(c.ENV, c.log, s.topicInfo, s.story, dir, { recent, run: c.run, illustrate: illustrator(c, s.story.hero, s.topicInfo.category === 'viral' && s.story.mood !== 'emotional') });
   s.usedPhotos = r.usedIds; // remembered only when the reel is really finished
   const shots = s.story.beats.flatMap((b) => b.shots || []);
@@ -116,7 +117,9 @@ async function images(s, c) {
   const by = [...new Set(r.credits.map((x) => x.by).filter(Boolean))].slice(0, 6);
   if (by.length) s.gen.caption += `\n\nफोटो: ${by.join(', ')}, via Wikimedia Commons/Openverse`;
   c.log(`pictures: ${shots.length} verified, ${covered}/${s.story.beats.length} lines covered, average score ${Math.round(shots.reduce((a, x) => a + x.score, 0) / Math.max(1, shots.length))}`);
-  if (covered < Math.ceil(s.story.beats.length * 0.5)) throw new Error(`topic rejected: verified pictures for only ${covered} of ${s.story.beats.length} lines`);
+  // news: the opening and the goodbye are always cards, and a clean card is fine for some of the news
+  const base = s.kind === 'bulletin' ? s.story.beats.filter((b) => b.num).length * 0.4 : s.story.beats.length * 0.5;
+  if (covered < Math.ceil(base)) throw new Error(`topic rejected: verified pictures for only ${covered} of ${s.story.beats.length} lines`);
 }
 
 function encoder() { return process.platform === 'win32' ? ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19'] : ['-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-g', '60', '-profile:v', 'high']; }

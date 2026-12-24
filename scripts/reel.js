@@ -505,7 +505,8 @@ async function stepVoice(s) {
   if (!result) throw new Error('All Cartesia accounts failed: ' + lastErr);
   const rd = runDir(s.runId);
   // my voice at 1.1x (my rule 2026-10-31): atempo keeps the pitch; timestamps are scaled to match
-  const speed = Math.min(1.3, Math.max(1, parseFloat(ENV.VOICE_SPEED || '1.1')));
+  let speed = Math.min(1.3, Math.max(1, parseFloat(ENV.VOICE_SPEED || '1.1')));
+  const raw = result.pcm.length / 2 / RATE; if (raw / speed > 85) speed = Math.min(1.3, +(raw / 85).toFixed(3)); // Facebook stops at 90 s: a long text is read a little faster
   fs.writeFileSync(path.join(rd, 'voice_raw.wav'), Buffer.concat([wavHeader(result.pcm.length, RATE), result.pcm]));
   run('ffmpeg', ['-y', '-v', 'error', '-i', 'voice_raw.wav', '-af', `atempo=${speed}`, '-ar', String(RATE), '-ac', '1', '-c:a', 'pcm_s16le', 'voice.wav'], rd);
   result.words = result.words.map((w) => ({ ...w, s: w.s / speed, e: w.e / speed }));
@@ -1381,7 +1382,7 @@ if (require.main === module) (async () => {
       const bf = path.join(DIR.logs, 'bulletin.json'), today = RUN_START_IST.toISOString().slice(0, 10);
       let last = ''; try { last = JSON.parse(fs.readFileSync(bf, 'utf8')).date; } catch { /* first */ }
       if (on('POST_ENABLED') && last === today) { log('bulletin: today\'s is already out'); return out({ status: 'already-done' }); }
-      if (on('POST_ENABLED') && SCHEDULED() && RUN_START_IST.getUTCHours() >= 22) { log('bulletin: too late today'); return out({ status: 'too-late' }); }
+      if (on('POST_ENABLED') && SCHEDULED() && (RUN_START_IST.getUTCHours() >= 22 || RUN_START_IST.getUTCHours() < 18)) { log('bulletin: only in the evening (GitHub started this one hours late)'); return out({ status: 'too-late' }); }
       const { runId: id } = stepInit();
       for (cur of ['script', 'voice', 'images', 'render']) s = await doStep(cur, id);
       const n = new Date(Date.now() + 5.5 * 3600e3), wait = (19 * 60 + 30 - n.getUTCHours() * 60 - n.getUTCMinutes()) * 60000;

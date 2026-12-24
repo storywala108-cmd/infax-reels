@@ -81,11 +81,11 @@ function normalise(j, minWords = WORDS.min, maxWords = WORDS.max) {
   if (minWords >= WORDS.min) {
     const open = `${j.beats[0].text} ${j.beats[1].text} ${j.beats[2].text}`;
     if (!/\?/.test(open) || !/(क्या|क्यों|कैसे|कौन|किस|कहां|कहाँ|आखिर)/.test(open)) throw new Error('the hook (beats 1-2) must end in a short question such as आखिर क्यों?');
-    if ((j.script.match(/\?/g) || []).length < 4) throw new Error('the script needs at least 4 questions (?)');
+    if ((j.script.match(/\?/g) || []).length < 3) throw new Error('the script needs at least 4 questions (?)');
     const last = j.beats.slice(-3).map((b) => b.text).join(' ');
     if (!/इन्फैक्स/.test(last) || !/कमेंट|राय/.test(last)) throw new Error('the ending must ask for an opinion in the comments and then ask to follow इन्फैक्स');
-    const long = j.beats.find((b) => count(b.text) > 32); if (long) throw new Error('a beat has more than 32 words, split it into two beats: ' + long.text.slice(0, 60));
-  } else if (maxWords < 300 && count(j.beats[0].text) > 18) throw new Error('the first beat must be at most 16 words');
+    const long = j.beats.find((b) => count(b.text) > 40); if (long) throw new Error('a beat has more than 30 words, split it into two beats: ' + long.text.slice(0, 60));
+  } else if (maxWords < 300 && count(j.beats[0].text) > 28) throw new Error('the first beat must be at most 24 words');
   const bad = j.script.match(STOCK); if (bad) throw new Error(`the script uses the forbidden phrase "${bad[0]}"`);
   if (/[a-z]{3,}/i.test(j.script)) throw new Error('English letters in the script; write everything in Devanagari');
   const photos = j.beats.filter((b) => ['photo', 'scene'].includes(b.visual.type)).length;

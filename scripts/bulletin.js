@@ -40,6 +40,24 @@ async function research(n, log) {
   return src.sort((a, b) => b.text.length - a.text.length).slice(0, 3);
 }
 
+// the owner's own script (2026-12-24): the evening news always sounds like this
+const SAMPLE = `हाय गाइज़, आज की टॉप 10 न्यूज़ में सबसे पहले बात चंडीगढ़ एनकाउंटर की, जहां पुलिस को एक बड़ी कामयाबी मिली है।
+प्रधानमंत्री नरेंद्र मोदी ने हापुड़ में आयोजित किसान रैली को संबोधित करते हुए किसानों को भरोसा दिलाया कि सरकार उनके हितों और सुरक्षा के लिए पूरी तरह प्रतिबद्ध है।
+वहीं, कांग्रेस नेता राहुल गांधी ने आसनसोल में चिनाकुरी खदान हादसे के पीड़ित परिवारों से मुलाकात कर अपनी संवेदनाएं व्यक्त कीं।
+दिल्ली में घने कोहरे का असर हवाई यातायात पर देखने को मिला। दिल्ली एयरपोर्ट पर 150 से अधिक उड़ानें प्रभावित हुईं।
+इस बीच, सरकारी सूत्रों ने शेख हसीना के भारत से बांग्लादेश लौटने से जुड़े दावों को खारिज कर दिया है।
+संसद से बड़ी खबर यह है कि लोकसभा ने दिल्ली राष्ट्रीय राजधानी क्षेत्र कानून संशोधन विधेयक को पारित कर दिया है।
+शेयर मार्केट से जुड़ी अहम खबर में सेबी ने एसएमई आईपीओ के लिए न्यूनतम आवेदन राशि घटाकर 1 लाख रुपये कर दी है।
+राजधानी दिल्ली के महावीर एन्क्लेव में लूटपाट का विरोध करने पर एक एयरलाइन कर्मचारी की हत्या कर दी गई।
+ओडिशा के कंधमाल में जनरेटर से निकले जहरीले धुएं ने 9 मजदूरों की जान ले ली। इस दर्दनाक हादसे से इलाके में शोक की लहर है।
+वहीं, हमीरपुर में गर्भवती महिला की हत्या के मामले में पुलिस ने उसके पति को गिरफ्तार किया है।
+और चंडीगढ़ के सारंगपुर में हुए एनकाउंटर के बाद कांग्रेस नेता के मुख्य शूटर को गिरफ्तार कर लिया गया है।`;
+const OUTRO = [
+  'फिलहाल आज के लिए इतना ही। इन तमाम खबरों में आपको कौन सी न्यूज़ सबसे ज्यादा अहम लगी? अपनी राय हमें कमेंट करके जरूर बताएं।',
+  'ऐसी ही देश की हर बड़ी खबर से अपडेट रहने के लिए इन्फैक्स को फॉलो करें।',
+  'मिलते हैं कल शाम ठीक सात बजकर तीस मिनट पर, एक बार फिर देश दुनिया की बड़ी खबरों के साथ।',
+];
+
 async function writeBulletin(env, log, { art = 0 } = {}) {
   const now = new Date(Date.now() + 5.5 * 3600e3), iso = now.toISOString().slice(0, 10);
   const day = now.toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', timeZone: 'UTC', numberingSystem: 'latn' });
@@ -63,17 +81,23 @@ Return JSON {"news":[{"headline":"short Hindi headline","group":"politics|crime|
   if (got.length < 7) throw new Error(`topic rejected: only ${got.length} news items confirmed by two outlets`);
   const N = got.length, pack = { sources: got.flatMap((n, i) => n.src.map((x) => ({ ...x, title: `NEWS ${i + 1}: ${x.title}`, text: x.text.slice(0, Math.floor(26000 / got.reduce((a, g) => a + g.src.length, 0))) }))), independent: 9 };
   const check = (j) => {
-    j = normalise(j, 105, 185);
-    if (j.beats.length !== N + 2) throw new Error(`exactly ${N + 2} beats: opening, ${N} news, ending`);
-    j.beats.slice(1, -1).forEach((b, i) => { if (count(b.text) > 19) throw new Error(`news ${i + 1} is longer than 17 words`); });
+    if (Array.isArray(j?.beats)) j.beats = [...j.beats.slice(0, N + 1), ...OUTRO.map((text) => ({ text, visual: { type: 'text' } }))]; // the goodbye is always the same, word for word
+    j = normalise(j, 165, 275);
+    if (j.beats.length !== N + 1 + OUTRO.length) throw new Error(`exactly ${N + 1} beats: the opening and ${N} news`);
+    if (!/^हाय गाइज़/.test(j.beats[0].text)) throw new Error('beat 1 must start with "हाय गाइज़, आज की टॉप"');
+    j.beats.slice(1, N + 1).forEach((b, i) => { const n = count(b.text); if (n < 9 || n > 25) throw new Error(`news ${i + 1} has ${n} words, it needs 13-19`); });
     return j;
   };
   const story = await askJson(env, log, {
     name: 'bulletin', temperature: 0.6, check,
-    parts: `Write a fast, serious 55-second Hindi news summary reel: "आज की ${N} बड़ी खबरें", ${day}. Exactly ${N + 2} beats:
-beat 1 = opening, at most 11 words, that makes people stay for one specific news near the end (true, no clickbait);
-beats 2-${N + 1} = one news each, in this order from strong to strong (keep a big one for the last), 11-15 words: WHO did WHAT WHERE plus the one fact that matters to the viewer. Spoken Hindi like a sharp TV anchor, full sentence, no "खबर नंबर" (the number is on screen);
-last beat = at most 12 words: ask which news matters most to them and to follow for tomorrow's summary (write the time as "कल शाम साढ़े सात बजे").
+    parts: `Write the script of the daily Hindi evening news reel "आज की टॉप ${N} न्यूज़", ${day}, for the channel Infax: a professional TV news anchor who speaks warmly and clearly to one viewer.
+THE MODEL. The channel owner wrote this script himself. Copy its tone, sentence length, politeness and linking words, NOT its facts:
+"""${SAMPLE}"""
+Exactly ${N + 1} beats (the goodbye is added automatically, do not write it):
+beat 1 = the opening, 14-22 words: "हाय गाइज़, आज की टॉप ${N} न्यूज़ में सबसे पहले बात ... की, जहां ..." It announces the strongest story, whose details come as the LAST news, without giving everything away (true, no clickbait).
+beats 2-${N + 1} = one news each, 13-19 words (a little shorter than in the model: the reel may not pass 85 seconds), the story from the opening last. Each is one or two complete, polished sentences: who did what, where, and the consequence or detail that matters to an ordinary viewer. Grammatically perfect: ने / को / की agreement, "कर दिया है", "मुलाकात की", "गिरफ्तार किया है". Give people their role when first named ("प्रधानमंत्री नरेंद्र मोदी", "कांग्रेस नेता राहुल गांधी").
+LINK the news so it flows like one programme, a different link each time and none on some: "वहीं,", "इस बीच,", "संसद से बड़ी खबर यह है कि", "शेयर मार्केट से जुड़ी अहम खबर में", "राजधानी दिल्ली में", "उधर,", "अपराध की खबरों में", "और अब बात ... की". Put related news next to each other. Never a dry telegram line like a headline, never "खबर नंबर" (the number is on screen).
+Tragedies get one respectful human touch if the sources carry it ("इलाके में शोक की लहर है").
 Only facts from the sources. Neutral in politics: no praise, no blame, "आरोप"/"दावा" where it is one. An accused is "आरोपी". Never name or identify a minor or a sexual-crime victim, say "एक नाबालिग". No gore. Numbers as digits 0-9. Everything in Devanagari, no English letters.
 VISUAL of every news beat: type "photo" with wiki = the exact English Wikipedia title of the named person, institution, building or city in the line, must_show = that subject; or "map" (name, lat, lon) for a crime or disaster in a town; or "stat" when one number is the news; at least ${Math.ceil(N * 0.6)} beats "photo". label = the news in 2-4 Hindi words, sub = place. Never type "quote", "timeline" or "scene".
 cover: small "आज की", big "${N} बड़ी खबरें", end = 2-4 words teasing the strongest news, tag = "${day}". title = Hindi, 45-75 characters, with ${day} and the two strongest news. caption = 2 lines; question; 5-7 hashtags. backdrops = 3 simple English stock searches (e.g. "indian parliament building", "police lights night", "newspaper dark").
@@ -82,10 +106,10 @@ ${pack.sources.map((s, i) => `[${i + 1}] ${s.title} (${s.host})\n${s.text}`).joi
 Return JSON {"title":"","seo_title":"","cover":{"small":"","big":"","end":"","tag":""},"mood":"epic","hook_type":"bulletin","caption":"","question":"","hashtags":[],"backdrops":["","",""],"beats":[{"text":"","key":["1-2 words copied from the text"],"visual":{"type":"photo|map|stat|broll|text","subject":"English","must_show":"","place":"","era":"2020s","wiki":"","queries":["",""],"generic":false,"stock":"2-3 plain English words, no names, same action or place type","label":"","sub":"","fx":"none"},"stat":{"value":0,"unit":"","label":""},"map":[{"name":"हिंदी","lat":0,"lon":0}]}],"claims":[]}`,
   });
   Object.assign(story.cover, { small: 'आज की', big: `${N} बड़ी खबरें`, tag: day });
-  // the opening and the closing are designed cards: nothing on them can contradict the news
-  for (const b of [story.beats[0], story.beats[N + 1]]) Object.assign(b.visual, { type: 'text', label: '', sub: '', subject: '', queries: [], wiki: '' });
+  // the opening and the goodbye are designed cards: nothing on them can contradict the news
+  for (const b of [story.beats[0], ...story.beats.slice(N + 1)]) Object.assign(b.visual, { type: 'text', label: '', sub: '', subject: '', queries: [], wiki: '' });
   story.beats.forEach((b, i) => { if (i && i <= N) { b.num = i; b.of = N; } });
   const topic = { topic: `आज की ${N} बड़ी खबरें (${day})`, entity: '', category: 'bulletin', angle: 'summary of the most important news of the day', evergreen: false };
   return { topic, pack, story: await factCheck(env, log, topic, story, pack) };
 }
-module.exports = { writeBulletin, headlines };
+module.exports = { writeBulletin, headlines, SAMPLE, OUTRO };

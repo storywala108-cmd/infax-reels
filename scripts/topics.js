@@ -206,8 +206,16 @@ async function research(t, log) {
   for (const q of (t.search_queries || [t.topic]).slice(0, 3)) jobs.push(rssLinks(`https://www.bing.com/search?format=rss&q=${encodeURIComponent(q)}`).then((l) => links.push(...l.slice(0, 5))).catch(() => {}));
   if (t.news_query || !t.evergreen) jobs.push(rssLinks(`https://www.bing.com/news/search?format=rss&mkt=en-IN&q=${encodeURIComponent(t.news_query || t.topic)}`).then((l) => links.unshift(...l.slice(0, 7))).catch(() => {}));
   await Promise.all(jobs);
+  // the encyclopedia article's own references: real independent sources when the search engine returns nothing useful
+  const art = found.find((f) => f.host === 'en.wikipedia.org');
+  if (art && t.evergreen) try {
+    const p = Object.values(JSON.parse(await text(`https://en.wikipedia.org/w/api.php?format=json&action=query&prop=extlinks&ellimit=200&titles=${encodeURIComponent(art.title)}`, UA)).query.pages)[0];
+    const seen = new Set(), refs = (p.extlinks || []).map((l) => String(l['*'] || l.url || '')).map((u) => (u.startsWith('//') ? 'https:' + u : u))
+      .filter((u) => /^https?:/.test(u) && !/\.pdf($|\?)|archive\.org|books\.google|doi\.org|worldcat|jstor|wiki|geohack|toolforge|viaf|isni|loc\.gov|d-nb|youtube|facebook|twitter|x\.com|imdb/i.test(u) && !seen.has(host(u)) && seen.add(host(u)));
+    links.unshift(...refs.slice(0, 6).map((url) => ({ url, title: art.title, date: '' })));
+  } catch (e) { log('references: ' + e.message.slice(0, 80)); }
   const key = [...words(`${t.entity || ''} ${(t.search_queries || []).join(' ')} ${t.news_query || ''}`)].filter((w) => /^[a-z0-9]/i.test(w) && w.length > 3);
-  const hosts = new Set(), uniq = links.filter((l) => !/wikipedia\.org/.test(host(l.url)) && !hosts.has(host(l.url)) && hosts.add(host(l.url))).slice(0, 9);
+  const hosts = new Set(), uniq = links.filter((l) => !/wikipedia\.org/.test(host(l.url)) && !hosts.has(host(l.url)) && hosts.add(host(l.url))).slice(0, 12);
   await Promise.all(uniq.map(async (l) => {
     try {
       const tx = pageText(await text(l.url, BROWSER, 15000));
