@@ -110,6 +110,27 @@ Return JSON {"title":"","seo_title":"","cover":{"small":"","big":"","end":"","ta
   for (const b of [story.beats[0], ...story.beats.slice(N + 1)]) Object.assign(b.visual, { type: 'text', label: '', sub: '', subject: '', queries: [], wiki: '' });
   story.beats.forEach((b, i) => { if (i && i <= N) { b.num = i; b.of = N; } });
   const topic = { topic: `आज की ${N} बड़ी खबरें (${day})`, entity: '', category: 'bulletin', angle: 'summary of the most important news of the day', evergreen: false };
-  return { topic, pack, story: await factCheck(env, log, topic, story, pack) };
+  // one news item that breaks a safety rule leaves the programme, the rest goes on air
+  for (let k = 0; ; k++) {
+    try { return { topic, pack, story: await factCheck(env, log, topic, story, pack) }; } catch (e) {
+      if (!e.unsafe || k >= 4) throw e;
+      const news = story.beats.filter((b) => b.num), last = news[news.length - 1];
+      let out = news.filter((b) => (e.lines || []).includes(story.beats.indexOf(b) + 1));
+      if (!out.length) out = news.filter((b) => /दुष्कर्म|रेप|बलात्कार|यौन|छेड़छाड़|आत्महत्या/.test(b.text));
+      log(`  ${e.message}: ${out.length ? 'left out: ' + out.map((b) => b.text.slice(0, 60)).join(' | ') : 'no line named, checking again'}`);
+      if (!out.length) continue;
+      if (news.length - out.length < 6) throw e;
+      story.beats = story.beats.filter((b) => !out.includes(b));
+      const left = story.beats.filter((b) => b.num), n = left.length; left.forEach((b, i) => { b.num = i + 1; b.of = n; });
+      const names = left.map((b) => b.visual.label).filter(Boolean);
+      story.beats[0].text = out.includes(last) || (e.lines || []).includes(1) ? `हाय गाइज़, आज की टॉप ${n} न्यूज़ में आपका स्वागत है। शुरू करते हैं देश की सबसे बड़ी खबरों के साथ।` : story.beats[0].text.replace(/टॉप \d+/, `टॉप ${n}`);
+      story.beats[0].key = [];
+      story.title = `${day} की ${n} बड़ी खबरें: ${names.slice(0, 2).join(' और ')}`.slice(0, 90); story.seo_title = story.title;
+      story.caption = `${day} की देश-दुनिया की ${n} बड़ी खबरें, एक ही वीडियो में।`; story.question = 'इनमें से आपको सबसे अहम खबर कौन सी लगी?';
+      Object.assign(story.cover, { big: `${n} बड़ी खबरें`, end: 'एक साथ देखिए' });
+      topic.topic = `आज की ${n} बड़ी खबरें (${day})`;
+      story.script = story.beats.map((b) => b.text).join(' '); story.words = count(story.script);
+    }
+  }
 }
 module.exports = { writeBulletin, headlines, SAMPLE, OUTRO };

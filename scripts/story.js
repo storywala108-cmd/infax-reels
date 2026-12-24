@@ -183,9 +183,9 @@ LINES:
 ${story.beats.map((b, i) => `${i + 1}. ${b.text}${b.visual.type === 'stat' ? ` [on screen: ${b.stat.value} ${b.stat.unit} ${b.stat.label}]` : ''}${b.visual.type === 'quote' ? ` [on screen quote: ${b.quote.text} — ${b.quote.by}]` : ''}${b.visual.type === 'timeline' ? ` [on screen: ${JSON.stringify(b.timeline)}]` : ''}`).join('\n')}
 SOURCES
 ${src}
-Return JSON {"lines":[{"n":1,"verdict":"ok|wrong","sources":2,"why":"","fix":"corrected Hindi line of similar length, only if wrong"}],"title_ok":true,"unsafe":"","stale":false}`,
+Return JSON {"lines":[{"n":1,"verdict":"ok|wrong","sources":2,"why":"","fix":"corrected Hindi line of similar length, only if wrong"}],"title_ok":true,"unsafe":"","unsafe_lines":[numbers of the unsafe lines],"stale":false}`,
     });
-    if (r.unsafe && !/^(none|no|false|safe)$/i.test(r.unsafe.trim())) throw new Error('topic rejected (safety): ' + r.unsafe.slice(0, 120));
+    if (r.unsafe && !/^(none|no|false|safe)$/i.test(r.unsafe.trim())) throw Object.assign(new Error('topic rejected (safety): ' + r.unsafe.slice(0, 120)), { unsafe: true, lines: (r.unsafe_lines || []).map(Number) });
     if (r.stale) throw new Error('topic rejected: an old event would look new');
     const wrong = r.lines.filter((l) => l.verdict === 'wrong');
     const key = r.lines.filter((l) => l.verdict === 'ok' && +l.sources >= 2).length;
