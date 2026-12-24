@@ -1,5 +1,97 @@
 [
  {
+  "at": "2026-12-24T06:34:00.873Z",
+  "runId": "20261224-100546",
+  "topic": "मार्स पर क्यूरियोसिटी रोवर का 14 साल का सफर: लाल ग्रह का सबसे जिद्दी रोबोट",
+  "entity": "Curiosity (rover)",
+  "category": "facts",
+  "score": 82,
+  "hook": "paradox",
+  "mood": "epic",
+  "dur": 61.966667,
+  "hour": "12:00",
+  "title": "मंगल पर 14 साल से टिका है क्यूरियोसिटी रोवर: लाल ग्रह का सबसे जिद्दी रोबोट",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Curiosity_(rover)",
+   "http://marsprogram.jpl.nasa.gov/msl/technology/tech_power.html",
+   "http://mars.jpl.nasa.gov/msl/mission/technology/technologiesofbroadbenefit/power/"
+  ],
+  "pictures": [
+   {
+    "line": "सोचिए, एक ऐसा रोबोट जिसे महज दो साल के ल",
+    "score": 75,
+    "src": "AI scene",
+    "page": ""
+   },
+   {
+    "line": "साल 2012 में नासा का क्यूरियोसिटी रोवर म",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Curiosity_Self-Portrait_at_%27Big_Sky%27_Drilling_Site.jpg"
+   },
+   {
+    "line": "साल 2012 में नासा का क्यूरियोसिटी रोवर म",
+    "score": 88,
+    "src": "NASA",
+    "page": "https://images.nasa.gov/details/PIA14838"
+   },
+   {
+    "line": "लेकिन यहीं कहानी में एक बड़ा मोड़ आया! इ",
+    "score": 95,
+    "src": "AI scene",
+    "page": ""
+   },
+   {
+    "line": "इतना ही नहीं, कंप्यूटर में खराबी आने के ",
+    "score": 95,
+    "src": "AI scene",
+    "page": ""
+   },
+   {
+    "line": "नासा के इंजीनियर्स का कहना है कि रोवर का",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:MMRTG_schematic_-_english_labels.png"
+   },
+   {
+    "line": "नासा के इंजीनियर्स का कहना है कि रोवर का",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:MMRTG_after_fit_check_with_Curiosity_from_angular_above.jpg"
+   },
+   {
+    "line": "अब ताजा खबर के मुताबिक, यह मंगल पर सबसे ",
+    "score": 100,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "यानी एक तरफ खराब होते पार्ट्स, दूसरी तरफ",
+    "score": 75,
+    "src": "AI scene",
+    "page": ""
+   },
+   {
+    "line": "अब देखना यह है कि क्या यह और आगे तक जाएग",
+    "score": 100,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "और ऐसी ही अंतरिक्ष की अनसुनी कहानियों के",
+    "score": 85,
+    "src": "AI scene",
+    "page": ""
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/1945821819922041/",
+   "fbId": "1945821819922041",
+   "ig": "https://www.instagram.com/reel/DhUkN3PBMGu/",
+   "yt": "https://youtube.com/shorts/Jo5eokbXg8c"
+  }
+ },
+ {
   "at": "2026-12-23T14:02:57.300Z",
   "runId": "20261223-185100",
   "topic": "आज की 10 बड़ी खबरें (23 दिसंबर)",
