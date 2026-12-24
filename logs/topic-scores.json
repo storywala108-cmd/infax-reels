@@ -1,202 +1,202 @@
 {
- "at": "2026-12-24T04:39:09.115Z",
- "model": "gemini-3.7-flash",
+ "at": "2026-12-24T09:09:48.114Z",
+ "model": "gemini-4-hydrogen",
  "topics": [
   {
-   "topic": "हाजीपुर गैंगवार: 60 राउंड गोलियों की तड़तड़ाहट और सीसीटीवी से पकड़ा गया शूटर सिंडिकेट",
-   "category": "viral",
-   "scores": {
-    "trending": 23,
-    "audience": 24,
-    "story": 18,
-    "information": 13,
-    "freshness": 14
-   },
-   "total": 92,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "बालाजी टेलीफिल्म्स ऑफिस शूटआउट: मुंबई पुलिस वैन पर हमला और शूटर तुषार का एनकाउंटर",
-   "category": "viral",
-   "scores": {
-    "trending": 24,
-    "audience": 23,
-    "story": 17,
-    "information": 13,
-    "freshness": 15
-   },
-   "total": 92,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "आसनसोल चिनाकुरी खदान हादसा: 10 अफसरों की गिरफ्तारी और सेफ्टी बाईपास का खुलासा",
+   "topic": "कैथरीन पोलार्ड: पर्दे के पीछे से काम करने वाली महिला कैसे बनीं UN की पहली कार्यवाहक प्रमुख?",
    "category": "news",
    "scores": {
-    "trending": 23,
-    "audience": 22,
-    "story": 18,
-    "information": 14,
-    "freshness": 14
-   },
-   "total": 91,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "सरकारी नौकरी के लिए बेटे से भी छोटा बन गया पिता: यूपी का अनोखा फर्जीवाड़ा",
-   "category": "viral",
-   "scores": {
-    "trending": 22,
-    "audience": 24,
-    "story": 18,
-    "information": 12,
-    "freshness": 14
-   },
-   "total": 90,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "5 करोड़ की सुपारी और तीन शूटर: दिल्ली-यूपी बॉर्डर पर नाकाम हुई मर्डर की बड़ी साजिश",
-   "category": "viral",
-   "scores": {
-    "trending": 23,
-    "audience": 23,
-    "story": 17,
+    "trending": 21,
+    "audience": 18,
+    "story": 15,
     "information": 13,
     "freshness": 14
-   },
-   "total": 90,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "कैथरीन पोलार्ड: यूएन की 80 साल के इतिहास में पहली महिला अंतरिम प्रमुख",
-   "category": "news",
-   "scores": {
-    "trending": 22,
-    "audience": 21,
-    "story": 17,
-    "information": 14,
-    "freshness": 15
-   },
-   "total": 89,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "ग्रीनलैंड की बर्फ के नीचे दबा शीत युद्ध का वो सीक्रेट प्रोजेक्ट: 4 लाख साल पुराना रहस्य",
-   "category": "facts",
-   "scores": {
-    "trending": 18,
-    "audience": 23,
-    "story": 19,
-    "information": 14,
-    "freshness": 13
-   },
-   "total": 87,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "रविश मल्होत्रा: अंतरिक्ष की दहलीज तक पहुंचकर भी धरती पर रुका भारत का दूसरा अंतरिक्ष यात्री",
-   "category": "history",
-   "scores": {
-    "trending": 17,
-    "audience": 24,
-    "story": 19,
-    "information": 14,
-    "freshness": 13
-   },
-   "total": 87,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "1972 से सीलबंद अपोलो-17 के पत्थरों ने खोला चाँद का सबसे गहरा राज़",
-   "category": "facts",
-   "scores": {
-    "trending": 20,
-    "audience": 22,
-    "story": 18,
-    "information": 14,
-    "freshness": 12
-   },
-   "total": 86,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "1737 का भोपाल युद्ध: जब पेशवा बाजीराव ने बिना लड़े मुगलों और निज़ाम को घुटनों पर ला दिया",
-   "category": "history",
-   "scores": {
-    "trending": 16,
-    "audience": 23,
-    "story": 20,
-    "information": 14,
-    "freshness": 12
-   },
-   "total": 85,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "मार्स पर क्यूरियोसिटी रोवर का 14 साल का सफर: लाल ग्रह का सबसे जिद्दी रोबोट",
-   "category": "facts",
-   "scores": {
-    "trending": 19,
-    "audience": 21,
-    "story": 17,
-    "information": 14,
-    "freshness": 11
-   },
-   "total": 82,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "लकड़ी को बनाया पारदर्शी शीशा: एल्युमिनियम जितनी मजबूत लकड़ी का चमत्कार",
-   "category": "facts",
-   "scores": {
-    "trending": 17,
-    "audience": 22,
-    "story": 16,
-    "information": 13,
-    "freshness": 13
    },
    "total": 81,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "बैक्टीरिया से चलने वाला बायो-कंप्यूटर: जो बढ़ने के साथ और तेज होता है",
+   "topic": "ग्रीनलैंड की बर्फ के नीचे छिपा अमेरिका का सीक्रेट परमाणु ठिकाना, जहां मिली 4 लाख साल पुरानी चेतावनी",
    "category": "facts",
-   "scores": {
-    "trending": 18,
-    "audience": 20,
-    "story": 17,
-    "information": 13,
-    "freshness": 13
-   },
-   "total": 81,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "कोच्चि में वास्को डी गामा की आखिरी सांस: 1524 की क्रिसमस की पूर्व संध्या का अंत",
-   "category": "history",
    "scores": {
     "trending": 15,
     "audience": 21,
     "story": 18,
     "information": 14,
-    "freshness": 12
+    "freshness": 13
+   },
+   "total": 81,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "1972 से सील बंद चांद की चट्टानों को जब 50 साल बाद खोला गया, तो वैज्ञानिकों के होश उड़ गए",
+   "category": "facts",
+   "scores": {
+    "trending": 16,
+    "audience": 21,
+    "story": 16,
+    "information": 14,
+    "freshness": 13
    },
    "total": 80,
    "band": "high",
    "note": ""
+  },
+  {
+   "topic": "सऊदी अरब की जेल में पंजाब के नरिंदर सिंह को मौत की सज़ा: उस रात की असली कहानी क्या है?",
+   "category": "news",
+   "scores": {
+    "trending": 18,
+    "audience": 21,
+    "story": 16,
+    "information": 11,
+    "freshness": 13
+   },
+   "total": 79,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "औरंगाबाद में 6.23 करोड़ की लूट का बंगाल जेल कनेक्शन: पुलिस ने कैसे पकड़ा सुबोध गैंग का मास्टरमाइंड?",
+   "category": "viral",
+   "scores": {
+    "trending": 18,
+    "audience": 20,
+    "story": 17,
+    "information": 11,
+    "freshness": 13
+   },
+   "total": 79,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "राकेश शर्मा के साथ रूस में ट्रेनिंग लेने वाला वो भारतीय पायलट, जो अंतरिक्ष जाने से बस एक कदम दूर रह गया",
+   "category": "history",
+   "scores": {
+    "trending": 12,
+    "audience": 22,
+    "story": 18,
+    "information": 13,
+    "freshness": 14
+   },
+   "total": 79,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "94 साल बाद फिर मुंबई लौट रहा है एयर इंडिया का मुख्य गढ़: जेआरडी टाटा के शहर में वापसी की कहानी",
+   "category": "news",
+   "scores": {
+    "trending": 17,
+    "audience": 19,
+    "story": 16,
+    "information": 13,
+    "freshness": 13
+   },
+   "total": 78,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "बिहार के भोजपुर में रोड रेज के बाद फौजी की चाकू मारकर हत्या: छुट्टी पर आए जवान के साथ क्या हुआ?",
+   "category": "viral",
+   "scores": {
+    "trending": 17,
+    "audience": 21,
+    "story": 15,
+    "information": 11,
+    "freshness": 14
+   },
+   "total": 78,
+   "band": "high",
+   "note": "blocked: school holiday / exam / job notice"
+  },
+  {
+   "topic": "एकता कपूर के ऑफिस पर फायरिंग का आरोपी पुलिस वैन से भागा: 9 दिन बाद मुठभेड़ में कैसे दबोचा गया?",
+   "category": "viral",
+   "scores": {
+    "trending": 18,
+    "audience": 19,
+    "story": 16,
+    "information": 11,
+    "freshness": 13
+   },
+   "total": 77,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "क़तर ने भारतीय टाइल्स पर लगाया 106% टैक्स: गुजरात के मोरबी की 'सिरेमिक सिटी' पर बड़ा संकट",
+   "category": "news",
+   "scores": {
+    "trending": 16,
+    "audience": 18,
+    "story": 15,
+    "information": 12,
+    "freshness": 14
+   },
+   "total": 75,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "सरकारी बैंकों में विदेशी निवेश बढ़ाने का नया बिल: आपके बैंक खाते पर इसका क्या असर होगा?",
+   "category": "news",
+   "scores": {
+    "trending": 17,
+    "audience": 20,
+    "story": 13,
+    "information": 12,
+    "freshness": 13
+   },
+   "total": 75,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "बिना किसी डिग्री के 15,000 से ज्यादा बच्चों का जन्म कराने वाली सुलागिट्टी नरसम्मा की कहानी",
+   "category": "history",
+   "scores": {
+    "trending": 11,
+    "audience": 21,
+    "story": 17,
+    "information": 13,
+    "freshness": 12
+   },
+   "total": 74,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "वैशाली ट्रिपल मर्डर के बाद फिर गूंजा 2 लाख के इनामी सुभाष झा का नाम: कौन है समस्तीपुर का ये वांटेड अपराधी?",
+   "category": "viral",
+   "scores": {
+    "trending": 16,
+    "audience": 19,
+    "story": 15,
+    "information": 10,
+    "freshness": 13
+   },
+   "total": 73,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "24 दिसंबर 1737: जब बाजीराव पेशवा ने बिना बड़ी जंग लड़े मुगल और निज़ाम की विशाल सेना को घेर लिया",
+   "category": "history",
+   "scores": {
+    "trending": 10,
+    "audience": 20,
+    "story": 17,
+    "information": 13,
+    "freshness": 12
+   },
+   "total": 72,
+   "band": "if needed",
+   "note": "already done: आज की 10 बड़ी खबरें (22 दिसंबर)"
   }
  ]
 }

@@ -1,8 +1,7 @@
 {
- "at": "2026-12-24T04:36:08.613Z",
- "measured": 4,
+ "at": "2026-12-24T09:08:56.103Z",
+ "measured": 5,
  "missingPermissions": [
-  "Facebook watch time/reach (read_insights)",
   "YouTube retention/subscribers (yt-analytics.readonly)",
   "Instagram views/watch time (instagram_manage_insights)"
  ],
