@@ -1,5 +1,146 @@
 [
  {
+  "at": "2026-12-24T12:33:38.438Z",
+  "runId": "20261224-143848",
+  "topic": "कैथरीन पोलार्ड: पर्दे के पीछे से काम करने वाली महिला कैसे बनीं UN की पहली कार्यवाहक प्रमुख?",
+  "entity": "Catherine Pollard",
+  "category": "news",
+  "score": 81,
+  "hook": "question",
+  "mood": "serious",
+  "dur": 75.433333,
+  "hour": "18:00",
+  "title": "UN संकट के बीच कैथरीन पोलार्ड कैसे बनीं पहली कार्यवाहक महिला प्रमुख?",
+  "sources": [
+   "https://en.wikipedia.org/wiki/2026_United_Nations_Secretary-General_selection",
+   "https://hi.wikipedia.org/wiki/%E0%A4%87%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%B2%E0%A5%88%E0%A4%82%E0%A4%A1_%E0%A4%95%E0%A5%87_%E0%A4%B9%E0%A5%87%E0%A4%A8%E0%A4%B0%E0%A5%80_%E0%A4%85%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A4%AE",
+   "https://www.business-standard.com/world-news/meet-catherine-pollard-the-first-woman-to-head-the-un-as-interim-chief-126122400367_1.html",
+   "https://www.morungexpress.com/caught-in-web-of-vetoes-unsc-nominates-guyanas-catherine-pollard-as-acting-secretary-general"
+  ],
+  "pictures": [
+   {
+    "line": "क्या आप जानते हैं कि UN के 81 साल के इति",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Midtown_Manhattan_Skyline_004_(cropped).jpg"
+   },
+   {
+    "line": "क्या आप जानते हैं कि UN के 81 साल के इति",
+    "score": 80,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:UN_HQ.jpg"
+   },
+   {
+    "line": "लेकिन अब गुयाना की कैथरीन पोलार्ड को अचा",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Catherine_Pollard,_2025.jpg"
+   },
+   {
+    "line": "लेकिन अब गुयाना की कैथरीन पोलार्ड को अचा",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Catherine_Pollard.jpg"
+   },
+   {
+    "line": "दरअसल, UN प्रमुख एंतोनियो गुतेरेस का कार",
+    "score": 92,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Beate_Meinl-Reisinger_New-York_visit_-_March_2025_-_MGR8622_(cropped_1).jpg"
+   },
+   {
+    "line": "दरअसल, UN प्रमुख एंतोनियो गुतेरेस का कार",
+    "score": 82,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Ant%C3%B3nio_Guterres_2012.jpg"
+   },
+   {
+    "line": "सुरक्षा परिषद में 11 राउंड की Voting हुई",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Consell_de_seguretat_de_l_ONU_(1363748835).jpg"
+   },
+   {
+    "line": "सुरक्षा परिषद में 11 राउंड की Voting हुई",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Naciones_Unidas-Nueva_York6824.JPG"
+   },
+   {
+    "line": "रेबेका ग्रिनस्पैन को दो Veto मिले, तो ला",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Rebeca_Grynspan_during_the_5th_United_Nations_Ocean_Forum_(cropped_version).jpg"
+   },
+   {
+    "line": "रेबेका ग्रिनस्पैन को दो Veto मिले, तो ला",
+    "score": 80,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Canciller_recibi%C3%B3_a_Secretaria_General_Iberoamericana_(14006474673).jpg"
+   },
+   {
+    "line": "वह स्थायी नहीं होंगी, बल्कि जनवरी और फरव",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Catherine_Pollard,_Arkady_Rzegocki.jpg"
+   },
+   {
+    "line": "1961 में ऊ थांट स्थायी बन गए थे, पर इस ब",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:U_Thant_(1963).jpg"
+   },
+   {
+    "line": "1961 में ऊ थांट स्थायी बन गए थे, पर इस ब",
+    "score": 80,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:U-Thant_2.jpg"
+   },
+   {
+    "line": "अब ताजा खबर के मुताबिक, 23 दिसंबर को महा",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:United_Nations_General_Assembly_in_2026.jpg"
+   },
+   {
+    "line": "अब ताजा खबर के मुताबिक, 23 दिसंबर को महा",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Dmitry_Medvedev_in_the_United_States_24_September_2009-5.jpg"
+   },
+   {
+    "line": "वहीं गुयाना के राष्ट्रपति के मुताबिक, उन",
+    "score": 92,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Irfaan_Ali_(2026-10-29)_(cropped).jpg"
+   },
+   {
+    "line": "वहीं गुयाना के राष्ट्रपति के मुताबिक, उन",
+    "score": 82,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Secretary_Pompeo_Has_Dinner_with_Guyanese_President_Ali_(50368582861).jpg"
+   },
+   {
+    "line": "अब देखना यह है कि जनवरी में स्थायी प्रमु",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:70th_Anniversary_of_Austria%E2%80%99s_UN_Membership_(01315601).jpg"
+   },
+   {
+    "line": "आपको क्या लगता है, क्या सहमति बनेगी? Com",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-202987/"
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/4808776402687954/",
+   "fbId": "4808776402687954",
+   "ig": "https://www.instagram.com/reel/DhVNZ-Ng07g/",
+   "yt": "https://youtube.com/shorts/NoB9K1U-geM"
+  }
+ },
+ {
   "at": "2026-12-24T06:34:00.873Z",
   "runId": "20261224-100546",
   "topic": "मार्स पर क्यूरियोसिटी रोवर का 14 साल का सफर: लाल ग्रह का सबसे जिद्दी रोबोट",
