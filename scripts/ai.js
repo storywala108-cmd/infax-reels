@@ -4,6 +4,7 @@
 
 const WRITERS = ['gemini-4-hydrogen', 'gemini-4-helium', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
 const EYES = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-4-helium', 'gemini-3.6-flash', 'gemma-4-31b-it'];
+const WEAK = /lite|gemma/i;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const resting = {}; // model -> time until which it is skipped (busy / out of quota in this run)
 
@@ -17,10 +18,10 @@ function parseJson(text) {
 }
 
 // parts: string or Gemini parts array. check(json) must return the normalised object or throw (the next model is then tried).
-async function askJson(env, log, { parts, check = (x) => x, models, role = 'writer', temperature = 0.8, timeoutMs = role === 'eyes' ? 40000 : 120000, rounds = 3, name = 'ai' }) {
+async function askJson(env, log, { parts, check = (x) => x, models, role = 'writer', temperature = 0.8, timeoutMs = role === 'eyes' ? 40000 : 120000, rounds = 3, name = 'ai', strongOnly = false }) {
   if (!env.GEMINI_API_KEY) throw new Error('Missing in .env: GEMINI_API_KEY');
   const list = models || (role === 'eyes' ? EYES : (env.GEMINI_WRITER_MODELS || '').split(',').map((m) => m.trim()).filter(Boolean));
-  const chain = list.length ? list : WRITERS;
+  const chain = (list.length ? list : WRITERS).filter((m) => !strongOnly || !WEAK.test(m)); // strongOnly: better no answer than a weak model's
   let last = '', hint = '';
   for (let round = 0; round < rounds; round++) {
     for (const model of chain) {
@@ -58,4 +59,4 @@ async function askJson(env, log, { parts, check = (x) => x, models, role = 'writ
   throw new Error(`Gemini script failed (${name}): ${last || 'every free model is out of quota'}`);
 }
 
-module.exports = { askJson, sleep };
+module.exports = { askJson, sleep, WEAK };

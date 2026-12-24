@@ -1,7 +1,7 @@
 // Script writer: sources -> spoken Hindi story in beats (every beat = one voice line + what must be on screen),
 // then a strict editor pass and a fact-check against the sources. No fact without a source reaches the voice.
 'use strict';
-const { askJson } = require('./ai.js');
+const { askJson, WEAK } = require('./ai.js');
 
 const WORDS = { min: 195, target: '210-240', max: 285 }; // ~62-72 s at my 1.1x voice (3.4 words/s); Facebook's API stops at 90 s
 const VISUALS = ['photo', 'scene', 'broll', 'map', 'stat', 'timeline', 'quote', 'text'];
@@ -157,7 +157,7 @@ ${SHAPE}`,
   let best = draft;
   try {
     best = await askJson(env, log, {
-      name: 'editor', temperature: 0.6, check, rounds: 2,
+      name: 'editor', temperature: 0.6, check, rounds: 2, strongOnly: !WEAK.test(draft._model), // a weak model never rewrites a strong model's script (owner, 2026-12-24)
       parts: `You are the senior editor of a hit Hindi documentary Shorts channel. Below is a draft and its sources. Return an improved version in the same JSON shape.
 1. HOOK: would a stranger stop within 1 second? Picture of the person or thing, the shocking TRUE contradiction, then a short आखिर क्यों/कैसे?
 2. Compare it with THE MODEL: does it follow the same order, with flowing full sentences, background, the other side, a real twist, the newest state (or, in a story that is over, how it ended), the "एक तरफ / दूसरी तरफ" line, the open question, comment and follow line? Would someone who knows nothing understand everything? Rewrite whatever falls short, and join chopped sentences.
