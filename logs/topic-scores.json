@@ -1,29 +1,141 @@
 {
- "at": "2026-12-25T03:34:49.230Z",
- "model": "gemini-4-helium",
+ "at": "2026-12-25T09:25:32.182Z",
+ "model": "gemini-3.7-flash",
  "topics": [
   {
-   "topic": "वैशाली तिहरा हत्याकांड: फेसबुक पर ललकार, 60 राउंड फायरिंग और 2 लाइनरों का राज़",
+   "topic": "औरंगाबाद 6.23 करोड़ लूट कांड: बंगाल की जेल से सुबोध गैंग ने कैसे रचा चक्रव्यूह?",
    "category": "viral",
    "scores": {
-    "trending": 23,
-    "audience": 23,
+    "trending": 24,
+    "audience": 24,
     "story": 18,
-    "information": 11,
-    "freshness": 14
+    "information": 13,
+    "freshness": 13
    },
-   "total": 89,
+   "total": 92,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "बांग्लादेश-चीन J-10CE फाइटर जेट डील: नॉर्थ-ईस्ट में भारत के लिए क्या बदल रहा है?",
+   "topic": "अंडमान की जनजातियां और 2004 सुनामी: सदियों पुरानी लोककथा ने कैसे बचाई हजारों जानें?",
+   "category": "facts",
+   "scores": {
+    "trending": 20,
+    "audience": 25,
+    "story": 19,
+    "information": 15,
+    "freshness": 13
+   },
+   "total": 92,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "टिली स्मिथ: 10 साल की बच्ची जिसने भूगोल के एक सबक से 2004 सुनामी में 100 जानें बचाईं",
+   "category": "history",
+   "scores": {
+    "trending": 21,
+    "audience": 24,
+    "story": 19,
+    "information": 15,
+    "freshness": 12
+   },
+   "total": 91,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "बैंक ऑफ महाराष्ट्र 92 करोड़ साइबर सेंध: बिहार के सरकारी वाई-फाई से कैसे खुला खेल?",
    "category": "news",
    "scores": {
     "trending": 22,
+    "audience": 23,
+    "story": 17,
+    "information": 14,
+    "freshness": 14
+   },
+   "total": 90,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "मदन मोहन मालवीय और निज़ाम का जूता: जब काशी हिंदू विश्वविद्यालय के लिए नीलाम हुआ शाही घमंड",
+   "category": "history",
+   "scores": {
+    "trending": 19,
+    "audience": 25,
+    "story": 20,
+    "information": 14,
+    "freshness": 12
+   },
+   "total": 90,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "महादेव ऐप का मास्टरमाइंड अनिल अग्रवाल: दुबई के पेंटहाउस से भारत डिपोर्ट होने की इनसाइड स्टोरी",
+   "category": "news",
+   "scores": {
+    "trending": 23,
     "audience": 22,
     "story": 16,
-    "information": 12,
+    "information": 14,
+    "freshness": 13
+   },
+   "total": 88,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "पंजाब के मजदूर का बेटा अमेरिका में मंत्री: मनमीत ग्रेवाल की अनसुनी दास्तान",
+   "category": "news",
+   "scores": {
+    "trending": 19,
+    "audience": 24,
+    "story": 18,
+    "information": 13,
+    "freshness": 14
+   },
+   "total": 88,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "प्रोजेक्ट आइसवर्म: ग्रीनलैंड की बर्फ के नीचे दबा अमेरिका का सीक्रेट परमाणु शहर",
+   "category": "facts",
+   "scores": {
+    "trending": 18,
+    "audience": 23,
+    "story": 19,
+    "information": 15,
+    "freshness": 13
+   },
+   "total": 88,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "समस्तीपुर का 2 लाखी इनामी सुभाष झा: वैशाली गैंगवार के बाद पुलिस के राडार पर कैसे आया?",
+   "category": "viral",
+   "scores": {
+    "trending": 22,
+    "audience": 23,
+    "story": 17,
+    "information": 13,
+    "freshness": 12
+   },
+   "total": 87,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "यू तिरोत सिंग: मेघालय का वो राजा जिसे जंगलों में पकड़ने में अंग्रेजों को 4 साल लगे",
+   "category": "history",
+   "scores": {
+    "trending": 16,
+    "audience": 23,
+    "story": 19,
+    "information": 14,
     "freshness": 14
    },
    "total": 86,
@@ -31,171 +143,59 @@
    "note": ""
   },
   {
-   "topic": "सिर्फ़ 5 मिनट AI से चैट… और 3 में से 1 इंसान का फैसला पलट गया! वैज्ञानिक शोध का चौंकाने वाला सच",
-   "category": "facts",
-   "scores": {
-    "trending": 20,
-    "audience": 23,
-    "story": 15,
-    "information": 12,
-    "freshness": 14
-   },
-   "total": 84,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "अटल बिहारी वाजपेयी की अनसुनी कहानी: जब पिता-पुत्र एक ही क्लास में बैठे थे!",
+   "topic": "रविश मल्होत्रा: सोवियत ट्रेनिंग पूरी करने के बाद भी जो अंतरिक्ष यात्री कभी स्पेस नहीं जा सका",
    "category": "history",
-   "scores": {
-    "trending": 21,
-    "audience": 22,
-    "story": 16,
-    "information": 13,
-    "freshness": 11
-   },
-   "total": 83,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "26 दिसंबर 2004 सुनामी: जब इंदिरा पॉइंट डूब गया, लेकिन अंडमान की जनजातियां बच गईं",
-   "category": "history",
-   "scores": {
-    "trending": 16,
-    "audience": 23,
-    "story": 19,
-    "information": 14,
-    "freshness": 10
-   },
-   "total": 82,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "चीन में चालू हुआ दुनिया का सबसे ऊंचा बांध: 80 मंजिला इमारत जैसी दीवार कैसे खड़ी की?",
-   "category": "news",
-   "scores": {
-    "trending": 18,
-    "audience": 22,
-    "story": 16,
-    "information": 12,
-    "freshness": 14
-   },
-   "total": 82,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "बैंक ऑफ इंडिया डिजिटल ठप और साइबर हमले की आशंका: बिना पूछे लेन-देन पर क्या है सच्चाई?",
-   "category": "news",
-   "scores": {
-    "trending": 21,
-    "audience": 22,
-    "story": 14,
-    "information": 11,
-    "freshness": 14
-   },
-   "total": 82,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "1972 से सीलबंद चांद की चट्टानें जब 54 साल बाद खुलीं, तो वैज्ञानिक दंग रह गए!",
-   "category": "facts",
-   "scores": {
-    "trending": 15,
-    "audience": 22,
-    "story": 18,
-    "information": 14,
-    "freshness": 13
-   },
-   "total": 82,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "औरंगाबाद 6.23 करोड़ कैश-गोल्ड लूट: बंगाल की जेल में रची गई सुबोध गैंग की साजिश?",
-   "category": "viral",
-   "scores": {
-    "trending": 18,
-    "audience": 21,
-    "story": 17,
-    "information": 10,
-    "freshness": 14
-   },
-   "total": 80,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "ग्रीनलैंड की बर्फ़ के नीचे छुपा शीत युद्ध का सीक्रेट शहर: Camp Century और 4 लाख साल पुरानी चेतावनी",
-   "category": "facts",
-   "scores": {
-    "trending": 14,
-    "audience": 21,
-    "story": 19,
-    "information": 14,
-    "freshness": 12
-   },
-   "total": 80,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "चिनाकुड़ी खदान हादसा: निदेशक आलोक अग्रवाल समेत सभी 10 नामजद आरोपी गिरफ्तार",
-   "category": "viral",
-   "scores": {
-    "trending": 21,
-    "audience": 20,
-    "story": 15,
-    "information": 10,
-    "freshness": 13
-   },
-   "total": 79,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "रवीश मल्होत्रा: भारत का वो अंतरिक्ष यात्री, जो राकेश शर्मा के साथ तैयार हुआ पर जा न सका",
-   "category": "history",
-   "scores": {
-    "trending": 11,
-    "audience": 22,
-    "story": 18,
-    "information": 14,
-    "freshness": 14
-   },
-   "total": 79,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "महाराष्ट्र का बाघ 'एक्सप्लोरर': साथी की तलाश में 800 किलोमीटर का पैदल सफर",
-   "category": "viral",
-   "scores": {
-    "trending": 16,
-    "audience": 21,
-    "story": 17,
-    "information": 12,
-    "freshness": 12
-   },
-   "total": 78,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "सुपौल में 32 साल पुराने ज़मीन विवाद में दिनदहाड़े गोलियां: 5 लोग घायल, SP पहुंचे",
-   "category": "viral",
    "scores": {
     "trending": 17,
-    "audience": 20,
-    "story": 15,
-    "information": 10,
+    "audience": 23,
+    "story": 19,
+    "information": 14,
     "freshness": 13
    },
-   "total": 75,
-   "band": "high",
+   "total": 86,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "पारदर्शी लकड़ी: वैज्ञानिकों ने साधारण पेड़ के तने को कांच से मजबूत शीशा कैसे बनाया?",
+   "category": "facts",
+   "scores": {
+    "trending": 19,
+    "audience": 22,
+    "story": 17,
+    "information": 15,
+    "freshness": 13
+   },
+   "total": 86,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "खगड़िया सीएसपी 5 लाख लूट कांड: एक टूटी नंबर प्लेट से पकड़ी गई पूरी गैंग",
+   "category": "viral",
+   "scores": {
+    "trending": 20,
+    "audience": 22,
+    "story": 17,
+    "information": 13,
+    "freshness": 13
+   },
+   "total": 85,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "बाबर की मौत का रहस्य: क्या हुमायूं की जान बचाने के लिए बादशाह ने कुर्बान की अपनी ज़िंदगी?",
+   "category": "history",
+   "scores": {
+    "trending": 17,
+    "audience": 24,
+    "story": 19,
+    "information": 14,
+    "freshness": 11
+   },
+   "total": 85,
+   "band": "very high",
    "note": ""
   }
  ]
