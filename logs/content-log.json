@@ -1,5 +1,117 @@
 [
  {
+  "at": "2026-12-25T06:34:07.085Z",
+  "runId": "20261225-090046",
+  "topic": "वैशाली तिहरा हत्याकांड: फेसबुक पर ललकार, 60 राउंड फायरिंग और 2 लाइनरों का राज़",
+  "entity": "Vaishali district",
+  "category": "viral",
+  "score": 89,
+  "hook": "paradox",
+  "mood": "suspense",
+  "dur": 75.766667,
+  "hour": "12:00",
+  "title": "वैशाली तिहरा हत्याकांड: फेसबुक ललकार और 2 लाइनरों का राज़?",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Vaishali_district",
+   "https://hi.wikipedia.org/wiki/%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4%E0%A5%80%E0%A4%AF_%E0%A4%87%E0%A4%A4%E0%A4%BF%E0%A4%B9%E0%A4%BE%E0%A4%B8_%E0%A4%95%E0%A5%80_%E0%A4%B8%E0%A4%AE%E0%A4%AF%E0%A4%B0%E0%A5%87%E0%A4%96%E0%A4%BE",
+   "https://www.newindianexpress.com/states/bihar/2026/Dec/23/vaishali-triple-murder-bihar-govt-suspends-ssp-shubhank-mishra",
+   "https://www.etvbharat.com/en/state/bihar-triple-murder-vaishali-ssp-shubank-mishra-suspended-as-probe-intensifies-three-arrested-enn26122304364",
+   "https://www.india.com/news/india/vaishali-triple-murder-case-karan-singh-claims-responsibility-challenges-police-in-facebook-live-crime-news-bihar-killings-8554786/"
+  ],
+  "pictures": [
+   {
+    "line": "सोचिए, बिहार के वैशाली में तीन हत्याएं ह",
+    "score": 95,
+    "src": "AI scene",
+    "page": ""
+   },
+   {
+    "line": "आखिर वैशाली तिहरे हत्याकांड में दो लाइनर",
+    "score": 95,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "इसमें मामा विपिन सिंह, भांजे प्रिंस ठाकु",
+    "score": 80,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:A_milestone_in_the_midway_between_Hajipur_and_Mahua.jpg"
+   },
+   {
+    "line": "इसमें मामा विपिन सिंह, भांजे प्रिंस ठाकु",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:A_petrol_pump_in_between_Hajipur_and_Mahua_town.jpg"
+   },
+   {
+    "line": "जांच बताती है कि सोशल मीडिया विवाद और पु",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:%E0%A6%97%E0%A6%AF%E0%A6%BC%E0%A6%BE_%E0%A6%B0%E0%A7%87%E0%A6%B2_%E0%A6%AA%E0%A7%81%E0%A6%B2%E0%A6%BF%E0%A6%B6.jpg"
+   },
+   {
+    "line": "सांसद पप्पू यादव ने राजनीतिक संरक्षण का ",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Member_of_Parliament_(Lok_Sabha),_Shri_Rajesh_Ranjan_(Pappu_Yadav)_meeting_the_Union_Minister_for_Railways,_Shri_Suresh_Prabhakar_Prabhu,_in_New_Delhi_on_March_22,_2016.jpg"
+   },
+   {
+    "line": "लेकिन कहानी पलटी, जब Facebook पर एक कथित",
+    "score": 90,
+    "src": "AI scene",
+    "page": ""
+   },
+   {
+    "line": "इसमें करण सिंह और गौतम सिंह ने हत्या की ",
+    "score": 85,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/dark-people-man-guy-texting-2571846/"
+   },
+   {
+    "line": "क्या सच में वही लोग इस कत्ल के पीछे थे?",
+    "score": 100,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "पुष्टि अभी बाकी है, मगर SIT ने 20 दिसंबर",
+    "score": 90,
+    "src": "AI scene",
+    "page": ""
+   },
+   {
+    "line": "आरोप है कि आशीष रंजन और सनी आनंद प्रिंस ",
+    "score": 85,
+    "src": "AI scene",
+    "page": ""
+   },
+   {
+    "line": "22 दिसंबर को आकाश कुमार पकड़ा गया, पर छो",
+    "score": 90,
+    "src": "AI scene",
+    "page": ""
+   },
+   {
+    "line": "23 दिसंबर को बिहार सरकार ने वैशाली SSP श",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Vidhan-sabha-bihar.jpg"
+   },
+   {
+    "line": "यानी एक तरफ सोशल मीडिया पर ललकार, तो दूस",
+    "score": 95,
+    "src": "AI scene",
+    "page": ""
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/1188772747190440/",
+   "fbId": "1188772747190440",
+   "ig": "https://www.instagram.com/reel/DhXJAtIuHBm/",
+   "yt": "https://youtube.com/shorts/dKCthu0iMN4"
+  }
+ },
+ {
   "at": "2026-12-24T12:33:38.438Z",
   "runId": "20261224-143848",
   "topic": "कैथरीन पोलार्ड: पर्दे के पीछे से काम करने वाली महिला कैसे बनीं UN की पहली कार्यवाहक प्रमुख?",
