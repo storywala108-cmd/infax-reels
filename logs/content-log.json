@@ -1,5 +1,136 @@
 [
  {
+  "at": "2026-12-25T14:03:49.465Z",
+  "runId": "20261225-185059",
+  "topic": "आज की 10 बड़ी खबरें (25 दिसंबर)",
+  "entity": "",
+  "category": "bulletin",
+  "score": null,
+  "hook": "bulletin",
+  "mood": "epic",
+  "dur": 79.066667,
+  "hour": "19:00",
+  "title": "25 दिसंबर: लोकसभा में GST बिल पास और पूर्वी दिल्ली में सनसनीखेज वारदात",
+  "sources": [
+   "https://thelogicalindian.com/bank-of-india-cyberattack-138504/",
+   "https://www.wionews.com/india-news/bank-of-india-suspends-online-transactions-over-suspected-cyberattack-sbi-life-reports-security-incident-1798165803688",
+   "https://news24online.com/india/bank-of-india-suspends-online-fund-transfers-qr-payments-after-suspected-cyberattack-which-services-are-affected/966029/",
+   "https://news24online.com/india/mt-al-tarf-attack-gulf-of-oman-tanker-with-13-indian-crew-targeted-near-strait-of-hormuz-2-indian-sailors-missing-india-condemns-strike-says-these-attacks-must-end/965955/",
+   "https://www.outlookindia.com/international/two-indian-sailors-missing-oil-tanker-attack-gulf-of-oman",
+   "https://www.nationalheraldindia.com/international/tanker-attacks-missing-indian-sailors-iraq-blasts-escalate-west-asia-tensions",
+   "https://www.thehindu.com/news/international/bangladesh-on-high-alert-as-hasinas-return-deadline-nears/article71856186.ece",
+   "https://www.moneycontrol.com/world/sheikh-hasina-return-un-urges-india-bangladesh-to-resolve-issue-in-spirit-of-good-neighbourly-relations-article-14111210.html",
+   "https://www.indiatvnews.com/news/world/five-day-shutdown-ends-in-bangladesh-tensions-simmer-over-sheikh-hasina-s-planned-return-2026-12-24-1062785",
+   "https://www.oneindia.com/india/nadia-school-van-crash-accused-arrested-for-killing-3-dies-in-police-encounter-after-snatching-gun-8299695.html",
+   "https://www.news18.com/india/truck-driver-accused-of-mowing-down-school-van-in-west-bengals-nadia-shot-dead-in-police-encounter-ws-klt-10482702.html",
+   "https://www.thehansindia.com/news/national/bengal-truck-driver-rubel-sheikh-killed-in-police-encounter-tmc-congress-question-police-action-1155692",
+   "https://www.outlookindia.com/national/gst-law-amendments-explained-lok-sabha-passes-three-bills-penalties-refunds-compliance",
+   "https://tehelka.com/lok-sabha-clears-3-gst-bills-scraps-tax-officers-arrest-powers-raises-prosecution-threshold-to-rs-5-cr/",
+   "https://www.financialexpress.com/money/lok-sabha-passes-three-gst-bills-what-changes-for-taxpayers-and-businesses-4418569/",
+   "https://www.thehindu.com/news/national/west-bengal/chinakuri-asansol-mine-explosion-updates/article71855599.ece",
+   "https://theprint.in/india/identities-of-34-bodies-retrieved-from-chinakuri-mine-confirmed-through-dna-profiling-minister/3136087/",
+   "https://www.newindianexpress.com/states/west-bengal/2026/Dec/25/bengal-mine-blast-dna-profiling-confirms-identities-of-34-workers-remains-handed-over-says-minister",
+   "https://www.republicworld.com/business/failed-upi-atm-transactions-rbi-mandates-rs-100-daily-compensation-for-delayed-refunds-2026-12-25-144079",
+   "https://www.jagranjosh.com/general-knowledge/rbi-failed-upi-transaction-rules-100-compensation-1820015245-1",
+   "https://www.news9live.com/business/biz-news/upi-if-failed-payment-is-not-reversed-rbi-mandates-rs-100-compensation-for-each-day-delayed-3036501",
+   "https://www.nationalheraldindia.com/national/supreme-court-invokes-article-142-powers-to-appoint-scheduled-caste-woman-as-delhi-district-judge",
+   "https://indianmasterminds.com/news/judiciary/supreme-court-article-142-delhi-district-judge-bindu-appointment-261374/",
+   "https://www.newindianexpress.com/cities/delhi/2026/Dec/24/sc-invokes-article-142-to-direct-appointment-of-sc-woman-as-delhi-district-judge",
+   "https://english.mathrubhumi.com/news/world/russia-ukraine-war-two-more-holiday-ceasefire-pauses-planned-after-christmas-truce-violations-xr04urk3",
+   "https://www.abc.net.au/news/2026-12-26/moscow-and-kyiv-trade-accusations-of-christmas-truce-violations/107537200",
+   "https://madhyamamonline.com/world/ceasefire-violations-on-christmas-russia-ukraine-trade-accusations-1585385",
+   "https://www.outlookindia.com/national/17-year-old-boy-found-shot-dead-inside-rented-thar-in-east-delhi-s-madhu-vihar",
+   "https://english.gujaratsamachar.com/news/national/delhi-teenager-17-beaten-and-shot-dead-after-going-out-with-friends-body-found-in-thar-suv-59168767698",
+   "https://www.etvbharat.com/en/state/delhi-17-year-old-student-shot-dead-body-found-near-suv-in-ip-extension-enn26122504269"
+  ],
+  "pictures": [
+   {
+    "line": "संसद से बड़ी खबर यह है कि लोकसभा ने 3 GS",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:View_of_Lok_Sabha_chamber_in_the_New_Parliament_building,_New_Delhi.jpg"
+   },
+   {
+    "line": "संसद से बड़ी खबर यह है कि लोकसभा ने 3 GS",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Inside_view_of_Lok_Sabha_chamber_in_New_Parliament_building.jpg"
+   },
+   {
+    "line": "वहीं, RBI ने डिजिटल भुगतान फेल होने पर ब",
+    "score": 92,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/rupee-indian-india-money-bank-note-4395462/"
+   },
+   {
+    "line": "banking sector से जुड़ी खबर में बैंक ऑफ ",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:BKC_-_panoramio.jpg"
+   },
+   {
+    "line": "banking sector से जुड़ी खबर में बैंक ऑफ ",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Presenting_Painting_to_CMD_of_Bank_Of_India_smt._V.R._Iyer.jpg"
+   },
+   {
+    "line": "उधर, ओमान की खाड़ी में तेल टैंकर पर हुए ",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Spanish_Marines_040505-N-7586B-236.jpg"
+   },
+   {
+    "line": "उधर, ओमान की खाड़ी में तेल टैंकर पर हुए ",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:G36V_Spain_Navy.jpg"
+   },
+   {
+    "line": "इस बीच, शेख हसीना की बांग्लादेश वापसी की",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Sheikh_Hasina_meets_Editors%27_Guild_Bangladesh_and_Journalists%27_Union_Ganabhaban_2024-01-03_(PID-0011626)_(cropped).jpg"
+   },
+   {
+    "line": "इस बीच, शेख हसीना की बांग्लादेश वापसी की",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Ambassador_of_Japan_IWAMA_Kiminori_Calls_on_Prime_Minister_Sheikh_Hasina_2024-07-27_(PID-0007144).jpg"
+   },
+   {
+    "line": "अंतरराष्ट्रीय खबरों में, रूस और यूक्रेन ",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B2%D1%8F%D1%82%D0%BE-%D0%9F%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_-_panoramio_(2).jpg"
+   },
+   {
+    "line": "अंतरराष्ट्रीय खबरों में, रूस और यूक्रेन ",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Donetsk_donbass_palace_02.jpg"
+   },
+   {
+    "line": "एक अहम निर्णय में सुप्रीम कोर्ट ने अनुच्",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Building_of_The_Supreme_Court_of_India.jpg"
+   },
+   {
+    "line": "एक अहम निर्णय में सुप्रीम कोर्ट ने अनुच्",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India,_inside_buildings_02.jpg"
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/1606391784857418/",
+   "fbId": "1606391784857418",
+   "ig": "https://www.instagram.com/reel/DhX8fb6B8Zc/",
+   "yt": "https://youtube.com/shorts/0-RsS6zpVUU"
+  }
+ },
+ {
   "at": "2026-12-25T12:34:22.457Z",
   "runId": "20261225-145036",
   "topic": "टिली स्मिथ: 10 साल की बच्ची जिसने भूगोल के एक सबक से 2004 सुनामी में 100 जानें बचाईं",
