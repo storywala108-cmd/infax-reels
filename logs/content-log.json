@@ -1,5 +1,95 @@
 [
  {
+  "at": "2026-12-26T12:33:37.407Z",
+  "runId": "20261226-142457",
+  "topic": "2004 की सुनामी का वो 9.1 भूकम्प: समुद्र के नीचे घटी उस खौफनाक रात की साइंस",
+  "entity": "2004 Indian Ocean earthquake and tsunami",
+  "category": "facts",
+  "score": 84,
+  "hook": "question",
+  "mood": "serious",
+  "dur": 78.9,
+  "hour": "18:00",
+  "title": "2004 की सुनामी: समुद्र के 30 km नीचे घटी उस खौफनाक घटना का सच क्या था?",
+  "sources": [
+   "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%95%E0%A5%83%E0%A4%A4%E0%A4%BF%E0%A4%95_%E0%A4%86%E0%A4%AA%E0%A4%A6%E0%A4%BE",
+   "https://en.wikipedia.org/wiki/2004_Indian_Ocean_earthquake_and_tsunami",
+   "https://dart.dev/",
+   "https://www.buzzfeed.com/briangalindo/things-that-happened-in-2004",
+   "https://www.onthisday.com/date/2004",
+   "http://edition.cnn.com/2005/TECH/science/05/19/sumatra.quake/index.html",
+   "https://www.history.com/a-year-in-history/2004"
+  ],
+  "pictures": [
+   {
+    "line": "क्या आप जानते हैं कि 2004 की भीषण सुनामी",
+    "score": 90,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-63427/"
+   },
+   {
+    "line": "आखिर समुद्र के भीतर कौन सी ऐसी घटना घटी,",
+    "score": 88,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:2004-tsunami_balanced.jpg"
+   },
+   {
+    "line": "समुद्र के नीचे Indian Plate सीधे Burma P",
+    "score": 78,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:US_Navy_050102-N-9593M-040_A_village_near_the_coast_of_Sumatra_lays_in_ruin_after_the_Tsunami_that_struck_South_East_Asia.jpg"
+   },
+   {
+    "line": "आमतौर पर भूकम्प कुछ सेकंड रुकते हैं, लेक",
+    "score": 95,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/earthquake-seismograph-seismic-wave-3167693/"
+   },
+   {
+    "line": "इस खिसकाव से समुद्र का 30 घन किलोमीटर पा",
+    "score": 85,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/blue-wave-water-ocean-nature-sea-1840457/"
+   },
+   {
+    "line": "लेकिन इस तबाही का सबसे बड़ा सच यह था कि ",
+    "score": 90,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/sea-clouds-evening-horizon-nature-6949256/"
+   },
+   {
+    "line": "Pacific Ocean की तरह यहां Tsunami Buoys ",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Dart_tsunamicover.jpg"
+   },
+   {
+    "line": "इस तबाही के बाद वैज्ञानिकों ने गहराई में",
+    "score": 92,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-147972/"
+   },
+   {
+    "line": "यानी एक तरफ कुदरत का खौफनाक प्रकोप, तो द",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:ASEAN_meeting_140402-D-BW835-021.jpg"
+   },
+   {
+    "line": "आपको क्या लगता है? Comment में जरूर बताइ",
+    "score": 90,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/sunset-ocean-fishing-boat-sea-sky-3689760/"
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/2203581547033825/",
+   "fbId": "2203581547033825",
+   "ig": "https://www.instagram.com/reel/DhaXBi2BB8X/",
+   "yt": "https://youtube.com/shorts/hzD1Mh-bxu0"
+  }
+ },
+ {
   "at": "2026-12-26T07:01:35.441Z",
   "runId": "20261226-120042",
   "topic": "मेघालय की 'रैट-होल' कोयला खदान में धमाका: 2014 के बैन के बाद भी ज़मीन के नीचे क्या चल रहा है?",
