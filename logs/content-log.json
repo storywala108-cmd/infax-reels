@@ -1,5 +1,71 @@
 [
  {
+  "at": "2026-12-26T07:01:35.441Z",
+  "runId": "20261226-120042",
+  "topic": "मेघालय की 'रैट-होल' कोयला खदान में धमाका: 2014 के बैन के बाद भी ज़मीन के नीचे क्या चल रहा है?",
+  "entity": "Rat-hole mining",
+  "category": "news",
+  "score": 81,
+  "hook": "question",
+  "mood": "serious",
+  "dur": 75.333333,
+  "hour": "12:00",
+  "title": "मेघालय की खदान में धमाका: बैन के बाद भी क्यों जारी है रैट-होल माइनिंग?",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Rat-hole_mining",
+   "https://www.outlookindia.com/national/meghalaya-coal-mine-blast-why-state-has-failed-to-end-illegal-rat-hole-mining",
+   "https://www.thehindu.com/news/national/meghalaya/sdrf-team-deployed-at-meghalaya-mine-blast-site-search-underway-for-those-feared-trapped/article71858445.ece",
+   "https://thelogicalindian.com/meghalaya-rat-hole-mine-blast-138529/",
+   "https://a-z-animals.com/animals/rat/",
+   "https://www.wikihow.com/Types-of-Rats",
+   "https://tehelka.com/meghalaya-mine-blast-eight-dead-fresh-questions-over-indias-coal-mining-safety/"
+  ],
+  "pictures": [
+   {
+    "line": "24 दिसंबर 2026 की शाम, पूर्वी जयंतिया हि",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Lukha_River_The_Green_Reflection_(187603153).jpeg"
+   },
+   {
+    "line": "24 दिसंबर 2026 की शाम, पूर्वी जयंतिया हि",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:VIEW_FROM_IALONG_PARK.jpg"
+   },
+   {
+    "line": "असल में, यहां के गरीब परिवारों के लिए यह",
+    "score": 88,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/coal-black-mineral-underground-1626368/"
+   },
+   {
+    "line": "लेकिन कहानी में एक और बड़ा मोड़ है! जस्ट",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-206136/"
+   },
+   {
+    "line": "ऐसे में, पुलिस और प्रशासन की कार्रवाई के",
+    "score": 88,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/industry-dumper-minerals-coal-2023592/"
+   },
+   {
+    "line": "आपको क्या लगता है? Comment में अपनी राय ",
+    "score": 85,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/coal-cabbage-burned-fuel-black-842468/"
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/1871137557257662/",
+   "fbId": "1871137557257662",
+   "ig": "https://www.instagram.com/reel/DhZw_R_xRxu/",
+   "yt": "https://youtube.com/shorts/Amen_ZmXBL4"
+  }
+ },
+ {
   "at": "2026-12-25T14:03:49.465Z",
   "runId": "20261225-185059",
   "topic": "आज की 10 बड़ी खबरें (25 दिसंबर)",
@@ -130,7 +196,7 @@
    "yt": "https://youtube.com/shorts/0-RsS6zpVUU"
   },
   "yt": {
-   "views": 69,
+   "views": 71,
    "likes": 2,
    "comments": 0
   },
@@ -515,7 +581,7 @@
    "comments": 0
   },
   "yt": {
-   "views": 56,
+   "views": 57,
    "likes": 3,
    "comments": 0
   },

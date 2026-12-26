@@ -1,201 +1,201 @@
 {
- "at": "2026-12-26T04:34:13.635Z",
- "model": "gemini-3.6-flash",
+ "at": "2026-12-26T06:34:03.691Z",
+ "model": "gemini-4-helium",
  "topics": [
   {
-   "topic": "बिहार की 'साइलेंट मर्डर' मिस्ट्री: बीमारी की झूठी कहानी और सीने की हड्डी टूटने का राज़",
+   "topic": "औरंगाबाद में 6.23 करोड़ की बैंक लूट: बंगाल की जेल में बनी साज़िश, छपरा में पकड़ा गया सोना",
    "category": "viral",
    "scores": {
-    "trending": 24,
-    "audience": 25,
-    "story": 19,
-    "information": 14,
-    "freshness": 14
-   },
-   "total": 96,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "वीर बाल दिवस: 7 और 9 साल के साहिबजादों की अमर शहादत की गाथा",
-   "category": "history",
-   "scores": {
-    "trending": 24,
-    "audience": 25,
-    "story": 20,
-    "information": 15,
-    "freshness": 11
-   },
-   "total": 95,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "गाजियाबाद के होटल में रूसी महिला से अभद्रता: कोर्ट का सख्त फैसला और FIR",
-   "category": "viral",
-   "scores": {
-    "trending": 23,
-    "audience": 24,
+    "trending": 18,
+    "audience": 21,
     "story": 18,
-    "information": 13,
+    "information": 11,
     "freshness": 14
    },
-   "total": 92,
-   "band": "very high",
+   "total": 82,
+   "band": "high",
    "note": ""
   },
   {
-   "topic": "DRDO का गुप्त 'समुद्री रोबोट': अरब सागर की गहराइयों में भारत का नया हथियार",
-   "category": "news",
-   "scores": {
-    "trending": 22,
-    "audience": 23,
-    "story": 16,
-    "information": 14,
-    "freshness": 14
-   },
-   "total": 89,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "मोतिहारी बिरयानी कांड: सोशल मीडिया के वायरल वीडियो की पुलिस जांच में सामने आया सच",
-   "category": "viral",
-   "scores": {
-    "trending": 22,
-    "audience": 23,
-    "story": 17,
-    "information": 13,
-    "freshness": 13
-   },
-   "total": 88,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "मेघालय की अवैध 'रैट-होल' खदान में धमाका: जमीन के 300 फीट नीचे फंसे मजदूरों का सच",
+   "topic": "मेघालय की 'रैट-होल' कोयला खदान में धमाका: 2014 के बैन के बाद भी ज़मीन के नीचे क्या चल रहा है?",
    "category": "news",
    "scores": {
     "trending": 21,
-    "audience": 21,
-    "story": 17,
-    "information": 13,
-    "freshness": 14
-   },
-   "total": 86,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "27 दिसंबर 1911: जब कोलकाता की हवाओं में पहली बार गूंजा 'जन गण मन'",
-   "category": "history",
-   "scores": {
-    "trending": 18,
-    "audience": 23,
-    "story": 18,
-    "information": 15,
-    "freshness": 12
-   },
-   "total": 86,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "पंजाब का रहस्यमयी गांव: जहां 200 साल से कोई नहीं बनाता मकान की दूसरी मंजिल!",
-   "category": "facts",
-   "scores": {
-    "trending": 20,
-    "audience": 24,
-    "story": 17,
-    "information": 13,
-    "freshness": 12
-   },
-   "total": 86,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "भारत-कनाडा का नया मोड़: कूटनीतिक तनाव के बीच कैसे शुरू हुई अरबों डॉलर की व्यापार डील?",
-   "category": "news",
-   "scores": {
-    "trending": 23,
-    "audience": 20,
-    "story": 15,
-    "information": 14,
+    "audience": 19,
+    "story": 16,
+    "information": 12,
     "freshness": 13
    },
-   "total": 85,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "जब भारत से कोका-कोला भागा: कैसे जन्मा देसी ब्रांड 'कैम्पा कोला'?",
-   "category": "history",
-   "scores": {
-    "trending": 17,
-    "audience": 24,
-    "story": 19,
-    "information": 14,
-    "freshness": 11
-   },
-   "total": 85,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "1972 से सील थे चांद के पत्थर: NASA ने खोला 54 साल पुराना सीक्रेट बॉक्स",
-   "category": "facts",
-   "scores": {
-    "trending": 18,
-    "audience": 22,
-    "story": 17,
-    "information": 15,
-    "freshness": 12
-   },
-   "total": 84,
+   "total": 81,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "क्यूबा तट पर अमेरिकी युद्धपोत: कैरिबियाई सागर में क्यों भड़का नया तनाव?",
-   "category": "news",
-   "scores": {
-    "trending": 20,
-    "audience": 21,
-    "story": 15,
-    "information": 12,
-    "freshness": 14
-   },
-   "total": 82,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "'वन पेंशनर, वन पोर्टल': 68 लाख पेंशनभोगियों के लिए सरकार का बड़ा फैसला",
+   "topic": "ऑपरेशन सिंदूर के दौरान आदेश न मानने का आरोप: दोषी IAF अधिकारी को कोर्ट से क्यों नहीं मिली ज़मानत?",
    "category": "news",
    "scores": {
     "trending": 19,
-    "audience": 22,
-    "story": 14,
-    "information": 14,
-    "freshness": 13
+    "audience": 21,
+    "story": 15,
+    "information": 11,
+    "freshness": 14
    },
-   "total": 82,
+   "total": 80,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "ग्रीनलैंड की बर्फ के नीचे दबा 'कैंप सेंचुरी': कोल्ड वॉर के सीक्रेट प्रोजेक्ट का डरावना सच",
+   "topic": "ग्रीनलैंड की बर्फ़ के नीचे छुपा कोल्ड वॉर का सीक्रेट शहर, जहाँ से निकली 4 लाख साल पुरानी चेतावनी",
    "category": "facts",
    "scores": {
-    "trending": 16,
-    "audience": 22,
+    "trending": 15,
+    "audience": 19,
     "story": 18,
-    "information": 15,
-    "freshness": 11
+    "information": 14,
+    "freshness": 13
    },
-   "total": 82,
+   "total": 79,
    "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "सरदार मोहन सिंह और कैम्पा कोला: पहले कोका-कोला लाए, फिर अपना साम्राज्य खोया और कैसे लौटा ब्रांड?",
+   "category": "history",
+   "scores": {
+    "trending": 16,
+    "audience": 20,
+    "story": 17,
+    "information": 12,
+    "freshness": 12
+   },
+   "total": 77,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "फ़र्ज़ी दस्तावेज़ों पर बने असली भारतीय पासपोर्ट: दिल्ली एयरपोर्ट पर कैसे पकड़े गए 4 पाकिस्तानी नागरिक?",
+   "category": "news",
+   "scores": {
+    "trending": 17,
+    "audience": 20,
+    "story": 16,
+    "information": 10,
+    "freshness": 13
+   },
+   "total": 76,
+   "band": "high",
+   "note": "blocked: scheme instalment notice"
+  },
+  {
+   "topic": "1972 से सीलबंद अपोलो 17 के चाँद के पत्थर जब 50 साल बाद खुले, तो अंदर क्या मिला?",
+   "category": "facts",
+   "scores": {
+    "trending": 14,
+    "audience": 20,
+    "story": 15,
+    "information": 14,
+    "freshness": 12
+   },
+   "total": 75,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "रुपये को गिरने से बचाने के लिए RBI ने एक ही महीने में बेचे रिकॉर्ड 23.84 अरब डॉलर: पर्दे के पीछे क्या हुआ?",
+   "category": "news",
+   "scores": {
+    "trending": 18,
+    "audience": 16,
+    "story": 13,
+    "information": 13,
+    "freshness": 13
+   },
+   "total": 73,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "27 दिसंबर 1911: जब पहली बार गूँजा 'जन गण मन', और टैगोर ने अफवाहों का खुद क्या जवाब दिया?",
+   "category": "history",
+   "scores": {
+    "trending": 14,
+    "audience": 21,
+    "story": 15,
+    "information": 14,
+    "freshness": 8
+   },
+   "total": 72,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "तमिलनाडु में कोर्ट ले जाते वक्त पुलिस को चकमा देकर भागा अमेरिकी कैदी, एक CCTV ने कैसे पलटा खेल?",
+   "category": "viral",
+   "scores": {
+    "trending": 15,
+    "audience": 18,
+    "story": 16,
+    "information": 10,
+    "freshness": 13
+   },
+   "total": 72,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "बांदीपोरा का हिमस्खलन: जब अचानक खिसक आया पहाड़ और बर्फीले तूफान में गुम हुई 7 साल की बच्ची",
+   "category": "news",
+   "scores": {
+    "trending": 19,
+    "audience": 17,
+    "story": 13,
+    "information": 11,
+    "freshness": 12
+   },
+   "total": 72,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "अब कांच नहीं, खिड़कियों में लगेगी 'पारदर्शी लकड़ी': एल्युमिनियम से भी ज़्यादा मज़बूत और लचीली?",
+   "category": "facts",
+   "scores": {
+    "trending": 12,
+    "audience": 18,
+    "story": 14,
+    "information": 12,
+    "freshness": 13
+   },
+   "total": 69,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "बिहार में रोड रेज की मामूली बहस से हत्या: सेना के एक जवान की जान पर क्या बोली पुलिस?",
+   "category": "viral",
+   "scores": {
+    "trending": 13,
+    "audience": 19,
+    "story": 13,
+    "information": 9,
+    "freshness": 12
+   },
+   "total": 66,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "खगड़िया में CSP संचालक से दिनदहाड़े 5.20 लाख की लूट: कैमरे में कैद वारदात की असली कहानी",
+   "category": "viral",
+   "scores": {
+    "trending": 11,
+    "audience": 16,
+    "story": 13,
+    "information": 8,
+    "freshness": 12
+   },
+   "total": 60,
+   "band": "reject",
    "note": ""
   }
  ]
