@@ -1,201 +1,201 @@
 {
- "at": "2026-12-26T06:34:03.691Z",
- "model": "gemini-4-helium",
+ "at": "2026-12-26T08:58:18.878Z",
+ "model": "gemini-3.5-flash",
  "topics": [
   {
-   "topic": "औरंगाबाद में 6.23 करोड़ की बैंक लूट: बंगाल की जेल में बनी साज़िश, छपरा में पकड़ा गया सोना",
-   "category": "viral",
+   "topic": "औरंगाबाद 6.23 करोड़ बैंक लूट: बंगाल की जेल में रची गई बिहार की सबसे बड़ी साजिश",
+   "category": "news",
    "scores": {
-    "trending": 18,
-    "audience": 21,
-    "story": 18,
-    "information": 11,
+    "trending": 22,
+    "audience": 24,
+    "story": 19,
+    "information": 12,
     "freshness": 14
    },
-   "total": 82,
+   "total": 91,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "बदायूं में 6 मिनट की डकैती: 100 सीसीटीवी खंगालकर पुलिस ने कैसे दबोचा नकाबपोश गैंग?",
+   "category": "viral",
+   "scores": {
+    "trending": 22,
+    "audience": 24,
+    "story": 18,
+    "information": 13,
+    "freshness": 14
+   },
+   "total": 91,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "मोतिहारी बिरयानी वायरल वीडियो की पड़ताल: सोशल मीडिया के दावे का सच क्या था?",
+   "category": "viral",
+   "scores": {
+    "trending": 23,
+    "audience": 22,
+    "story": 16,
+    "information": 13,
+    "freshness": 14
+   },
+   "total": 88,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "बेतिया ठेकेदार हत्याकांड: सरेआम गोलीबारी और पुलिस का 48 घंटे का एक्शन",
+   "category": "viral",
+   "scores": {
+    "trending": 21,
+    "audience": 23,
+    "story": 17,
+    "information": 12,
+    "freshness": 14
+   },
+   "total": 87,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "27 दिसंबर 1911: कलकत्ता का वो ऐतिहासिक दिन जब पहली बार गूंजा 'जन गण मन'",
+   "category": "history",
+   "scores": {
+    "trending": 18,
+    "audience": 23,
+    "story": 17,
+    "information": 14,
+    "freshness": 13
+   },
+   "total": 85,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "2004 की सुनामी का वो 9.1 भूकम्प: समुद्र के नीचे घटी उस खौफनाक रात की साइंस",
+   "category": "facts",
+   "scores": {
+    "trending": 19,
+    "audience": 23,
+    "story": 17,
+    "information": 14,
+    "freshness": 11
+   },
+   "total": 84,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "मेघालय की 'रैट-होल' कोयला खदान में धमाका: 2014 के बैन के बाद भी ज़मीन के नीचे क्या चल रहा है?",
+   "topic": "मालदीव में क्रिसमस बैन विवाद: एक सर्कुलर से अमेरिका तक कैसे मच गया हंगामा?",
    "category": "news",
    "scores": {
-    "trending": 21,
-    "audience": 19,
+    "trending": 20,
+    "audience": 21,
     "story": 16,
-    "information": 12,
-    "freshness": 13
+    "information": 13,
+    "freshness": 14
+   },
+   "total": 84,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "डीआरडीओ का सीक्रेट हथियार: बिना इंसान के समुद्र की गहराई नापने वाला AUV",
+   "category": "facts",
+   "scores": {
+    "trending": 18,
+    "audience": 20,
+    "story": 15,
+    "information": 14,
+    "freshness": 14
    },
    "total": 81,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "ऑपरेशन सिंदूर के दौरान आदेश न मानने का आरोप: दोषी IAF अधिकारी को कोर्ट से क्यों नहीं मिली ज़मानत?",
-   "category": "news",
+   "topic": "26 दिसंबर 1530: बाबर की अचानक मौत का वो ऐतिहासिक रहस्य और मन्नत की कहानी",
+   "category": "history",
    "scores": {
-    "trending": 19,
+    "trending": 16,
+    "audience": 22,
+    "story": 18,
+    "information": 13,
+    "freshness": 12
+   },
+   "total": 81,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "बर्फ के नीचे छिपा राज़: 'कैंप सेंचुरी' का गुप्त परमाणु प्रोजेक्ट और 4 लाख साल पुराना रहस्य",
+   "category": "facts",
+   "scores": {
+    "trending": 14,
     "audience": 21,
-    "story": 15,
-    "information": 11,
-    "freshness": 14
+    "story": 18,
+    "information": 14,
+    "freshness": 13
    },
    "total": 80,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "ग्रीनलैंड की बर्फ़ के नीचे छुपा कोल्ड वॉर का सीक्रेट शहर, जहाँ से निकली 4 लाख साल पुरानी चेतावनी",
+   "topic": "अपोलो 17 का सीलबंद सैंपल: नासा ने 50 साल तक चांद के पत्थरों की डिब्बी क्यों नहीं खोली?",
    "category": "facts",
    "scores": {
     "trending": 15,
-    "audience": 19,
+    "audience": 22,
+    "story": 17,
+    "information": 14,
+    "freshness": 12
+   },
+   "total": 80,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "मिर्ज़ा ग़ालिब की 1857 की चिट्ठियां: दिल्ली की तबाही का आँखों देखा हाल",
+   "category": "history",
+   "scores": {
+    "trending": 15,
+    "audience": 21,
     "story": 18,
     "information": 14,
-    "freshness": 13
+    "freshness": 12
+   },
+   "total": 80,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "दक्षिण कोरिया की न्यूक्लियर सबमरीन: अमेरिका के साथ मिलकर क्या है अगला बड़ा कदम?",
+   "category": "news",
+   "scores": {
+    "trending": 17,
+    "audience": 19,
+    "story": 16,
+    "information": 13,
+    "freshness": 14
    },
    "total": 79,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "सरदार मोहन सिंह और कैम्पा कोला: पहले कोका-कोला लाए, फिर अपना साम्राज्य खोया और कैसे लौटा ब्रांड?",
-   "category": "history",
+   "topic": "आर-पार दिखने वाली लकड़ी: वैज्ञानिकों ने कैसे बनाया एल्युमीनियम से भी मजबूत शीशा?",
+   "category": "facts",
    "scores": {
-    "trending": 16,
-    "audience": 20,
-    "story": 17,
-    "information": 12,
-    "freshness": 12
-   },
-   "total": 77,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "फ़र्ज़ी दस्तावेज़ों पर बने असली भारतीय पासपोर्ट: दिल्ली एयरपोर्ट पर कैसे पकड़े गए 4 पाकिस्तानी नागरिक?",
-   "category": "news",
-   "scores": {
-    "trending": 17,
-    "audience": 20,
+    "trending": 13,
+    "audience": 21,
     "story": 16,
-    "information": 10,
+    "information": 13,
     "freshness": 13
    },
    "total": 76,
    "band": "high",
-   "note": "blocked: scheme instalment notice"
-  },
-  {
-   "topic": "1972 से सीलबंद अपोलो 17 के चाँद के पत्थर जब 50 साल बाद खुले, तो अंदर क्या मिला?",
-   "category": "facts",
-   "scores": {
-    "trending": 14,
-    "audience": 20,
-    "story": 15,
-    "information": 14,
-    "freshness": 12
-   },
-   "total": 75,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "रुपये को गिरने से बचाने के लिए RBI ने एक ही महीने में बेचे रिकॉर्ड 23.84 अरब डॉलर: पर्दे के पीछे क्या हुआ?",
-   "category": "news",
-   "scores": {
-    "trending": 18,
-    "audience": 16,
-    "story": 13,
-    "information": 13,
-    "freshness": 13
-   },
-   "total": 73,
-   "band": "if needed",
-   "note": ""
-  },
-  {
-   "topic": "27 दिसंबर 1911: जब पहली बार गूँजा 'जन गण मन', और टैगोर ने अफवाहों का खुद क्या जवाब दिया?",
-   "category": "history",
-   "scores": {
-    "trending": 14,
-    "audience": 21,
-    "story": 15,
-    "information": 14,
-    "freshness": 8
-   },
-   "total": 72,
-   "band": "if needed",
-   "note": ""
-  },
-  {
-   "topic": "तमिलनाडु में कोर्ट ले जाते वक्त पुलिस को चकमा देकर भागा अमेरिकी कैदी, एक CCTV ने कैसे पलटा खेल?",
-   "category": "viral",
-   "scores": {
-    "trending": 15,
-    "audience": 18,
-    "story": 16,
-    "information": 10,
-    "freshness": 13
-   },
-   "total": 72,
-   "band": "if needed",
-   "note": ""
-  },
-  {
-   "topic": "बांदीपोरा का हिमस्खलन: जब अचानक खिसक आया पहाड़ और बर्फीले तूफान में गुम हुई 7 साल की बच्ची",
-   "category": "news",
-   "scores": {
-    "trending": 19,
-    "audience": 17,
-    "story": 13,
-    "information": 11,
-    "freshness": 12
-   },
-   "total": 72,
-   "band": "if needed",
-   "note": ""
-  },
-  {
-   "topic": "अब कांच नहीं, खिड़कियों में लगेगी 'पारदर्शी लकड़ी': एल्युमिनियम से भी ज़्यादा मज़बूत और लचीली?",
-   "category": "facts",
-   "scores": {
-    "trending": 12,
-    "audience": 18,
-    "story": 14,
-    "information": 12,
-    "freshness": 13
-   },
-   "total": 69,
-   "band": "if needed",
-   "note": ""
-  },
-  {
-   "topic": "बिहार में रोड रेज की मामूली बहस से हत्या: सेना के एक जवान की जान पर क्या बोली पुलिस?",
-   "category": "viral",
-   "scores": {
-    "trending": 13,
-    "audience": 19,
-    "story": 13,
-    "information": 9,
-    "freshness": 12
-   },
-   "total": 66,
-   "band": "if needed",
-   "note": ""
-  },
-  {
-   "topic": "खगड़िया में CSP संचालक से दिनदहाड़े 5.20 लाख की लूट: कैमरे में कैद वारदात की असली कहानी",
-   "category": "viral",
-   "scores": {
-    "trending": 11,
-    "audience": 16,
-    "story": 13,
-    "information": 8,
-    "freshness": 12
-   },
-   "total": 60,
-   "band": "reject",
    "note": ""
   }
  ]
