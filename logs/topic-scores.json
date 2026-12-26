@@ -1,9 +1,37 @@
 {
- "at": "2026-12-26T03:37:57.278Z",
- "model": "gemini-3.5-flash",
+ "at": "2026-12-26T04:34:13.635Z",
+ "model": "gemini-3.6-flash",
  "topics": [
   {
-   "topic": "औरंगाबाद 6.23 करोड़ बैंक डकैती: बंगाल की जेल से रची गई उस साजिश का सच",
+   "topic": "बिहार की 'साइलेंट मर्डर' मिस्ट्री: बीमारी की झूठी कहानी और सीने की हड्डी टूटने का राज़",
+   "category": "viral",
+   "scores": {
+    "trending": 24,
+    "audience": 25,
+    "story": 19,
+    "information": 14,
+    "freshness": 14
+   },
+   "total": 96,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "वीर बाल दिवस: 7 और 9 साल के साहिबजादों की अमर शहादत की गाथा",
+   "category": "history",
+   "scores": {
+    "trending": 24,
+    "audience": 25,
+    "story": 20,
+    "information": 15,
+    "freshness": 11
+   },
+   "total": 95,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "गाजियाबाद के होटल में रूसी महिला से अभद्रता: कोर्ट का सख्त फैसला और FIR",
    "category": "viral",
    "scores": {
     "trending": 23,
@@ -17,22 +45,22 @@
    "note": ""
   },
   {
-   "topic": "सरहिंद की दीवार का वो अमर इतिहास: 7 और 9 साल के साहिबज़ादों की शहादत",
-   "category": "history",
+   "topic": "DRDO का गुप्त 'समुद्री रोबोट': अरब सागर की गहराइयों में भारत का नया हथियार",
+   "category": "news",
    "scores": {
-    "trending": 24,
-    "audience": 24,
-    "story": 19,
+    "trending": 22,
+    "audience": 23,
+    "story": 16,
     "information": 14,
-    "freshness": 10
+    "freshness": 14
    },
-   "total": 91,
+   "total": 89,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "शेख हसीना की वतन वापसी अटकी: भारत-बांग्लादेश बॉर्डर पर हाई अलर्ट की पूरी कहानी",
-   "category": "news",
+   "topic": "मोतिहारी बिरयानी कांड: सोशल मीडिया के वायरल वीडियो की पुलिस जांच में सामने आया सच",
+   "category": "viral",
    "scores": {
     "trending": 22,
     "audience": 23,
@@ -42,58 +70,58 @@
    },
    "total": 88,
    "band": "very high",
-   "note": "already done: शेख हसीना की वतन वापसी का ऐलान और दिल्ली में हाई-लेवल सीक्रे"
+   "note": ""
   },
   {
-   "topic": "H-1B वीज़ा का नया संकट: अमेरिका में फंसे हज़ारों भारतीय आईटी प्रोफेशनल्स",
+   "topic": "मेघालय की अवैध 'रैट-होल' खदान में धमाका: जमीन के 300 फीट नीचे फंसे मजदूरों का सच",
+   "category": "news",
+   "scores": {
+    "trending": 21,
+    "audience": 21,
+    "story": 17,
+    "information": 13,
+    "freshness": 14
+   },
+   "total": 86,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "27 दिसंबर 1911: जब कोलकाता की हवाओं में पहली बार गूंजा 'जन गण मन'",
+   "category": "history",
+   "scores": {
+    "trending": 18,
+    "audience": 23,
+    "story": 18,
+    "information": 15,
+    "freshness": 12
+   },
+   "total": 86,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "पंजाब का रहस्यमयी गांव: जहां 200 साल से कोई नहीं बनाता मकान की दूसरी मंजिल!",
+   "category": "facts",
+   "scores": {
+    "trending": 20,
+    "audience": 24,
+    "story": 17,
+    "information": 13,
+    "freshness": 12
+   },
+   "total": 86,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "भारत-कनाडा का नया मोड़: कूटनीतिक तनाव के बीच कैसे शुरू हुई अरबों डॉलर की व्यापार डील?",
    "category": "news",
    "scores": {
     "trending": 23,
-    "audience": 23,
-    "story": 16,
-    "information": 13,
-    "freshness": 13
-   },
-   "total": 88,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "डीआरडीओ का सीक्रेट अंडरवाटर ड्रोन: अरब सागर की गहराइयों में भारत का नया 'साइलेंट किलर'",
-   "category": "news",
-   "scores": {
-    "trending": 21,
-    "audience": 22,
-    "story": 16,
+    "audience": 20,
+    "story": 15,
     "information": 14,
-    "freshness": 14
-   },
-   "total": 87,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "समस्तीपुर का 2 लाख का इनामी सुभाष झा: वैशाली तिहरे हत्याकांड के बाद कैसे पकड़ा गया",
-   "category": "viral",
-   "scores": {
-    "trending": 21,
-    "audience": 23,
-    "story": 17,
-    "information": 12,
-    "freshness": 14
-   },
-   "total": 87,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "54 साल से बंद चांद की मिट्टी का डिब्बा: नासा के वैज्ञानिकों को मिली अनोखी रासायनिक छाप",
-   "category": "facts",
-   "scores": {
-    "trending": 18,
-    "audience": 22,
-    "story": 17,
-    "information": 15,
     "freshness": 13
    },
    "total": 85,
@@ -101,13 +129,27 @@
    "note": ""
   },
   {
-   "topic": "प्रोजेक्ट आइसवर्म: ग्रीनलैंड की बर्फ के 30 मीटर नीचे अमेरिका का गुप्त परमाणु शहर",
-   "category": "facts",
+   "topic": "जब भारत से कोका-कोला भागा: कैसे जन्मा देसी ब्रांड 'कैम्पा कोला'?",
+   "category": "history",
    "scores": {
     "trending": 17,
-    "audience": 23,
-    "story": 18,
+    "audience": 24,
+    "story": 19,
     "information": 14,
+    "freshness": 11
+   },
+   "total": 85,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "1972 से सील थे चांद के पत्थर: NASA ने खोला 54 साल पुराना सीक्रेट बॉक्स",
+   "category": "facts",
+   "scores": {
+    "trending": 18,
+    "audience": 22,
+    "story": 17,
+    "information": 15,
     "freshness": 12
    },
    "total": 84,
@@ -115,86 +157,44 @@
    "note": ""
   },
   {
-   "topic": "खगड़िया 5.20 लाख लूट कांड: दिनदहाड़े गनपॉइंट पर वारदात और पुलिस का एक्शन",
-   "category": "viral",
+   "topic": "क्यूबा तट पर अमेरिकी युद्धपोत: कैरिबियाई सागर में क्यों भड़का नया तनाव?",
+   "category": "news",
    "scores": {
     "trending": 20,
-    "audience": 22,
-    "story": 16,
+    "audience": 21,
+    "story": 15,
     "information": 12,
     "freshness": 14
    },
-   "total": 84,
+   "total": 82,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "मेघालय की 300 फीट गहरी अवैध 'रैट-होल' खदान: जानिए उस धमाके का काला सच",
+   "topic": "'वन पेंशनर, वन पोर्टल': 68 लाख पेंशनभोगियों के लिए सरकार का बड़ा फैसला",
    "category": "news",
-   "scores": {
-    "trending": 20,
-    "audience": 21,
-    "story": 16,
-    "information": 13,
-    "freshness": 13
-   },
-   "total": 83,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "26 दिसंबर 1530: मुगल बादशाह बाबर की मौत का वो अनसुलझा रहस्य",
-   "category": "history",
-   "scores": {
-    "trending": 18,
-    "audience": 23,
-    "story": 18,
-    "information": 13,
-    "freshness": 11
-   },
-   "total": 83,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "27 दिसंबर 1911: 'जन गण मन' पहली बार गाया गया, जानिए उस दिन का पूरा सच",
-   "category": "history",
    "scores": {
     "trending": 19,
     "audience": 22,
-    "story": 17,
+    "story": 14,
     "information": 14,
-    "freshness": 11
+    "freshness": 13
    },
-   "total": 83,
+   "total": 82,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "पंजाब में महिलाओं की पेंशन योजना पर रोक: हाईकोर्ट के फैसले के बाद सरकार का बड़ा कदम",
-   "category": "news",
-   "scores": {
-    "trending": 21,
-    "audience": 20,
-    "story": 15,
-    "information": 13,
-    "freshness": 12
-   },
-   "total": 81,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "समुद्र में 5000 किमी का सफर: आंध्र प्रदेश के समुद्र तट पर ओलिव रिडले कछुओं की रहस्यमयी वापसी",
+   "topic": "ग्रीनलैंड की बर्फ के नीचे दबा 'कैंप सेंचुरी': कोल्ड वॉर के सीक्रेट प्रोजेक्ट का डरावना सच",
    "category": "facts",
    "scores": {
-    "trending": 17,
-    "audience": 21,
-    "story": 16,
+    "trending": 16,
+    "audience": 22,
+    "story": 18,
     "information": 15,
     "freshness": 11
    },
-   "total": 80,
+   "total": 82,
    "band": "high",
    "note": ""
   }
