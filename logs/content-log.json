@@ -1,5 +1,123 @@
 [
  {
+  "at": "2026-12-26T14:05:20.094Z",
+  "runId": "20261226-185057",
+  "topic": "आज की 10 बड़ी खबरें (26 दिसंबर)",
+  "entity": "",
+  "category": "bulletin",
+  "score": null,
+  "hook": "bulletin",
+  "mood": "epic",
+  "dur": 83.2,
+  "hour": "19:00",
+  "title": "26 दिसंबर की खबरें: कश्मीर में बर्फबारी से 9 मौतें, चंडीगढ़ चुनाव नतीजे",
+  "sources": [
+   "https://www.oneindia.com/international/bangladesh-violence-one-more-killed-in-clashes-ahead-of-sheikh-hasina-december-28-return-8300427.html",
+   "https://www.thehindu.com/news/international/bangladesh-witnesses-fresh-unrest-after-hasinas-party-announces-december-28-return/article71858961.ece",
+   "https://www.firstpost.com/world/sheikh-hasina-announces-bangladesh-return-on-december-28-rejects-death-sentence-in-address-to-nation-14069214.html",
+   "https://www.news18.com/india/jammu-kashmir-snowfall-live-updates-avalanche-srinagar-flights-highway-december-26-2026-liveblog-10484219.html",
+   "https://english.mathrubhumi.com/news/india/nine-dead-in-24-hours-child-missing-as-avalanches-and-heavy-rain-batter-j-and-k-ladakh-inpmz6q6",
+   "https://www.deccanherald.com/india/jammu-and-kashmir/9-dead-7-missing-as-snow-paralyses-kashmir-flights-cancelled-highway-shut-4268151",
+   "https://www.outlookindia.com/elections/punjab-elections-2027-chandigarh-municipal-polls-results-aap-slips-14-to-2-bjp-wins-17",
+   "https://www.cnbctv18.com/india/politics/chandigarh-municipal-corporation-elections-bjp-sad-alliance-wins-18-wards-setback-for-aap-20060969.htm",
+   "https://www.illustrateddailynews.com/politics/election/chandigarh-mc-election-results-2026-bjp-sad-aap-congress-876157",
+   "https://english.gujaratsamachar.com/news/national/up-bjp-leader-doubles-down-on-reservation-free-indiaby-2047-remark-after-rahul-gandhi-questions-pm-modis-silenece-over-the-issue-16962540537",
+   "https://www.outlookindia.com/elections/up-polls-2027-udaybhan-karwariya-bjp-brahmin-conference-reservation-free-india-remarks-rahul-gandhi-bjp-row",
+   "https://www.news9live.com/india/reservation-free-india-by-2047-up-bjp-leader-udaybhan-karwariya-row-3036850",
+   "https://www.moneycontrol.com/news/india/you-never-cared-for-india-bjp-slams-rahul-gandhi-over-i-don-t-care-remark-14111427.html",
+   "https://timesofindia.indiatimes.com/india/days-numbered-bjp-calls-rahul-fake-leader-of-india-bloc-amid-traitor-row-with-allies/articleshow/137036367.cms",
+   "https://www.thehansindia.com/news/national/anand-mohan-to-surrender-before-saharsa-court-appeals-supporters-to-exercise-restraint-1156021",
+   "https://www.newindianexpress.com/states/bihar/2026/Dec/26/former-mp-anand-mohan-to-surrender-before-court-today-in-g-krishnaiah-murder-case",
+   "https://www.etvbharat.com/en/bharat/former-bihar-mp-anand-mohan-surrenders-on-sc-orders-in-g-krishnaiah-murder-case-enn26122602896",
+   "https://english.mathrubhumi.com/news/india/bail-denied-to-iaf-officer-accused-of-feigning-headache-during-op-sindoor-defying-superior-ivgn01vt",
+   "https://www.thehindu.com/news/national/aft-denies-bail-to-iaf-officer-accused-of-feigning-headache-disobeying-orders-during-operation-sindoor/article71858390.ece",
+   "https://lawchakra.in/other-courts/aft-operation-sindoor-bail/",
+   "https://www.punjabnewsline.com/news/banking-upi-credit-cards-to-change-from-january-1-2027",
+   "https://www.flickonclick.com/rbi-new-upi-rules-refund-fraud-1-jan-2027/",
+   "https://www.financialexpress.com/business/banking-finance/rbi-banking-rules-from-jan-1-2027-25000-fraud-cover-sms-alerts-amp-loan-rules/4419351/",
+   "https://english.mathrubhumi.com/news/india/bengal-truck-drivers-protest-encounter-school-van-crash-ptiypou1eok",
+   "https://www.deccanherald.com/india/west-bengal/truck-bus-drivers-protest-over-encounter-death-in-bengal-govt-increases-state-run-buses-4268325",
+   "https://www.thehindu.com/news/national/west-bengal/truck-bus-drivers-protest-in-bengal-over-encounter-death-of-accused-lorry-driver/article71858526.ece",
+   "https://www.thehindu.com/news/national/tamil-nadu/coimbatore-murder-case-severed-head-of-it-employee-retrieved-from-valankulam-lake/article71858757.ece",
+   "https://www.hindustantimes.com/india-news/phone-call-to-family-from-goa-helped-cops-track-coimbatore-techie-s-murder-accused-101798271423116.html",
+   "https://www.dynamitenews.com/crime/coimbatore-swathi-murder-case-vaalankulam-lake-search-operation"
+  ],
+  "pictures": [
+   {
+    "line": "चंडीगढ़ नगर निगम चुनाव में बीजेपी गठबंधन",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Open_Hand_monument,_Chandigarh.jpg"
+   },
+   {
+    "line": "चंडीगढ़ नगर निगम चुनाव में बीजेपी गठबंधन",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Fine_Arts_Museum,_Panjab_University.jpg"
+   },
+   {
+    "line": "वहीं, पूर्व विधायक के आरक्षण बयान पर कां",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Rahul_Gandhi.png"
+   },
+   {
+    "line": "वहीं, पूर्व विधायक के आरक्षण बयान पर कां",
+    "score": 80,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Rahul_Gandhi_at_Stanford_University.jpg"
+   },
+   {
+    "line": "बीजेपी सांसद सुधांशु त्रिवेदी ने राहुल ग",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Sudhanshu_Trivedi.jpg"
+   },
+   {
+    "line": "पूर्व प्रधानमंत्री शेख हसीना की वापसी से",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Sheikh_Hasina_meets_Editors%27_Guild_Bangladesh_and_Journalists%27_Union_Ganabhaban_2024-01-03_(PID-0011626)_(cropped).jpg"
+   },
+   {
+    "line": "पूर्व प्रधानमंत्री शेख हसीना की वापसी से",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Ambassador_of_Japan_IWAMA_Kiminori_Calls_on_Prime_Minister_Sheikh_Hasina_2024-07-27_(PID-0007144).jpg"
+   },
+   {
+    "line": "उधर, पूर्व सांसद आनंद मोहन ने सुप्रीम को",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India_-_200705_(cropped).jpg"
+   },
+   {
+    "line": "उधर, पूर्व सांसद आनंद मोहन ने सुप्रीम को",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Building_of_The_Supreme_Court_of_India.jpg"
+   },
+   {
+    "line": "इस बीच, ट्रिब्यूनल ने ऑपरेशन सिंदूर में ",
+    "score": 80,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:IAF_Tejas_full_size_(32941198511).jpg"
+   },
+   {
+    "line": "इस बीच, ट्रिब्यूनल ने ऑपरेशन सिंदूर में ",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:DRDO_AEW%26C_Embraer_ERJ_145.JPG"
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/1193672463184225/",
+   "fbId": "1193672463184225",
+   "ig": "https://www.instagram.com/reel/Dhahb4QJMye/",
+   "yt": "https://youtube.com/shorts/ZLGkiYI2HHU"
+  }
+ },
+ {
   "at": "2026-12-26T12:33:37.407Z",
   "runId": "20261226-142457",
   "topic": "2004 की सुनामी का वो 9.1 भूकम्प: समुद्र के नीचे घटी उस खौफनाक रात की साइंस",
