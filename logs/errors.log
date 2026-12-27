@@ -193,3 +193,4 @@
   File "generated/av/container/core.py", line 482, in av.container.core.open
 TypeError: open() got an unexpected keyword argument 'metadata_errors'
 
+2026-12-27T12:38:30.278Z [20261227-174844] make: topic rejected: verified pictures for only 6 of 13 lines

@@ -340,3 +340,4 @@
   File ""generated/av/container/core.py"", line 482, in av.container.core.open
 TypeError: open() got an unexpected keyword argument 'metadata_errors'
 "
+"2026-12-27","18:08:30","20261227-174844","failed","बैंक ऑफ महाराष्ट्र ₹92 करोड़ घोटाला: पुणे से बिहार के 60 हज़ार खातों तक का कनेक्शन","google-sheet","Wikimedia Commons|Pixabay video|Pixabay","Gemini Orus","","","","","make: topic rejected: verified pictures for only 6 of 13 lines"
