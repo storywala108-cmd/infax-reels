@@ -24,6 +24,16 @@ const LOOK = { // colours a template needs whatever the subject is
 };
 // the owner's chosen war-suspense track (2026-12-27); add more names here for a rotation; value = second where the track is in full swing
 const MUSIC = { 'Shadows of Conflict': 58 };
+// thumbnail colours, one set after the other so two thumbnails in a row never look alike (owner's rule, 2026-12-27)
+// b = brush stroke, k = keyword, d = its 3D edge, t = other lines + strip, h = highlighted word on the strip
+const COVERS = [
+  { b: ['#ff3b2f', '#b30012'], k: ['#fffbe0', '#ffe11a', '#ffb300'], d: '#6d000b', t: '#0b1326', h: '#ffd21f' },
+  { b: ['#1f7bff', '#0a2f9e'], k: ['#ffffff', '#ffffff', '#cfe4ff'], d: '#04174f', t: '#7a0714', h: '#ffd21f' },
+  { b: ['#ffe329', '#ffae00'], k: ['#ff4a3a', '#e30a17', '#a80010'], d: '#ffffff', t: '#0b1326', h: '#ff9d2e' },
+  { b: ['#12a150', '#04582b'], k: ['#fdffd6', '#e4ff2e', '#a6e800'], d: '#02321a', t: '#04301b', h: '#e4ff2e' },
+  { b: ['#8a2be8', '#43108f'], k: ['#fff0dc', '#ffb52e', '#ff7a00'], d: '#24074f', t: '#24074f', h: '#ffb52e' },
+  { b: ['#ff8a1c', '#d94800'], k: ['#ffffff', '#ffffff', '#ffe9cf'], d: '#5c1c00', t: '#0a2a5e', h: '#ffb04a' },
+];
 const norm = (w) => String(w).toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, '');
 
 // words of the script get their real spoken times; the voice service may split or join a word, so match by letters
@@ -74,10 +84,10 @@ function buildPlan(story, timed, dur, { category, seed, logo, dir, previous = {}
     flush(); caps[caps.length - 1].limit = b.t1;
   });
   caps.forEach((c, i) => { const n = caps[i + 1]; c.e = Math.min(c.w[c.w.length - 1].e + 0.35, n ? n.s : dur, c.limit || 1e9); if (c.s < COVER_T) c.s = Math.min(COVER_T, c.e); });
-  const cover = pickCover({ beats }, story, seed, coverArt);
+  const coverNo = ((previous.cover ?? -1) + 1) % COVERS.length, cover = { ...pickCover({ beats }, story, seed, coverArt), col: COVERS[coverNo] };
   const endT = Math.max(dur - 2.5, beats[beats.length - 1].t0 + 0.4);
   const music = Object.keys(MUSIC).filter((m, i, all) => all.length === 1 || m !== previous.music);
-  return { fps: FPS, dur, coverT: COVER_T, endT, seed, tpl, pal, logo: logo ? pathToFileURL(logo).href : '', beats, caps, cover, mood: story.mood, musicName: music[seed % music.length], dir };
+  return { fps: FPS, dur, coverT: COVER_T, endT, seed, tpl, pal, logo: logo ? pathToFileURL(logo).href : '', beats, caps, cover, coverNo, mood: story.mood, musicName: music[seed % music.length], dir };
 }
 
 // cover picture = the most striking picture of the REAL subject; one that may not be cropped stands framed over a mood background
@@ -183,4 +193,4 @@ function mixArgs(plan, { voice, music, sfxDir, volume, frames, outFile, encoder 
   return ['-y', '-hide_banner', '-loglevel', 'error', ...inp, '-filter_complex', g.join(';'), '-map', '0:v', '-map', '[aout]', '-t', D.toFixed(3), '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-r', String(FPS), ...encoder,
     '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-movflags', '+faststart', '-f', 'mp4', outFile];
 }
-module.exports = { TEMPLATES, LOOK, PALETTES, MAPS, nextTemplate, pickCover, buildPlan, alignWords, coverImage, stills, prepareClips, renderFrames, mixArgs, FPS, COVER_T };
+module.exports = { TEMPLATES, COVERS, LOOK, PALETTES, MAPS, nextTemplate, pickCover, buildPlan, alignWords, coverImage, stills, prepareClips, renderFrames, mixArgs, FPS, COVER_T };

@@ -152,7 +152,7 @@ async function render(s, c) {
     plan.caps = plan.caps.filter((x) => !plan.beats.some((b) => b.type === 'text' && x.s >= b.t0 - 0.05 && x.s < b.t1 - 0.05));
   }
   const cov = studio.pickCover(plan, s.story, seed, s.coverArt);
-  if (cov.file !== plan.cover.file || cov.frame?.file !== plan.cover.frame?.file) { plan.cover = cov; await studio.coverImage(plan, thumb); }
+  if (cov.file !== plan.cover.file || cov.frame?.file !== plan.cover.frame?.file) { plan.cover = { ...cov, col: plan.cover.col }; await studio.coverImage(plan, thumb); }
   if (v.cover_ok === false && /cut|unread|कट|illegible|meaning/i.test(v.cover_fault || '')) throw new Error('cover rejected: ' + v.cover_fault.slice(0, 150));
   const bad = quality.content(plan, s.story); if (bad.length) throw new Error('quality check failed: ' + bad.join('; '));
   await studio.renderFrames(plan, log);
@@ -164,7 +164,7 @@ async function render(s, c) {
   if (q.bad.length) throw new Error('quality check failed: ' + q.bad.join('; '));
   const final = path.join(c.DIR.output, `reel_${s.runId}.mp4`);
   fs.renameSync(tmp, final); fs.copyFileSync(thumb, final.replace(/\.mp4$/, '_thumb.png'));
-  fs.writeFileSync(pf, JSON.stringify({ music: plan.musicName, seed, tpl: plan.tpl }));
+  fs.writeFileSync(pf, JSON.stringify({ music: plan.musicName, seed, tpl: plan.tpl, cover: plan.coverNo }));
   const rf = path.join(c.DIR.logs, 'recent-photos.json'); let old = []; try { old = JSON.parse(fs.readFileSync(rf, 'utf8')); } catch { /* first */ }
   fs.writeFileSync(rf, JSON.stringify([...(s.usedPhotos || []), ...old].slice(0, 300)), 'utf8');
   Object.assign(s, { output: final, encoder: 'libx264', music: music || '', verified: true, renderDur: q.dur, viewerScore: v.score });
