@@ -1,139 +1,27 @@
 {
- "at": "2026-12-26T08:58:18.878Z",
- "model": "gemini-3.5-flash",
+ "at": "2026-12-27T03:34:42.248Z",
+ "model": "gemini-4-helium",
  "topics": [
   {
-   "topic": "औरंगाबाद 6.23 करोड़ बैंक लूट: बंगाल की जेल में रची गई बिहार की सबसे बड़ी साजिश",
-   "category": "news",
-   "scores": {
-    "trending": 22,
-    "audience": 24,
-    "story": 19,
-    "information": 12,
-    "freshness": 14
-   },
-   "total": 91,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "बदायूं में 6 मिनट की डकैती: 100 सीसीटीवी खंगालकर पुलिस ने कैसे दबोचा नकाबपोश गैंग?",
-   "category": "viral",
-   "scores": {
-    "trending": 22,
-    "audience": 24,
-    "story": 18,
-    "information": 13,
-    "freshness": 14
-   },
-   "total": 91,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "मोतिहारी बिरयानी वायरल वीडियो की पड़ताल: सोशल मीडिया के दावे का सच क्या था?",
+   "topic": "सुपौल (बिहार): 'नथुनी बेच के राइफल खरीदबो' रील वायरल होते ही घर पहुँची पुलिस, जानिए पूरा सच",
    "category": "viral",
    "scores": {
     "trending": 23,
-    "audience": 22,
-    "story": 16,
-    "information": 13,
-    "freshness": 14
-   },
-   "total": 88,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "बेतिया ठेकेदार हत्याकांड: सरेआम गोलीबारी और पुलिस का 48 घंटे का एक्शन",
-   "category": "viral",
-   "scores": {
-    "trending": 21,
-    "audience": 23,
-    "story": 17,
-    "information": 12,
-    "freshness": 14
-   },
-   "total": 87,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "27 दिसंबर 1911: कलकत्ता का वो ऐतिहासिक दिन जब पहली बार गूंजा 'जन गण मन'",
-   "category": "history",
-   "scores": {
-    "trending": 18,
-    "audience": 23,
-    "story": 17,
-    "information": 14,
-    "freshness": 13
-   },
-   "total": 85,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "2004 की सुनामी का वो 9.1 भूकम्प: समुद्र के नीचे घटी उस खौफनाक रात की साइंस",
-   "category": "facts",
-   "scores": {
-    "trending": 19,
-    "audience": 23,
-    "story": 17,
-    "information": 14,
-    "freshness": 11
-   },
-   "total": 84,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "मालदीव में क्रिसमस बैन विवाद: एक सर्कुलर से अमेरिका तक कैसे मच गया हंगामा?",
-   "category": "news",
-   "scores": {
-    "trending": 20,
     "audience": 21,
-    "story": 16,
-    "information": 13,
-    "freshness": 14
-   },
-   "total": 84,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "डीआरडीओ का सीक्रेट हथियार: बिना इंसान के समुद्र की गहराई नापने वाला AUV",
-   "category": "facts",
-   "scores": {
-    "trending": 18,
-    "audience": 20,
-    "story": 15,
-    "information": 14,
-    "freshness": 14
+    "story": 14,
+    "information": 10,
+    "freshness": 13
    },
    "total": 81,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "26 दिसंबर 1530: बाबर की अचानक मौत का वो ऐतिहासिक रहस्य और मन्नत की कहानी",
-   "category": "history",
+   "topic": "Camp Century: ग्रीनलैंड की बर्फ के नीचे अमेरिकी सेना का सीक्रेट शहर और 4,16,000 साल पुरानी चेतावनी",
+   "category": "facts",
    "scores": {
     "trending": 16,
-    "audience": 22,
-    "story": 18,
-    "information": 13,
-    "freshness": 12
-   },
-   "total": 81,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "बर्फ के नीचे छिपा राज़: 'कैंप सेंचुरी' का गुप्त परमाणु प्रोजेक्ट और 4 लाख साल पुराना रहस्य",
-   "category": "facts",
-   "scores": {
-    "trending": 14,
-    "audience": 21,
+    "audience": 19,
     "story": 18,
     "information": 14,
     "freshness": 13
@@ -143,59 +31,171 @@
    "note": ""
   },
   {
-   "topic": "अपोलो 17 का सीलबंद सैंपल: नासा ने 50 साल तक चांद के पत्थरों की डिब्बी क्यों नहीं खोली?",
-   "category": "facts",
+   "topic": "12 दिन में 6 भारतीय बैंकों पर साइबर हमला: क्या आपका UPI लिंक बैंक खाता सुरक्षित है?",
+   "category": "news",
    "scores": {
-    "trending": 15,
-    "audience": 22,
-    "story": 17,
-    "information": 14,
+    "trending": 19,
+    "audience": 21,
+    "story": 15,
+    "information": 11,
     "freshness": 12
    },
-   "total": 80,
+   "total": 78,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "मिर्ज़ा ग़ालिब की 1857 की चिट्ठियां: दिल्ली की तबाही का आँखों देखा हाल",
+   "topic": "कानपुर (यूपी) चौकी वायरल वीडियो: पुलिस चौकी के ठीक पास हंगामे का क्लिप वायरल, जांच में क्या सच निकला?",
+   "category": "viral",
+   "scores": {
+    "trending": 24,
+    "audience": 20,
+    "story": 13,
+    "information": 9,
+    "freshness": 12
+   },
+   "total": 78,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "27 दिसंबर 1911: जब 'जन गण मन' पहली बार गाया गया—और वो अफवाह जिसका रवींद्रनाथ टैगोर ने कड़ा जवाब दिया",
    "category": "history",
    "scores": {
-    "trending": 15,
+    "trending": 18,
     "audience": 21,
-    "story": 18,
+    "story": 15,
     "information": 14,
-    "freshness": 12
+    "freshness": 10
    },
-   "total": 80,
+   "total": 78,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "दक्षिण कोरिया की न्यूक्लियर सबमरीन: अमेरिका के साथ मिलकर क्या है अगला बड़ा कदम?",
+   "topic": "रामेश्वरम–तलाईमन्नार पुल: भारत और श्रीलंका को समुद्र के ऊपर जोड़ने वाले सपने पर फिर बहस क्यों?",
    "category": "news",
    "scores": {
     "trending": 17,
-    "audience": 19,
+    "audience": 20,
     "story": 16,
-    "information": 13,
-    "freshness": 14
+    "information": 12,
+    "freshness": 12
    },
-   "total": 79,
+   "total": 77,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "आर-पार दिखने वाली लकड़ी: वैज्ञानिकों ने कैसे बनाया एल्युमीनियम से भी मजबूत शीशा?",
+   "topic": "1972 से सील रखी अपोलो 17 की मून रॉक्स: 54 साल बाद खुला धरती से बिल्कुल अलग केमिकल राज़",
    "category": "facts",
    "scores": {
-    "trending": 13,
-    "audience": 21,
+    "trending": 16,
+    "audience": 18,
     "story": 16,
-    "information": 13,
+    "information": 14,
+    "freshness": 13
+   },
+   "total": 77,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "बेतिया (बिहार) गोलीकांड: पहले दूर से फायर, फिर करीब आकर वार—CCTV में कैद साज़िश और पुलिस की जांच",
+   "category": "viral",
+   "scores": {
+    "trending": 17,
+    "audience": 20,
+    "story": 16,
+    "information": 10,
     "freshness": 13
    },
    "total": 76,
    "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "सरदार मोहन सिंह और Campa Cola: भारत में Coca-Cola लाने वाला परिवार अपना ही साम्राज्य कैसे गँवा बैठा?",
+   "category": "history",
+   "scores": {
+    "trending": 14,
+    "audience": 20,
+    "story": 18,
+    "information": 13,
+    "freshness": 11
+   },
+   "total": 76,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "स्वाति हत्याकांड का रहस्य: जन्मदिन से पहले मिलने बुलाया और वो आखिरी मैसेज जिसने पुलिस को भी चौंका दिया",
+   "category": "viral",
+   "scores": {
+    "trending": 16,
+    "audience": 20,
+    "story": 17,
+    "information": 9,
+    "freshness": 13
+   },
+   "total": 75,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "चीन का दुनिया का सबसे लंबा केबल-स्टे पुल: 120 मंजिला टावर, ऊपर एक्सप्रेसवे और नीचे दौड़ती ट्रेन",
+   "category": "news",
+   "scores": {
+    "trending": 16,
+    "audience": 19,
+    "story": 14,
+    "information": 12,
+    "freshness": 12
+   },
+   "total": 73,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "बेरूत में इजरायली एयरस्ट्राइक: हिजबुल्लाह चीफ ऑफ स्टाफ बिलाल अबू ईसा की कहानी और मिडिल ईस्ट में नया मोड़",
+   "category": "news",
+   "scores": {
+    "trending": 18,
+    "audience": 16,
+    "story": 14,
+    "information": 10,
+    "freshness": 14
+   },
+   "total": 72,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "28 दिसंबर 1659, कोल्हापुर की लड़ाई: जब छत्रपति शिवाजी महाराज की चाल से आदिलशाही फौज हैरान रह गई",
+   "category": "history",
+   "scores": {
+    "trending": 13,
+    "audience": 21,
+    "story": 17,
+    "information": 12,
+    "freshness": 9
+   },
+   "total": 72,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "ग्रेट निकोबार प्रोजेक्ट: दक्षिणी छोर के वो पुश्तैनी गाँव जिन्हें छोड़ने की कहानी सुर्खियों में है",
+   "category": "news",
+   "scores": {
+    "trending": 13,
+    "audience": 18,
+    "story": 17,
+    "information": 12,
+    "freshness": 11
+   },
+   "total": 71,
+   "band": "if needed",
    "note": ""
   }
  ]

@@ -115,6 +115,20 @@
    "fbId": "1193672463184225",
    "ig": "https://www.instagram.com/reel/Dhahb4QJMye/",
    "yt": "https://youtube.com/shorts/ZLGkiYI2HHU"
+  },
+  "fb": {
+   "views": 217,
+   "likes": 1,
+   "comments": 0
+  },
+  "yt": {
+   "views": 96,
+   "likes": 2,
+   "comments": 0
+  },
+  "ig": {
+   "likes": 1,
+   "comments": 0
   }
  },
  {
@@ -205,6 +219,20 @@
    "fbId": "2203581547033825",
    "ig": "https://www.instagram.com/reel/DhaXBi2BB8X/",
    "yt": "https://youtube.com/shorts/hzD1Mh-bxu0"
+  },
+  "fb": {
+   "views": 221,
+   "likes": 0,
+   "comments": 0
+  },
+  "yt": {
+   "views": 18,
+   "likes": 1,
+   "comments": 0
+  },
+  "ig": {
+   "likes": 0,
+   "comments": 0
   }
  },
  {
@@ -273,12 +301,17 @@
    "yt": "https://youtube.com/shorts/Amen_ZmXBL4"
   },
   "yt": {
-   "views": 0,
-   "likes": 0,
+   "views": 9,
+   "likes": 1,
    "comments": 0
   },
   "ig": {
-   "likes": 0,
+   "likes": 1,
+   "comments": 0
+  },
+  "fb": {
+   "views": 273,
+   "likes": 3,
    "comments": 0
   }
  },
@@ -413,11 +446,16 @@
    "yt": "https://youtube.com/shorts/0-RsS6zpVUU"
   },
   "yt": {
-   "views": 73,
+   "views": 83,
    "likes": 2,
    "comments": 0
   },
   "ig": {
+   "likes": 0,
+   "comments": 0
+  },
+  "fb": {
+   "views": 263,
    "likes": 0,
    "comments": 0
   }
@@ -522,7 +560,12 @@
    "comments": 0
   },
   "ig": {
-   "likes": 2,
+   "likes": 3,
+   "comments": 0
+  },
+  "fb": {
+   "views": 211,
+   "likes": 0,
    "comments": 0
   }
  },
@@ -638,12 +681,12 @@
    "yt": "https://youtube.com/shorts/dKCthu0iMN4"
   },
   "fb": {
-   "views": 230,
+   "views": 249,
    "likes": 0,
    "comments": 0
   },
   "yt": {
-   "views": 4,
+   "views": 5,
    "likes": 1,
    "comments": 0
   },
@@ -793,7 +836,7 @@
    "yt": "https://youtube.com/shorts/NoB9K1U-geM"
   },
   "fb": {
-   "views": 241,
+   "views": 242,
    "likes": 0,
    "comments": 0
   },
@@ -908,7 +951,7 @@
    "comments": 0
   },
   "fb": {
-   "views": 234,
+   "views": 235,
    "likes": 0,
    "comments": 0
   }
@@ -1019,7 +1062,7 @@
    "comments": 0
   },
   "yt": {
-   "views": 1377,
+   "views": 1378,
    "likes": 6,
    "comments": 0
   },
@@ -1155,12 +1198,12 @@
    "comments": 0
   },
   "yt": {
-   "views": 1028,
+   "views": 1032,
    "likes": 15,
    "comments": 0
   },
   "ig": {
-   "likes": 0,
+   "likes": 1,
    "comments": 0
   }
  },
