@@ -184,7 +184,7 @@ async function sceneEl(b,i){const e=$('<div class="scene"></div>');b.el=e;b.fx=[
 function coverEl(){const c=P.cover,C=c.col||{b:["#ff3b2f","#b30012"],k:["#fffbe0","#ffe11a","#ffb300"],d:"#6d000b",t:"#0b1326",h:"#ffd21f"},e=$('<div id="cover"></div>'),im=c.im;im.className='hero';
   const fr=!!c.frame,k=Math.max(1080/im.naturalWidth,(fr||!c.file?1920:1240)/im.naturalHeight)*1.04,W=im.naturalWidth*k,H=im.naturalHeight*k;im.style.width=W+'px';im.style.height=H+'px';
   // the subject stands below the words: the picture slides down and its own blurred copy fills the sky above
-  const vx=(W-1080)/2,bx=540-W/2+cl((.5-c.x)*W,-vx,vx),by=fr?960-H/2:cl(1500-c.y*H,1920-H,780),back=im.cloneNode();
+  const vx=(W-1080)/2,bx=540-W/2+cl((.5-c.x)*W,-vx,vx),by=fr?960-H/2:cl((c.face?1610:1500)-c.y*H,1920-H,c.face?1330:780),back=im.cloneNode();
   Object.assign(back.style,{position:'absolute',left:'-90px',top:'-90px',width:'1260px',height:'2100px',objectFit:'cover',filter:'blur(46px) brightness(1.15) saturate(1.3)'});e.append(back);
   im.style.filter=fr?'blur(30px) brightness(1.05) saturate(1.2)':'saturate(1.25) contrast(1.06) brightness(1.06)';if(!fr&&by>0)im.style.webkitMaskImage='linear-gradient(transparent,#000 24%)';e.append(im);
   let box=null;if(fr){const r=c.fim.naturalWidth/c.fim.naturalHeight;let w=860,h=w/r;if(h>560){h=560;w=h*r}box=$('<div class="frame"></div>');Object.assign(box.style,{width:w+28+'px',height:h+28+'px',marginLeft:-(w+28)/2+'px',top:1590-h/2-10+'px',transform:'rotate(-2deg)'});c.fim.style.objectFit='contain';box.append(c.fim);e.append(box);e.append($(`<div class="credit" style="top:90px">${esc(c.frame.credit)}</div>`))}

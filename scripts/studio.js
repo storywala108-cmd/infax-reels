@@ -94,11 +94,17 @@ function buildPlan(story, timed, dur, { category, seed, logo, dir, previous = {}
 function pickCover(plan, story, seed, coverArt = null) {
   const val = (s) => s.score + s.quality * 5 + (s.face ? 12 : 0) - (s.illustration ? 10 : 0) - s.bi;
   const all = plan.beats.flatMap((b, bi) => b.shots.filter((s) => !s.video && !s.symbolic && s.score >= 85).map((s) => ({ ...s, bi }))).sort((a, b) => val(b) - val(a));
+  // news summary: the picture must be of the news named on the cover, never of another person in the same reel
+  const STOP = 'में और का की के से पर को ने है हैं आज एक साथ'.split(' '), said = (t) => String(t || '').split(/\s+/).map(norm).filter((w) => w.length > 1 && !STOP.includes(w));
+  if (plan.beats.some((b) => b.num)) {
+    const end = said(story.cover.end), hit = plan.beats.map((b) => { const t = said(b.text); return end.filter((w) => t.includes(w)).length; }), top = Math.max(0, ...hit);
+    if (top) all.splice(0, all.length, ...all.filter((s) => hit[s.bi] === top));
+  }
   const back = [...(story.back || [])].sort((a, b) => b.score + b.quality * 5 - a.score - a.quality * 5)[0];
   const full = all.find((s) => !s.whole), framed = all.find((s) => s.whole);
   const h = full || (framed ? back : coverArt || back) || { file: '', x: 0.5, y: 0.4 };
   const f = !full && framed ? { file: framed.file, credit: `${framed.by} · ${framed.licence}` } : null;
-  return { ...story.cover, file: h.file, x: h.x, y: h.y, frame: f };
+  return { ...story.cover, file: h.file, x: h.x, y: h.y, face: !!h.face, frame: f };
 }
 
 // ---------- Chrome ----------

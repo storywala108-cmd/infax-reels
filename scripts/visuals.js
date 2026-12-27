@@ -132,6 +132,8 @@ async function bytes(url, ms = 45000) {
 }
 
 // the picture checker: same person? same event? right country, right period? then where to point the camera
+// 0-1; models sometimes answer in percent or thousandths, and a face is never at the bottom edge
+const part = (v, d) => { v = +v || d; if (v > 1) v /= v > 100 ? 1000 : 100; return Math.min(1, Math.max(0, v)); };
 const small = new Map(); // previews are fetched once, also when several lines share a candidate
 async function judge(env, log, beat, topic, list, pass = beat.visual.generic || beat.visual.type === 'broll' ? 80 : PASS) {
   const shown = [], parts = [];
@@ -150,7 +152,7 @@ score 0-100 = how right it is for THIS line. 90+ exactly the named subject/event
 quality 0-10 = sharp, attractive, dramatic full-screen in a vertical video. text = true if there is big text, a watermark, a collage or borders. x,y 0-1 = centre of the main subject (the face for people). face = true if a face is the subject. what = 3-6 words.
 Return JSON {"pictures":[{"n":1,"score":0,"quality":0,"text":false,"face":false,"x":0.5,"y":0.4,"what":""}]}` }, ...parts],
   });
-  return r.pictures.map((p) => ({ ...shown[p.n - 1], score: +p.score || 0, quality: +p.quality || 0, hasText: !!p.text, face: !!p.face, x: Math.min(1, Math.max(0, +p.x || 0.5)), y: Math.min(1, Math.max(0, +p.y || 0.4)), what: String(p.what || '') }))
+  return r.pictures.map((p) => ({ ...shown[p.n - 1], score: +p.score || 0, quality: +p.quality || 0, hasText: !!p.text, face: !!p.face, x: part(p.x, 0.5), y: p.face && part(p.y, 0.3) > 0.7 ? 0.3 : part(p.y, 0.4), what: String(p.what || '') }))
     .filter((c) => c.url && c.score >= pass && c.quality >= 4 && !c.hasText).sort((a, b) => (b.score + b.quality * 3) - (a.score + a.quality * 3));
 }
 
