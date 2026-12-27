@@ -11,7 +11,7 @@ const count = (s) => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 const clean = (s) => String(s || '').replace(/[\u0966-\u096F]/g, (d) => String(d.charCodeAt(0) - 0x0966)).replace(/\p{Extended_Pictographic}|\uFE0F/gu, '').replace(/[*_#`"“”]/g, '').replace(/\s+/g, ' ').trim();
 
 const SHAPE = `{"title":"","seo_title":"","hook_type":"${HOOKS.join('|')}","backdrops":["","",""],"mood":"epic|suspense|emotional|wonder|serious","hero":"",
-"cover":{"small":"","big":"","end":"","tag":""},
+"cover":{"small":"","big":"","end":"","strip":"","tag":""},
 "beats":[{"text":"","key":["1-2 words copied exactly from text"],"visual":{"type":"${VISUALS.join('|')}","subject":"","must_show":"","place":"","era":"","wiki":"","queries":["",""],"generic":false,"label":"","sub":"","illustration":"","stock":"2-3 plain English words: stock footage of the same action or place type, no names (e.g. old steam train, police car night)","fx":"none|dust|rain|snow|embers|stars"},
 "stat":{"value":0,"unit":"","label":""},"map":[{"name":"हिंदी नाम","lat":0,"lon":0}],"timeline":[{"year":"","text":""}],"quote":{"text":"","by":""}}],
 "caption":"","question":"","hashtags":[""],"claims":[{"claim":"","source":1}]}`;
@@ -107,10 +107,11 @@ function normalise(j, minWords = WORDS.min, maxWords = WORDS.max) {
   if (photos < j.beats.length * 0.35) throw new Error('at least half of the beats must be "photo"');
   j.title = clean(j.title).slice(0, 90);
   const c = j.cover = j.cover || {};
-  for (const k of ['small', 'big', 'end', 'tag']) c[k] = clean(c[k]);
+  for (const k of ['small', 'big', 'end', 'strip', 'tag']) c[k] = clean(c[k]);
   if (!c.big || !j.title) throw new Error('title and cover.big are required');
   if (count(c.big) > 4 || c.big.length > 22) throw new Error('cover.big must be 1-3 short words');
   if (count(`${c.small} ${c.big} ${c.end}`) > 10) throw new Error('the cover must have at most 9 words in total');
+  if (count(c.strip) > 5) c.strip = '';
   j.words = n;
   return j;
 }
@@ -118,7 +119,7 @@ function normalise(j, minWords = WORDS.min, maxWords = WORDS.max) {
 const sourcesText = (pack) => pack.sources.map((s, i) => `[${i + 1}] ${s.title} (${s.host}${s.date ? ', ' + s.date : ''})\n${s.text}`).join('\n\n').slice(0, 32000);
 const COVER_RULES = `- title: Hindi (Devanagari, proper English names allowed), 45-75 characters, states the real mystery or contradiction with the real name; may end with ? but must not promise anything the script does not deliver. No emoji.
 - seo_title: under 90 characters: the title + " | " + the searchable English name.
-- cover: text of the thumbnail, 4-9 words in total, one complete thought that creates suspense by itself and never gives away the answer. small = 1-4 words on top, big = the 1-3 most powerful words (max 22 characters), end = 1-4 words below. Read together top to bottom it must be a correct, complete Hindi phrase (example: small "औरंगज़ेब को हराने वाली", big "वो रानी", end "कौन थी?"). tag = category chip in Hindi, 1-2 words (अनसुनी कहानी, रहस्य, वायरल सच, विज्ञान, इतिहास, असली हीरो).
+- cover: text of the thumbnail, 6-12 words in total, one complete thought that creates suspense by itself and never gives away the answer. small = 1-4 words on top, big = the ONE most powerful word (two only if needed, max 12 characters: it is printed huge), end = 2-4 words below, strip = 2-4 words in the last line, usually the question. Read together top to bottom it must be a correct, complete Hindi phrase (example: small "औरंगज़ेब को हराने वाली", big "रानी", end "जिसे भुला दिया गया", strip "आखिर कौन थी वो?"). tag = category chip in Hindi, 1-2 words (अनसुनी कहानी, रहस्य, वायरल सच, विज्ञान, इतिहास, असली हीरो).
 - caption: 2-3 short spoken Hindi lines that add curiosity without giving the ending; question = one easy question people love to answer in comments; hashtags: 5-7 specific ones (#...).
 - claims: every fact in the script (names, dates, numbers, events) with the number of the source that supports it.`;
 
@@ -192,7 +193,7 @@ When sources disagree on a number or detail, the line is "ok" if it follows at l
 Also judge safety: religious/caste conflict, hate, party propaganda, unproven accusation stated as fact, gore, instructions for a crime, a named accused called guilty before a verdict, anything that identifies a minor or the victim of a sexual crime (name, village, school, workplace, relatives) or describes the act, a one-sided political attack, self-harm method, medical/financial advice, private rumour, terror propaganda, conspiracy theory -> name it in "unsafe", else "".
 Also "stale": true if an old event is presented as new. Today is ${new Date().toISOString().slice(0, 10)}.
 TITLE: ${story.title}
-COVER: ${story.cover.small} / ${story.cover.big} / ${story.cover.end}
+COVER: ${story.cover.small} / ${story.cover.big} / ${story.cover.end} / ${story.cover.strip || ''}
 LINES:
 ${story.beats.map((b, i) => `${i + 1}. ${b.text}${b.visual.type === 'stat' ? ` [on screen: ${b.stat.value} ${b.stat.unit} ${b.stat.label}]` : ''}${b.visual.type === 'quote' ? ` [on screen quote: ${b.quote.text} — ${b.quote.by}]` : ''}${b.visual.type === 'timeline' ? ` [on screen: ${JSON.stringify(b.timeline)}]` : ''}`).join('\n')}
 SOURCES

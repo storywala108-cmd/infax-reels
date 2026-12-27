@@ -22,14 +22,8 @@ const LOOK = { // colours a template needs whatever the subject is
   paper: { a: '#c4281c', g1: '#f4ecd9', g2: '#dccdab', grade: '#8a6a34', sea1: '#cfc4a6', sea2: '#b9ab88', land0: '#e6dcc2', land1: '#fbf5e4' },
   glow: { g3: '#5b2bd8', g4: '#0a86b8', grade: '#2b1f6e', sea1: '#141030', sea2: '#07060f', land0: '#2a2456', land1: '#4b3f96' },
 };
-// music is always action / war (owner's rule, 2026-12-22); the mood only decides which of these tracks fits best
-const MOODS = {
-  epic: ['Epical Drums 01', 'Epical Drums 02', 'Epical Drums 03', 'Epical Drums 04', 'Epical Drums 05', 'Epical Drums 06', 'Lethal High Speed Force'],
-  suspense: ['Epical Drums 03', 'Epical Drums 05', 'Epical Drums 06', 'Epical Drums 01'],
-  emotional: ['Epical Drums 02', 'Epical Drums 04', 'Epical Drums 05'],
-  wonder: ['Epical Drums 01', 'Epical Drums 04', 'Daredevil'],
-  serious: ['Epical Drums 02', 'Epical Drums 03', 'Rought and Ready', 'Epical Drums 06'],
-};
+// war-style suspense music from the owner's own folder, in rotation (owner's rule, 2026-12-27); value = second where the track is in full swing
+const MUSIC = { 'The Brink of War': 58, 'Shadows of Conflict': 58, 'Lethal Assault Force': 32 };
 const norm = (w) => String(w).toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, '');
 
 // words of the script get their real spoken times; the voice service may split or join a word, so match by letters
@@ -82,7 +76,7 @@ function buildPlan(story, timed, dur, { category, seed, logo, dir, previous = {}
   caps.forEach((c, i) => { const n = caps[i + 1]; c.e = Math.min(c.w[c.w.length - 1].e + 0.35, n ? n.s : dur, c.limit || 1e9); if (c.s < COVER_T) c.s = Math.min(COVER_T, c.e); });
   const cover = pickCover({ beats }, story, seed, coverArt);
   const endT = Math.max(dur - 2.5, beats[beats.length - 1].t0 + 0.4);
-  const music = (MOODS[story.mood] || MOODS.serious).filter((m) => m !== previous.music);
+  const music = Object.keys(MUSIC).filter((m) => m !== previous.music);
   return { fps: FPS, dur, coverT: COVER_T, endT, seed, tpl, pal, logo: logo ? pathToFileURL(logo).href : '', beats, caps, cover, mood: story.mood, musicName: music[seed % music.length], dir };
 }
 
@@ -94,7 +88,7 @@ function pickCover(plan, story, seed, coverArt = null) {
   const full = all.find((s) => !s.whole), framed = all.find((s) => s.whole);
   const h = full || (framed ? back : coverArt || back) || { file: '', x: 0.5, y: 0.4 };
   const f = !full && framed ? { file: framed.file, credit: `${framed.by} · ${framed.licence}` } : null;
-  return { ...story.cover, file: h.file, x: h.x, y: h.y, frame: f, low: f ? true : h.y <= 0.56, box: seed % 3 === 0, left: !f && seed % 4 === 1 };
+  return { ...story.cover, file: h.file, x: h.x, y: h.y, frame: f };
 }
 
 // ---------- Chrome ----------
@@ -136,7 +130,7 @@ async function coverImage(plan, file) {
   try {
     fs.writeFileSync(file, await pg.shot(0, true));
     // the text must be complete on the picture: every row inside the frame
-    const bad = await pg.evalJs(`[...document.querySelectorAll('#cover em')].filter(e=>{const r=e.getBoundingClientRect();return r.left<20||r.right>1060||r.top<150||r.bottom>1600}).map(e=>e.textContent).join(', ')`);
+    const bad = await pg.evalJs(`[...document.querySelectorAll('#cover .ln')].filter(e=>{const r=e.getBoundingClientRect();return r.left<20||r.right>1060||r.top<150||r.bottom>1600}).map(e=>e.lastElementChild.textContent).join(', ')`);
     if (bad) throw new Error('cover text outside the picture: ' + bad);
   } finally { pg.close(); }
 }
@@ -169,16 +163,15 @@ function mixArgs(plan, { voice, music, sfxDir, volume, frames, outFile, encoder 
   g.push('[1:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000,asplit=2[va][vk]');
   let k = 2;
   if (music) {
-    inp.push('-stream_loop', '-1', '-i', music);
-    // the bed drops for a moment right before the big reveal cards, then comes back
-    const holes = plan.beats.filter((b, i) => i && b.type === 'text').slice(0, 2).map((b) => `volume=0.12:enable='between(t,${(b.t0 - 0.5).toFixed(2)},${(b.t0 + 0.05).toFixed(2)})'`).join(',');
-    g.push(`[${k}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:${D.toFixed(3)},loudnorm=I=-20:TP=-3:LRA=9,aresample=48000,volume=${volume}${holes ? ',' + holes : ''},afade=t=in:d=0.4,afade=t=out:st=${(D - 1.2).toFixed(2)}:d=1.2[m]`);
-    g.push('[m][vk]sidechaincompress=threshold=0.04:ratio=5:attack=20:release=320[md]'); mixIn.push('[md]'); k++;
+    inp.push('-ss', String(MUSIC[plan.musicName] || 0), '-stream_loop', '-1', '-i', music);
+    // the music stays clearly audible under the voice (owner's rule, 2026-12-27): steady level, only a touch of ducking
+    g.push(`[${k}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:${D.toFixed(3)},loudnorm=I=-21:TP=-4:LRA=9,aresample=48000,volume=${(volume * 2).toFixed(2)},afade=t=in:d=0.3,afade=t=out:st=${(D - 1.2).toFixed(2)}:d=1.2[m]`);
+    g.push('[m][vk]sidechaincompress=threshold=0.08:ratio=1.5:attack=60:release=600[md]'); mixIn.push('[md]'); k++;
   } else g.push('[vk]anullsink');
   const ev = [['boom', 0.02, 0.5]];
   plan.beats.forEach((b, i) => {
     if (!i) return;
-    if (b.type === 'text') ev.push(['riser', b.t0 - 1.5, 0.3], ['boom', b.t0, 0.55]);
+    if (b.type === 'text') ev.push(['boom', b.t0, 0.55]);
     else if (b.type === 'stat') ev.push(['chime', (b.statAt || b.t0) + 0.9, 0.2]);
     else if (b.type === 'timeline') b.timeline.forEach((_, j) => ev.push(['tick', b.t0 + 0.15 + (j * (b.t1 - b.t0) * 0.75) / b.timeline.length, 0.35]));
     else if (b.type === 'map') ev.push(['whoosh', b.t0 - 0.12, 0.2], ['tick', b.t0 + 0.7, 0.35]);

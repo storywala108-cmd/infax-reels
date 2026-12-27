@@ -13,6 +13,7 @@ Source: Mixkit (https://mixkit.co/free-stock-music/tag/action/), **Mixkit Stock 
 - Rought and Ready - Ahjay Stelino — https://assets.mixkit.co/music/50/50.mp3
 - Sports Highlights - Ahjay Stelino — https://assets.mixkit.co/music/51/51.mp3
 - Lethal High Speed Force — my own track made with Google Flow (my paid plan)
+- The Brink of War, Shadows of Conflict, Lethal Assault Force — from my own "Copright Free Music" folder, same batch (2026-12-27)
 
 ## Story engine (added 2026-12-22)
 - `assets/map/world.json` — country outlines from Natural Earth (public domain), India point of view (https://www.naturalearthdata.com).

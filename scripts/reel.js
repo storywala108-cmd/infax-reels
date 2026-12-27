@@ -933,7 +933,7 @@ const on = (k) => /^true$/i.test(ENV[k] || '');
 // with human-made music (Mixkit) the music part is dropped and the rest (e.g. "🎙️my own") stays.
 function captionFooter(gen) {
   const footer = ENV.CAPTION_FOOTER || '';
-  const aiTracks = (ENV.AI_MUSIC_TRACKS || 'Lethal High Speed Force').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+  const aiTracks = `${ENV.AI_MUSIC_TRACKS || 'Lethal High Speed Force'},The Brink of War,Shadows of Conflict,Lethal Assault Force`.split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
   const music = String(gen.music || '').toLowerCase();
   if (music && aiTracks.some((a) => music.includes(a))) return footer;
   return footer.split('|').map((p) => p.trim()).filter((p) => p && !/music/i.test(p)).join(' | ');
