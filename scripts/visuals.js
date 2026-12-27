@@ -41,12 +41,12 @@ async function fetchJson(url, headers) {
         if (r.status === 429 && /openverse/.test(url)) { ovLeft = 0; throw new Error('daily searches used up'); }
         if (r.status === 429 && slow) slow((parseInt(r.headers.get('retry-after') || '0', 10) || 10) + 1);
         if (!r.ok) throw new Error('HTTP ' + r.status);
-        const j = await r.json(); if (j.error) { if (/too-busy/.test(j.error.code || '')) searchDown = Date.now(); throw new Error(j.error.code || 'API error'); }
+        const j = await r.json(); if (j.error) { if (/too-busy/.test(j.error.code || '')) { if (k >= 2) searchDown = Date.now(); else if (slow) slow(6 * (k + 1)); throw Object.assign(new Error(j.error.code), { busy: true }); } throw new Error(j.error.code || 'API error'); }
         return j;
       });
     } catch (e) {
-      if (/used up/.test(e.message) || !(status === 429 || status >= 500 || e.name === 'TimeoutError') || k >= 2) throw e;
-      if (status !== 429) await sleep(2500 * (k + 1));
+      if (/used up/.test(e.message) || !(e.busy || status === 429 || status >= 500 || e.name === 'TimeoutError') || k >= 2) throw e;
+      if (status !== 429 && !e.busy) await sleep(2500 * (k + 1));
     }
   }
 }
@@ -221,10 +221,12 @@ async function pickVisuals(env, log, topic, story, dir, { recent = [], illustrat
       }
     }
     // no verified picture of the real thing: a stock clip that shows exactly the same action, openly marked "सांकेतिक"
-    if (!b.shots.length && b.visual.type === 'photo') {
-      const q = b.visual.stock || (b.visual.queries || []).slice(-1)[0];
+    if (!b.shots.length && ['photo', 'broll'].includes(b.visual.type)) {
+      let q = b.visual.stock || (b.visual.queries || []).slice(-1)[0];
       if (q) try {
         const like = { text: b.text, visual: { type: 'broll', generic: true, subject: q, must_show: 'The action, object or place type the line talks about; a viewer must feel "yes, that is what the voice says". No recognisable face standing in for a named person.', era: b.visual.era, place: b.visual.place } };
+        // the last words of a long search are dropped until the stock library has something
+        while (q.split(' ').length > 2 && (await pixabay(env, q, false)).length < 4) q = q.split(' ').slice(0, -1).join(' ');
         const l = (await Promise.all([pixabay(env, q, true), pixabay(env, q, false)])).flatMap((x) => x.slice(0, 5)).filter((c) => !c.ai && !used.has(c.id));
         const ok = await judge(env, log, like, topic, l);
         if (ok[0]) b.shots.push({ ...await take(ok[0], `b${i}_0`), symbolic: true });

@@ -960,6 +960,9 @@ function stepRender(s) {
 // ---------- story engine (2026-12-22): ENGINE=classic in .env switches back to the old script/images/render steps ----------
 const engine = require('./engine.js');
 const STORY = () => (ENV.ENGINE || 'story').toLowerCase() !== 'classic';
+const REJECTED = new Set(); // topics (and their subjects) dropped earlier in this run
+// the classic engine still needs its voice first
+const MAKE = () => (STORY() ? ['script', 'images', 'voice', 'render'] : ['script', 'voice', 'images', 'render']);
 const kit = () => ({ ENV, log, ROOT, DIR, run, ffprobe, runDir, sheetCall, logoFile, cloudflareImage, cfBudget, CF_MODELS, CF_SAFETY, recentTitles });
 // my unused topic from the Sheet, or null when I left none (the engine then finds one itself)
 async function mySheetTopic() {
@@ -981,7 +984,7 @@ async function storyScript(s) {
   if (process.env.REEL_KIND === 'bulletin') return engine.bulletinScript(s, kit());
   const manual = (process.env.TOPIC_OVERRIDE || '').trim(), voiceUrl = (process.env.VOICE_URL || '').trim();
   const voice = voiceUrl ? await prepareOwnVoice(s, voiceUrl) : null;
-  await engine.script(s, kit(), { manual, voice, sheetTopic: mySheetTopic, isBlocked: isBlockedTopic });
+  await engine.script(s, kit(), { manual, voice, sheetTopic: mySheetTopic, isBlocked: (t, entity) => isBlockedTopic(t) || REJECTED.has(t) || REJECTED.has(entity) });
   if (voice) Object.assign(s, { ownVoice: true, voiceDur: voice.dur, words: voice.words, cartesiaAccount: 'own voice' });
 }
 const storyImages = (s) => (s.engine === 'story' ? engine.images(s, kit()) : stepImages(s));
@@ -1326,7 +1329,8 @@ async function stepFinish(s) {
 }
 
 // ---------- main ----------
-const STEPS = { script: storyScript, voice: stepVoice, images: storyImages, render: storyRender, post: stepPost, finish: stepFinish };
+// pictures come before the voice: a topic without enough pictures must not use up voice credits
+const STEPS = { script: storyScript, images: storyImages, voice: stepVoice, render: storyRender, post: stepPost, finish: stepFinish };
 async function fail(s, step, e) {
   // a temporary failure before anything was posted (voice credits, AI server busy) must not use up the topic: it goes back
   // in the queue (my rule 2026-11-10). Failures while posting stay "Failed", so a reel is never made twice.
@@ -1360,12 +1364,23 @@ async function doStep(step, runId) {
 const READY = () => path.join(DIR.logs, 'ready.json');
 const readyQueue = () => { try { return JSON.parse(fs.readFileSync(READY(), 'utf8')); } catch { return []; } };
 const saveReady = (q) => fs.writeFileSync(READY(), JSON.stringify(q, null, 1));
+// script -> pictures -> voice -> render; a topic rejected for its pictures is dropped and the next one is tried (3 topics at most)
+async function makeReel() {
+  const t0 = Date.now();
+  for (let go = 1; ; go++) {
+    const { runId: id } = stepInit(); let step;
+    try { let s; for (step of MAKE()) s = await doStep(step, id); return s; } catch (e) {
+      const more = go < 3 && Date.now() - t0 < 45 * 60000 && ['images', 'render'].includes(step) && /topic rejected/.test(e.message) && e.state?.topicSource !== 'manual' && !process.env.VOICE_URL;
+      if (!more) { e.step = step; throw e; }
+      REJECTED.add(e.state.topic).add(e.state.topicInfo?.entity || e.state.topic); await fail(e.state, step, e); process.exitCode = 0;
+      log(`trying the next topic (${go + 1} of 3)`); await sleep(1100);
+    }
+  }
+}
 async function makeAhead() {
   // GitHub starts this up to 3 h late, sometimes after its slot; then a reel was already waiting or made on the spot
   if (readyQueue().length) { log('a reel is already waiting for the next slot: nothing to make'); return { status: 'already-ready' }; }
-  const { runId: id } = stepInit();
-  let s;
-  for (const step of ['script', 'voice', 'images', 'render']) s = await doStep(step, id);
+  const s = await makeReel(), id = s.runId;
   fs.writeFileSync(path.join(DIR.output, `ready_${id}.json`), JSON.stringify(s, null, 1));
   saveReady([...readyQueue().filter((x) => x !== id), id]);
   fs.appendFileSync(path.join(DIR.output, 'ready-save.txt'), id + '\n');
@@ -1458,7 +1473,7 @@ if (require.main === module) (async () => {
       if (on('POST_ENABLED') && last === today) { log('bulletin: today\'s is already out'); return out({ status: 'already-done' }); }
       if (on('POST_ENABLED') && SCHEDULED() && (RUN_START_IST.getUTCHours() >= 22 || RUN_START_IST.getUTCHours() < 18)) { log('bulletin: only in the evening (GitHub started this one hours late)'); return out({ status: 'too-late' }); }
       const { runId: id } = stepInit();
-      for (cur of ['script', 'voice', 'images', 'render']) s = await doStep(cur, id);
+      for (cur of MAKE()) s = await doStep(cur, id);
       const n = new Date(Date.now() + 5.5 * 3600e3), wait = (19 * 60 + 30 - n.getUTCHours() * 60 - n.getUTCMinutes()) * 60000;
       if (on('POST_ENABLED') && wait > 0 && wait < 45 * 60000) { log(`bulletin ready, waiting ${Math.round(wait / 60000)} min for 7:30 PM`); await sleep(wait); }
       for (cur of ['post', 'finish']) { s = await doStep(cur, id); if (s.posted) fs.writeFileSync(bf, JSON.stringify({ date: today, runId: id })); }
@@ -1466,14 +1481,15 @@ if (require.main === module) (async () => {
     }
     if (step === 'all' || step === 'post-ready' || makeNow) {
       if (step === 'all') try { const ry = await retryYouTube(); if (ry.retried) log('youtube retries: ' + JSON.stringify(ry.results)); } catch (e) { log('youtube retry: ' + e.message); }
-      const { runId: id } = stepInit();
-      for (cur of Object.keys(STEPS)) s = await doStep(cur, id);
+      s = await makeReel(); const id = s.runId;
+      for (cur of ['post', 'finish']) s = await doStep(cur, id);
       return out({ runId: id, status: s.status, output: s.output, postUrl: s.postUrl || null, igUrl: s.igUrl || null });
     }
     if (!STEPS[step] || !runId) throw new Error('usage: node reel.js init | all | <script|voice|images|render|post|finish> <runId>');
     s = await doStep(step, runId);
     out({ runId, step, ok: true, output: s.output || null, postUrl: s.postUrl || null, imageSources: s.imageSources || null });
   } catch (e) {
+    if (e.step) cur = e.step;
     await fail(e.state || s, cur, e);
     out({ runId: runId || CURRENT_RUN, step: cur, ok: false, error: mask(e.message) });
   }

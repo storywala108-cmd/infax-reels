@@ -62,7 +62,7 @@ async function script(s, c, { manual, voice, sheetTopic, isBlocked }) {
   let list = [], source = '';
   if (voice || manual) { list = [await understand(c, manual || voice.text.slice(0, 400))]; source = voice ? 'own-voice' : 'manual'; if (manual) list[0].topic = manual; } else {
     const mine = await sheetTopic();
-    if (mine) { s.sheetRow = mine.row; list = [await understand(c, mine.topic)]; source = 'google-sheet'; } else { list = (await topics.discover(c.ENV, c.log, logs, learnings)).filter((t) => !isBlocked(t.topic)); source = 'discovery'; }
+    if (mine) { s.sheetRow = mine.row; list = [await understand(c, mine.topic)]; source = 'google-sheet'; } else { list = (await topics.discover(c.ENV, c.log, logs, learnings)).filter((t) => !isBlocked(t.topic, t.entity)); source = 'discovery'; }
   }
   const recent = c.recentTitles(); let why = '';
   for (const t of list.slice(0, 8)) {
