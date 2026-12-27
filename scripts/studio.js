@@ -22,8 +22,8 @@ const LOOK = { // colours a template needs whatever the subject is
   paper: { a: '#c4281c', g1: '#f4ecd9', g2: '#dccdab', grade: '#8a6a34', sea1: '#cfc4a6', sea2: '#b9ab88', land0: '#e6dcc2', land1: '#fbf5e4' },
   glow: { g3: '#5b2bd8', g4: '#0a86b8', grade: '#2b1f6e', sea1: '#141030', sea2: '#07060f', land0: '#2a2456', land1: '#4b3f96' },
 };
-// war-style suspense music from the owner's own folder, in rotation (owner's rule, 2026-12-27); value = second where the track is in full swing
-const MUSIC = { 'The Brink of War': 58, 'Shadows of Conflict': 58, 'Lethal Assault Force': 32 };
+// the owner's chosen war-suspense track (2026-12-27); add more names here for a rotation; value = second where the track is in full swing
+const MUSIC = { 'Shadows of Conflict': 58 };
 const norm = (w) => String(w).toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, '');
 
 // words of the script get their real spoken times; the voice service may split or join a word, so match by letters
@@ -76,7 +76,7 @@ function buildPlan(story, timed, dur, { category, seed, logo, dir, previous = {}
   caps.forEach((c, i) => { const n = caps[i + 1]; c.e = Math.min(c.w[c.w.length - 1].e + 0.35, n ? n.s : dur, c.limit || 1e9); if (c.s < COVER_T) c.s = Math.min(COVER_T, c.e); });
   const cover = pickCover({ beats }, story, seed, coverArt);
   const endT = Math.max(dur - 2.5, beats[beats.length - 1].t0 + 0.4);
-  const music = Object.keys(MUSIC).filter((m) => m !== previous.music);
+  const music = Object.keys(MUSIC).filter((m, i, all) => all.length === 1 || m !== previous.music);
   return { fps: FPS, dur, coverT: COVER_T, endT, seed, tpl, pal, logo: logo ? pathToFileURL(logo).href : '', beats, caps, cover, mood: story.mood, musicName: music[seed % music.length], dir };
 }
 
@@ -160,12 +160,12 @@ async function renderFrames(plan, log, workers) {
 }
 function mixArgs(plan, { voice, music, sfxDir, volume, frames, outFile, encoder }) {
   const D = plan.dur, inp = ['-framerate', String(FPS), '-i', path.join(plan.dir, 'frames', '%05d.jpg'), '-i', voice], g = [], mixIn = ['[va]'];
-  g.push('[1:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000,asplit=2[va][vk]');
+  g.push('[1:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000,asplit=2[va][vk]');
   let k = 2;
   if (music) {
     inp.push('-ss', String(MUSIC[plan.musicName] || 0), '-stream_loop', '-1', '-i', music);
-    // the music stays clearly audible under the voice (owner's rule, 2026-12-27): steady level, only a touch of ducking
-    g.push(`[${k}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:${D.toFixed(3)},loudnorm=I=-21:TP=-4:LRA=9,aresample=48000,volume=${(volume * 2).toFixed(2)},afade=t=in:d=0.3,afade=t=out:st=${(D - 1.2).toFixed(2)}:d=1.2[m]`);
+    // the voice leads, the music stays audible about 10 dB under it (owner's rule, 2026-12-27): steady level, only a touch of ducking
+    g.push(`[${k}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:${D.toFixed(3)},loudnorm=I=-24:TP=-5:LRA=9,aresample=48000,volume=${(volume * 2).toFixed(2)},afade=t=in:d=0.3,afade=t=out:st=${(D - 1.2).toFixed(2)}:d=1.2[m]`);
     g.push('[m][vk]sidechaincompress=threshold=0.08:ratio=1.5:attack=60:release=600[md]'); mixIn.push('[md]'); k++;
   } else g.push('[vk]anullsink');
   const ev = [['boom', 0.02, 0.5]];
