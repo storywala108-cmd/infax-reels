@@ -1,56 +1,14 @@
 {
- "at": "2026-12-27T09:20:16.089Z",
- "model": "gemini-3.6-flash",
+ "at": "2026-12-27T12:43:59.478Z",
+ "model": "gemini-3.5-flash",
  "topics": [
   {
-   "topic": "शेख हसीना की भारत से वापसी: पेट्रापोल बॉर्डर पर सुरक्षा का सबसे बड़ा ऑपरेशन",
-   "category": "news",
+   "topic": "औरंगाबाद 6 करोड़ बैंक डकैती: दमदम जेल से पटना एयरपोर्ट तक का वो मास्टरप्लान",
+   "category": "viral",
    "scores": {
-    "trending": 24,
-    "audience": 23,
+    "trending": 23,
+    "audience": 24,
     "story": 18,
-    "information": 14,
-    "freshness": 15
-   },
-   "total": 94,
-   "band": "very high",
-   "note": "already done: शेख हसीना की वतन वापसी का ऐलान और दिल्ली में हाई-लेवल सीक्रे"
-  },
-  {
-   "topic": "बैंक ऑफ महाराष्ट्र ₹92 करोड़ घोटाला: पुणे से बिहार के 60 हज़ार खातों तक का कनेक्शन",
-   "category": "news",
-   "scores": {
-    "trending": 23,
-    "audience": 24,
-    "story": 19,
-    "information": 14,
-    "freshness": 14
-   },
-   "total": 94,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "पटना नेउरा एनकाउंटर: पालीगंज के दिलीप सिंह हत्याकांड के आरोपी प्रकाश का लाइव पीछा",
-   "category": "viral",
-   "scores": {
-    "trending": 23,
-    "audience": 24,
-    "story": 19,
-    "information": 13,
-    "freshness": 15
-   },
-   "total": 94,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "बेतिया ठेकेदार हत्याकांड: CCTV कैमरे में कैद बाइक सवार शूटरों की वो खौफनाक चाल",
-   "category": "viral",
-   "scores": {
-    "trending": 22,
-    "audience": 24,
-    "story": 19,
     "information": 13,
     "freshness": 14
    },
@@ -59,142 +17,184 @@
    "note": ""
   },
   {
-   "topic": "लखनऊ की 10वीं मंज़िल से धक्का: हिस्ट्रीशीटर की बर्थडे पार्टी और मॉडल की रहस्यमयी मौत",
-   "category": "viral",
-   "scores": {
-    "trending": 23,
-    "audience": 24,
-    "story": 18,
-    "information": 12,
-    "freshness": 14
-   },
-   "total": 91,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "जम्मू-कश्मीर में बर्फ का तूफान: वैष्णो देवी यात्रा ठप और रेस्क्यू का आंखों देखा हाल",
-   "category": "news",
-   "scores": {
-    "trending": 22,
-    "audience": 23,
-    "story": 17,
-    "information": 13,
-    "freshness": 15
-   },
-   "total": 90,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "मोहम्मद शमी की राजनीति में एंट्री: अमरोहा के गांव से RLD तक की पूरी इनसाइड स्टोरी",
+   "topic": "शेख हसीना की पेट्रापोल वापसी: बेनापोल सीमा पर क्यों रुकी गाड़ियां?",
    "category": "news",
    "scores": {
     "trending": 24,
     "audience": 22,
+    "story": 17,
+    "information": 14,
+    "freshness": 14
+   },
+   "total": 91,
+   "band": "very high",
+   "note": "already done: शेख हसीना की वतन वापसी का ऐलान और दिल्ली में हाई-लेवल सीक्रे"
+  },
+  {
+   "topic": "कामीनेनी मेडिकल कॉलेज केस: AI मॉर्फिंग से कैसे रचा गया डार्क वेब ब्लैकमेल जाल?",
+   "category": "news",
+   "scores": {
+    "trending": 22,
+    "audience": 23,
     "story": 16,
     "information": 13,
-    "freshness": 15
+    "freshness": 14
    },
-   "total": 90,
+   "total": 88,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "नेपाल दोलखा हेलीकॉप्टर क्रैश: हाइड्रोपावर प्रोजेक्ट के सामान की डिलीवरी और वो आखिरी 5 मिनट",
-   "category": "news",
+   "topic": "सक्षम मौत कांड: 'डर क्यों रहा है...' उस 17 सेकंड के वायरल वीडियो का सच",
+   "category": "viral",
    "scores": {
-    "trending": 21,
-    "audience": 21,
+    "trending": 22,
+    "audience": 23,
     "story": 17,
-    "information": 14,
-    "freshness": 14
+    "information": 12,
+    "freshness": 13
    },
    "total": 87,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "-50°C में स्कूल जाते बच्चे: साइबेरिया के ओएम्याकॉन गांव की हैरान कर देने वाली सच्चाई",
-   "category": "viral",
+   "topic": "द्वारका RTI कार्यकर्ता हत्याकांड: बाइक सवार शूटरों के पीछे का मास्टरमाइंड कौन?",
+   "category": "news",
    "scores": {
-    "trending": 20,
-    "audience": 23,
+    "trending": 21,
+    "audience": 22,
     "story": 16,
-    "information": 14,
-    "freshness": 12
+    "information": 12,
+    "freshness": 14
    },
    "total": 85,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "27 दिसंबर 1911: 'जन गण मन' पहली बार गाया गया और वो विवाद जो सालों तक चला",
+   "topic": "सीतापुर व्यापारी लूटकांड: 5 लाख छीनकर लखनऊ एक्सप्रेसवे की तरफ क्यों भागे बदमाश?",
+   "category": "viral",
+   "scores": {
+    "trending": 21,
+    "audience": 22,
+    "story": 16,
+    "information": 12,
+    "freshness": 13
+   },
+   "total": 84,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "कच्छ में 1300 भूकंपीय झटके: क्या सौराष्ट्र में आने वाली है बड़ी तबाही?",
+   "category": "news",
+   "scores": {
+    "trending": 20,
+    "audience": 21,
+    "story": 15,
+    "information": 14,
+    "freshness": 13
+   },
+   "total": 83,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "27 दिसंबर 1911: कोलकाता अधिवेशन में पहली बार जब गूंजा 'जन गण मन'",
    "category": "history",
    "scores": {
     "trending": 18,
     "audience": 21,
-    "story": 18,
-    "information": 15,
-    "freshness": 11
-   },
-   "total": 83,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "अपालो-17 के सीलबंद मून रॉक्स: 50 साल बाद नासा के लैब में खुला चांद की गैसों का राज",
-   "category": "facts",
-   "scores": {
-    "trending": 18,
-    "audience": 21,
     "story": 17,
-    "information": 15,
-    "freshness": 12
+    "information": 14,
+    "freshness": 13
    },
    "total": 83,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "कैंप सेंचुरी का रहस्य: ग्रीनलैंड की बर्फ के 4 लाख साल पुराने प्राचीन अवशेष की चेतावनी",
-   "category": "facts",
+   "topic": "खगड़िया CSP बैंक लूट: 5 लाख कैश छीनकर भागते बदमाशों का सच",
+   "category": "viral",
    "scores": {
-    "trending": 17,
-    "audience": 20,
-    "story": 18,
-    "information": 15,
-    "freshness": 11
+    "trending": 20,
+    "audience": 21,
+    "story": 16,
+    "information": 12,
+    "freshness": 12
    },
    "total": 81,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "यू तिरोत सिंह: मेघालय का वो स्वतंत्रता सेनानी जिसने अंग्रेजों को 4 साल छकाया",
+   "topic": "कैम्पा कोला का इतिहास: सरदार मोहन सिंह के साम्राज्य के पतन का असली सच",
    "category": "history",
    "scores": {
-    "trending": 15,
+    "trending": 16,
     "audience": 22,
-    "story": 19,
-    "information": 14,
-    "freshness": 10
+    "story": 18,
+    "information": 13,
+    "freshness": 11
    },
    "total": 80,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "हम्पी की मातंग पहाड़ी: सुग्रीव की शरणस्थली और गुफाओं में छिपी प्राचीन मूर्तियों का सच",
+   "topic": "कोल्हापुर की जंग 1659: शिवाजी महाराज की 5000 सेना ने आदिलशाही फौज को कैसे हराया?",
    "category": "history",
    "scores": {
-    "trending": 16,
+    "trending": 15,
+    "audience": 22,
+    "story": 18,
+    "information": 14,
+    "freshness": 11
+   },
+   "total": 80,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "गेहूं का घटता रकबा: रबी सीजन में भारतीय किसान क्यों बदल रहे हैं अपनी फसल?",
+   "category": "news",
+   "scores": {
+    "trending": 19,
+    "audience": 20,
+    "story": 14,
+    "information": 14,
+    "freshness": 12
+   },
+   "total": 79,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "पारदर्शी लकड़ी: एल्युमीनियम जैसी मजबूत और शीशे जैसी आर-पार देखने वाली तकनीक",
+   "category": "facts",
+   "scores": {
+    "trending": 15,
+    "audience": 21,
+    "story": 16,
+    "information": 15,
+    "freshness": 12
+   },
+   "total": 79,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "प्रोजेक्ट कैंप सेंचुरी: ग्रीनलैंड की बर्फ के 4 लाख साल पुराने रहस्य का खुलासा",
+   "category": "facts",
+   "scores": {
+    "trending": 14,
     "audience": 20,
     "story": 17,
-    "information": 14,
-    "freshness": 10
+    "information": 15,
+    "freshness": 12
    },
-   "total": 77,
+   "total": 78,
    "band": "high",
    "note": ""
   }
