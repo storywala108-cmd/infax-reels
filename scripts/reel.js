@@ -462,6 +462,63 @@ function foldNumberWords(words, tokens) {
   for (const t of tokens) { const grp = words.slice(i, i + t.n); i += t.n; out.push({ w: t.orig, s: grp[0].s, e: grp[grp.length - 1].e }); }
   return out;
 }
+// Google Gemini TTS (free tier), used only when no Cartesia account has credits left. It returns no word times, so the
+// audio is transcribed with faster-whisper and the script's own words get the times of the matching letters.
+const letters = (t) => [...String(t).toLowerCase().normalize('NFD').replace(/\u093c/g, '').replace(/ँ/g, 'ं').replace(/ी/g, 'ि').replace(/ू/g, 'ु').replace(/[^\p{L}\p{M}\p{N}]/gu, '')];
+function timeWords(scriptWords, heard, dur) {
+  const A = [], B = [];
+  scriptWords.forEach((w, i) => { const l = letters(w); (l.length ? l : ['·']).forEach((c, k, all) => A.push({ c, i, first: !k, last: k === all.length - 1 })); });
+  heard.forEach((w) => { const l = letters(w.w); l.forEach((c, k) => B.push({ c, s: w.s + ((w.e - w.s) * k) / l.length, e: w.s + ((w.e - w.s) * (k + 1)) / l.length })); });
+  const n = A.length, m = B.length, W = m + 1, d = new Int32Array((n + 1) * W), from = new Uint8Array((n + 1) * W);
+  for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) {
+    if (!i && !j) continue;
+    const diag = i && j ? d[(i - 1) * W + j - 1] + (A[i - 1].c === B[j - 1].c ? 3 : -2) : -1e9, up = i ? d[(i - 1) * W + j] - 1 : -1e9, left = j ? d[i * W + j - 1] - 1 : -1e9;
+    const best = Math.max(diag, up, left); d[i * W + j] = best; from[i * W + j] = best === diag ? 1 : best === up ? 2 : 3;
+  }
+  for (let i = n, j = m; i || j;) { const f = from[i * W + j]; if (f === 1) { i--; j--; A[i].t = B[j]; A[i].hit = A[i].c === B[j].c; } else if (f === 2) i--; else j--; }
+  const latin = scriptWords.map((w) => /[a-z]/i.test(w)), hindi = A.filter((a) => !latin[a.i]);
+  const match = hindi.filter((a) => a.hit).length / Math.max(1, hindi.length);
+  // stray single letters do not make a word "heard"
+  const heardWell = scriptWords.map((w, i) => { const l = A.filter((a) => a.i === i); return l.filter((a) => a.hit).length >= l.length * 0.4; });
+  const out = scriptWords.map((w) => ({ w, s: null, e: null }));
+  for (const a of A) if (a.t && heardWell[a.i]) { const o = out[a.i]; if (o.s === null) o.s = a.t.s; o.e = a.t.e; }
+  for (let i = 0; i < out.length; i++) if (out[i].s === null) { // a word the listener missed shares the gap between its neighbours
+    let j = i; while (j < out.length && out[j].s === null) j++;
+    const t0 = i ? out[i - 1].e : 0, t1 = j < out.length ? Math.max(t0, out[j].s) : dur;
+    const size = out.slice(i, j).map((o) => letters(o.w).length + 1), step = (t1 - t0) / size.reduce((a, b) => a + b, 0); let c = t0;
+    for (let k = i; k < j; k++) { out[k].s = c; c += step * size[k - i]; out[k].e = c; }
+  }
+  for (let i = 1; i < out.length; i++) { out[i].s = Math.max(out[i].s, out[i - 1].s); out[i].e = Math.max(out[i].e, out[i].s); }
+  return { words: out, match };
+}
+async function geminiVoice(s, spoken, RATE) {
+  need('GEMINI_API_KEY');
+  const voice = ENV.GEMINI_VOICE || 'Charon', rd = runDir(s.runId); let last = '';
+  for (const model of ['gemini-3.8-flash-tts', 'gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']) {
+    const r = await httpJson('https://generativelanguage.googleapis.com/v1beta/interactions', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': ENV.GEMINI_API_KEY },
+      body: JSON.stringify({
+        model, response_format: { type: 'audio' }, generation_config: { speech_config: [{ voice }] },
+        input: [{ type: 'user_input', content: [{ type: 'text', text: spoken.tts, annotations: [{ type: 'speech_metadata', style: 'energetic, suspenseful, confident, brisk pace' }] }] }],
+      }),
+    }, 240000).catch((e) => ({ ok: false, status: 0, body: { error: e.message } }));
+    const data = r.ok && (r.body.steps || []).flatMap((x) => x.content || []).filter((x) => x.type === 'audio').pop()?.data;
+    if (!data) { last = `${model} HTTP ${r.status} ${JSON.stringify(r.body).slice(0, 160)}`; log('gemini voice: ' + last); continue; }
+    fs.writeFileSync(path.join(rd, 'gemini.wav'), Buffer.from(data, 'base64'));
+    let c = run('ffmpeg', ['-y', '-v', 'error', '-i', 'gemini.wav', '-ar', String(RATE), '-ac', '1', '-f', 's16le', 'gemini.pcm'], rd);
+    if (c.code === 0) c = run('ffmpeg', ['-y', '-v', 'error', '-i', 'gemini.wav', '-ar', '16000', '-ac', '1', 'voice16.wav'], rd);
+    if (c.code !== 0) { last = 'unreadable audio'; continue; }
+    const pcm = fs.readFileSync(path.join(rd, 'gemini.pcm')), py = process.platform === 'win32' ? 'python' : 'python3';
+    if (run(py, ['-c', 'import faster_whisper'], rd).code !== 0) run(py, ['-m', 'pip', 'install', '-q', '--break-system-packages', 'faster-whisper'], rd);
+    const tr = run(py, [path.join(__dirname, 'transcribe.py'), 'voice16.wav', 'words.json', 'pieces'], rd);
+    if (tr.code !== 0) throw new Error('word timing failed: ' + tr.stderr.slice(-200));
+    const t = timeWords(spoken.tts.split(/\s+/).filter(Boolean), JSON.parse(fs.readFileSync(path.join(rd, 'words.json'), 'utf8')), pcm.length / 2 / RATE);
+    log(`gemini voice: ${model}, ${voice}, ${(pcm.length / 2 / RATE).toFixed(1)} s, ${Math.round(t.match * 100)}% of the script heard back`);
+    if (t.match < 0.6) { last = `only ${Math.round(t.match * 100)}% of the script was heard back`; continue; } // cut short or misread
+    return { pcm, words: t.words, account: `Gemini ${voice}` };
+  }
+  throw new Error(last);
+}
 async function stepVoice(s) {
   if (s.ownVoice) { log('own voice used: Cartesia skipped'); return; }
   const spoken = spokenNumbers(s.gen.script);
@@ -503,7 +560,9 @@ async function stepVoice(s) {
     result = { pcm: Buffer.concat(chunks), words, account: acc.n };
     break;
   }
-  if (!result) throw new Error('All Cartesia accounts failed: ' + lastErr);
+  if (!result) { // every Cartesia account is out of credits: Google's voice reads the reel instead (owner's rule, 2026-12-27)
+    try { result = await geminiVoice(s, spoken, RATE); } catch (e) { throw new Error(`All Cartesia accounts failed: ${lastErr}; Gemini voice failed: ${e.message}`); }
+  }
   const rd = runDir(s.runId);
   // my voice at 1.1x (my rule 2026-10-31): atempo keeps the pitch; timestamps are scaled to match
   let speed = Math.min(1.3, Math.max(1, parseFloat(ENV.VOICE_SPEED || '1.1')));
@@ -514,8 +573,9 @@ async function stepVoice(s) {
   run('ffmpeg', ['-y', '-v', 'error', '-i', 'voice.wav', '-c:a', 'libmp3lame', '-b:a', '192k', 'voice.mp3'], rd);
   const dur = parseFloat(ffprobe(path.join(rd, 'voice.wav')).format.duration);
   if (dur < 5 || dur > 88) throw new Error(`voice length ${dur.toFixed(1)} s is outside 5-88 s (Reels max 90 s)`);
+  s.gen.voice = String(result.account).startsWith('Gemini') ? 'gemini' : 'own';
   Object.assign(s, { voiceDur: dur, words: foldNumberWords(result.words, spoken.tokens), cartesiaAccount: result.account });
-  log(`voice ok: ${dur.toFixed(2)} s at ${speed}x, ${result.words.length} timed words, Cartesia account ${result.account}`);
+  log(`voice ok: ${dur.toFixed(2)} s at ${speed}x, ${result.words.length} timed words, voice: ${typeof result.account === 'number' ? 'Cartesia account ' : ''}${result.account}`);
 }
 
 // ---------- step: images (Cloudflare FLUX -> Gemini image -> Pixabay) ----------
@@ -932,7 +992,8 @@ const on = (k) => /^true$/i.test(ENV[k] || '');
 // The footer's "🎵 Music: made with Google Flow AI" part only when the reel's music is one of my AI (Flow) tracks;
 // with human-made music (Mixkit) the music part is dropped and the rest (e.g. "🎙️my own") stays.
 function captionFooter(gen) {
-  const footer = ENV.CAPTION_FOOTER || '';
+  // "my own" voice is said only when it is my voice, not when Gemini reads the reel
+  const footer = (ENV.CAPTION_FOOTER || '').split('|').map((p) => p.trim()).filter((p) => p && !(gen.voice === 'gemini' && /my own/i.test(p))).join(' | ');
   const aiTracks = `${ENV.AI_MUSIC_TRACKS || 'Lethal High Speed Force'},The Brink of War,Shadows of Conflict,Lethal Assault Force`.split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
   const music = String(gen.music || '').toLowerCase();
   if (music && aiTracks.some((a) => music.includes(a))) return footer;
