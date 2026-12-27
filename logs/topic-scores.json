@@ -1,201 +1,201 @@
 {
- "at": "2026-12-27T03:34:42.248Z",
- "model": "gemini-4-helium",
+ "at": "2026-12-27T09:20:16.089Z",
+ "model": "gemini-3.6-flash",
  "topics": [
   {
-   "topic": "सुपौल (बिहार): 'नथुनी बेच के राइफल खरीदबो' रील वायरल होते ही घर पहुँची पुलिस, जानिए पूरा सच",
+   "topic": "शेख हसीना की भारत से वापसी: पेट्रापोल बॉर्डर पर सुरक्षा का सबसे बड़ा ऑपरेशन",
+   "category": "news",
+   "scores": {
+    "trending": 24,
+    "audience": 23,
+    "story": 18,
+    "information": 14,
+    "freshness": 15
+   },
+   "total": 94,
+   "band": "very high",
+   "note": "already done: शेख हसीना की वतन वापसी का ऐलान और दिल्ली में हाई-लेवल सीक्रे"
+  },
+  {
+   "topic": "बैंक ऑफ महाराष्ट्र ₹92 करोड़ घोटाला: पुणे से बिहार के 60 हज़ार खातों तक का कनेक्शन",
+   "category": "news",
+   "scores": {
+    "trending": 23,
+    "audience": 24,
+    "story": 19,
+    "information": 14,
+    "freshness": 14
+   },
+   "total": 94,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "पटना नेउरा एनकाउंटर: पालीगंज के दिलीप सिंह हत्याकांड के आरोपी प्रकाश का लाइव पीछा",
    "category": "viral",
    "scores": {
     "trending": 23,
+    "audience": 24,
+    "story": 19,
+    "information": 13,
+    "freshness": 15
+   },
+   "total": 94,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "बेतिया ठेकेदार हत्याकांड: CCTV कैमरे में कैद बाइक सवार शूटरों की वो खौफनाक चाल",
+   "category": "viral",
+   "scores": {
+    "trending": 22,
+    "audience": 24,
+    "story": 19,
+    "information": 13,
+    "freshness": 14
+   },
+   "total": 92,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "लखनऊ की 10वीं मंज़िल से धक्का: हिस्ट्रीशीटर की बर्थडे पार्टी और मॉडल की रहस्यमयी मौत",
+   "category": "viral",
+   "scores": {
+    "trending": 23,
+    "audience": 24,
+    "story": 18,
+    "information": 12,
+    "freshness": 14
+   },
+   "total": 91,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "जम्मू-कश्मीर में बर्फ का तूफान: वैष्णो देवी यात्रा ठप और रेस्क्यू का आंखों देखा हाल",
+   "category": "news",
+   "scores": {
+    "trending": 22,
+    "audience": 23,
+    "story": 17,
+    "information": 13,
+    "freshness": 15
+   },
+   "total": 90,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "मोहम्मद शमी की राजनीति में एंट्री: अमरोहा के गांव से RLD तक की पूरी इनसाइड स्टोरी",
+   "category": "news",
+   "scores": {
+    "trending": 24,
+    "audience": 22,
+    "story": 16,
+    "information": 13,
+    "freshness": 15
+   },
+   "total": 90,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "नेपाल दोलखा हेलीकॉप्टर क्रैश: हाइड्रोपावर प्रोजेक्ट के सामान की डिलीवरी और वो आखिरी 5 मिनट",
+   "category": "news",
+   "scores": {
+    "trending": 21,
     "audience": 21,
-    "story": 14,
-    "information": 10,
-    "freshness": 13
+    "story": 17,
+    "information": 14,
+    "freshness": 14
+   },
+   "total": 87,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "-50°C में स्कूल जाते बच्चे: साइबेरिया के ओएम्याकॉन गांव की हैरान कर देने वाली सच्चाई",
+   "category": "viral",
+   "scores": {
+    "trending": 20,
+    "audience": 23,
+    "story": 16,
+    "information": 14,
+    "freshness": 12
+   },
+   "total": 85,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "27 दिसंबर 1911: 'जन गण मन' पहली बार गाया गया और वो विवाद जो सालों तक चला",
+   "category": "history",
+   "scores": {
+    "trending": 18,
+    "audience": 21,
+    "story": 18,
+    "information": 15,
+    "freshness": 11
+   },
+   "total": 83,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "अपालो-17 के सीलबंद मून रॉक्स: 50 साल बाद नासा के लैब में खुला चांद की गैसों का राज",
+   "category": "facts",
+   "scores": {
+    "trending": 18,
+    "audience": 21,
+    "story": 17,
+    "information": 15,
+    "freshness": 12
+   },
+   "total": 83,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "कैंप सेंचुरी का रहस्य: ग्रीनलैंड की बर्फ के 4 लाख साल पुराने प्राचीन अवशेष की चेतावनी",
+   "category": "facts",
+   "scores": {
+    "trending": 17,
+    "audience": 20,
+    "story": 18,
+    "information": 15,
+    "freshness": 11
    },
    "total": 81,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "Camp Century: ग्रीनलैंड की बर्फ के नीचे अमेरिकी सेना का सीक्रेट शहर और 4,16,000 साल पुरानी चेतावनी",
-   "category": "facts",
+   "topic": "यू तिरोत सिंह: मेघालय का वो स्वतंत्रता सेनानी जिसने अंग्रेजों को 4 साल छकाया",
+   "category": "history",
    "scores": {
-    "trending": 16,
-    "audience": 19,
-    "story": 18,
+    "trending": 15,
+    "audience": 22,
+    "story": 19,
     "information": 14,
-    "freshness": 13
+    "freshness": 10
    },
    "total": 80,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "12 दिन में 6 भारतीय बैंकों पर साइबर हमला: क्या आपका UPI लिंक बैंक खाता सुरक्षित है?",
-   "category": "news",
-   "scores": {
-    "trending": 19,
-    "audience": 21,
-    "story": 15,
-    "information": 11,
-    "freshness": 12
-   },
-   "total": 78,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "कानपुर (यूपी) चौकी वायरल वीडियो: पुलिस चौकी के ठीक पास हंगामे का क्लिप वायरल, जांच में क्या सच निकला?",
-   "category": "viral",
-   "scores": {
-    "trending": 24,
-    "audience": 20,
-    "story": 13,
-    "information": 9,
-    "freshness": 12
-   },
-   "total": 78,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "27 दिसंबर 1911: जब 'जन गण मन' पहली बार गाया गया—और वो अफवाह जिसका रवींद्रनाथ टैगोर ने कड़ा जवाब दिया",
+   "topic": "हम्पी की मातंग पहाड़ी: सुग्रीव की शरणस्थली और गुफाओं में छिपी प्राचीन मूर्तियों का सच",
    "category": "history",
    "scores": {
-    "trending": 18,
-    "audience": 21,
-    "story": 15,
+    "trending": 16,
+    "audience": 20,
+    "story": 17,
     "information": 14,
     "freshness": 10
    },
-   "total": 78,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "रामेश्वरम–तलाईमन्नार पुल: भारत और श्रीलंका को समुद्र के ऊपर जोड़ने वाले सपने पर फिर बहस क्यों?",
-   "category": "news",
-   "scores": {
-    "trending": 17,
-    "audience": 20,
-    "story": 16,
-    "information": 12,
-    "freshness": 12
-   },
    "total": 77,
    "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "1972 से सील रखी अपोलो 17 की मून रॉक्स: 54 साल बाद खुला धरती से बिल्कुल अलग केमिकल राज़",
-   "category": "facts",
-   "scores": {
-    "trending": 16,
-    "audience": 18,
-    "story": 16,
-    "information": 14,
-    "freshness": 13
-   },
-   "total": 77,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "बेतिया (बिहार) गोलीकांड: पहले दूर से फायर, फिर करीब आकर वार—CCTV में कैद साज़िश और पुलिस की जांच",
-   "category": "viral",
-   "scores": {
-    "trending": 17,
-    "audience": 20,
-    "story": 16,
-    "information": 10,
-    "freshness": 13
-   },
-   "total": 76,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "सरदार मोहन सिंह और Campa Cola: भारत में Coca-Cola लाने वाला परिवार अपना ही साम्राज्य कैसे गँवा बैठा?",
-   "category": "history",
-   "scores": {
-    "trending": 14,
-    "audience": 20,
-    "story": 18,
-    "information": 13,
-    "freshness": 11
-   },
-   "total": 76,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "स्वाति हत्याकांड का रहस्य: जन्मदिन से पहले मिलने बुलाया और वो आखिरी मैसेज जिसने पुलिस को भी चौंका दिया",
-   "category": "viral",
-   "scores": {
-    "trending": 16,
-    "audience": 20,
-    "story": 17,
-    "information": 9,
-    "freshness": 13
-   },
-   "total": 75,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "चीन का दुनिया का सबसे लंबा केबल-स्टे पुल: 120 मंजिला टावर, ऊपर एक्सप्रेसवे और नीचे दौड़ती ट्रेन",
-   "category": "news",
-   "scores": {
-    "trending": 16,
-    "audience": 19,
-    "story": 14,
-    "information": 12,
-    "freshness": 12
-   },
-   "total": 73,
-   "band": "if needed",
-   "note": ""
-  },
-  {
-   "topic": "बेरूत में इजरायली एयरस्ट्राइक: हिजबुल्लाह चीफ ऑफ स्टाफ बिलाल अबू ईसा की कहानी और मिडिल ईस्ट में नया मोड़",
-   "category": "news",
-   "scores": {
-    "trending": 18,
-    "audience": 16,
-    "story": 14,
-    "information": 10,
-    "freshness": 14
-   },
-   "total": 72,
-   "band": "if needed",
-   "note": ""
-  },
-  {
-   "topic": "28 दिसंबर 1659, कोल्हापुर की लड़ाई: जब छत्रपति शिवाजी महाराज की चाल से आदिलशाही फौज हैरान रह गई",
-   "category": "history",
-   "scores": {
-    "trending": 13,
-    "audience": 21,
-    "story": 17,
-    "information": 12,
-    "freshness": 9
-   },
-   "total": 72,
-   "band": "if needed",
-   "note": ""
-  },
-  {
-   "topic": "ग्रेट निकोबार प्रोजेक्ट: दक्षिणी छोर के वो पुश्तैनी गाँव जिन्हें छोड़ने की कहानी सुर्खियों में है",
-   "category": "news",
-   "scores": {
-    "trending": 13,
-    "audience": 18,
-    "story": 17,
-    "information": 12,
-    "freshness": 11
-   },
-   "total": 71,
-   "band": "if needed",
    "note": ""
   }
  ]
