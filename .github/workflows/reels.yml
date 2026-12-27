@@ -161,12 +161,14 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
         run: node scripts/report.js
 
-      - name: Keep the reel for 7 days (download from this run's page)
+      # only a convenience copy: a full artifact storage must not mark a good run as failed
+      - name: Keep the reel for 2 days (download from this run's page)
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: reel-${{ github.run_number }}
-          retention-days: 7
+          retention-days: 2
           if-no-files-found: ignore
           path: |
             output/*.mp4

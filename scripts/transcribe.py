@@ -5,11 +5,19 @@
 import json
 import os
 import sys
+import wave
 
+import numpy as np
 from faster_whisper import WhisperModel
 
 audio, out = sys.argv[1], sys.argv[2]
 model = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 4, num_workers=2)
+
+# the WAV is read here, not by faster-whisper: its PyAV call broke with a new PyAV release (2026-12-27)
+with wave.open(audio) as f:
+    if (f.getframerate(), f.getnchannels(), f.getsampwidth()) != (16000, 1, 2):
+        sys.exit("needs a 16 kHz mono 16-bit WAV")
+    x = np.frombuffer(f.readframes(f.getnframes()), np.int16).astype(np.float32) / 32768
 
 
 def listen(sound, shift=0.0, vad=True):
@@ -23,10 +31,7 @@ def listen(sound, shift=0.0, vad=True):
 
 
 if len(sys.argv) > 3 and sys.argv[3] == "pieces":
-    import numpy as np
-    from faster_whisper.audio import decode_audio
-
-    x, sr, hop = decode_audio(audio, sampling_rate=16000), 16000, 320
+    sr, hop = 16000, 320
     level = np.sqrt(np.convolve(x**2, np.ones(3200) / 3200, "same"))[::hop]  # loudness over 0.2 s, every 20 ms
     words, a = [], 0
     while a < len(level):
@@ -36,7 +41,7 @@ if len(sys.argv) > 3 and sys.argv[3] == "pieces":
         words += listen(x[a * hop : b * hop], a * hop / sr, vad=False)
         a = b
 else:
-    words = listen(audio)
+    words = listen(x)
 with open(out, "w", encoding="utf-8") as f:
     json.dump(words, f, ensure_ascii=False)
 print(len(words), "words")
