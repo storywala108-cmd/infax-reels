@@ -1060,7 +1060,7 @@ async function retryYouTube() {
     if (!fs.existsSync(file) || !fs.existsSync(meta)) { log(`youtube retry: saved reel ${p.runId} not found`); res.push({ runId: p.runId, error: 'file missing' }); continue; }
     const j = JSON.parse(fs.readFileSync(meta, 'utf8'));
     try {
-      const yt = await publishYouTube(file, { title: j.title, caption: j.caption, hashtags: j.hashtags, music: j.music });
+      const yt = await publishYouTube(file, { title: j.title, seo_title: j.seo_title, caption: j.caption, hashtags: j.hashtags, music: j.music, yt: j.yt });
       const now = ytState(); now.pending = now.pending.filter((x) => x.runId !== p.runId); saveYtState(now);
       if (j.sheetRow) await sheetCall({ action: 'yt', row: j.sheetRow, url: yt.url });
       await sheetCall({ action: 'ytlog', topic: j.topic, title: j.title, fb: j.postUrl || '', ig: j.igUrl || '', yt: yt.url });
@@ -1162,11 +1162,13 @@ function ytTags(list) {
 }
 async function publishYouTube(file, gen) {
   const tok = await youtubeToken();
-  const title = String((gen.seo_title || '').length > 20 && gen.seo_title.length <= 100 ? gen.seo_title : gen.title || '').replace(/[<>]/g, '').slice(0, 100);
-  const description = [gen.caption.trim(), captionFooter(gen), hashtagLine(gen.hashtags), '#Shorts']
+  const seo = gen.yt || {}; // researched title, description, tags and 3-5 hashtags (research.js); older reels keep the old way
+  const title = String(seo.title || ((gen.seo_title || '').length > 20 && gen.seo_title.length <= 100 ? gen.seo_title : gen.title) || '').replace(/[<>]/g, '').slice(0, 100);
+  const credits = (gen.caption.match(/^फोटो: .*$/m) || [''])[0]; // photographers' names always stay
+  const description = (seo.description ? [seo.description, credits, captionFooter(gen), seo.hashtags.slice(0, 5).join(' ')] : [gen.caption.trim(), captionFooter(gen), hashtagLine(gen.hashtags), '#Shorts'])
     .filter(Boolean).join('\n\n').replace(/[<>]/g, '').slice(0, 4900);
   const meta = {
-    snippet: { title, description, tags: ytTags(gen.hashtags),
+    snippet: { title, description, tags: ytTags(seo.tags?.length ? seo.tags : gen.hashtags),
       categoryId: ENV.YT_CATEGORY || '25', defaultLanguage: 'hi', defaultAudioLanguage: 'hi' },
     status: { privacyStatus: ENV.YT_PRIVACY || 'private', selfDeclaredMadeForKids: false, containsSyntheticMedia: true },
   };
@@ -1321,7 +1323,7 @@ async function stepFinish(s) {
   csvAppend('reels.csv', 'date_ist,time_ist,run_id,status,topic,topic_source,image_sources,cartesia_account,encoder,music,output,post_url,note',
     [t.date, t.time, s.runId, s.status, s.topic, s.topicSource, s.imageSources.join('|'), s.cartesiaAccount, s.encoder, s.music, s.output, s.postUrl || '', s.igError ? 'instagram failed: ' + s.igError : (s.igUrl ? 'instagram: ' + s.igUrl : '')]);
   if (s.imageCredits?.length) fs.appendFileSync(path.join(ROOT, 'CREDITS.md'), `\n## ${s.runId}\n` + s.imageCredits.map((c) => '- ' + c).join('\n') + '\n', 'utf8');
-  fs.writeFileSync(path.join(DIR.output, `reel_${s.runId}.json`), JSON.stringify({ topic: s.topic, title: s.gen.title, seo_title: s.gen.seo_title || "", caption: s.gen.caption, hashtags: s.gen.hashtags, music: s.music || '', script: s.gen.script, imageSources: s.imageSources, postUrl: s.postUrl || null, videoId: s.videoId || null, igUrl: s.igUrl || null, ytUrl: s.ytUrl || null, sheetRow: s.sheetRow || null }, null, 2), 'utf8');
+  fs.writeFileSync(path.join(DIR.output, `reel_${s.runId}.json`), JSON.stringify({ topic: s.topic, title: s.gen.title, seo_title: s.gen.seo_title || "", yt: s.gen.yt || null, caption: s.gen.caption, hashtags: s.gen.hashtags, music: s.music || '', script: s.gen.script, imageSources: s.imageSources, postUrl: s.postUrl || null, videoId: s.videoId || null, igUrl: s.igUrl || null, ytUrl: s.ytUrl || null, sheetRow: s.sheetRow || null }, null, 2), 'utf8');
   fs.rmSync(runDir(s.runId), { recursive: true, force: true });
   const oldReels = rmOld(DIR.output, 7 * 864e5, (f) => /^reel_.*\.(mp4|json|png)$/.test(f));
   const oldTemp = rmOld(DIR.temp, 2 * 864e5); // failed runs kept 2 days for debugging

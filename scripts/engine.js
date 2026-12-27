@@ -12,6 +12,7 @@ const { askJson } = require('./ai.js');
 const studio = require('./studio.js');
 const quality = require('./quality.js');
 const learn = require('./learn.js');
+const research = require('./research.js');
 
 // c = helpers of reel.js: ENV, log, ROOT, DIR, run, ffprobe, runDir, sheetCall, logoFile, cloudflareImage, cfBudget, CF_MODELS, CF_SAFETY, recentTitles
 const ART_MAX = 6;
@@ -59,10 +60,13 @@ async function script(s, c, { manual, voice, sheetTopic, isBlocked }) {
   if (!process.env.TOPIC_OVERRIDE) learnings = await learn.update(c.ENV, c.log, logs).catch((e) => { c.log('learning: ' + e.message); return learnings; });
   const art = await artCheck(c, dir);
   c.log(`animated scenes possible today: ${art}`);
+  // what is trending and working right now; a failed research never stops the reel
+  const live = await research.run(c.ENV, c.log, logs).catch((e) => { c.log('research: ' + e.message); return null; });
+  learnings += research.advice(live);
   let list = [], source = '';
   if (voice || manual) { list = [await understand(c, manual || voice.text.slice(0, 400))]; source = voice ? 'own-voice' : 'manual'; if (manual) list[0].topic = manual; } else {
     const mine = await sheetTopic();
-    if (mine) { s.sheetRow = mine.row; list = [await understand(c, mine.topic)]; source = 'google-sheet'; } else { list = (await topics.discover(c.ENV, c.log, logs, learnings)).filter((t) => !isBlocked(t.topic, t.entity)); source = 'discovery'; }
+    if (mine) { s.sheetRow = mine.row; list = [await understand(c, mine.topic)]; source = 'google-sheet'; } else { list = (await topics.discover(c.ENV, c.log, logs, learnings, live)).filter((t) => !isBlocked(t.topic, t.entity)); source = 'discovery'; }
   }
   const recent = c.recentTitles(); let why = '';
   for (const t of list.slice(0, 8)) {
@@ -80,6 +84,7 @@ async function script(s, c, { manual, voice, sheetTopic, isBlocked }) {
       const caption = [String(story.caption || '').trim(), String(story.question || '').trim()].filter(Boolean).join('\n\n');
       Object.assign(s, { engine: 'story', topic: t.topic, topicSource: source, topicInfo: { ...t, sources: pack.sources.map((x) => x.url) }, story,
         gen: { title: story.title, seo_title: story.seo_title, script: story.script, caption, hashtags: (story.hashtags || []).map((h) => '#' + String(h).replace(/^#+/, '').replace(/\s+/g, '')).slice(0, 7), model: story._model, words: story.words } });
+      await addSeo(s, c, live);
       fs.writeFileSync(path.join(dir, 'script.txt'), story.beats.map((b) => b.text).join('\n'), 'utf8');
       c.log(`script ok: ${story.words} words, ${story.beats.length} beats, hook "${story.beats[0].text}"`);
       return;
@@ -91,11 +96,20 @@ async function script(s, c, { manual, voice, sheetTopic, isBlocked }) {
   throw new Error('no topic passed research and fact-check: ' + why);
 }
 
+// YouTube title, description, tags and hashtags from real searches; without them the reel keeps the writer's own texts
+async function addSeo(s, c, live) {
+  try {
+    s.gen.yt = await research.seo(c.ENV, c.log, { topic: s.topic, entity: s.topicInfo.entity, title: s.gen.title, script: s.gen.script, caption: s.gen.caption, labels: s.story.beats.map((b) => b.visual?.label).filter(Boolean) }, live);
+    s.gen.hashtags = s.gen.yt.hashtags.filter((h) => !/^#shorts$/i.test(h));
+  } catch (e) { c.log('seo: ' + e.message.slice(0, 160)); }
+}
+
 // the 7:30 PM summary of the day (REEL_KIND=bulletin)
 async function bulletinScript(s, c) {
   const { topic, pack, story } = await require('./bulletin.js').writeBulletin(c.ENV, c.log);
   Object.assign(s, { engine: 'story', kind: 'bulletin', topic: topic.topic, topicSource: 'bulletin', topicInfo: { ...topic, sources: pack.sources.map((x) => x.url) }, story,
     gen: { title: story.title, seo_title: story.seo_title, script: story.script, caption: [story.caption, story.question].filter(Boolean).join('\n\n'), hashtags: (story.hashtags || []).map((h) => '#' + String(h).replace(/^#+/, '').replace(/\s+/g, '')).slice(0, 7), model: story._model, words: story.words } });
+  await addSeo(s, c, research.saved(c.DIR.logs));
   fs.writeFileSync(path.join(c.runDir(s.runId), 'script.txt'), story.beats.map((b) => b.text).join('\n'), 'utf8');
   c.log(`bulletin ok: ${story.words} words, ${story.beats.filter((b) => b.num).length} news`);
 }

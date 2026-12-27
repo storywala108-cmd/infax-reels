@@ -25,4 +25,7 @@ const { ENV } = require('./reel.js');
     headers: { 'x-reels-key': ENV.REELS_KEY, 'x-meta': encodeURIComponent(JSON.stringify(info)), 'content-type': 'video/mp4' },
   });
   console.log('Rahul Studio:', r.status);
+  // the "Trends & SEO" card: this run's research (only when it is new) and the SEO pack of this reel
+  const R = require('./research.js'), rep = R.saved(path.join(root, 'logs')), fresh = rep && Date.now() - Date.parse(rep.at) < 2 * 3600e3;
+  if (fresh || meta.yt) console.log('Trends & SEO:', await R.send(ENV, { research: fresh ? rep : null, seo: meta.yt || null }));
 })().catch((e) => console.log('Rahul Studio report failed:', e.message));

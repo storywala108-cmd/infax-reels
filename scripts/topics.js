@@ -121,7 +121,7 @@ const LIMITS = { trending: 25, audience: 25, story: 20, information: 15, freshne
 const total = (s) => Object.entries(LIMITS).reduce((a, [k, max]) => a + Math.max(0, Math.min(max, Number(s?.[k]) || 0)), 0);
 const band = (n) => (n >= 85 ? 'very high' : n >= 75 ? 'high' : n >= 65 ? 'if needed' : 'reject');
 
-async function discover(env, log, logsDir, learnings = '') {
+async function discover(env, log, logsDir, learnings = '', live = null) {
   const src = await collect(env, log);
   if (!src.trends.length && !src.headlines.length) throw new Error('fetch failed: no topic source reachable');
   const past = history(logsDir).filter((p) => p.category !== 'bulletin'), month = past.filter((p) => Date.now() - Date.parse(p.at) < 30 * 864e5);
@@ -145,7 +145,7 @@ Google Trends India: ${JSON.stringify(src.trends.filter((t) => !wasteReason(t.se
 Headlines: ${src.headlines.map((h) => `[${h.from}] ${h.title}`).join(' | ').slice(0, 14000)}
 On this day (India): ${src.onThisDay.join(' | ').slice(0, 5000)}
 Hindi Shorts people watch most now (views/day): ${src.youtube.map((v) => `${v.perDay} ${v.title}`).join(' | ').slice(0, 3500)}
-OUR OWN RESULTS: best ever = Bhagat Singh martyrs' day (61,000 views), "Yanung Jamoh Lego, India's Queen of Herbs" (19,800), Indian armed forces; worst = generic news and scores (240). ${learnings}
+${live ? require('./research.js').signals(live) + '\nA topic that is strong on several platforms and fits our groups deserves a high trending score.\n' : ''}OUR OWN RESULTS: best ever = Bhagat Singh martyrs' day (61,000 views), "Yanung Jamoh Lego, India's Queen of Herbs" (19,800), Indian armed forces; worst = generic news and scores (240). ${learnings}
 
 ALREADY DONE, do not repeat or resemble: ${month.map((p) => p.topic).join(' | ').slice(0, 4000) || '(none)'}
 

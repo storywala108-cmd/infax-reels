@@ -1,0 +1,37 @@
+name: Trends and SEO
+
+# The "Research now" button of the Rahul Studio app. Light and separate: it never waits for, or delays, a reel run.
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: 'Topic for an SEO pack (optional)'
+        type: string
+        default: ''
+
+concurrency:
+  group: research
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Research
+        env:
+          ENV_FILE: ${{ secrets.ENV_FILE }}
+          RESEARCH_TOPIC: ${{ inputs.topic }}
+          REEL_ROOT: ${{ github.workspace }}
+        run: |
+          printf '%s\n' "$ENV_FILE" > .env
+          mkdir -p temp output logs
+          node scripts/research.js
+          rm -f .env
