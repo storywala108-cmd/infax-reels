@@ -504,7 +504,7 @@ function cutEndNoise(pcm, rate) {
 }
 async function geminiVoice(s, spoken, RATE) {
   need('GEMINI_API_KEY');
-  const voice = ENV.GEMINI_VOICE || 'Charon', rd = runDir(s.runId), empty = new Set(); let last = ''; // free tier: 10 requests a day per model
+  const voice = ENV.GEMINI_VOICE || 'Orus', rd = runDir(s.runId), empty = new Set(); let last = ''; // free tier: 10 requests a day per model
   for (const model of ['gemini-3.8-flash-tts', 'gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts', 'gemini-3.8-flash-lite-tts']) {
     if (empty.has(model)) continue;
     const r = await httpJson('https://generativelanguage.googleapis.com/v1beta/interactions', {
