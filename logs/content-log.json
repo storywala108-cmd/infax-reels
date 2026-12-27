@@ -1,5 +1,104 @@
 [
  {
+  "at": "2026-12-27T14:02:40.644Z",
+  "runId": "20261227-185102",
+  "topic": "आज की 10 बड़ी खबरें (27 दिसंबर)",
+  "entity": "",
+  "category": "bulletin",
+  "score": null,
+  "hook": "bulletin",
+  "mood": "epic",
+  "dur": 66.711,
+  "hour": "19:00",
+  "title": "27 दिसंबर की 10 बड़ी खबरें: शेख हसीना की वापसी, 10 श्रद्धालुओं की मौत",
+  "sources": [
+   "https://www.cnbctv18.com/india/politics/mann-ki-baat-pm-modi-says-indias-economy-grew-nearly-8-pc-in-2026-50-crore-people-lifted-out-of-poverty-20061086.htm",
+   "https://www.freepressjournal.in/india/pm-modis-final-mann-ki-baat-of-2026-highlights-indias-economic-growth-global-recognition-historic-sporting-achievements",
+   "https://www.thehindu.com/news/national/pm-modi-mann-ki-baat-december-26-2026/article71861491.ece",
+   "https://www.oneindia.com/india/sheikh-hasina-arrives-in-kolkata-suvendu-adhikari-assures-safety-bangladesh-on-alert-8301443.html",
+   "https://www.thehindu.com/news/national/sheikh-hasina-to-arrive-in-kolkata-bangladesh-return-security-updates/article71861428.ece",
+   "https://www.indiatvnews.com/news/india/sheikh-hasina-may-reach-kolkata-today-ahead-of-bangladesh-return-security-tightened-at-petrapole-border-2026-12-27-1062957",
+   "https://www.oneindia.com/india/mohammed-shami-joins-rld-speculation-grows-over-2027-up-election-candidature-8301301.html",
+   "https://www.outlookindia.com/sports/cricket/mohammed-shami-joins-rashtriya-lok-dal-jayant-chaudhary-rld-amroha",
+   "https://www.thequint.com/news/breaking-news/mohammed-shami-joins-nda-ally-rld-amroha-up",
+   "https://www.cnbctv18.com/india/politics/chhattisgarh-civic-election-results-2026-bjp-congress-bastar-khairagarh-20061065.htm",
+   "https://economictimes.indiatimes.com/news/politics-and-nation/chhattisgarh-civic-polls-counting-on-bjp-leads-with-8-wins-congress-6/articleshow/137080122.cms",
+   "https://newsriveting.com/bjp-wins-8-urban-body-posts-congress-6-in-chhattisgarh-polls/",
+   "https://www.thehindu.com/news/cities/Delhi/rti-activist-shot-dead-by-three-motorcycle-borne-men-in-delhis-dwarka/article71861789.ece",
+   "https://www.news18.com/india/rti-activist-shot-dead-in-delhi-dwarka-assailants-fired-three-rounds-10485016.html",
+   "https://www.rediff.com/news/report/rti-activist-shot-dead-in-delhis-dwarka/20261227.htm",
+   "https://www.oneindia.com/bengaluru/bengaluru-mysuru-expressway-accident-10-tirupati-pilgrims-including-3-children-killed-8301201.html",
+   "https://www.thehindu.com/news/national/karnataka/nine-killed-as-car-with-two-families-returning-from-tirupati-crashes-on-bengalurumysuru-highway/article71861260.ece",
+   "https://www.deccanchronicle.com/southern-states/karnataka/bengaluru-mysuru-highway-crash-9-killed-as-vehicle-returning-from-tirupati-rams-divider-2017754",
+   "https://www.lokmattimes.com/national/kashmir-snowfall-9-dead-as-heavy-snow-rain-and-avalanches-paralyse-valley-for-third-consecutive-day-a525/",
+   "https://thelogicalindian.com/avalanche-jammu-kashmir-138528/",
+   "https://www.indiatvnews.com/jammu-and-kashmir/two-killed-many-trapped-as-avalanche-hits-jammu-and-kashmir-s-ladakh-rescue-operations-underway-2026-12-26-1062942",
+   "https://www.oneindia.com/pune/bank-of-maharashtra-fraud-pune-police-seize-phones-bank-cards-from-arrested-couple-8301379.html",
+   "https://www.thehindu.com/news/national/maharashtra/bank-of-maharashtra-cyber-fraud-couple-arrested-in-pune-cash-bank-cards-seized-in-raids/article71861467.ece",
+   "https://www.outlookindia.com/national/pune-couple-arrested-in-rs-9254-crore-bank-of-maharashtra-cyber-fraud",
+   "https://theprint.in/india/akhilesh-yadav-alleges-two-companies-working-simultaneously-for-bjp-up-govt-election-authorities/3137635/",
+   "https://www.telegraphindia.com/india/bjp-it-cell-or-ec-account-akhilesh-yadav-questions-up-election-authoritys-neutrality/cid/2196351",
+   "https://www.ibtimes.co.in/covid-19-cases-more-double-italy-china-reports-three-mers-cases-including-one-death-symptoms-909521",
+   "https://www.medindia.net/news/nearly-900-hospitalized-as-covid-19-cases-rise-in-italy-226332-1.htm"
+  ],
+  "pictures": [
+   {
+    "line": "प्रधानमंत्री नरेंद्र मोदी ने मन की बात म",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Narendra_Modi_during_his_%22Mann_ki_Baat%22_on_All_India_Radio_(cropped).jpg"
+   },
+   {
+    "line": "प्रधानमंत्री नरेंद्र मोदी ने मन की बात म",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Narendra_Modi_during_his_%22Mann_ki_Baat%22_on_All_India_Radio_(cropped)_(cropped).jpg"
+   },
+   {
+    "line": "वहीं, सपा प्रमुख अखिलेश यादव ने 2 कंपनिय",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Shri_Akhilesh_Yadav.png"
+   },
+   {
+    "line": "वहीं, सपा प्रमुख अखिलेश यादव ने 2 कंपनिय",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Akhilesh_Yadav.jpg"
+   },
+   {
+    "line": "विदेश की खबरों में इटली में COVID-19 माम",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Notre-Dame_de_l%27Assomption_de_C%C3%B4me.jpg"
+   },
+   {
+    "line": "विदेश की खबरों में इटली में COVID-19 माम",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Notre-Dame_de_l%27Assomption_de_C%C3%B4me_(68383).jpg"
+   },
+   {
+    "line": "और अब बात बांग्लादेश की पूर्व पीएम शेख ह",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Sheikh_Hasina_meets_Editors%27_Guild_Bangladesh_and_Journalists%27_Union_Ganabhaban_2024-01-03_(PID-0011626)_(cropped).jpg"
+   },
+   {
+    "line": "और अब बात बांग्लादेश की पूर्व पीएम शेख ह",
+    "score": 80,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Ambassador_of_Japan_IWAMA_Kiminori_Calls_on_Prime_Minister_Sheikh_Hasina_2024-07-27_(PID-0007144).jpg"
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/1222584716871574/",
+   "fbId": "1222584716871574",
+   "ig": "https://www.instagram.com/reel/DhdGEdXP5BQ/",
+   "yt": "https://youtube.com/shorts/7GUkp9jKBy4"
+  }
+ },
+ {
   "at": "2026-12-26T14:05:20.094Z",
   "runId": "20261226-185057",
   "topic": "आज की 10 बड़ी खबरें (26 दिसंबर)",
