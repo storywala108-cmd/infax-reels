@@ -491,10 +491,22 @@ function timeWords(scriptWords, heard, dur) {
   for (let i = 1; i < out.length; i++) { out[i].s = Math.max(out[i].s, out[i - 1].s); out[i].e = Math.max(out[i].e, out[i].s); }
   return { words: out, match };
 }
+// Gemini often leaves a burst of white noise glued to the very end of a take: it is cut off, with a short fade
+function cutEndNoise(pcm, rate) {
+  const n = Math.round(rate / 50), f = (k) => { let z = 0, e = 0; for (let i = k * n; i < (k + 1) * n; i++) { const v = pcm.readInt16LE(i * 2); e += v * v; if (i > k * n && (v < 0) !== (pcm.readInt16LE(i * 2 - 2) < 0)) z++; } return { z: z / n, rms: Math.sqrt(e / n) }; };
+  let k = Math.floor(pcm.length / 2 / n); const all = k;
+  while (k > 0 && all - k < 20 && f(k - 1).z * rate > 5200) k--;
+  if (k === all) return pcm;
+  const out = Buffer.from(pcm.subarray(0, k * n * 2)), fade = Math.min(k * n, Math.round(rate * 0.015));
+  for (let i = 0; i < fade; i++) { const at = out.length - 2 * (i + 1); out.writeInt16LE(Math.round((out.readInt16LE(at) * i) / fade), at); }
+  log(`gemini voice: ${((all - k) * 0.02).toFixed(2)} s of noise cut from the end`);
+  return out;
+}
 async function geminiVoice(s, spoken, RATE) {
   need('GEMINI_API_KEY');
-  const voice = ENV.GEMINI_VOICE || 'Charon', rd = runDir(s.runId); let last = '';
-  for (const model of ['gemini-3.8-flash-tts', 'gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']) {
+  const voice = ENV.GEMINI_VOICE || 'Charon', rd = runDir(s.runId), empty = new Set(); let last = ''; // free tier: 10 requests a day per model
+  for (const model of ['gemini-3.8-flash-tts', 'gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts', 'gemini-3.8-flash-lite-tts']) {
+    if (empty.has(model)) continue;
     const r = await httpJson('https://generativelanguage.googleapis.com/v1beta/interactions', {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': ENV.GEMINI_API_KEY },
       body: JSON.stringify({
@@ -503,12 +515,12 @@ async function geminiVoice(s, spoken, RATE) {
       }),
     }, 240000).catch((e) => ({ ok: false, status: 0, body: { error: e.message } }));
     const data = r.ok && (r.body.steps || []).flatMap((x) => x.content || []).filter((x) => x.type === 'audio').pop()?.data;
-    if (!data) { last = `${model} HTTP ${r.status} ${JSON.stringify(r.body).slice(0, 160)}`; log('gemini voice: ' + last); continue; }
+    if (!data) { last = `${model} HTTP ${r.status} ${JSON.stringify(r.body).slice(0, 160)}`; log('gemini voice: ' + last); if (r.status === 429) empty.add(model); else await sleep(20000); continue; }
     fs.writeFileSync(path.join(rd, 'gemini.wav'), Buffer.from(data, 'base64'));
     let c = run('ffmpeg', ['-y', '-v', 'error', '-i', 'gemini.wav', '-ar', String(RATE), '-ac', '1', '-f', 's16le', 'gemini.pcm'], rd);
     if (c.code === 0) c = run('ffmpeg', ['-y', '-v', 'error', '-i', 'gemini.wav', '-ar', '16000', '-ac', '1', 'voice16.wav'], rd);
     if (c.code !== 0) { last = 'unreadable audio'; continue; }
-    const pcm = fs.readFileSync(path.join(rd, 'gemini.pcm')), py = process.platform === 'win32' ? 'python' : 'python3';
+    const pcm = cutEndNoise(fs.readFileSync(path.join(rd, 'gemini.pcm')), RATE), py = process.platform === 'win32' ? 'python' : 'python3';
     if (run(py, ['-c', 'import faster_whisper'], rd).code !== 0) run(py, ['-m', 'pip', 'install', '-q', '--break-system-packages', 'faster-whisper'], rd);
     const tr = run(py, [path.join(__dirname, 'transcribe.py'), 'voice16.wav', 'words.json', 'pieces'], rd);
     if (tr.code !== 0) throw new Error('word timing failed: ' + tr.stderr.slice(-200));
