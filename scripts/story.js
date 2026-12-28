@@ -154,7 +154,7 @@ async function writeStory(env, log, topic, pack, { recent = [], learnings = '', 
   const own = voiceText ? `\nThis video uses the owner's own recorded voice. The beats' text joined together must be EXACTLY this transcript, same words in the same order (only fix obvious spelling), just cut into beats of 8-24 words:\n${voiceText}\n` : '';
   const check = (j) => normalise(j, voiceText ? 15 : WORDS.min, voiceText ? 600 : WORDS.max);
   const draft = await askJson(env, log, {
-    name: 'story', temperature: 0.95, check,
+    name: 'story', temperature: 0.95, check, timeoutMs: 290000, // a 2-minute script takes the strong models longer than 2 minutes
     parts: `You are India's best short-documentary writer. Write a detailed 2-minute vertical explainer video for "Infax".
 TOPIC: ${topic.topic}
 ANGLE: ${topic.angle || ''}
@@ -184,7 +184,7 @@ ${SHAPE}`,
   let best = draft;
   try {
     best = await askJson(env, log, {
-      name: 'editor', temperature: 0.6, check, rounds: 2, strongOnly: !WEAK.test(draft._model), // a weak model never rewrites a strong model's script (owner, 2026-12-24)
+      name: 'editor', temperature: 0.6, check, timeoutMs: 290000, rounds: 2, strongOnly: !WEAK.test(draft._model), // a weak model never rewrites a strong model's script (owner, 2026-12-24)
       parts: `You are the senior editor of a hit Hindi documentary Shorts channel. Below is a draft and its sources. Return an improved version in the same JSON shape.
 1. HOOK: would a stranger stop within 1 second? Picture of the person or thing, the shocking TRUE contradiction, then a short आखिर क्यों/कैसे?
 2. Compare it with THE MODEL: does it follow the same order, with flowing full sentences, background, the other side, a real twist, the newest state (or, in a story that is over, how it ended), the "एक तरफ / दूसरी तरफ" line, the open question, comment and follow line? Would someone who knows nothing understand everything? Rewrite whatever falls short, and join chopped sentences.
