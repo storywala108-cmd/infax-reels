@@ -1171,6 +1171,26 @@ function ytTags(list) {
   }
   return out;
 }
+// without this YouTube shows a random frame from the middle; for a Short it only works after processing has finished (Google's docs)
+async function youtubeThumbnail(id, file, tok) {
+  const png = file.replace(/\.mp4$/, '_thumb.png'), jpg = file.replace(/\.mp4$/, '_yt.jpg');
+  // a saved reel (YouTube retry) has no picture file: its first second is the cover
+  const r = run('ffmpeg', ['-y', '-v', 'error', ...(fs.existsSync(png) ? ['-i', png] : ['-ss', '1.1', '-i', file]), '-frames:v', '1', '-pix_fmt', 'yuvj420p', '-q:v', '3', jpg]);
+  if (r.code !== 0) throw new Error('no cover picture: ' + r.stderr.slice(-120));
+  let st = '';
+  for (let k = 0; k < 40 && st !== 'succeeded'; k++) { // up to ~10 min
+    if (k) await sleep(15000);
+    st = (await httpJson(`https://www.googleapis.com/youtube/v3/videos?part=processingDetails&id=${id}`, { headers: { Authorization: 'Bearer ' + tok } }, 30000)).body.items?.[0]?.processingDetails?.processingStatus || '';
+    if (/failed|terminated/.test(st)) throw new Error('video processing ' + st);
+  }
+  for (let k = 1; ; k++) {
+    const up = await httpJson('https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=' + id, { method: 'POST', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'image/jpeg' }, body: fs.readFileSync(jpg) }, 60000);
+    if (up.ok) break;
+    if (k >= 3) throw new Error(`HTTP ${up.status} ${JSON.stringify(up.body).slice(0, 160)}`);
+    await sleep(20000);
+  }
+  fs.rmSync(jpg, { force: true }); log(`youtube thumbnail set (processing: ${st || 'unknown'})`);
+}
 async function publishYouTube(file, gen) {
   const tok = await youtubeToken();
   const seo = gen.yt || {}; // researched title, description, tags and 3-5 hashtags (research.js); older reels keep the old way
@@ -1194,6 +1214,7 @@ async function publishYouTube(file, gen) {
   if (!up.ok || !up.body.id) throw new Error('YouTube upload failed: ' + JSON.stringify(up.body).slice(0, 200));
   const url = `https://youtube.com/shorts/${up.body.id}`;
   log(`youtube uploaded (${up.body.status?.privacyStatus || meta.status.privacyStatus}): ${url}`);
+  try { await youtubeThumbnail(up.body.id, file, tok); } catch (e) { log('YOUTUBE THUMBNAIL FAILED: ' + mask(e.message).slice(0, 200)); fs.appendFileSync(path.join(DIR.logs, 'errors.log'), `${new Date().toISOString()} [${CURRENT_RUN}] youtube thumbnail: ${mask(e.message).slice(0, 200)}\n`, 'utf8'); }
   return { id: up.body.id, url };
 }
 async function publishInstagram(file, gen) {
@@ -1402,6 +1423,7 @@ async function makeAhead() {
   fs.writeFileSync(path.join(DIR.output, `ready_${id}.json`), JSON.stringify(s, null, 1));
   saveReady([...allReady().filter((x) => x !== id), id]);
   if (special()) fs.writeFileSync(HELD(), JSON.stringify({ [id]: special().slot }));
+  topicsLib.reserve(DIR.logs, { runId: id, topic: s.topic, entity: s.topicInfo?.entity || '' }); // the next slot must not pick the same story
   fs.appendFileSync(path.join(DIR.output, 'ready-save.txt'), id + '\n');
   log(`reel made ahead and waiting for its slot: ${id} (${s.renderDur.toFixed(1)} s)`);
   return { runId: id, status: 'ready', output: s.output };
@@ -1461,7 +1483,7 @@ async function checkRun() {
   log('check: ' + JSON.stringify(report).slice(0, 400));
   return report;
 }
-module.exports = { buildThumbnail, pixabayImages, publishInstagram, publishYouTube, postText, spokenNumbers, trendingTopic, ENV, GRAPH };
+module.exports = { youtubeThumbnail, youtubeToken, buildThumbnail, pixabayImages, publishInstagram, publishYouTube, postText, spokenNumbers, trendingTopic, ENV, GRAPH };
 if (require.main === module) (async () => {
   const [step, runId] = process.argv.slice(2);
   let s = null, cur = step;

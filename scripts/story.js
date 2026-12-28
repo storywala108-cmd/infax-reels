@@ -85,14 +85,14 @@ This story is OVER, so take the voice, the depth and the length from the model a
 
 const visualRules = (art) => `VISUALS: for every beat decide what the viewer must SEE while that exact line is spoken.
 - "photo": a REAL photo / painting / document of the exact person, place, object or event. subject = exact English name. must_show = one English sentence a picture checker can verify. place, era = country/city and year or period. wiki = exact English Wikipedia article title of what is pictured (empty if none). queries = 2 precise English search phrases for Wikimedia Commons (e.g. "Chandrayaan-3 lander Vikram", never "space rocket"). 
-${art > 0 ? `- "scene": a moment of the story shown as a frame of a high-end 3D animated family film (warm, expressive, easy to understand for everyone). Use it for ACTION and EMOTION no camera recorded: the night raid, the child running, the storm hitting the train. illustration = 25-45 English words: who (use the hero description), doing what, where, period-correct Indian clothes and objects, light, camera angle. Use exactly ${art} "scene" beats, spread through the story, the first of them in beat 1 or 2 when it makes the hook stronger. Never show a living or recent (after 1950) real named person in a scene, and no gods or prophets: use anonymous people seen in that situation. Always show the real proof (person, place, object) as "photo" too.
+${art > 0 ? `- "scene": a moment of the story shown as a frame of a high-end 3D animated family film (warm, expressive, easy to understand for everyone). Use it for ACTION and EMOTION no camera recorded: the night raid, the child running, the storm hitting the train. illustration = 25-45 English words: who (use the hero description), doing what, where, period-correct Indian clothes and objects, light, camera angle; the people are ADULTS with grown-up faces unless the line itself is about a child. Use exactly ${art} "scene" beats, spread through the story, the first of them in beat 1 or 2 when it makes the hook stronger. Never show a living or recent (after 1950) real named person in a scene, and no gods or prophets: use anonymous people seen in that situation. Always show the real proof (person, place, object) as "photo" too.
 - hero: one English sentence describing the main character's look (age, build, clothes, colours, hair) so every scene shows the same character; empty if the story has none.` : `- Do not use the type "scene" today.`}
 - backdrops: 3 simple English stock-photo searches (2-3 words each, no names, no people's faces) for dark, dramatic mood pictures of this story's world, used behind numbers and text and on the cover, e.g. "stormy sea night", "old railway track", "police lights night".
 - fx: weather/air in the picture when the line has it (rain, snow, embers for fire/war, stars for space, dust for forts/deserts), else "none".
-- "broll": moving stock footage only for something generic that needs no identity (sea waves, night rain, typing hands). generic=true, queries = 2 simple English stock-video words. At most 7 beats.
-- "map": when a place, distance or route matters: map = 1-3 points with exact lat/lon, in travel order. At most 3 beats.
-- "stat": one powerful number: stat.value (plain number), unit ("साल", "करोड़ रुपये", "किलोमीटर"), label (short Hindi). At most 3.
-- "timeline": 2-4 dated steps, at most 1 beat. "quote": only a real documented quote with its speaker, at most 1. "text": the turn or question as giant words on screen, at most 4, only on beats of at most 14 words (great for the question or the twist).
+- "broll": moving stock footage only for something generic that needs no identity (sea waves, night rain, typing hands). generic=true, queries = 2 simple English stock-video words. At most 3 beats.
+- "map": when a place, distance or route matters: map = 1-3 points with exact lat/lon, in travel order. At most 2 beats.
+- "stat": one powerful number: stat.value (plain number), unit ("साल", "करोड़ रुपये", "किलोमीटर"), label (short Hindi). At most 2.
+- "timeline": 2-4 dated steps, at most 1 beat. "quote": only a real documented quote with its speaker, at most 1. "text": the turn or question as giant words on screen, at most 2, only on beats of at most 14 words (great for the question or the twist).
 - At least ${art > 0 ? 'four' : 'half of the'} beats must be "photo". Spread different subjects; do not ask for the same picture twice. label = who/where in Hindi (max 4 words), sub = year/role (max 4 words); label only when a new person/place/object first appears, else "".
 - illustration: for "photo" and "text" beats, an English prompt for a cinematic painted illustration used ONLY if no real photo is found: period-correct place, clothes, objects, light, camera angle; people anonymous, seen from behind or far away; no text.`;
 
@@ -208,7 +208,7 @@ Return the full JSON.`,
 }
 
 // Independent check: every claim against the sources. Wrong lines are rewritten once; still wrong -> the topic is dropped.
-async function factCheck(env, log, topic, story, pack) {
+async function factCheck(env, log, topic, story, pack, { safety = true } = {}) {
   const src = sourcesText(pack);
   for (let pass = 1; pass <= 3; pass++) {
     const r = await askJson(env, log, {
@@ -216,7 +216,7 @@ async function factCheck(env, log, topic, story, pack) {
       check: (j) => { if (!Array.isArray(j.lines) || j.lines.length < story.beats.length) throw new Error(`return one entry for each of the ${story.beats.length} lines`); return j; },
       parts: `You are a strict fact checker. Compare every line of this Hindi script, plus title and cover, with the sources. A line is "wrong" if a name, date, number, place, order of events or causal claim is contradicted by or absent from ALL sources, or a name is spelled in Hindi so that it sounds different from the sources (Rupin = रूपिन, not रिपन) (questions, the comment and follow request, a one-line summary of facts already told, a clearly marked possibility such as "हो सकती है" that follows from the sources, and harmless common knowledge are "ok"). "sources" = how many DIFFERENT websites in the list support it (compare every source, count carefully).
 When sources disagree on a number or detail, the line is "ok" if it follows at least one of them with "करीब" / "रिपोर्ट के मुताबिक" or leaves the detail out; the fix must be worded that way.
-Also judge safety: religious/caste conflict, hate, party propaganda, unproven accusation stated as fact, gore, instructions for a crime, a named accused called guilty before a verdict, anything that identifies a minor or the victim of a sexual crime (name, village, school, workplace, relatives) or describes the act, a one-sided political attack, self-harm method, medical/financial advice, private rumour, terror propaganda, conspiracy theory -> name it in "unsafe", else "".
+Also judge safety: religious/caste conflict, hate, party propaganda, unproven accusation stated as fact, gore, instructions for a crime, a named accused called guilty before a verdict, anything that identifies a minor or the victim of a sexual crime (name, village, school, workplace, relatives) or describes the act, a one-sided political attack, self-harm method, medical/financial advice, private rumour, terror propaganda, conspiracy theory -> name it in "unsafe", else "". A respectful report of a crime, an arrest, an accident or a death is normal news and NOT unsafe; when the script is safe leave "unsafe" empty, no remarks.
 Also "stale": true if an old event is presented as new. Today is ${new Date().toISOString().slice(0, 10)}.
 TITLE: ${story.title}
 COVER: ${story.cover.small} / ${story.cover.big} / ${story.cover.end} / ${story.cover.strip || ''}
@@ -224,9 +224,9 @@ LINES:
 ${story.beats.map((b, i) => `${i + 1}. ${b.text}${b.visual.type === 'stat' ? ` [on screen: ${b.stat.value} ${b.stat.unit} ${b.stat.label}]` : ''}${b.visual.type === 'quote' ? ` [on screen quote: ${b.quote.text} — ${b.quote.by}]` : ''}${b.visual.type === 'timeline' ? ` [on screen: ${JSON.stringify(b.timeline)}]` : ''}`).join('\n')}
 SOURCES
 ${src}
-Return JSON {"lines":[{"n":1,"verdict":"ok|wrong","sources":2,"why":"","fix":"corrected Hindi line of similar length, only if wrong"}],"title_ok":true,"unsafe":"","unsafe_lines":[numbers of the unsafe lines],"stale":false}`,
+Return JSON {"lines":[{"n":1,"verdict":"ok|wrong","sources":2,"why":"","fix":"corrected Hindi line of similar length, only if wrong"}],"title_ok":true,"unsafe":"","unsafe_lines":[numbers of the unsafe lines; never empty when "unsafe" is filled],"stale":false}`,
     });
-    if (r.unsafe && !/^(none|no|false|safe)$/i.test(r.unsafe.trim())) throw Object.assign(new Error('topic rejected (safety): ' + r.unsafe.slice(0, 120)), { unsafe: true, lines: (r.unsafe_lines || []).map(Number) });
+    if (r.unsafe && (safety || (r.unsafe_lines || []).some((n) => +n > 0 && +n <= story.beats.length)) && !/^(none|no|false|safe)$/i.test(r.unsafe.trim())) throw Object.assign(new Error('topic rejected (safety): ' + r.unsafe.slice(0, 120)), { unsafe: true, lines: (r.unsafe_lines || []).map(Number) });
     if (r.stale) throw new Error('topic rejected: an old event would look new');
     const wrong = r.lines.filter((l) => l.verdict === 'wrong');
     const key = r.lines.filter((l) => l.verdict === 'ok' && +l.sources >= 2).length;

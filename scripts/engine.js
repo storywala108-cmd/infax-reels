@@ -15,7 +15,7 @@ const learn = require('./learn.js');
 const research = require('./research.js');
 
 // c = helpers of reel.js: ENV, log, ROOT, DIR, run, ffprobe, runDir, sheetCall, logoFile, cloudflareImage, cfBudget, CF_MODELS, CF_SAFETY, recentTitles
-const ART_MAX = 6;
+const ART_MAX = 10; // animated scenes per reel: same density as in the 1-minute reels (6 of 15 pictures), now about 28 pictures
 function artLeft(c) {
   if (!c.ENV.CLOUDFLARE_ACCOUNT_ID || !c.ENV.CLOUDFLARE_API_TOKEN) return 0;
   const { b } = c.cfBudget(); return b.exhausted ? 0 : Math.max(0, Math.min(ART_MAX, Math.floor((c.CF_SAFETY - b.used) / 240)));

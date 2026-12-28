@@ -109,6 +109,30 @@ async function youtubeDemand(env) {
 const HIST = (dir) => path.join(dir, 'content-log.json');
 function history(logsDir) { try { return JSON.parse(fs.readFileSync(HIST(logsDir), 'utf8')); } catch { return []; } }
 function remember(logsDir, entry) { fs.writeFileSync(HIST(logsDir), JSON.stringify([entry, ...history(logsDir)].slice(0, 400), null, 1), 'utf8'); }
+// topics that are taken but not posted yet: reels waiting for their slot and the owner's topics in special/ (2026-12-28: noon and 6 PM told the same story)
+const RESERVED = (dir) => path.join(dir, 'reserved.json');
+function reserve(logsDir, entry) { let l = []; try { l = JSON.parse(fs.readFileSync(RESERVED(logsDir), 'utf8')); } catch { /* first */ } fs.writeFileSync(RESERVED(logsDir), JSON.stringify([{ at: new Date().toISOString(), ...entry }, ...l].slice(0, 30), null, 1), 'utf8'); }
+function reserved(logsDir, specialDir = path.join(__dirname, '..', 'special')) {
+  let l = []; try { l = JSON.parse(fs.readFileSync(RESERVED(logsDir), 'utf8')); } catch { /* none */ }
+  try { for (const f of fs.readdirSync(specialDir).filter((x) => x.endsWith('.json'))) { const j = JSON.parse(fs.readFileSync(path.join(specialDir, f), 'utf8')); l.push({ at: j.slot, topic: j.topicInfo.topic, entity: j.topicInfo.entity || '' }); } } catch { /* none */ }
+  return l.filter((x) => Date.now() - Date.parse(x.at) < 30 * 864e5);
+}
+// the same event under another title shares few words with it, so a model compares the meaning
+async function sameStory(env, log, list, past) {
+  if (!list.length || !past.length) return list;
+  try {
+    const r = await askJson(env, log, { name: 'repeat check', role: 'eyes', temperature: 0, rounds: 2,
+      check: (j) => { if (Array.isArray(j)) j = { new: j }; if (!Array.isArray(j.new) || j.new.length < list.length) throw new Error(`return one entry for each of the ${list.length} new topics`); return j; },
+      parts: `A Hindi video channel must never tell the same story twice. For every NEW topic decide whether one of the OLD videos already covered the same event, person or news matter, even with another title, angle or language (old "भारतीय बैंकों पर लगातार साइबर अटैक", new "6 बैंकों पर साइबर हमला, पैसा सुरक्षित है?" = the same). Two different events in one broad field (two different murders, two different space missions) are NOT the same.
+OLD
+${past.map((p, i) => `${i + 1}. ${p.topic}${p.entity ? ` (${p.entity})` : ''}`).join('\n')}
+NEW
+${list.map((t, i) => `${i + 1}. ${t.topic} (${t.entity || ''}): ${t.angle || ''}`).join('\n')}
+Return JSON {"new":[{"n":1,"same_as":0}]} with same_as = number of the OLD video, or 0.` });
+    const hit = new Map(r.new.map((x) => [+x.n, +x.same_as || 0]));
+    return list.filter((t, i) => { const o = past[(hit.get(i + 1) || 0) - 1]; if (o) log(`  ✗ same story as "${o.topic.slice(0, 60)}": ${t.topic}`); return !o; });
+  } catch (e) { log('repeat check: ' + e.message.slice(0, 140)); return list; }
+}
 const words = (t) => new Set(String(t).toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]/gu, ' ').split(/\s+/).filter((w) => w.length > 2 && !/^(की|का|के|में|से|और|है|हैं|था|थी|the|and|for|एक|जिस|जिसने|कहानी|भारत|india)$/.test(w)));
 function similar(a, b) { const x = words(a), y = words(b); if (!x.size || !y.size) return 0; let n = 0; x.forEach((w) => { if (y.has(w)) n++; }); return n / Math.min(x.size, y.size); }
 function usedBefore(cand, past) {
@@ -124,7 +148,7 @@ const band = (n) => (n >= 85 ? 'very high' : n >= 75 ? 'high' : n >= 65 ? 'if ne
 async function discover(env, log, logsDir, learnings = '', live = null) {
   const src = await collect(env, log);
   if (!src.trends.length && !src.headlines.length) throw new Error('fetch failed: no topic source reachable');
-  const past = history(logsDir).filter((p) => p.category !== 'bulletin'), month = past.filter((p) => Date.now() - Date.parse(p.at) < 30 * 864e5);
+  const past = history(logsDir).filter((p) => p.category !== 'bulletin'), taken = reserved(logsDir), month = [...taken, ...past.filter((p) => Date.now() - Date.parse(p.at) < 30 * 864e5)];
   let old = []; try { old = fs.readFileSync(path.join(logsDir, 'used-topics.txt'), 'utf8').trim().split(/\r?\n/).slice(-120).map((topic) => ({ topic })); } catch { /* none */ }
   const order = due(past);
   log('content mix, most due first: ' + order.map((o) => `${o.id} ${o.gap.toFixed(1)}`).join(', '));
@@ -176,7 +200,9 @@ Return JSON {"topics":[{"topic":"Hindi working title in Devanagari, specific, wi
   // among the crime / viral stories a case from UP or Bihar goes first (owner's wish)
   const home = (t) => (t.category === 'viral' && /bihar|uttar pradesh|बिहार|उत्तर प्रदेश|यूपी/i.test(`${t.state} ${t.topic} ${t.angle} ${t.entity}`) ? 1 : 0);
   const rank = (t) => (t.total >= (home(t) ? 68 : 75) ? 0 : 10) - home(t) * 0.5 + order.findIndex((o) => o.id === t.category);
-  return good.sort((a, b) => rank(a) - rank(b) || b.total - a.total);
+  const fresh = await sameStory(env, log, good.sort((a, b) => rank(a) - rank(b) || b.total - a.total), [...new Map(month.map((p) => [p.topic, p])).values()].slice(0, 70));
+  if (!fresh.length) throw new Error('every good topic today repeats an earlier reel');
+  return fresh;
 }
 
 // ---------- research: full text from at least two independent sources ----------
@@ -229,4 +255,4 @@ async function research(t, log) {
   return { sources: pack, independent: independent.size };
 }
 
-module.exports = { items, tag, host, pageText, rssLinks, due, discover, research, wasteReason, usedBefore, history, remember, total, band, similar, CATEGORIES, UA, BROWSER, text, decode };
+module.exports = { items, tag, host, pageText, rssLinks, due, discover, research, wasteReason, usedBefore, history, remember, total, band, similar, CATEGORIES, UA, BROWSER, text, decode, reserve, reserved, sameStory };
