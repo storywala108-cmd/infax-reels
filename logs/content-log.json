@@ -1,5 +1,228 @@
 [
  {
+  "at": "2026-12-28T12:33:22.800Z",
+  "runId": "20261228-093135",
+  "topic": "भारतीय बैंकों पर लगातार साइबर अटैक: क्यों नहीं रुक रहे, और आप कैसे बचें",
+  "entity": "Cyberattacks on Indian banks",
+  "category": "news",
+  "score": null,
+  "hook": "direct-address",
+  "mood": "suspense",
+  "dur": 118.972,
+  "hour": "18:00",
+  "title": "एक के बाद एक बैंक पर साइबर अटैक: RBI भी क्यों नहीं रोक पा रहा?",
+  "sources": [
+   "https://www.etvbharat.com/hi/business/banking-cyber-attack-from-sbi-bank-of-india-to-sbi-life-insurance-several-financial-institutions-face-digital-threats-in-2-months-hin26122502264",
+   "https://www.outlookmoney.com/banking/cyberattacks-hit-sbi-bank-of-india-and-six-other-banks-is-your-bank-among-them",
+   "https://edgeconsultancykw.com/indian-banks-cyber-incidents-bank-of-india-suspends-transfers/",
+   "https://pressinsider.com/technology/rbi-banks-cyberattack-checks-software-flaws/",
+   "https://insight.tmcnet.com/insight/indian-bank-cyberattacks-prompt-calls-for-ethical-hacking-384b88",
+   "https://thefederal.com/category/states/west/maharashtra/rs-9254-cr-bank-of-maharashtra-cyber-fraud-couple-arrested-in-pune-cash-cards-seized-267609",
+   "https://www.etvbharat.com/hi/business/bank-cyber-fraud-rbi-cyber-security-rules-mandates-6-hour-incident-reporting-and-offers-victim-compensation-from-1-january-2027-hin26122601889",
+   "https://finance.yahoo.com/markets/crypto/articles/indian-banks-under-attack-pays-102521797.html"
+  ],
+  "pictures": [
+   {
+    "line": "सोचिए, आप सुबह उठें और पता चले कि जिस बै",
+    "score": 95,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "वही बैंक Hackers के निशाने पर है!",
+    "score": 88,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-201748/"
+   },
+   {
+    "line": "दिसंबर में देश के कम से कम 8 बैंकों में ",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:SBImumbai.jpg"
+   },
+   {
+    "line": "दिसंबर में देश के कम से कम 8 बैंकों में ",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:SBICRM.jpg"
+   },
+   {
+    "line": "आखिर अचानक बैंकों पर इतने हमले क्यों हो ",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:State_Bank_Of_India.jpg"
+   },
+   {
+    "line": "आखिर अचानक बैंकों पर इतने हमले क्यों हो ",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Cosmos_Bank.JPG"
+   },
+   {
+    "line": "14 दिसंबर को Kotak Mahindra Bank, फिर In",
+    "score": 90,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "कई बैंकों ने दावा किया कि ग्राहकों के पै",
+    "score": 90,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "पुलिस के मुताबिक, Hackers ने OTP और Paym",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Bank_of_Maharashtra_,_Bajirao_Road.jpg"
+   },
+   {
+    "line": "और रकम 57 अलग-अलग बैंकों में ट्रांसफर कर",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-14900/"
+   },
+   {
+    "line": "Experts के मुताबिक, आज भी कई बैंक पुराने",
+    "score": 75,
+    "src": "Openverse/flickr",
+    "page": "https://www.flickr.com/photos/8718930@N07/3462607995"
+   },
+   {
+    "line": "Experts के मुताबिक, आज भी कई बैंक पुराने",
+    "score": 75,
+    "src": "Openverse/flickr",
+    "page": "https://www.flickr.com/photos/8558461@N08/865724585"
+   },
+   {
+    "line": "और अब AI ने Hackers का काम और आसान कर दि",
+    "score": 92,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-215500/"
+   },
+   {
+    "line": "जिस Cyber Attack की तैयारी में पहले महीन",
+    "score": 85,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/alarm-clock-2175382/"
+   },
+   {
+    "line": "वहीं RBI नियम और चेतावनियां तो जारी करता",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Nagpur_Reserve_Bank.JPG"
+   },
+   {
+    "line": "लेकिन हर बैंक की Security की जिम्मेदारी ",
+    "score": 100,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "रिपोर्ट्स के मुताबिक, RBI ने 20 दिसंबर क",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Reserve_bank_of_India_Headquarters.jpg"
+   },
+   {
+    "line": "रिपोर्ट्स के मुताबिक, RBI ने 20 दिसंबर क",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:RBI_Bhubaneswar.jpg"
+   },
+   {
+    "line": "जिनका फायदा Hackers पहले से उठा रहे थे।",
+    "score": 90,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "यानी Hackers को बैंक की Security में सें",
+    "score": 75,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "इस मामले में Pune Police ने एक दंपति को ",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Policia_indiana.JPG"
+   },
+   {
+    "line": "हालांकि, अभी तक सभी Cyber Attacks के पीछ",
+    "score": 80,
+    "src": "Openverse/flickr",
+    "page": "https://www.flickr.com/photos/26101133@N04/5432836109"
+   },
+   {
+    "line": "हालांकि, अभी तक सभी Cyber Attacks के पीछ",
+    "score": 75,
+    "src": "Openverse/flickr",
+    "page": "https://www.flickr.com/photos/59937401@N07/5857993560"
+   },
+   {
+    "line": "कभी भी अपना OTP या PIN किसी के साथ शेयर ",
+    "score": 85,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "अनजान Links पर क्लिक न करें और Refund दि",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-3176/"
+   },
+   {
+    "line": "अगर आपके खाते से पैसे कट जाते हैं, तो तु",
+    "score": 95,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "1 जनवरी से लागू नए नियमों के मुताबिक, अग",
+    "score": 90,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "लेकिन बाहरी Cyber Fraud के मामलों में तय",
+    "score": 85,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/calendar-meeting-planning-10045176/"
+   },
+   {
+    "line": "यानी एक तरफ Digital Banking तेजी से आगे ",
+    "score": 95,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "तो दूसरी तरफ बैंकों की Security में अब भ",
+    "score": 100,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "अब देखना ये है कि बैंक अपनी Security मजब",
+    "score": 95,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "आपको क्या लगता है, Digital India में आपक",
+    "score": 95,
+    "src": "AI illustration",
+    "page": ""
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/1541119231253333/",
+   "fbId": "1541119231253333",
+   "ig": "https://www.instagram.com/reel/DhfgnosF7F0/",
+   "yt": "https://youtube.com/shorts/0w2TRIgjYOw"
+  }
+ },
+ {
   "at": "2026-12-28T06:33:26.127Z",
   "runId": "20261228-090113",
   "topic": "EP 2413: 6 बैंकों पर साइबर हमला, क्या आपका पैसा सुरक्षित है?",
