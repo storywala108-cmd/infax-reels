@@ -1078,7 +1078,11 @@ async function retryYouTube() {
 }// Facebook first (main page); Instagram and YouTube are extra, so their failures are logged but don't undo the Facebook post
 async function postEverywhere(file, gen, done = {}) {
   const r = { fb: done.fb || null, ig: done.ig || null, yt: done.yt || null, igError: null, ytError: null };
-  if (!r.fb) r.fb = await publishReel(file, gen);
+  if (!r.fb) try { r.fb = await publishReel(file, gen); } catch (e) {
+    if (!/1363128/.test(e.message)) throw e; // "too long" for Facebook (Meta's guide says 90 s): Instagram and YouTube still get the reel
+    r.fb = { videoId: '', url: '' }; log('FACEBOOK FAILED (length): ' + mask(e.message).slice(0, 200));
+    fs.appendFileSync(path.join(DIR.logs, 'errors.log'), `${new Date().toISOString()} [${CURRENT_RUN}] facebook: ${mask(e.message).slice(0, 200)}\n`, 'utf8');
+  }
   if (on('IG_ENABLED') && !r.ig) {
     try { r.ig = await publishInstagram(file, gen); } catch (e) {
       r.igError = mask(e.message); log('INSTAGRAM FAILED: ' + r.igError);
@@ -1257,16 +1261,7 @@ async function instagramSend(file, gen, link) {
   log('instagram posted: ' + url);
   return { mediaId: pub.body.id, url };
 }
-// Facebook's Reels API takes 90 s at most; a longer vertical video goes through the normal video API (every new Facebook video is shown as a reel)
-async function longVideo(file, title, description, published = true) {
-  const fd = new FormData();
-  for (const [k, v] of Object.entries({ access_token: ENV.FB_PAGE_ACCESS_TOKEN, title, description, published: String(published), is_ai_generated: 'true' })) fd.append(k, v);
-  fd.append('source', new Blob([fs.readFileSync(file)], { type: 'video/mp4' }), 'reel.mp4');
-  const r = await httpJson(`https://graph-video.facebook.com/v26.0/${ENV.FB_PAGE_ID}/videos`, { method: 'POST', body: fd }, 900000);
-  if (!r.ok || !r.body.id) throw new Error('FB long video failed: ' + JSON.stringify(r.body).slice(0, 300));
-  log(`facebook upload ok (long video ${r.body.id})`);
-  return r.body.id;
-}
+// Meta's guide says 90 s, but the Reels API took a 130 s reel (tested as a draft 2026-12-28; /videos is refused for this Page)
 async function publishReel(file, gen) {
   need('FB_PAGE_ID', 'FB_PAGE_ACCESS_TOKEN');
   const tok = ENV.FB_PAGE_ACCESS_TOKEN, page = ENV.FB_PAGE_ID;
@@ -1274,13 +1269,10 @@ async function publishReel(file, gen) {
   const description = postText(gen);
   const s = { output: file };
 
-  let videoId;
-  if (parseFloat(ffprobe(file).format.duration) > 89) videoId = await longVideo(file, title, description);
-  else {
   const start = await httpJson(`${GRAPH}/${page}/video_reels`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ upload_phase: 'start', access_token: tok }) }, 60000);
   if (!start.ok || !start.body.video_id) throw new Error('FB start failed: ' + JSON.stringify(start.body).slice(0, 300));
-  videoId = start.body.video_id;
+  const videoId = start.body.video_id;
   const size = fs.statSync(s.output).size;
   const up = await httpJson(`https://rupload.facebook.com/video-upload/v26.0/${videoId}`, {
     method: 'POST', body: fs.readFileSync(s.output),
@@ -1291,7 +1283,6 @@ async function publishReel(file, gen) {
   const fin = await httpJson(`${GRAPH}/${page}/video_reels`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ upload_phase: 'finish', video_id: videoId, video_state: 'PUBLISHED', title, description, is_ai_generated: true, access_token: tok }) }, 120000);
   if (!fin.ok || !fin.body.success) throw new Error('FB publish failed: ' + JSON.stringify(fin.body).slice(0, 300));
-  }
   let status = null;
   for (let k = 0; k < 60; k++) { // up to ~10 min
     await new Promise((r) => setTimeout(r, 10000));
@@ -1470,7 +1461,7 @@ async function checkRun() {
   log('check: ' + JSON.stringify(report).slice(0, 400));
   return report;
 }
-module.exports = { longVideo, buildThumbnail, pixabayImages, publishInstagram, publishYouTube, postText, spokenNumbers, trendingTopic, ENV, GRAPH };
+module.exports = { buildThumbnail, pixabayImages, publishInstagram, publishYouTube, postText, spokenNumbers, trendingTopic, ENV, GRAPH };
 if (require.main === module) (async () => {
   const [step, runId] = process.argv.slice(2);
   let s = null, cur = step;
