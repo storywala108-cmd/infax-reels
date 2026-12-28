@@ -984,6 +984,15 @@ function special() {
   const m = (process.env.TOPIC_OVERRIDE || '').trim().match(/^special:([\w-]+)$/);
   return m ? JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'special', m[1] + '.json'), 'utf8')) : null;
 }
+// a special/<name>.json whose slot comes within 14 hours is made by itself; when it is ready it takes the place of the reel in "replaces"
+function pickSpecial() {
+  if ((process.env.TOPIC_OVERRIDE || '').trim() || process.env.VOICE_URL) return;
+  const dir = path.join(__dirname, '..', 'special'), made = Object.values(stock.info(DIR.logs)).map((x) => x.special);
+  for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => /^[\w-]+\.json$/.test(x)) : []) {
+    const name = f.slice(0, -5), left = Date.parse(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).slot) - Date.now();
+    if (left > 3600e3 && left < 14 * 3600e3 && !made.includes(name)) { process.env.TOPIC_OVERRIDE = 'special:' + name; log(`special reel for a fixed slot is due: ${name}`); return; }
+  }
+}
 async function storyScript(s) {
   if (!STORY()) return stepScript(s);
   need('GEMINI_API_KEY');
@@ -1414,6 +1423,7 @@ async function makeReel() {
 }
 async function makeAhead() {
   // GitHub starts this up to 3 h late, sometimes after its slot; then a reel was already waiting or made on the spot
+  pickSpecial();
   const n = readyQueue(Date.now() + 4 * 3600e3).length, own = special() || (process.env.TOPIC_OVERRIDE || '').trim() || process.env.VOICE_URL;
   // news and crime stories age, so they are never stored: the morning and afternoon runs make one for the next slot when the mix asks for it
   const now = new Date(Date.now() + 5.5 * 3600e3), min = now.getUTCHours() * 60 + now.getUTCMinutes(), nextSlot = (min >= 8 * 60 && min <= 10 * 60 + 20) || (min >= 14 * 60 && min <= 16 * 60 + 20);
@@ -1432,8 +1442,10 @@ async function makeAhead() {
   }
   const id = s.runId;
   fs.writeFileSync(path.join(DIR.output, `ready_${id}.json`), JSON.stringify(s, null, 1));
-  stock.add(id, { timely: s.topicSource !== 'manual' && (!/^true$/i.test(String(s.topicInfo?.evergreen)) || ['news', 'viral'].includes(s.topicInfo?.category)), category: s.topicInfo?.category || '', topic: s.topic }, DIR.logs);
+  stock.add(id, { timely: s.topicSource !== 'manual' && (!/^true$/i.test(String(s.topicInfo?.evergreen)) || ['news', 'viral'].includes(s.topicInfo?.category)), category: s.topicInfo?.category || '', topic: s.topic, ...(special() ? { special: process.env.TOPIC_OVERRIDE.trim().slice(8) } : {}) }, DIR.logs);
   if (special()) fs.writeFileSync(HELD(), JSON.stringify({ [id]: special().slot }));
+  const old = special()?.replaces;
+  if (old && stock.all(DIR.logs).includes(old)) { stock.drop(old, DIR.logs); fs.appendFileSync(path.join(DIR.output, 'ready-posted.txt'), old + '\n'); log(`${old} is replaced by ${id}`); }
   topicsLib.reserve(DIR.logs, { runId: id, topic: s.topic, entity: s.topicInfo?.entity || '', category: s.topicInfo?.category || '' }); // the next slot must not pick the same story
   fs.appendFileSync(path.join(DIR.output, 'ready-save.txt'), id + '\n');
   log(`reel made ahead and waiting for its slot: ${id} (${s.renderDur.toFixed(1)} s)`);

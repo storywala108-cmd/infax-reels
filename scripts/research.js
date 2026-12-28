@@ -177,6 +177,7 @@ const saved = (dir) => { try { return JSON.parse(fs.readFileSync(path.join(dir, 
 
 // ---------- SEO pack of one reel ----------
 const norm = (t) => String(t).toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+const CLAIM = /साज़?िश|षड्यंत्र|षडयंत्र|हत्या|मर्डर|क़?त्ल|घोटाल|धोख|गद्दार|जासूस|राज़?\s|रहस्य|खुलास|conspiracy|murder|scam|expos/gi;
 async function seo(env, log, { topic, entity = '', title = '', script, labels = [], caption = '' }, rep) {
   const first = (t, k) => String(t).replace(/["“”'‘’]/g, '').split(/[:|,?!।]/)[0].trim().split(/\s+/).slice(0, k).join(' ');
   const seeds = [...new Set([entity, first(title || topic, 2), first(title || topic, 3), first(topic, 4), ...labels.slice(0, 3)].map((x) => String(x).trim()).filter((x) => x.length > 2))].slice(0, 7);
@@ -192,10 +193,12 @@ async function seo(env, log, { topic, entity = '', title = '', script, labels = 
   const usable = (t) => !/\s(का|की|के|को|में|से|पर|ने|और|ka|ki|ke|me|se)$/i.test(String(t).trim()) && !BRAND.test(t) && !T.wasteReason(t) && (GENERIC.test(String(t).trim()) || (sensitive ? about(t) >= 1 : about(t) > 0.5));
   const measured = [...new Set([...found, ...top.flatMap((v) => v.tags)].map((t) => String(t).trim()).filter((t) => t.length > 2 && t.length <= 30 && usable(t)))].slice(0, 60);
   const nums = new Set(own.match(/\d+/g) || []);
+  // a heavy claim in the title must be a word of the checked script ("साजिश" stood in a title although the film never says it, 2026-12-28)
+  const spoken = norm(script), claims = (t) => (norm(t).match(CLAIM) || []).filter((w) => !spoken.includes(w));
   const r = await askJson(env, log, { name: 'seo', models: MODELS, rounds: 1, temperature: 0.5, timeoutMs: 60000,
     check: (j) => {
-      j.titles = (j.titles || []).map((t) => String(t).replace(/[<>#]/g, '').replace(/\s+/g, ' ').trim()).filter((t) => t.length >= 30 && t.length <= 95 && /[\u0900-\u097F]/.test(t) && (t.match(/\d+/g) || []).every((x) => nums.has(x)) && !T.wasteReason(t));
-      if (!j.titles.length) throw new Error('titles must be 40-80 characters, in Devanagari, and use only numbers from the script');
+      j.titles = (j.titles || []).map((t) => String(t).replace(/[<>#]/g, '').replace(/\s+/g, ' ').trim()).filter((t) => t.length >= 30 && t.length <= 95 && /[\u0900-\u097F]/.test(t) && (t.match(/\d+/g) || []).every((x) => nums.has(x)) && !T.wasteReason(t) && !claims(t).length);
+      if (!j.titles.length) throw new Error('titles must be 40-80 characters, in Devanagari, use only numbers from the script and claim nothing the script does not say (no conspiracy, murder, secret or scam unless the script says so)');
       j.description = String(j.description || '').replace(/[<>]/g, '').replace(/#\S+/g, '').replace(/https?:\S+/g, '').trim();
       if (j.description.length < 120 || !(j.description.match(/\d+/g) || []).every((x) => nums.has(x))) throw new Error('the description needs 3-5 sentences and only numbers from the script');
       return j;

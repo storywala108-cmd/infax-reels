@@ -1,0 +1,848 @@
+{
+ "slot": "2026-12-29T11:50:00+05:30",
+ "replaces": "20261228-225610",
+ "topicInfo": {
+  "topic": "डॉ. होमी भाभा: भारत का परमाणु सपना और 1966 की एयर इंडिया 101 दुर्घटना",
+  "entity": "Homi J. Bhabha",
+  "category": "history",
+  "angle": "The visionary scientist who built India's nuclear foundation from Tata Institute of Fundamental Research famously declared India could build a bomb in 18 months—before tragically dying in the 1966 Air India Flight 101 crash on Mont Blanc.",
+  "why_watch": "भारत को परमाणु ताकत बनाने का सपना देखने वाले डॉ. होमी भाभा की 1966 की आखिरी उड़ान में असल में क्या हुआ था?",
+  "state": "Maharashtra",
+  "evergreen": true,
+  "event_date": "1966-01-24",
+  "search_queries": [
+   "Homi Jehangir Bhabha TIFR nuclear programme history",
+   "Air India Flight 101 Mont Blanc official investigation report",
+   "Homi Bhabha 18 months atomic bomb quote"
+  ],
+  "news_query": "",
+  "scores": {
+   "trending": 17,
+   "audience": 21,
+   "story": 17,
+   "information": 13,
+   "freshness": 7
+  },
+  "forbidden": false,
+  "care": "Strictly stick to documented scientific achievements and the official French/international investigation into Air India Flight 101; do NOT promote unproven assassination or CIA conspiracy theories.",
+  "total": 75,
+  "band": "high",
+  "note": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Homi_J._Bhabha",
+   "https://hi.wikipedia.org/wiki/%E0%A4%B9%E0%A5%8B%E0%A4%AE%E0%A5%80_%E0%A4%9C%E0%A4%B9%E0%A4%BE%E0%A4%82%E0%A4%97%E0%A5%80%E0%A4%B0_%E0%A4%AD%E0%A4%BE%E0%A4%AD%E0%A4%BE",
+   "https://homi.io/",
+   "https://homi.com/",
+   "https://www.bbc.co.uk/news/world-asia-india-19419781",
+   "http://www.gwu.edu/~nsarchiv/NSAEBB/NSAEBB187/index.htm"
+  ]
+ },
+ "story": {
+  "title": "डॉ. होमी भाभा: उनके अचानक निधन के बाद भारत परमाणु शक्ति कैसे बना?",
+  "seo_title": "डॉ. होमी भाभा: उनके अचानक निधन के बाद भारत परमाणु शक्ति कैसे बना?",
+  "hook_type": "question",
+  "backdrops": [
+   "snowy alpine peak night",
+   "vintage laboratory instruments dark",
+   "classified government folders desk"
+  ],
+  "mood": "suspense",
+  "hero": "Homi J. Bhabha",
+  "cover": {
+   "small": "परमाणु जनक",
+   "big": "भाभा",
+   "end": "का अचानक निधन",
+   "strip": "फिर मिशन कैसे चला?",
+   "tag": "अनसुनी कहानी"
+  },
+  "beats": [
+   {
+    "text": "क्या आप जानते हैं कि डॉ. होमी जहांगीर भाभा के शुरू किए परमाणु कार्यक्रम पर 1958 से ही अमेरिका की CIA नजर रख रही थी?",
+    "key": [
+     "1958",
+     "CIA"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Homi J. Bhabha",
+     "must_show": "Portrait photo of Indian nuclear physicist Homi Jehangir Bhabha",
+     "place": "India",
+     "era": "1960s",
+     "wiki": "Homi J. Bhabha",
+     "queries": [
+      "Homi Jehangir Bhabha portrait",
+      "Homi Bhabha physicist photo"
+     ],
+     "generic": false,
+     "label": "डॉ. होमी जहांगीर भाभा",
+     "sub": "परमाणु कार्यक्रम के जनक",
+     "illustration": "Cinematic portrait of a distinguished Indian scientist in a tailored 1960s suit standing inside a dimly lit vintage study with chalkboards behind him",
+     "stock": "vintage scientist portrait",
+     "fx": ""
+    }
+   },
+   {
+    "text": "लेकिन सपना पूरा होने से पहले ही एक Plane Crash में सिर्फ 56 साल की उम्र में उनका निधन हो गया।",
+    "key": [
+     "Plane Crash",
+     "56 साल"
+    ],
+    "visual": {
+     "type": "scene",
+     "subject": "Air India Boeing 707 1960s",
+     "must_show": "Vintage Air India Boeing 707 airliner",
+     "place": "India",
+     "era": "1960s",
+     "wiki": "Air India Flight 101",
+     "queries": [
+      "Air India Boeing 707 vintage",
+      "Air India 1960s aircraft"
+     ],
+     "generic": false,
+     "label": "Air India Flight 101",
+     "sub": "जनवरी 1966",
+     "illustration": "A 1960s commercial passenger jet climbing into heavy stormy clouds at dusk above dark mountain ridges",
+     "stock": "vintage passenger jet clouds",
+     "fx": ""
+    }
+   },
+   {
+    "text": "आखिर उनके बिना भारत का यह मिशन पूरा कैसे हुआ?",
+    "key": [
+     "मिशन पूरा कैसे हुआ"
+    ],
+    "visual": {
+     "type": "text",
+     "subject": "Mystery of India's nuclear mission after Bhabha",
+     "must_show": "Dramatic dark alpine mountain backdrop behind giant Hindi question text",
+     "place": "France",
+     "era": "1966",
+     "wiki": "Homi J. Bhabha",
+     "queries": [
+      "Mont Blanc stormy night peak",
+      "dark snowy mountain silhouette"
+     ],
+     "generic": false,
+     "label": "",
+     "sub": "",
+     "illustration": "Dark misty silhouette of a towering snow-covered mountain ridge under a moody night sky with drifting snow",
+     "stock": "dark snowy mountain night",
+     "fx": "snow"
+    }
+   },
+   {
+    "text": "मुंबई के पारसी परिवार में जन्मे होमी को पिता एक Engineer बनाना चाहते थे।",
+    "key": [
+     "Engineer"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Cathedral and John Connon School",
+     "must_show": "Historic building of Cathedral and John Connon School in Mumbai",
+     "place": "Mumbai, India",
+     "era": "1920s",
+     "wiki": "Cathedral and John Connon School",
+     "queries": [
+      "Cathedral and John Connon School Mumbai",
+      "Cathedral school Bombay heritage building"
+     ],
+     "generic": false,
+     "label": "मुंबई",
+     "sub": "शुरुआती पढ़ाई",
+     "illustration": "Colonial-era stone school building in Bombay during the 1920s with warm afternoon sunlight and empty courtyard",
+     "stock": "historic school building india",
+     "fx": ""
+    }
+   },
+   {
+    "text": "पढ़ाई के लिए वे इंग्लैंड की Cambridge University गए, पर वहां उनका दिल Physics में लग गया।",
+    "key": [
+     "Cambridge University",
+     "Physics"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Gonville and Caius College, Cambridge",
+     "must_show": "Historic courtyard of Gonville and Caius College at Cambridge University",
+     "place": "Cambridge, England",
+     "era": "1927",
+     "wiki": "Gonville and Caius College, Cambridge",
+     "queries": [
+      "Gonville and Caius College Cambridge",
+      "University of Cambridge historic courtyard"
+     ],
+     "generic": false,
+     "label": "Cambridge University",
+     "sub": "इंग्लैंड",
+     "illustration": "Atmospheric painted view of historic stone college arches in Cambridge under overcast English autumn sky",
+     "stock": "cambridge university historic courtyard",
+     "fx": ""
+    }
+   },
+   {
+    "text": "उन्होंने पिता को चिट्ठी लिखी कि वे Engineering नहीं, बल्कि Physics में ही बड़ा काम करेंगे।",
+    "key": [
+     "चिट्ठी"
+    ],
+    "visual": {
+     "type": "quote",
+     "subject": "Homi Bhabha letter to his father",
+     "must_show": "Vintage fountain pen and handwritten letter on wooden desk",
+     "place": "Cambridge, England",
+     "era": "1928",
+     "wiki": "Homi J. Bhabha",
+     "queries": [
+      "vintage handwritten letter fountain pen",
+      "1920s study desk papers"
+     ],
+     "generic": false,
+     "label": "",
+     "sub": "",
+     "illustration": "",
+     "stock": "vintage letter writing desk",
+     "fx": ""
+    },
+    "quote": {
+     "text": "Physics मेरा रास्ता है। मैं जानता हूं कि मैं यहां बहुत बड़ा काम करूंगा।",
+     "by": "डॉ. होमी भाभा, पिता को लिखा पत्र"
+    }
+   },
+   {
+    "text": "PhD के बाद विश्व युद्ध छिड़ने पर वे बेंगलुरु में सी. वी. रमन के साथ जुड़ गए।",
+    "key": [
+     "सी. वी. रमन"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Indian Institute of Science Bangalore",
+     "must_show": "Main heritage building of Indian Institute of Science in Bangalore",
+     "place": "Bangalore, India",
+     "era": "1940",
+     "wiki": "Indian Institute of Science",
+     "queries": [
+      "Indian Institute of Science Bangalore main building",
+      "IISc Bangalore historic photo"
+     ],
+     "generic": false,
+     "label": "IISc बेंगलुरु",
+     "sub": "सी. वी. रमन के साथ काम",
+     "illustration": "Grand stone tower of Indian Institute of Science surrounded by tall trees under warm morning light in the 1940s",
+     "stock": "historic science university building",
+     "fx": ""
+    }
+   },
+   {
+    "text": "1945 में दोराबजी टाटा ट्रस्ट की मदद से उन्होंने मुंबई में TIFR बनाया।",
+    "key": [
+     "1945",
+     "TIFR"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Tata Institute of Fundamental Research",
+     "must_show": "Tata Institute of Fundamental Research campus building in Mumbai",
+     "place": "Mumbai, India",
+     "era": "1945",
+     "wiki": "Tata Institute of Fundamental Research",
+     "queries": [
+      "Tata Institute of Fundamental Research Mumbai",
+      "TIFR Colaba building"
+     ],
+     "generic": false,
+     "label": "TIFR मुंबई",
+     "sub": "स्थापना 1945",
+     "illustration": "Modernist research institute building beside the Arabian Sea in Mumbai at golden hour with quiet walkways",
+     "stock": "science research institute sea",
+     "fx": ""
+    }
+   },
+   {
+    "text": "आज़ादी के कुछ साल बाद वे नेहरू सरकार के Atomic Energy Commission के पहले अध्यक्ष बने।",
+    "key": [
+     "Atomic Energy Commission"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Jawaharlal Nehru and Homi Bhabha",
+     "must_show": "Jawaharlal Nehru together with Homi Bhabha",
+     "place": "India",
+     "era": "1950s",
+     "wiki": "Atomic Energy Commission of India",
+     "queries": [
+      "Jawaharlal Nehru Homi Bhabha",
+      "Homi Bhabha Nehru meeting"
+     ],
+     "generic": false,
+     "label": "जवाहरलाल नेहरू",
+     "sub": "Atomic Energy Commission",
+     "illustration": "Two silhouetted figures seen from behind reviewing blueprints in a mid-century Delhi government office",
+     "stock": "vintage government meeting office",
+     "fx": ""
+    }
+   },
+   {
+    "text": "सरकार ने Uranium और Thorium को नियंत्रण में लिया और भाभा ने तीन चरणों वाला Nuclear Plan बनाया।",
+    "key": [
+     "Thorium",
+     "Nuclear Plan"
+    ],
+    "visual": {
+     "type": "scene",
+     "subject": "Monazite sand thorium reserve",
+     "must_show": "Monazite sand or thorium mineral ore sample",
+     "place": "India",
+     "era": "1950s",
+     "wiki": "Thorium",
+     "queries": [
+      "monazite sand thorium mineral",
+      "thorium ore geology sample"
+     ],
+     "generic": false,
+     "label": "Thorium भंडार",
+     "sub": "तीन चरणों की योजना",
+     "illustration": "Coastal mineral sands in southern India gleaming softly beneath dramatic clouds alongside scientific survey tools",
+     "stock": "dark mineral sand shore",
+     "fx": "dust"
+    }
+   },
+   {
+    "text": "1956 में मुंबई के ट्रांबे में एशिया का पहला Atomic Reactor, अप्सरा शुरू हुआ।",
+    "key": [
+     "1956",
+     "अप्सरा"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Apsara nuclear reactor",
+     "must_show": "Apsara pool-type nuclear reactor hall in Trombay",
+     "place": "Trombay, India",
+     "era": "1956",
+     "wiki": "Apsara (reactor)",
+     "queries": [
+      "Apsara reactor Trombay BARC",
+      "Apsara nuclear reactor India"
+     ],
+     "generic": false,
+     "label": "अप्सरा Reactor",
+     "sub": "ट्रांबे, 1956",
+     "illustration": "Interior of a quiet 1950s nuclear research reactor pool glowing with deep blue Cherenkov light",
+     "stock": "nuclear reactor blue glow",
+     "fx": ""
+    }
+   },
+   {
+    "text": "भारत इसे शांतिपूर्ण योजना मानता रहा, पर अमेरिका को शक था।",
+    "key": [
+     "शांतिपूर्ण योजना"
+    ],
+    "visual": {
+     "type": "timeline",
+     "subject": "India's nuclear timeline 1945 to 1958",
+     "must_show": "Timeline of TIFR, Atomic Energy Commission, Apsara reactor, and CIA watch",
+     "place": "India",
+     "era": "1945-1958",
+     "wiki": "Homi J. Bhabha",
+     "queries": [
+      "Bhabha Atomic Research Centre archival",
+      "TIFR Mumbai vintage"
+     ],
+     "generic": false,
+     "label": "",
+     "sub": "",
+     "illustration": "",
+     "stock": "dark timeline archive background",
+     "fx": ""
+    },
+    "timeline": [
+     {
+      "year": "1945",
+      "text": "मुंबई में TIFR की स्थापना"
+     },
+     {
+      "year": "1948",
+      "text": "Atomic Energy Commission बना"
+     },
+     {
+      "year": "1956",
+      "text": "ट्रांबे में पहला Reactor, अप्सरा"
+     },
+     {
+      "year": "1958",
+      "text": "अमेरिकी CIA की निगरानी शुरू"
+     }
+    ]
+   },
+   {
+    "text": "अमेरिकी Documents के मुताबिक CIA भारत की परमाणु क्षमता पर नजर रखे हुए थी।",
+    "key": [
+     "Documents",
+     "CIA"
+    ],
+    "visual": {
+     "type": "scene",
+     "subject": "Central Intelligence Agency Headquarters",
+     "must_show": "Original headquarters building of the CIA in Langley Virginia",
+     "place": "Langley, United States",
+     "era": "1960s",
+     "wiki": "Central Intelligence Agency",
+     "queries": [
+      "CIA headquarters Langley Virginia",
+      "Central Intelligence Agency building"
+     ],
+     "generic": false,
+     "label": "CIA मुख्यालय",
+     "sub": "अमेरिकी खुफिया एजेंसी",
+     "illustration": "Cold War era intelligence headquarters shrouded in dusk mist with illuminated office windows",
+     "stock": "intelligence headquarters dusk",
+     "fx": ""
+    }
+   },
+   {
+    "text": "लेकिन तभी एक दर्दनाक हादसे ने भारत का सबसे बड़ा वैज्ञानिक छीन लिया!",
+    "key": [
+     "दर्दनाक हादसे"
+    ],
+    "visual": {
+     "type": "scene",
+     "subject": "Fatal crash twist",
+     "must_show": "Giant dramatic Hindi text over dark stormy mountain backdrop",
+     "place": "France",
+     "era": "1966",
+     "wiki": "Air India Flight 101",
+     "queries": [
+      "stormy snow peaks Alps",
+      "dark mountain glacier clouds"
+     ],
+     "generic": false,
+     "label": "",
+     "sub": "",
+     "illustration": "Jagged icy alpine peak vanishing into swirling blizzard clouds at twilight",
+     "stock": "blizzard mountain peak",
+     "fx": "snow"
+    }
+   },
+   {
+    "text": "24 जनवरी 1966 को मुंबई से न्यूयॉर्क जा रही Air India Flight 101 फ्रांस के मॉन्ट ब्लांक से टकरा गई।",
+    "key": [
+     "24 जनवरी 1966",
+     "मॉन्ट ब्लांक"
+    ],
+    "visual": {
+     "type": "map",
+     "subject": "Air India Flight 101 route",
+     "must_show": "Route map from Mumbai via Mont Blanc toward New York",
+     "place": "Europe",
+     "era": "1966",
+     "wiki": "Air India Flight 101",
+     "queries": [
+      "Mont Blanc Alps map",
+      "Europe flight route map"
+     ],
+     "generic": false,
+     "label": "मॉन्ट ब्लांक",
+     "sub": "फ्रांस की बर्फीली चोटी",
+     "illustration": "",
+     "stock": "flight map dark route",
+     "fx": "snow"
+    },
+    "map": [
+     {
+      "name": "मुंबई",
+      "lat": 19.076,
+      "lon": 72.8777
+     },
+     {
+      "name": "मॉन्ट ब्लांक",
+      "lat": 45.8326,
+      "lon": 6.8652
+     },
+     {
+      "name": "न्यूयॉर्क",
+      "lat": 40.7128,
+      "lon": -74.006
+     }
+    ]
+   },
+   {
+    "text": "इस हादसे में डॉ. भाभा समेत सभी 117 लोग मारे गए।",
+    "key": [
+     "117 लोग"
+    ],
+    "visual": {
+     "type": "stat",
+     "subject": "Air India Flight 101 death toll",
+     "must_show": "Statistic showing 117 lives lost on Air India Flight 101",
+     "place": "Mont Blanc, France",
+     "era": "1966",
+     "wiki": "Air India Flight 101",
+     "queries": [
+      "Mont Blanc glacier snow rescue",
+      "snowy alpine wreckage site"
+     ],
+     "generic": false,
+     "label": "",
+     "sub": "",
+     "illustration": "",
+     "stock": "dark snowstorm mountain night",
+     "fx": "snow"
+    },
+    "stat": {
+     "value": 117,
+     "unit": "लोग",
+     "label": "हादसे में कुल मौतें"
+    }
+   },
+   {
+    "text": "आधी सदी बाद, 2012 में उसी पहाड़ के बॉसन्स ग्लेशियर पर एक जूट का बैग मिला।",
+    "key": [
+     "2012",
+     "बॉसन्स ग्लेशियर"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Bossons Glacier Mont Blanc",
+     "must_show": "Ice wall and snowy slopes of Bossons Glacier in the French Alps",
+     "place": "Chamonix, France",
+     "era": "2012",
+     "wiki": "Bossons Glacier",
+     "queries": [
+      "Bossons Glacier Mont Blanc France",
+      "Glacier des Bossons Chamonix"
+     ],
+     "generic": false,
+     "label": "बॉसन्स ग्लेशियर",
+     "sub": "मॉन्ट ब्लांक, 2012",
+     "illustration": "A weathered jute mail bag half-buried in blue glacial ice high on Mont Blanc with distant mountain climbers",
+     "stock": "blue glacier ice alps",
+     "fx": "snow"
+    }
+   },
+   {
+    "text": "BBC के मुताबिक उस पर Diplomatic Mail और Ministry of External Affairs लिखा था।",
+    "key": [
+     "Diplomatic Mail",
+     "Ministry of External Affairs"
+    ],
+    "visual": {
+     "type": "scene",
+     "subject": "Air India Flight 101 diplomatic mail bag",
+     "must_show": "Recovered Indian Ministry of External Affairs diplomatic mail bag from Mont Blanc",
+     "place": "Chamonix, France",
+     "era": "2012",
+     "wiki": "Air India Flight 101",
+     "queries": [
+      "Air India Flight 101 diplomatic bag Mont Blanc",
+      "Indian diplomatic mail bag Chamonix 2012"
+     ],
+     "generic": false,
+     "label": "Diplomatic Mail बैग",
+     "sub": "46 साल बाद मिला सबूत",
+     "illustration": "Close-up painted scene of a soaked jute diplomatic sack resting on dark alpine rocks beside wet vintage newspaper sheets",
+     "stock": "old mail bag ice",
+     "fx": "snow"
+    }
+   },
+   {
+    "text": "भाभा के बिना मिशन कैसे चला? जवाब थे डॉ. होमी नौशेरवांजी सेठना, जिन्हें उन्होंने विदेश से बुलाया था।",
+    "key": [
+     "होमी नौशेरवांजी सेठना"
+    ],
+    "visual": {
+     "type": "scene",
+     "subject": "Homi N. Sethna",
+     "must_show": "Portrait photo of Indian nuclear scientist Homi Nausherwanji Sethna",
+     "place": "India",
+     "era": "1970s",
+     "wiki": "Homi Sethna",
+     "queries": [
+      "Homi Sethna scientist India",
+      "Homi N Sethna BARC"
+     ],
+     "generic": false,
+     "label": "",
+     "sub": "",
+     "illustration": "Backlit silhouette of an Indian chief scientist in a 1970s research control room studying nuclear schematics",
+     "stock": "vintage engineer control room",
+     "fx": ""
+    }
+   },
+   {
+    "text": "सेठना की टीम ने ट्रांबे में पहला Plutonium Plant अपने दम पर तैयार किया था।",
+    "key": [
+     "Plutonium Plant"
+    ],
+    "visual": {
+     "type": "scene",
+     "subject": "Trombay Plutonium Reprocessing Plant",
+     "must_show": "Nuclear facility complex at Trombay Bhabha Atomic Research Centre",
+     "place": "Trombay, India",
+     "era": "1960s",
+     "wiki": "Bhabha Atomic Research Centre",
+     "queries": [
+      "Bhabha Atomic Research Centre Trombay India",
+      "BARC Trombay facility dome"
+     ],
+     "generic": false,
+     "label": "Plutonium Plant",
+     "sub": "ट्रांबे, भारतीय तकनीक",
+     "illustration": "Industrial nuclear reprocessing buildings in Trombay seen from afar with towering pipes under dramatic monsoon clouds",
+     "stock": "industrial chemical plant towers",
+     "fx": ""
+    }
+   },
+   {
+    "text": "भाभा के निधन के आठ साल बाद सेठना ने इंदिरा गांधी से कहा कि शांतिपूर्ण परीक्षण तैयार है।",
+    "key": [
+     "इंदिरा गांधी",
+     "आठ साल बाद"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Indira Gandhi",
+     "must_show": "Archival portrait photograph of Prime Minister Indira Gandhi",
+     "place": "New Delhi, India",
+     "era": "1974",
+     "wiki": "Indira Gandhi",
+     "queries": [
+      "Indira Gandhi portrait 1970s",
+      "Indira Gandhi Prime Minister India"
+     ],
+     "generic": false,
+     "label": "इंदिरा गांधी",
+     "sub": "तत्कालीन प्रधानमंत्री",
+     "illustration": "Silhouette of a stern female leader standing at a window in a New Delhi office during quiet evening light",
+     "stock": "vintage parliament hall india",
+     "fx": ""
+    }
+   },
+   {
+    "text": "मंजूरी मिलते ही 18 मई 1974 को पोखरण में विस्फोट हुआ और Message गया: बुद्ध मुस्कराए!",
+    "key": [
+     "18 मई 1974",
+     "बुद्ध मुस्कराए"
+    ],
+    "visual": {
+     "type": "scene",
+     "subject": "Pokhran-I Smiling Buddha crater",
+     "must_show": "Crater left by the 1974 Smiling Buddha nuclear test at Pokhran",
+     "place": "Pokhran, India",
+     "era": "1974",
+     "wiki": "Smiling Buddha",
+     "queries": [
+      "Smiling Buddha Pokhran crater 1974",
+      "Pokhran-I nuclear test site"
+     ],
+     "generic": false,
+     "label": "पोखरण, 18 मई 1974",
+     "sub": "कोड Message: बुद्ध मुस्कराए",
+     "illustration": "Vast arid desert ground of Rajasthan with a massive subsidence crater kicking up dust clouds under harsh noon sun",
+     "stock": "desert sand dust crater",
+     "fx": "dust"
+    }
+   },
+   {
+    "text": "CIA को भनक न लगी और अमेरिका के Uranium रोकने पर फ्रांस ने साथ दिया।",
+    "key": [
+     "फ्रांस ने साथ दिया"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Tarapur Atomic Power Station",
+     "must_show": "Tarapur Atomic Power Station complex in Maharashtra India",
+     "place": "Tarapur, India",
+     "era": "1970s",
+     "wiki": "Tarapur Atomic Power Station",
+     "queries": [
+      "Tarapur Atomic Power Station India",
+      "Tarapur nuclear power plant"
+     ],
+     "generic": false,
+     "label": "तारापुर Power Station",
+     "sub": "फ्रांस की मदद",
+     "illustration": "Coastal nuclear power plant domes overlooking calm ocean waves at twilight with glowing perimeter lights",
+     "stock": "nuclear power plant coast",
+     "fx": ""
+    }
+   },
+   {
+    "text": "यानी एक तरफ भाभा को छीनने वाला हादसा, तो दूसरी तरफ उनकी नींव जो देश को परमाणु शक्ति बना गई।",
+    "key": [
+     "एक तरफ",
+     "दूसरी तरफ"
+    ],
+    "visual": {
+     "type": "scene",
+     "subject": "Homi Bhabha memorial BARC",
+     "must_show": "Statue or memorial bust of Dr Homi Bhabha",
+     "place": "Mumbai, India",
+     "era": "Present",
+     "wiki": "Bhabha Atomic Research Centre",
+     "queries": [
+      "Homi Bhabha statue Mumbai BARC",
+      "Homi Bhabha bust memorial"
+     ],
+     "generic": false,
+     "label": "भाभा की विरासत",
+     "sub": "BARC मुंबई",
+     "illustration": "Bronze memorial bust of an Indian scientist bathed in warm golden sunbeams inside a grand quiet courtyard",
+     "stock": "monument bronze shadow light",
+     "fx": ""
+    }
+   },
+   {
+    "text": "लेकिन सबसे बड़ा सवाल यही है कि अगर वह हादसा न होता, तो क्या भारत और पहले परमाणु शक्ति बन सकता था?",
+    "key": [
+     "सबसे बड़ा सवाल"
+    ],
+    "visual": {
+     "type": "broll",
+     "subject": "dramatic starry night mountain peaks",
+     "must_show": "Wide night sky moving clouds over snowy mountain peak",
+     "place": "Alps",
+     "era": "Present",
+     "wiki": "",
+     "queries": [
+      "night sky mountain clouds",
+      "dark snowy peak stars"
+     ],
+     "generic": true,
+     "label": "",
+     "sub": "",
+     "illustration": "",
+     "stock": "night sky mountain clouds",
+     "fx": "stars"
+    }
+   },
+   {
+    "text": "आपको क्या लगता है? Comment में बताइए और ऐसी ही असली कहानियों के लिए infax को Follow करना न भूलें।",
+    "key": [
+     "Comment",
+     "infax"
+    ],
+    "visual": {
+     "type": "text",
+     "subject": "",
+     "must_show": "Close-up hands typing on glowing smartphone screen in dark room",
+     "place": "India",
+     "era": "Present",
+     "wiki": "",
+     "queries": [],
+     "generic": true,
+     "label": "",
+     "sub": "",
+     "illustration": "",
+     "stock": "typing phone dark",
+     "fx": ""
+    }
+   }
+  ],
+  "caption": "भारत के परमाणु कार्यक्रम की नींव रखने वाले डॉ. होमी भाभा पर 1958 से ही अमेरिका की CIA नजर रख रही थी। 1966 के एक विमान हादसे में उनका अचानक निधन हो गया। आखिर उनके बिना भारत का यह मिशन कैसे चला?",
+  "question": "अगर 1966 का विमान हादसा न हुआ होता, तो क्या भारत का परमाणु सफर और तेज होता?",
+  "hashtags": [
+   "HomiBhabha",
+   "IndianHistory",
+   "AirIndia101",
+   "Pokhran",
+   "AtomicEnergy",
+   "infax"
+  ],
+  "claims": [
+   {
+    "claim": "Homi Jehangir Bhabha was born into a Parsi family in Bombay, went to Cambridge University to study engineering, wrote a letter to his father choosing physics, and earned his doctorate in nuclear physics.",
+    "source": 1
+   },
+   {
+    "claim": "Stranded in India during the Second World War, Bhabha joined IISc Bangalore under C. V. Raman.",
+    "source": 1
+   },
+   {
+    "claim": "Bhabha founded the Tata Institute of Fundamental Research (TIFR) in Bombay in 1945 with Sir Dorabji Tata Trust support.",
+    "source": 1
+   },
+   {
+    "claim": "In 1948, Bhabha became the first chairman of the Atomic Energy Commission under Prime Minister Jawaharlal Nehru; the government placed uranium and thorium under state ownership and secrecy.",
+    "source": 1
+   },
+   {
+    "claim": "Bhabha formulated the three-stage nuclear power programme focused on India's thorium reserves.",
+    "source": 1
+   },
+   {
+    "claim": "In 1956, Asia's first atomic reactor (Apsara) was established at Trombay.",
+    "source": 2
+   },
+   {
+    "claim": "Declassified US documents show that since 1958, the CIA was tracking the possibility that India might develop nuclear weapons.",
+    "source": 6
+   },
+   {
+    "claim": "Air India Flight 101 flying from Mumbai to New York crashed on Mont Blanc in the French Alps on 24 January 1966, killing all 117 aboard including Dr. Bhabha at age 56.",
+    "source": 1
+   },
+   {
+    "claim": "In 2012, rescue workers found a jute bag marked 'Diplomatic mail' and 'Ministry of External Affairs' on Mont Blanc's Bossons glacier, as reported by BBC.",
+    "source": 5
+   },
+   {
+    "claim": "Dr. Bhabha called back Dr. Homi Nausherwanji Sethna from abroad; under Sethna's leadership, Indian scientists and engineers built India's first plutonium separation plant at Trombay.",
+    "source": 2
+   },
+   {
+    "claim": "Eight years after Bhabha's death, on 18 May 1974, Sethna informed PM Indira Gandhi that preparations for a peaceful nuclear explosion were ready and sent the coded message 'Buddha smiled' after the Pokhran test.",
+    "source": 2
+   },
+   {
+    "claim": "The CIA failed to provide warning of India's 1974 nuclear test, and after the US halted uranium supplies for Tarapur, France stepped in to help.",
+    "source": 6
+   }
+  ],
+  "words": 423,
+  "script": "क्या आप जानते हैं कि डॉ. होमी जहांगीर भाभा के शुरू किए परमाणु कार्यक्रम पर 1958 से ही अमेरिका की CIA नजर रख रही थी? लेकिन सपना पूरा होने से पहले ही एक Plane Crash में सिर्फ 56 साल की उम्र में उनका निधन हो गया। आखिर उनके बिना भारत का यह मिशन पूरा कैसे हुआ? मुंबई के पारसी परिवार में जन्मे होमी को पिता एक Engineer बनाना चाहते थे। पढ़ाई के लिए वे इंग्लैंड की Cambridge University गए, पर वहां उनका दिल Physics में लग गया। उन्होंने पिता को चिट्ठी लिखी कि वे Engineering नहीं, बल्कि Physics में ही बड़ा काम करेंगे। PhD के बाद विश्व युद्ध छिड़ने पर वे बेंगलुरु में सी. वी. रमन के साथ जुड़ गए। 1945 में दोराबजी टाटा ट्रस्ट की मदद से उन्होंने मुंबई में TIFR बनाया। आज़ादी के कुछ साल बाद वे नेहरू सरकार के Atomic Energy Commission के पहले अध्यक्ष बने। सरकार ने Uranium और Thorium को नियंत्रण में लिया और भाभा ने तीन चरणों वाला Nuclear Plan बनाया। 1956 में मुंबई के ट्रांबे में एशिया का पहला Atomic Reactor, अप्सरा शुरू हुआ। भारत इसे शांतिपूर्ण योजना मानता रहा, पर अमेरिका को शक था। अमेरिकी Documents के मुताबिक CIA भारत की परमाणु क्षमता पर नजर रखे हुए थी। लेकिन तभी एक दर्दनाक हादसे ने भारत का सबसे बड़ा वैज्ञानिक छीन लिया! 24 जनवरी 1966 को मुंबई से न्यूयॉर्क जा रही Air India Flight 101 फ्रांस के मॉन्ट ब्लांक से टकरा गई। इस हादसे में डॉ. भाभा समेत सभी 117 लोग मारे गए। आधी सदी बाद, 2012 में उसी पहाड़ के बॉसन्स ग्लेशियर पर एक जूट का बैग मिला। BBC के मुताबिक उस पर Diplomatic Mail और Ministry of External Affairs लिखा था। भाभा के बिना मिशन कैसे चला? जवाब थे डॉ. होमी नौशेरवांजी सेठना, जिन्हें उन्होंने विदेश से बुलाया था। सेठना की टीम ने ट्रांबे में पहला Plutonium Plant अपने दम पर तैयार किया था। भाभा के निधन के आठ साल बाद सेठना ने इंदिरा गांधी से कहा कि शांतिपूर्ण परीक्षण तैयार है। मंजूरी मिलते ही 18 मई 1974 को पोखरण में विस्फोट हुआ और Message गया: बुद्ध मुस्कराए! CIA को भनक न लगी और अमेरिका के Uranium रोकने पर फ्रांस ने साथ दिया। यानी एक तरफ भाभा को छीनने वाला हादसा, तो दूसरी तरफ उनकी नींव जो देश को परमाणु शक्ति बना गई। लेकिन सबसे बड़ा सवाल यही है कि अगर वह हादसा न होता, तो क्या भारत और पहले परमाणु शक्ति बन सकता था? आपको क्या लगता है? Comment में बताइए और ऐसी ही असली कहानियों के लिए infax को Follow करना न भूलें।",
+  "factCheck": {
+   "supported": 26,
+   "lines": 26,
+   "twoSources": 11,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Homi_J._Bhabha",
+    "https://hi.wikipedia.org/wiki/%E0%A4%B9%E0%A5%8B%E0%A4%AE%E0%A5%80_%E0%A4%9C%E0%A4%B9%E0%A4%BE%E0%A4%82%E0%A4%97%E0%A5%80%E0%A4%B0_%E0%A4%AD%E0%A4%BE%E0%A4%AD%E0%A4%BE",
+    "https://homi.io/",
+    "https://homi.com/",
+    "https://www.bbc.co.uk/news/world-asia-india-19419781",
+    "http://www.gwu.edu/~nsarchiv/NSAEBB/NSAEBB187/index.htm"
+   ]
+  },
+  "hook": "question",
+  "back": [
+   {
+    "file": "back2.jpg",
+    "video": false,
+    "x": 0.5,
+    "y": 0.5,
+    "face": false,
+    "score": 85,
+    "quality": 8,
+    "src": "Pixabay",
+    "by": "TayebMEZAHDIA",
+    "whole": false,
+    "licence": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/stamp-secret-top-spy-agent-4299143/",
+    "what": "top secret wax seal"
+   },
+   {
+    "file": "back0.jpg",
+    "video": false,
+    "x": 0.5,
+    "y": 0.5,
+    "face": false,
+    "score": 90,
+    "quality": 9,
+    "src": "Pixabay",
+    "by": "12019",
+    "whole": false,
+    "licence": "Pixabay Content License",
+    "page": "https://pixabay.com/photos/mountains-landscape-panorama-stars-2674366/",
+    "what": "snowy mountain peak at night"
+   }
+  ]
+ }
+}

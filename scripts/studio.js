@@ -63,6 +63,9 @@ function buildPlan(story, timed, dur, { category, seed, logo, dir, previous = {}
   beats.forEach((b, i) => { b.t1 = beats[i + 1] ? beats[i + 1].t0 : dur; });
   let lastShot = null;
   beats.forEach((b, i) => {
+    // big words never lie on a framed picture: the line then shows the picture with normal subtitles; the goodbye keeps its words (2026-12-28)
+    if (b.type === 'text' && b.shots.some((s) => s.whole || tpl === 'paper')) { if (i < beats.length - 1) b.type = 'photo'; else b.shots = []; }
+    if (b.shots.length && b.shots.every((s) => s.symbolic)) b.label = b.sub = ''; // a stock picture never carries a person's or place's name
     if (b.type === 'text') { b.tr = i ? 'flash' : 'cut'; }
     if (b.type === 'stat') { const d = b.words.find((w) => /\d/.test(w.w)); b.statAt = d ? Math.max(b.t0 + 0.1, Math.min(d.s - 0.1, b.t1 - 1.2)) : b.t0 + 0.3; }
     // a picture stays 3.5 s at most when a second verified one exists; the first beat starts after the cover
