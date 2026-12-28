@@ -1,5 +1,125 @@
 [
  {
+  "at": "2026-12-28T06:33:26.127Z",
+  "runId": "20261228-090113",
+  "topic": "EP 2413: 6 बैंकों पर साइबर हमला, क्या आपका पैसा सुरक्षित है?",
+  "entity": "Cybersecurity in Indian banks",
+  "category": "news",
+  "score": 97,
+  "hook": "direct-address",
+  "mood": "suspense",
+  "dur": 69.045,
+  "hour": "12:00",
+  "title": "SBI और Axis बैंक समेत कई बैंकों पर साइबर हमला, क्या आपका पैसा सुरक्षित है?",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Nikesh_Arora",
+   "https://hi.wikipedia.org/wiki/%E0%A4%AC%E0%A4%AA%E0%A4%A4%E0%A4%BF%E0%A4%B8%E0%A5%8D%E0%A4%AE%E0%A4%BE",
+   "https://www.firstpost.com/business/axis-bank-cyber-incident-wave-cyberattacks-indian-banks-14069386.html",
+   "https://cfo.economictimes.indiatimes.com/news/ai-driven-cyberattacks-cut-across-sectors-in-2026-govt-tightens-rules/137095506",
+   "https://economictimes.indiatimes.com/wealth/invest/multiple-banks-report-cyberattack-incidents-in-december-2026-know-your-rights-and-what-you-can-do-in-emergency-cases/articleshow/137054274.cms",
+   "https://english.mathrubhumi.com/news/crime/cyberattacks-indian-banks-sbi-axis-bank-of-india-whats-happening-gjrtzdpm",
+   "https://in.mashable.com/tech/117692/cyberattacks-target-indian-banks-what-happened-to-sbi-boi-and-6-others-and-is-your-money-safe"
+  ],
+  "pictures": [
+   {
+    "line": "सोचिए, जब देश के सबसे बड़े सरकारी और प्र",
+    "score": 95,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "आखिर SBI, Axis बैंक और Bank of Maharasht",
+    "score": 90,
+    "src": "AI scene",
+    "page": ""
+   },
+   {
+    "line": "दिसंबर 2026 में सामने आए इन मामलों में B",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Bank_of_Maharashtra_Pune_Main_branch.jpg"
+   },
+   {
+    "line": "दिसंबर 2026 में सामने आए इन मामलों में B",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Bank_of_Maharashtra_Pune_Main_branch_with_the_ongoing_metro_pillar_construction.jpg"
+   },
+   {
+    "line": "लेकिन कहानी में एक और बड़ा मोड़ है! जांच",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:State_Bank_of_India_Corporate_Centre_Mumbai.jpg"
+   },
+   {
+    "line": "लेकिन कहानी में एक और बड़ा मोड़ है! जांच",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:SBI_Mumbai_LHO.jpg"
+   },
+   {
+    "line": "अलग-अलग बैंकों में तकनीकी खामियों, डार्क",
+    "score": 75,
+    "src": "AI scene",
+    "page": ""
+   },
+   {
+    "line": "अब ताजा खबर के मुताबिक, RBI के कड़े निर्",
+    "score": 85,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "वहीं दूसरी तरफ, बैंकों ने साफ किया है कि",
+    "score": 90,
+    "src": "AI scene",
+    "page": ""
+   },
+   {
+    "line": "यानी एक तरफ ऑनलाइन सुरक्षा को लेकर बड़ा ",
+    "score": 95,
+    "src": "AI scene",
+    "page": ""
+   },
+   {
+    "line": "बचाव के लिए किसी से OTP या UPI PIN शेयर ",
+    "score": 75,
+    "src": "AI scene",
+    "page": ""
+   },
+   {
+    "line": "अब देखना यह है कि क्या आने वाले दिनों मे",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:IT7A2275_copy_(cropped).jpg"
+   },
+   {
+    "line": "अब देखना यह है कि क्या आने वाले दिनों मे",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:IT7A2918_copy.jpg"
+   },
+   {
+    "line": "आपको क्या लगता है, क्या भारत का डिजिटल ब",
+    "score": 85,
+    "src": "AI scene",
+    "page": ""
+   },
+   {
+    "line": "और ऐसी ही देश-दुनिया की बड़ी खबरों के पी",
+    "score": 100,
+    "src": "AI illustration",
+    "page": ""
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/1898255554525236/",
+   "fbId": "1898255554525236",
+   "ig": "https://www.instagram.com/reel/Dhe3a6kRdWC/",
+   "yt": "https://youtube.com/shorts/tuw-U8W9yxY"
+  }
+ },
+ {
   "at": "2026-12-27T14:02:40.644Z",
   "runId": "20261227-185102",
   "topic": "आज की 10 बड़ी खबरें (27 दिसंबर)",
