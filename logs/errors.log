@@ -196,3 +196,4 @@ TypeError: open() got an unexpected keyword argument 'metadata_errors'
 2026-12-27T12:38:30.278Z [20261227-174844] make: topic rejected: verified pictures for only 6 of 13 lines
 2026-12-27T12:52:06.741Z [20261227-180857] images: topic rejected: verified pictures for only 5 of 14 lines
 2026-12-28T03:30:39.521Z [20261228-085441] images: topic rejected: verified pictures for only 7 of 16 lines
+2026-12-28T13:31:00.480Z [20261228-185113] script: topic rejected (safety): Line 4 mentions a specific accident, but the script is generally safe. However, the prompt requires identifying sexual c
