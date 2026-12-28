@@ -1396,13 +1396,9 @@ async function doStep(step, runId) {
 // workflow saves output/ready_<id>.json + reel_<id>.mp4 (+ thumb) to the release "ready-reels".
 // "post-ready" (exactly at the slot, started by the Cloudflare timer): posts the oldest ready reel; if none is ready
 // it makes one on the spot, so a slot is never missed.
-const READY = () => path.join(DIR.logs, 'ready.json');
+const stock = require('./queue.js');
 const HELD = () => path.join(DIR.logs, 'held.json'); // { runId: "not before this time" }: a reel made for one fixed slot
-const heldTill = (id) => { try { return Date.parse(JSON.parse(fs.readFileSync(HELD(), 'utf8'))[id]) || 0; } catch { return 0; } };
-const allReady = () => { try { return JSON.parse(fs.readFileSync(READY(), 'utf8')); } catch { return []; } };
-// ready for a slot at that time; the reel made for exactly this slot goes first
-const readyQueue = (at = Date.now()) => allReady().filter((id) => heldTill(id) <= at).sort((a, b) => heldTill(b) - heldTill(a));
-const saveReady = (q) => fs.writeFileSync(READY(), JSON.stringify(q, null, 1));
+const readyQueue = (at = Date.now()) => stock.queue(at, DIR.logs);
 // script -> pictures -> voice -> render; a topic rejected for its pictures is dropped and the next one is tried (3 topics at most)
 async function makeReel() {
   const t0 = Date.now();
@@ -1418,12 +1414,27 @@ async function makeReel() {
 }
 async function makeAhead() {
   // GitHub starts this up to 3 h late, sometimes after its slot; then a reel was already waiting or made on the spot
-  if (!special() && readyQueue(Date.now() + 4 * 3600e3).length) { log('a reel is already waiting for the next slot: nothing to make'); return { status: 'already-ready' }; }
-  const s = await makeReel(), id = s.runId;
+  const n = readyQueue(Date.now() + 4 * 3600e3).length, own = special() || (process.env.TOPIC_OVERRIDE || '').trim() || process.env.VOICE_URL;
+  // news and crime stories age, so they are never stored: the morning and afternoon runs make one for the next slot when the mix asks for it
+  const now = new Date(Date.now() + 5.5 * 3600e3), min = now.getUTCHours() * 60 + now.getUTCMinutes(), nextSlot = (min >= 8 * 60 && min <= 10 * 60 + 20) || (min >= 14 * 60 && min <= 16 * 60 + 20);
+  const fresh = !own && stock.target() > 1 && nextSlot && !Object.values(stock.info(DIR.logs)).some((x) => x.timely) && ['news', 'viral'].includes(topicsLib.nextGroup(DIR.logs));
+  if (!own && !fresh && n >= stock.target()) { log(`${n} finished reels are waiting (stock target ${stock.target()}): nothing to make`); return { status: 'already-ready' }; }
+  if (!own && n) { // only for the stock: never in the way of a posting time, and only at full quality
+    if ((min > 10 * 60 + 20 && min < 12 * 60 + 5) || (min > 16 * 60 + 20 && min < 20 * 60 + 15)) { log('stock: too close to a posting time'); return { status: 'not-this-hour' }; }
+    process.env.STOCK_RUN = '1'; if (!fresh) process.env.TIMELESS = '1';
+    log(`${fresh ? 'making a fresh news reel for the next slot' : 'making a timeless reel for the stock'} (${n} of ${stock.target()} ready)`);
+  }
+  let s;
+  try { s = await makeReel(); } catch (e) {
+    if (!process.env.STOCK_RUN || !/stock:|out of quota|no topic|every good topic|topic rejected|free limits/i.test(e.message)) throw e;
+    // a missed extra reel is no failure: nothing was due, the next run tries again
+    log('stock: no reel this time (' + e.message.slice(0, 160) + ')'); process.exitCode = 0; return { status: 'stock-later' };
+  }
+  const id = s.runId;
   fs.writeFileSync(path.join(DIR.output, `ready_${id}.json`), JSON.stringify(s, null, 1));
-  saveReady([...allReady().filter((x) => x !== id), id]);
+  stock.add(id, { timely: s.topicSource !== 'manual' && (!/^true$/i.test(String(s.topicInfo?.evergreen)) || ['news', 'viral'].includes(s.topicInfo?.category)), category: s.topicInfo?.category || '', topic: s.topic }, DIR.logs);
   if (special()) fs.writeFileSync(HELD(), JSON.stringify({ [id]: special().slot }));
-  topicsLib.reserve(DIR.logs, { runId: id, topic: s.topic, entity: s.topicInfo?.entity || '' }); // the next slot must not pick the same story
+  topicsLib.reserve(DIR.logs, { runId: id, topic: s.topic, entity: s.topicInfo?.entity || '', category: s.topicInfo?.category || '' }); // the next slot must not pick the same story
   fs.appendFileSync(path.join(DIR.output, 'ready-save.txt'), id + '\n');
   log(`reel made ahead and waiting for its slot: ${id} (${s.renderDur.toFixed(1)} s)`);
   return { runId: id, status: 'ready', output: s.output };
@@ -1431,7 +1442,7 @@ async function makeAhead() {
 async function postReady() {
   for (const id of readyQueue()) {
     const meta = path.join(DIR.output, `ready_${id}.json`), mp4 = path.join(DIR.output, `reel_${id}.mp4`);
-    if (!fs.existsSync(meta) || !fs.existsSync(mp4)) { log(`ready reel ${id}: files not found, skipped`); saveReady(allReady().filter((x) => x !== id)); continue; }
+    if (!fs.existsSync(meta) || !fs.existsSync(mp4)) { log(`ready reel ${id}: files not found, skipped`); stock.drop(id, DIR.logs); continue; }
     const s = JSON.parse(fs.readFileSync(meta, 'utf8'));
     s.output = mp4; s.status = 'ok:render';
     fs.mkdirSync(runDir(id), { recursive: true });
@@ -1440,7 +1451,7 @@ async function postReady() {
     log('posting the reel made ahead: ' + id);
     let st;
     for (const step of ['post', 'finish']) st = await doStep(step, id);
-    saveReady(allReady().filter((x) => x !== id));
+    stock.drop(id, DIR.logs);
     fs.appendFileSync(path.join(DIR.output, 'ready-posted.txt'), id + '\n');
     return { runId: id, status: st.status, output: st.output, postUrl: st.postUrl || null, igUrl: st.igUrl || null, ytUrl: st.ytUrl || null };
   }
@@ -1494,7 +1505,7 @@ if (require.main === module) (async () => {
     if (step === 'retry-yt') return out(await retryYouTube());
     // two strong story reels a day (12 PM and 6 PM); the timer's old midnight / 6 AM calls end here
     if (STORY() && ['make', 'post-ready', 'check'].includes(step)) {
-      const h = new Date(Date.now() + 5.5 * 3600e3).getUTCHours(), ok = step === 'make' ? (h >= 8 && h < 18) || (h >= 20 && process.env.GITHUB_EVENT_NAME === 'workflow_dispatch') /* started by hand in the evening: tomorrow's 12 PM reel */ : h >= 11 && h < 22;
+      const h = new Date(Date.now() + 5.5 * 3600e3).getUTCHours(), ok = step === 'make' ? h < 18 || h >= 20 /* makeAhead keeps stock runs away from the posting times */ : h >= 11 && h < 22;
       if (!ok) { log(`${step}: no story reel at this hour (2 a day: 12 PM and 6 PM)`); return out({ status: 'not-this-hour' }); }
     }
     if (step === 'make') { cur = 'make'; return out(await makeAhead()); }

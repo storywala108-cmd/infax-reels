@@ -162,7 +162,7 @@ QUESTION THAT HOLDS THE VIEWER: ${topic.why_watch || ''}
 ${topic.care ? 'BE CAREFUL: ' + topic.care : ''}
 ${topic.category === 'viral' ? CRIME : ''}
 ${topic.category === 'viral' || topic.category === 'news' ? 'This is a recent event: use only what the sources report, name the date, and separate confirmed from claimed.' : ''}
-${own}
+${own}${process.env.TIMELESS === '1' ? '\nThis video goes on air on an UNKNOWN day in the next weeks: never say today, yesterday, this week, this month, these days\' news, or "on this day".\n' : ''}
 ${rules(isPast(topic))}
 - LENGTH: ${WORDS.target} words in total, in 24-32 beats (a beat = the words spoken over one picture: 8-24 words, never more than 30; cut a long sentence at a natural pause into two beats).
 

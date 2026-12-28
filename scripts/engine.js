@@ -8,7 +8,7 @@ const path = require('path');
 const topics = require('./topics.js');
 const { writeStory, factCheck, normalise } = require('./story.js');
 const { pickVisuals } = require('./visuals.js');
-const { askJson } = require('./ai.js');
+const { askJson, WEAK } = require('./ai.js');
 const studio = require('./studio.js');
 const quality = require('./quality.js');
 const learn = require('./learn.js');
@@ -60,13 +60,15 @@ async function script(s, c, { manual, voice, sheetTopic, isBlocked }) {
   if (!process.env.TOPIC_OVERRIDE) learnings = await learn.update(c.ENV, c.log, logs).catch((e) => { c.log('learning: ' + e.message); return learnings; });
   const art = await artCheck(c, dir);
   c.log(`animated scenes possible today: ${art}`);
+  const forStock = process.env.STOCK_RUN === '1';
+  if (forStock && art < 6) throw new Error('stock: today\'s free pictures are used up');
   // what is trending and working right now; a failed research never stops the reel
   const live = await research.run(c.ENV, c.log, logs).catch((e) => { c.log('research: ' + e.message); return null; });
   learnings += research.advice(live);
   let list = [], source = '';
   if (voice || manual) { list = [await understand(c, manual || voice.text.slice(0, 400))]; source = voice ? 'own-voice' : 'manual'; if (manual) list[0].topic = manual; } else {
     const mine = await sheetTopic();
-    if (mine) { s.sheetRow = mine.row; list = [await understand(c, mine.topic)]; source = 'google-sheet'; } else { list = (await topics.discover(c.ENV, c.log, logs, learnings, live)).filter((t) => !isBlocked(t.topic, t.entity)); source = 'discovery'; }
+    if (mine) { s.sheetRow = mine.row; list = [await understand(c, mine.topic)]; source = 'google-sheet'; } else { list = (await topics.discover(c.ENV, c.log, logs, learnings, live, process.env.TIMELESS === '1')).filter((t) => !isBlocked(t.topic, t.entity)); source = 'discovery'; }
   }
   const recent = c.recentTitles(); let why = '';
   for (const t of list.slice(0, 8)) {
@@ -75,6 +77,7 @@ async function script(s, c, { manual, voice, sheetTopic, isBlocked }) {
       const pack = await topics.research(t, c.log);
       if (pack.independent < 2) throw new Error('topic rejected: fewer than two independent sources');
       let story = await writeStory(c.ENV, c.log, t, pack, { recent, learnings, art, voiceText: voice ? voice.text : '' });
+      if (forStock && WEAK.test(story._model || '')) throw new Error('stock: the strong writing models have reached today\'s free limits');
       if (!voice) story = await factCheck(c.ENV, c.log, t, story, pack);
       if (source === 'discovery') { // shown in my Sheet like every other topic
         const a = await c.sheetCall({ action: 'add', topics: t.topic }), n = a && a.ok && a.added ? await c.sheetCall({ action: 'next' }) : null;
@@ -90,6 +93,7 @@ async function script(s, c, { manual, voice, sheetTopic, isBlocked }) {
       return;
     } catch (e) {
       why = e.message; c.log('  ✗ ' + why.slice(0, 200));
+      if (/^stock:/.test(why)) throw e;
       if (!/topic rejected|words|beat|phrase|sources|cover|title/i.test(why) || list.length === 1) throw e;
     }
   }

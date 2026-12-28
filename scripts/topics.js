@@ -117,6 +117,9 @@ function reserved(logsDir, specialDir = path.join(__dirname, '..', 'special')) {
   try { for (const f of fs.readdirSync(specialDir).filter((x) => x.endsWith('.json'))) { const j = JSON.parse(fs.readFileSync(path.join(specialDir, f), 'utf8')); l.push({ at: j.slot, topic: j.topicInfo.topic, entity: j.topicInfo.entity || '' }); } } catch { /* none */ }
   return l.filter((x) => Date.now() - Date.parse(x.at) < 30 * 864e5);
 }
+// what the page needs next; reels that wait in the stock count as made
+function mix(logsDir, past = history(logsDir).filter((p) => p.category !== 'bulletin')) { return due([...reserved(logsDir).filter((r) => r.category && !past.some((p) => p.topic === r.topic)), ...past]); }
+const nextGroup = (logsDir) => mix(logsDir)[0].id;
 // the same event under another title shares few words with it, so a model compares the meaning
 async function sameStory(env, log, list, past) {
   if (!list.length || !past.length) return list;
@@ -145,18 +148,19 @@ const LIMITS = { trending: 25, audience: 25, story: 20, information: 15, freshne
 const total = (s) => Object.entries(LIMITS).reduce((a, [k, max]) => a + Math.max(0, Math.min(max, Number(s?.[k]) || 0)), 0);
 const band = (n) => (n >= 85 ? 'very high' : n >= 75 ? 'high' : n >= 65 ? 'if needed' : 'reject');
 
-async function discover(env, log, logsDir, learnings = '', live = null) {
+async function discover(env, log, logsDir, learnings = '', live = null, anytime = false) {
   const src = await collect(env, log);
   if (!src.trends.length && !src.headlines.length) throw new Error('fetch failed: no topic source reachable');
   const past = history(logsDir).filter((p) => p.category !== 'bulletin'), taken = reserved(logsDir), month = [...taken, ...past.filter((p) => Date.now() - Date.parse(p.at) < 30 * 864e5)];
   let old = []; try { old = fs.readFileSync(path.join(logsDir, 'used-topics.txt'), 'utf8').trim().split(/\r?\n/).slice(-120).map((topic) => ({ topic })); } catch { /* none */ }
-  const order = due(past);
+  // waiting reels count in the mix too; the stock takes only stories that are as good next week as today
+  const order = mix(logsDir, past).filter((o) => !anytime || ['history', 'facts'].includes(o.id));
   log('content mix, most due first: ' + order.map((o) => `${o.id} ${o.gap.toFixed(1)}`).join(', '));
   const today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
   const prompt = `You are the head of content of "Infax", a Hindi knowledge / documentary Shorts channel in India. Today is ${today}.
 Viewers must stop scrolling, watch to the end and subscribe for the next story. The channel tells TRUE STORIES like a cinematic mini documentary; it is NOT a news ticker.
 
-Find the 14 best topics for a 55-second story video. Use the signals below for what people care about right now, but turn a signal into a STORY (the person, the secret, the backstory), never a plain headline. Give at least 5 for the group the page needs next: "${order[0].id}", at least 3 for "${order[1].id}", and 2 or more for each other group. news = a real big story of the last 7 days from the signals (politics is fine when neutral and factual); viral = at least 3 of 4 must be a UP/Bihar crime case reported by at least two outlets in the last 10 days, with place, date and what the police said; pick cases with a real mystery, a plan, a chase or a twist, not a bare one-line report; history and facts need not be in the signals.
+Find the 14 best topics for a 55-second story video. Use the signals below for what people care about right now, but turn a signal into a STORY (the person, the secret, the backstory), never a plain headline. Give at least 5 for the group the page needs next: "${order[0].id}", at least 3 for "${order[1].id}", and ${anytime ? 'nothing from other groups: this video goes on air on an unknown day in the next weeks, so only finished, timeless stories (evergreen true), never news, never an anniversary or "this week"' : '2 or more for each other group'}. news = a real big story of the last 7 days from the signals (politics is fine when neutral and factual); viral = at least 3 of 4 must be a UP/Bihar crime case reported by at least two outlets in the last 10 days, with place, date and what the police said; pick cases with a real mystery, a plan, a chase or a twist, not a bare one-line report; history and facts need not be in the signals.
 
 CATEGORIES (id: meaning)
 ${Object.entries(CATEGORIES).map(([k, v]) => `- ${k}: ${v.name}`).join('\n')}
@@ -187,6 +191,7 @@ Return JSON {"topics":[{"topic":"Hindi working title in Devanagari, specific, wi
     if (waste) note = 'blocked: ' + waste;
     else if (t.forbidden === true || t.forbidden === 'true') note = 'blocked: on the forbidden list. ' + String(t.care || '').slice(0, 80);
     else if (!CATEGORIES[t.category]) note = 'unknown category';
+    else if (anytime && (!['history', 'facts'].includes(t.category) || !(t.evergreen === true || t.evergreen === 'true'))) note = 'not timeless: no use for the stock';
     else if (dup) note = 'already done: ' + dup.topic.slice(0, 60);
     else if (seen.some((s) => usedBefore(t, [s]))) note = 'duplicate idea';
     seen.push(t);
@@ -255,4 +260,4 @@ async function research(t, log) {
   return { sources: pack, independent: independent.size };
 }
 
-module.exports = { items, tag, host, pageText, rssLinks, due, discover, research, wasteReason, usedBefore, history, remember, total, band, similar, CATEGORIES, UA, BROWSER, text, decode, reserve, reserved, sameStory };
+module.exports = { items, tag, host, pageText, rssLinks, due, discover, research, wasteReason, usedBefore, history, remember, total, band, similar, CATEGORIES, UA, BROWSER, text, decode, reserve, reserved, sameStory, mix, nextGroup };

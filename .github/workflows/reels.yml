@@ -102,7 +102,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for id in $(node -e "try{for(const id of require('./logs/ready.json'))console.log(id)}catch(e){}"); do
+          for id in $(node scripts/queue.js next); do   # only what this slot posts, not the whole stock
             gh release download ready-reels -p "ready_${id}.json" -p "reel_${id}.mp4" -p "reel_${id}_thumb.png" -D output --clobber || echo "ready reel $id not found"
           done
 
@@ -113,8 +113,10 @@ jobs:
           TOPIC_OVERRIDE: ${{ inputs.topic }}
           VOICE_URL: ${{ inputs.voice_url }}
           DRY_RUN: ${{ inputs.dry_run }}
+          STOCK_TARGET: ${{ vars.STOCK_TARGET }}
           REEL_MODE: ${{ github.event_name == 'schedule' && (github.event.schedule == '20 13 * * *' && 'bulletin' || 'make') || inputs.mode }}
         run: |
+          export REPO_PRIVATE=$(gh api "repos/$GITHUB_REPOSITORY" -q .private || echo true)   # private = few free minutes = no stock
           case "$REEL_MODE" in
             make) node scripts/reel.js make ;;
             post) node scripts/reel.js post-ready ;;
