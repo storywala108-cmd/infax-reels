@@ -1,200 +1,200 @@
 {
- "at": "2026-12-28T03:37:00.796Z",
- "model": "gemini-3.1-flash-lite",
+ "at": "2026-12-28T17:30:32.082Z",
+ "model": "gemini-4-helium",
  "topics": [
   {
-   "topic": "EP 2412: कोलकाता से बांग्लादेश तक 'ग्रीन कॉरिडोर' का रहस्य",
-   "category": "news",
-   "scores": {
-    "trending": 25,
-    "audience": 24,
-    "story": 19,
-    "information": 14,
-    "freshness": 15
-   },
-   "total": 97,
-   "band": "very high",
-   "note": "already done: शेख हसीना की वतन वापसी का ऐलान और दिल्ली में हाई-लेवल सीक्रे"
-  },
-  {
-   "topic": "EP 2413: 6 बैंकों पर साइबर हमला, क्या आपका पैसा सुरक्षित है?",
-   "category": "news",
-   "scores": {
-    "trending": 24,
-    "audience": 25,
-    "story": 18,
-    "information": 15,
-    "freshness": 15
-   },
-   "total": 97,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "EP 2417: बेतिया में ठेकेदार की हत्या, CCTV में कैद खौफनाक मंजर",
-   "category": "viral",
-   "scores": {
-    "trending": 24,
-    "audience": 25,
-    "story": 20,
-    "information": 12,
-    "freshness": 15
-   },
-   "total": 96,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "EP 2418: पटना मोबाइल दुकानदार हत्याकांड, क्या है बदले की कहानी?",
-   "category": "viral",
-   "scores": {
-    "trending": 23,
-    "audience": 25,
-    "story": 19,
-    "information": 12,
-    "freshness": 15
-   },
-   "total": 94,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "EP 2419: बैंक ऑफ महाराष्ट्र साइबर धोखाधड़ी में बिहार कनेक्शन",
-   "category": "viral",
-   "scores": {
-    "trending": 22,
-    "audience": 24,
-    "story": 18,
-    "information": 15,
-    "freshness": 15
-   },
-   "total": 94,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "EP 2425: सुपरनोवा टॉवर का 50 लाख का साइबर स्कैम",
-   "category": "viral",
-   "scores": {
-    "trending": 20,
-    "audience": 25,
-    "story": 19,
-    "information": 14,
-    "freshness": 15
-   },
-   "total": 93,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "EP 2416: 1 जनवरी 2027 से बदलने वाले 6 बड़े बैंकिंग नियम",
+   "topic": "अमेरिका-क्यूबा जंग: 65 साल पुरानी दुश्मनी और ट्रंप के नए हमले का असली सच",
    "category": "news",
    "scores": {
     "trending": 22,
-    "audience": 25,
-    "story": 15,
-    "information": 15,
-    "freshness": 15
+    "audience": 20,
+    "story": 16,
+    "information": 13,
+    "freshness": 13
    },
-   "total": 92,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "EP 2414: संसद में आदिवासियों का मुद्दा, 3 लाइन व्हिप का मतलब",
-   "category": "news",
-   "scores": {
-    "trending": 20,
-    "audience": 18,
-    "story": 15,
-    "information": 15,
-    "freshness": 15
-   },
-   "total": 83,
+   "total": 84,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "EP 2424: बरेली IPS अंशिका वर्मा का एक्शन",
+   "topic": "डॉक्टर के शरीर में मिला थैलियम ज़हर: पुलिस जांच और बड़ी साज़िश का राज़",
    "category": "viral",
    "scores": {
-    "trending": 15,
-    "audience": 25,
-    "story": 18,
-    "information": 12,
-    "freshness": 12
+    "trending": 16,
+    "audience": 22,
+    "story": 19,
+    "information": 11,
+    "freshness": 14
    },
    "total": 82,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "EP 2415: छत्तीसगढ़ निकाय चुनाव में बीजेपी की बड़ी जीत का गणित",
+   "topic": "Jio-Airtel नियम: रिचार्ज खत्म होने पर कितने दिन में SIM बंद? TRAI का पूरा सच",
    "category": "news",
    "scores": {
+    "trending": 19,
+    "audience": 23,
+    "story": 13,
+    "information": 13,
+    "freshness": 11
+   },
+   "total": 79,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "सुपरनोवा टावर नोएडा: ₹50 लाख के इंटरनेशनल स्कैम का पूरा पर्दाफाश",
+   "category": "viral",
+   "scores": {
     "trending": 18,
+    "audience": 21,
+    "story": 16,
+    "information": 11,
+    "freshness": 13
+   },
+   "total": 79,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "नकली शराब का खेल: कबाड़ की खाली बोतलों से कैसे बनती है ब्रांडेड बोतल?",
+   "category": "viral",
+   "scores": {
+    "trending": 18,
+    "audience": 22,
+    "story": 15,
+    "information": 12,
+    "freshness": 11
+   },
+   "total": 78,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "सरदार मोहन सिंह: जो Coca-Cola भारत लाए, फिर Campa बनाकर साम्राज्य खो बैठे",
+   "category": "history",
+   "scores": {
+    "trending": 12,
+    "audience": 21,
+    "story": 19,
+    "information": 13,
+    "freshness": 13
+   },
+   "total": 78,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "1972 की सील बंद चाँद की चट्टानें: 54 साल बाद खुलते ही NASA को मिला अनोखा राज़",
+   "category": "facts",
+   "scores": {
+    "trending": 13,
+    "audience": 20,
+    "story": 17,
+    "information": 14,
+    "freshness": 14
+   },
+   "total": 78,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "AI ने सुलझाई गणित की पहेली: पर कोई इंसान इसका प्रूफ समझ ही नहीं पा रहा!",
+   "category": "facts",
+   "scores": {
+    "trending": 15,
+    "audience": 20,
+    "story": 16,
+    "information": 12,
+    "freshness": 14
+   },
+   "total": 77,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "Indian Railways नियम: ट्रेन से चादर चोरी और पथराव पर अब कौन सी नई सजा?",
+   "category": "news",
+   "scores": {
+    "trending": 17,
+    "audience": 22,
+    "story": 13,
+    "information": 12,
+    "freshness": 12
+   },
+   "total": 76,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "नवादा वायरल वीडियो: अंतिम संस्कार की लाचारी या कुछ और? DM जांच में पलटा सच",
+   "category": "viral",
+   "scores": {
+    "trending": 15,
+    "audience": 20,
+    "story": 16,
+    "information": 11,
+    "freshness": 13
+   },
+   "total": 75,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "डॉ. होमी भाभा: भारत का परमाणु सपना और 1966 की एयर इंडिया 101 दुर्घटना",
+   "category": "history",
+   "scores": {
+    "trending": 17,
+    "audience": 21,
+    "story": 17,
+    "information": 13,
+    "freshness": 7
+   },
+   "total": 75,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "स्पेन की 3,800 साल पुरानी 2 विशाल कब्रें: समुद्र किनारे मिले रहस्यमयी सबूत",
+   "category": "history",
+   "scores": {
+    "trending": 14,
+    "audience": 18,
+    "story": 16,
+    "information": 12,
+    "freshness": 14
+   },
+   "total": 74,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "कोल्हापुर का युद्ध (1659): शिवाजी महाराज ने सिर्फ 18 दिन बाद कैसे पलटा खेल?",
+   "category": "history",
+   "scores": {
+    "trending": 9,
+    "audience": 21,
+    "story": 18,
+    "information": 12,
+    "freshness": 13
+   },
+   "total": 73,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "28 दिसंबर 1885: क्या वाकई अंग्रेज़ों ने 'सेफ्टी वाल्व' के लिए बनाई थी Congress?",
+   "category": "history",
+   "scores": {
+    "trending": 14,
     "audience": 18,
     "story": 16,
     "information": 14,
-    "freshness": 15
-   },
-   "total": 81,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "EP 2420: Ratan Tata: वो शख्स जिसने भारत की तस्वीर बदली",
-   "category": "history",
-   "scores": {
-    "trending": 10,
-    "audience": 25,
-    "story": 20,
-    "information": 15,
-    "freshness": 10
-   },
-   "total": 80,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "EP 2423: क्यूरियोसिटी रोवर: मंगल पर 14 साल का सफर",
-   "category": "facts",
-   "scores": {
-    "trending": 8,
-    "audience": 22,
-    "story": 18,
-    "information": 15,
-    "freshness": 8
+    "freshness": 9
    },
    "total": 71,
-   "band": "if needed",
-   "note": "already done: मार्स पर क्यूरियोसिटी रोवर का 14 साल का सफर: लाल ग्रह का सबस"
-  },
-  {
-   "topic": "EP 2422: समुद्र के नीचे का सुनामी का साइंस",
-   "category": "facts",
-   "scores": {
-    "trending": 10,
-    "audience": 20,
-    "story": 15,
-    "information": 15,
-    "freshness": 8
-   },
-   "total": 68,
-   "band": "if needed",
-   "note": "already done: 2004 की सुनामी का वो 9.1 भूकम्प: समुद्र के नीचे घटी उस खौफना"
-  },
-  {
-   "topic": "EP 2421: 1885 का वो दिन: जब कांग्रेस का जन्म हुआ",
-   "category": "history",
-   "scores": {
-    "trending": 5,
-    "audience": 20,
-    "story": 17,
-    "information": 15,
-    "freshness": 10
-   },
-   "total": 67,
    "band": "if needed",
    "note": ""
   }

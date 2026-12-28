@@ -1,6 +1,12 @@
 {
- "at": "2026-12-28T03:31:31.032Z",
+ "at": "2026-12-28T17:26:37.718Z",
  "sources": [
+  {
+   "name": "YouTube trending (news, India)",
+   "ok": true,
+   "count": 27,
+   "note": ""
+  },
   {
    "name": "Google Trends India",
    "ok": true,
@@ -8,16 +14,16 @@
    "note": ""
   },
   {
-   "name": "YouTube trending (news, India)",
-   "ok": true,
-   "count": 25,
-   "note": ""
-  },
-  {
    "name": "X (Twitter) India",
    "ok": true,
-   "count": 56,
+   "count": 60,
    "note": "public trend list"
+  },
+  {
+   "name": "YouTube competitors",
+   "ok": true,
+   "count": 587,
+   "note": "12 channels, newest 50 videos each"
   },
   {
    "name": "Instagram top posts",
@@ -26,164 +32,165 @@
    "note": "#hindinews #breakingnews #viralnews #indianhistory #factsinhindi #crimenews"
   },
   {
-   "name": "YouTube competitors",
-   "ok": true,
-   "count": 591,
-   "note": "12 channels, newest 50 videos each"
-  },
-  {
    "name": "Facebook",
    "ok": true,
-   "count": 12,
+   "count": 15,
    "note": "our own reels only: Facebook does not give out trends of other pages"
   }
  ],
  "topics": [
   {
-   "topic": "शेख हसीना की वतन वापसी और बांग्लादेश का नया संकट",
+   "topic": "शेख हसीना की भारत-बांग्लादेश सीमा पर हलचल",
    "niche": "news",
-   "fit": 92,
+   "fit": 95,
    "keyword": "शेख हसीना बांग्लादेश",
-   "angle": "कोलकाता में शरण लेने के बाद शेख हसीना की बांग्लादेश वापसी की खबरों और अवामी लीग के विरोध की पूरी इनसाइड स्टोरी।",
+   "angle": "शेख हसीना की भारत-बांग्लादेश सीमा पर वापसी की कोशिशों और इसके राजनीतिक असर की पूरी इनसाइड स्टोरी।",
    "platforms": [
     "YouTube",
+    "YouTube Shorts",
     "X"
    ],
    "evidence": [
-    "YouTube: Sheikh Hasina Bangladesh Return LIVE: कोलकाता से वापस जाएंगी शेख हसीना? हो गया ऐ (2016 views/hour, 48x the normal of Zee News)",
-    "YouTube: Sheikh Hasina Bangladesh Return News LIVE Updates: बांग्लादेश की सड़कों पर घूम र (3697 views/hour, 22.8x the normal of Aaj Tak)",
-    "X: Sheikh Hasina (trending in India)",
-    "X: शेख हसीना कोलकाता (trending in India)",
-    "X: #Bangladesh (trending in India)"
+    "YouTube: AAJTAK 2 LIVE | शेख हसीना की घर वापसी की कोशिश नाकाम, किया नया एलान! | AT2 LIVE (218743 views/hour, 1208.5x the normal of Aaj Tak)",
+    "YouTube: बांग्लादेश में शेख हसीना को नहीं मिली एंट्री!  Sheikh Hasina | Bangladesh Protes (103263 views/hour, 69.7x the normal of NDTV India)",
+    "YouTube: India-Bangladesh Border पर Camera के सामने रोने लगीं Sheikh Hasina ! (21234 views/hour, 20.2x the normal of Bharat Tak)",
+    "YouTube: Sheikh Hasina Petrapole Border LIVE : बांग्लादेश नहीं पहुंची शेख हसीना.. असली वज (13818 views/hour, 20.5x the normal of Zee News)",
+    "YouTube: Sheikh Hasina Bangladesh Return LIVE : India Bangladesh Border से बोल रही Sheikh (9513 views/hour, 9.1x the normal of Bharat Tak)"
    ],
-   "score": 76
+   "score": 92
   },
   {
-   "topic": "भारतीय बैंकों पर बड़ा साइबर हमला: SBI और Axis Bank में क्या हुआ?",
+   "topic": "अमेरिका-क्यूबा सैन्य तनाव और ट्रंप की चेतावनी",
+   "niche": "news",
+   "fit": 85,
+   "keyword": "अमेरिका क्यूबा युद्ध",
+   "angle": "क्यूबा सीमा के पास अमेरिकी युद्धपोत और ट्रंप का बयान: अमेरिका-क्यूबा विवाद की ऐतिहासिक वजह और मौजूदा खतरा।",
+   "platforms": [
+    "YouTube",
+    "X",
+    "Instagram"
+   ],
+   "evidence": [
+    "YouTube: US Cuba War Big News LIVE: जिसका डर था ट्रंप ने वही किया LIVE | Trump | Miguel D (13270 views/hour, 19.7x the normal of Zee News)",
+    "YouTube: America-Cuba War News LIVE: Trump ने तबाह किया एक और देश | Port of Havana | Puti (21758 views/hour, 12.9x the normal of ABP NEWS)",
+    "X: Cuba (trending in India)",
+    "X: Trump (trending in India)",
+    "Instagram: A U.S. warship sailing within sight of Cuba on Christmas Eve has many wondering  (59249 likes, 3673 comments)"
+   ],
+   "score": 92
+  },
+  {
+   "topic": "CM कमल योजना ₹10,000 फॉर्म और फ्रॉड की हकीकत",
    "niche": "news",
    "fit": 88,
-   "keyword": "बैंक साइबर अटैक",
-   "angle": "देश के प्रमुख सरकारी और प्राइवेट बैंकों के सर्वर्स पर हुए बड़े साइबर हमले और ग्राहकों की सुरक्षा का सच।",
+   "keyword": "सीएम कमल योजना",
+   "angle": "₹10,000 की सीएम कमल योजना के नाम पर हो रही ठगी और इसके ऑनलाइन रजिस्ट्रेशन की ज़मीनी सच्चाई।",
    "platforms": [
     "Google Trends",
-    "X"
-   ],
-   "evidence": [
-    "Google Trends: cyberattack (SBI, Axis, Bank Of India Among Banks Hit By Cyber Attacks: What's G (500+ searches)",
-    "X: Axis Bank (trending in India)",
-    "X: Yes Bank (trending in India)"
-   ],
-   "score": 54
-  },
-  {
-   "topic": "स्वाति हत्याकांड: बर्थ-डे केक काटने के बाद सिर कलम करने की खौफनाक वारदात",
-   "niche": "viral",
-   "fit": 94,
-   "keyword": "स्वाति हत्याकांड केस",
-   "angle": "यूपी के इस दिल दहला देने वाले क्राइम केस में प्यार, धोखा और खौफनाक मर्डर की पूरी पुलिस तफ्तीश।",
-   "platforms": [
-    "YouTube"
-   ],
-   "evidence": [
-    "YouTube: EP 2410:क्या Girlfriend का सिर Boyfriend साथ ले गया?, जिस स्वाति का गला काटा उसस (8511 views/hour, 25.2x the normal of Crime Tak)"
-   ],
-   "score": 48
-  },
-  {
-   "topic": "अस्पताल में 3 साल पहले बदली दो बच्चियां: DNA टेस्ट से खुला राज",
-   "niche": "viral",
-   "fit": 91,
-   "keyword": "बच्चियों की अदला बदली",
-   "angle": "अस्पताल की लापरवाही से 3 साल तक दूसरे परिवार में पलीं दो बच्चियों का DNA टेस्ट से सच सामने आने की भावुक कहानी।",
-   "platforms": [
-    "YouTube"
-   ],
-   "evidence": [
-    "YouTube: EP 2408: 2 बच्चियों की अस्पताल में अदला-बदली की इमोशनल कहानी 3 साल बाद DNA से ख़ (3821 views/hour, 20.3x the normal of Crime Tak)"
-   ],
-   "score": 48
-  },
-  {
-   "topic": "भारतीय बुलेट ट्रेन की रफ्तार धीमी क्यों है? चीनी और जापानी ट्रेनों से तुलना",
-   "niche": "facts",
-   "fit": 85,
-   "keyword": "बुलेट ट्रेन स्पीड",
-   "angle": "भारत में बन रहे अहमदाबाद-मुंबई बुलेट ट्रेन कॉरिडोर की तकनीक, चुनौतियां और स्पीड का सच।",
-   "platforms": [
     "YouTube Shorts"
    ],
    "evidence": [
-    "YouTube Shorts: A BIG PROBLEM in Indian Bullet Train! Why Its So SLOW Compare To Other Countries (13990 views/hour, 6.5x the normal of FactTechz)"
+    "Google Trends: सीएम कमल योजना cm kamal yojana status check (CM Kamal Yojana Online Form: यूपी म (10000+ searches)",
+    "YouTube Shorts: CM Kamal Yojana: ₹10,000 निकालने पर महिलाओं को होगा नुकसान? जानिए सच #ytshorts # (YouTube trending, 3527452 views)"
    ],
-   "score": 37
+   "score": 58
   },
   {
-   "topic": "20 साल बाद पिता के कत्ल का बदला: 8 महीने के बच्चे ने बड़े होकर लिया प्रतिशोध",
+   "topic": "सिम रिचार्ज बंद और TRAI 90 दिन नियम का सच",
+   "niche": "news",
+   "fit": 90,
+   "keyword": "Jio SIM recharge TRAI",
+   "angle": "क्या रिचार्ज खत्म होते ही बंद हो जाएगी इनकमिंग कॉल्स? जानिए TRAI के 90 दिनों वाले नियम का पूरा सच।",
+   "platforms": [
+    "YouTube"
+   ],
+   "evidence": [
+    "YouTube: रिचार्ज खत्म होते ही Jio Incoming बंद? Incoming, OTP और TRAI के 90 दिन का पूरा स (85353 views/hour, 18.4x the normal of The Lallantop)"
+   ],
+   "score": 48
+  },
+  {
+   "topic": "कोयंबटूर स्वाति हत्याकांड और पुलिस की तफ्तीश",
+   "niche": "viral",
+   "fit": 86,
+   "keyword": "कोयंबटूर मर्डर केस",
+   "angle": "चलती स्कूटी पर युवती का गला काटने वाले प्रेमी की खौफनाक सनक और पुलिस तफ्तीश का डॉक्युमेंट्री स्टाइल विश्लेषण।",
+   "platforms": [
+    "YouTube"
+   ],
+   "evidence": [
+    "YouTube: EP 2411:चलती Scooty पर Girlfriend का गला काटा, Coimbatore मर्डर केसे की पूरी कहा (15166 views/hour, 18.9x the normal of Crime Tak)"
+   ],
+   "score": 48
+  },
+  {
+   "topic": "रूस की घटती आबादी और शादी पर आर्थिक मदद का सच",
+   "niche": "facts",
+   "fit": 88,
+   "keyword": "रूस शादी नियम",
+   "angle": "घटती आबादी से जूझ रहे रूस का अजीब नियम: विदेशी पुरुषों को शादी और परिवार के लिए आर्थिक इंसेंटिव मिलने का सच।",
+   "platforms": [
+    "Instagram"
+   ],
+   "evidence": [
+    "Instagram: क्या रूस अपनी घटती आबादी को बढ़ाने के लिए विदेशी पुरुषों को शादी और परिवार बसाने (55999 likes, 2398 comments)",
+    "Instagram: 🇷🇺 क्या रूस भारतीय पुरुषों को रूसी महिलाओं से शादी करने के लिए देगा वीज़ा-मुक् (8695 likes, 334 comments)"
+   ],
+   "score": 42
+  },
+  {
+   "topic": "डॉ. होमी जहांगीर भाभा और भारत का परमाणु इतिहास",
+   "niche": "history",
+   "fit": 92,
+   "keyword": "होमी जहांगीर भाभा",
+   "angle": "डॉ. होमी जहांगीर भाभा की दूरदर्शिता और कैसे उन्होंने मुश्किल दौर में भारत के परमाणु कार्यक्रम की नींव रखी।",
+   "platforms": [
+    "Instagram"
+   ],
+   "evidence": [
+    "Instagram: Dr. Homi Jehangir Bhabha 🇮🇳 — The visionary scientist who helped India build t (65945 likes, 728 comments)"
+   ],
+   "score": 39
+  },
+  {
+   "topic": "पिता के कत्ल का 20 साल बाद खौफनाक बदला",
    "niche": "viral",
    "fit": 90,
    "keyword": "पिता की हत्या बदला",
-   "angle": "बचपन में पिता की हत्या देखने वाले बेटे ने दो दशक बाद कातिल को ढूंढकर कैसे सबक सिखाया।",
+   "angle": "8 महीने की उम्र में पिता को खोने वाले बेटे ने 20 साल बाद कैसे योजना बनाकर पिता के कातिल का खात्मा किया।",
    "platforms": [
     "Instagram"
    ],
    "evidence": [
-    "Instagram: 🔥 20 साल बाद पिता की हत्या का बदला! 8 महीने का था जब पिता को मार दिया गया था (22495 likes, 1542 comments)"
+    "Instagram: 🔥 20 साल बाद पिता की हत्या का बदला! 8 महीने का था जब पिता को मार दिया गया था (23532 likes, 1607 comments)"
    ],
    "score": 36
   },
   {
-   "topic": "BTS के फेर में दिल्ली की 5 नाबालिग लड़कियां पहुंचीं साउथ कोरिया की राह",
-   "niche": "news",
-   "fit": 83,
-   "keyword": "दिल्ली BTS लड़कियां",
-   "angle": "के-पॉप और BTS बैंड के जुनून में घर छोड़कर विदेश भागने की कोशिश करने वाली 5 बच्चियों की कहानी।",
-   "platforms": [
-    "Instagram"
-   ],
-   "evidence": [
-    "Instagram: 🚨 BTS CRAZE: FIVE MINOR GIRLS LEAVE HOME IN DELHI WITH A DREAM OF REACHING SOUT (26544 likes, 257 comments)"
-   ],
-   "score": 36
-  },
-  {
-   "topic": "बरेली IPS अंशिका वर्मा का एक्शन: मजनुओं और लफंगों का मीटर डाउन",
+   "topic": "सुपरनोवा टावर नोएडा ₹50 लाख इंटरनेशनल स्कैम",
    "niche": "viral",
-   "fit": 87,
-   "keyword": "IPS अंशिका वर्मा",
-   "angle": "मिशन शक्ति के तहत बरेली में मनचलों और अपराधियों के खिलाफ महिला IPS की सख्त कार्रवाई।",
-   "platforms": [
-    "YouTube"
-   ],
-   "evidence": [
-    "YouTube: Bareilly IPS Anshika Verma का तगड़ा काम, लफंगों का मीटर डाउन, Mission Shakti में (13497 views/hour, 5.8x the normal of The Lallantop)"
-   ],
-   "score": 35
-  },
-  {
-   "topic": "नोएडा के सुपरनोवा टॉवर में 50 लाख का इंटरनेशनल साइबर स्कैम",
-   "niche": "viral",
-   "fit": 89,
-   "keyword": "सुपरनोवा टॉवर स्कैम",
-   "angle": "नोएडा की गगनचुंबी इमारत से चल रहे अंतरराष्ट्रीय डिजिटल अरेस्ट और ठगी रैकेट का भंडाफोड़।",
+   "fit": 92,
+   "keyword": "सुपरनोवा टावर स्कैम",
+   "angle": "नोएडा के हाई-प्रोफाइल सुपरनोवा टावर से चल रहे 50 लाख रुपये के अंतरराष्ट्रीय साइबर फ्रॉड का पर्दाफाश।",
    "platforms": [
     "YouTube Shorts"
    ],
    "evidence": [
-    "YouTube Shorts: “Supernova Tower se chal raha tha ₹50 Lakh ka international scam! (YouTube trending, 4394869 views)"
+    "YouTube Shorts: “Supernova Tower se chal raha tha ₹50 Lakh ka international scam! (YouTube trending, 4952261 views)"
    ],
    "score": 32
   },
   {
-   "topic": "ब्रांडेड बोतलों में नकली शराब: कबाड़ से लेकर ठेकों तक का बड़ा रैकेट",
-   "niche": "viral",
-   "fit": 86,
-   "keyword": "नकली शराब रैकेट",
-   "angle": "ब्रांडेड कंपनियों की खाली बोतलों में नकली ज़हरीली शराब भरकर बेचने वाले गिरोह की पड़ताल।",
+   "topic": "कबाड़ की खाली बोतलों में नकली शराब का कारोबार",
+   "niche": "facts",
+   "fit": 87,
+   "keyword": "नकली शराब स्कैम",
+   "angle": "ब्रांडेड कबाड़ बोतलों में नकली शराब भरकर बेचने वाला जानलेवा गिरोह और इससे बचने के आसान फैक्ट्स।",
    "platforms": [
     "YouTube Shorts"
    ],
    "evidence": [
-    "YouTube Shorts: सावधान! आप जिस ब्रांडेड शराब को पी रहे हैं, कहीं वो कबाड़ की खाली बोतल में भरी न (YouTube trending, 7196381 views)"
+    "YouTube Shorts: सावधान! आप जिस ब्रांडेड शराब को पी रहे हैं, कहीं वो कबाड़ की खाली बोतल में भरी न (YouTube trending, 7411430 views)"
    ],
    "score": 32
   }
@@ -192,72 +199,98 @@
   {
    "seed": "शेख हसीना बांग्लादेश",
    "youtube": [
-    "शेख हसीना बांग्लादेश पहुंच गई",
+    "शेख हसीना बांग्लादेश पहुंची की नहीं",
     "शेख हसीना बांग्लादेश",
-    "sheikh hasina bangladeshi khabar",
-    "sheikh hasina bangladesh news",
-    "sheikh hasina bangladesh khabar",
-    "sheikh hasina bangladesh kab jayegi",
-    "sheikh hasina bangladesh song",
-    "sheikh hasina bangladesh comedy"
+    "शेख हसीना बांग्लादेश पहुंची या नहीं",
+    "शेख हसीना बांग्लादेश वापसी",
+    "शेख हसीना बांग्लादेश गई",
+    "शेख हसीना बांग्लादेश चली गई क्या",
+    "शेख हसीना बांग्लादेश बॉर्डर",
+    "शेख हसीना बांग्लादेश न्यूज़"
    ],
    "google": [
     "शेख हसीना बांग्लादेश",
     "शेख हसीना बांग्लादेश कब जाएगी",
-    "शेख हसीना बांग्लादेश कब जा रही है",
-    "शेख हसीना बांग्लादेश की कौन है",
-    "शेख हसीना बांग्लादेश वापसी",
-    "शेख हसीना बांग्लादेश की प्रधानमंत्री"
+    "शेख हसीना बांग्लादेश पहुंची या नहीं",
+    "शेख हसीना बांग्लादेश चली गई क्या",
+    "शेख हसीना बांग्लादेश पहुंची की नहीं",
+    "शेख हसीना बांग्लादेश पहुंची"
    ]
   },
   {
-   "seed": "बैंक साइबर अटैक",
+   "seed": "अमेरिका क्यूबा युद्ध",
    "youtube": [
-    "bank cyber attack",
-    "bank cyber attack in pakistan",
-    "bank cyber attack news",
-    "bank cyber attack 2026",
-    "bank cyber attack today",
-    "बैंक हड़ताल",
-    "बैंक की खबर",
-    "एटीएम फ्रॉड"
+    "अमेरिका युद्ध",
+    "अमेरिका इराक युद्ध",
+    "अमेरिका लड़ाई"
    ],
    "google": [
-    "bank cyber attack",
-    "bank cyber attack news",
-    "bank cyber attack japan",
-    "bank cyber attack today",
-    "bank cyber attack ghana",
-    "bank cyber attack australia"
+    "अमेरिका क्यूबा युद्ध"
    ]
   },
   {
-   "seed": "स्वाति हत्याकांड केस",
+   "seed": "सीएम कमल योजना",
    "youtube": [
-    "स्वाति पांडे",
-    "स्वाति मालीवाल"
+    "सीएम कमल योजना",
+    "सीएम कमल योजना का स्टेटस कैसे चेक करें",
+    "सीएम कमल योजना का पैसा कैसे चेक करें",
+    "सीएम कमल योजना कैसे चेक करें",
+    "सीएम कमल योजना का पैसा कब आएगा",
+    "सीएम कमल योजना की जानकारी",
+    "सीएम कमल योजना का फॉर्म कैसे चेक करें",
+    "सीएम कमल योजना फॉर्म कैसे भरें"
+   ],
+   "google": [
+    "सीएम कमल योजना",
+    "सीएम कमल योजना चेक",
+    "सीएम कमल योजना चेक करें",
+    "सीएम कमल योजना cm kamal yojana",
+    "सीएम कमल योजना यूपी",
+    "सीएम कमल योजना स्थिति"
+   ]
+  },
+  {
+   "seed": "Jio SIM recharge TRAI",
+   "youtube": [
+    "जिओ सिम फ्री रिचार्ज",
+    "jio sim recharge",
+    "jio sim me recharge kaise kare",
+    "jio app se recharge kaise"
+   ],
+   "google": [
+    "जिओ सिम रिचार्ज फ्री",
+    "जिओ सिम फ्री रिचार्ज कैसे करें"
+   ]
+  },
+  {
+   "seed": "रूस शादी नियम",
+   "youtube": [
+    "रूस शहर",
+    "रूस कैसा है",
+    "रूस की औरतें",
+    "रूस की जानकारी"
    ],
    "google": []
   },
   {
-   "seed": "बुलेट ट्रेन स्पीड",
+   "seed": "होमी जहांगीर भाभा",
    "youtube": [
-    "बुलेट ट्रेन स्पीड",
-    "बुलेट ट्रेन स्पीड वीडियो",
-    "बुलेट train speed",
-    "bullet train speed japan",
-    "bullet train speed in india",
-    "bullet train speed test",
-    "bullet train speed china",
-    "bullet train speed in india video"
+    "होमी जहांगीर भाभा",
+    "होमी जहांगीर भाभा का जीवन परिचय",
+    "होमी जहांगीर भाभा का चित्र",
+    "होमी जहांगीर भाभा मराठी माहिती",
+    "डॉ होमी जहांगीर भाभा",
+    "डॉक्टर होमी जहांगीर भाभा",
+    "डॉक्टर होमी जहांगीर भाभा का चित्र",
+    "डॉक्टर होमी जहांगीर भाभा की ड्राइंग"
    ],
    "google": [
-    "बुलेट ट्रेन स्पीड इन इंडिया",
-    "बुलेट ट्रेन स्पीड",
-    "बुलेट ट्रेन स्पीड इन जापान",
-    "bullet train speed",
-    "bullet train speed in india",
-    "bullet train speed in japan"
+    "होमी जहांगीर भाभा",
+    "होमी जहांगीर भाभा का जीवन परिचय",
+    "होमी जहांगीर भाभा की मृत्यु कैसे हुई",
+    "होमी जहांगीर भाभा किस धर्म के थे",
+    "होमी जहांगीर भाभा कौन थे",
+    "होमी जहांगीर भाभा के बारे में"
    ]
   },
   {
@@ -266,391 +299,370 @@
     "पिता ने की बेटी की हत्या"
    ],
    "google": []
-  },
-  {
-   "seed": "IPS अंशिका वर्मा",
-   "youtube": [
-    "आईपीएस अंशिका वर्मा",
-    "आईपीएस अंशिका वर्मा की शादी",
-    "ips anshika verma wedding",
-    "ips anshika verma interview",
-    "ips anshika verma husband",
-    "ips anshika verma status",
-    "ips anshika verma on duty",
-    "ips anshika verma engagement"
-   ],
-   "google": [
-    "ips अंशिका वर्मा",
-    "ips अंशिका वर्मा का जीवन परिचय",
-    "ips अंशिका वर्मा कौन है",
-    "ips अंशिका वर्मा की जाति",
-    "आईपीएस अंशिका वर्मा",
-    "आईपीएस अंशिका वर्मा जाति"
-   ]
   }
  ],
  "hashtags": [
   {
-   "tag": "#viralnews",
-   "posts": 96,
-   "viewsPerHour": 160102,
-   "igLikes": 499211,
-   "x": false
-  },
-  {
    "tag": "#breakingnews",
-   "posts": 251,
-   "viewsPerHour": 497618,
-   "igLikes": 140587,
+   "posts": 281,
+   "viewsPerHour": 1313967,
+   "igLikes": 123776,
    "x": false
   },
   {
    "tag": "#HindiNews",
-   "posts": 243,
-   "viewsPerHour": 540919,
-   "igLikes": 52694,
+   "posts": 248,
+   "viewsPerHour": 1310601,
+   "igLikes": 26620,
    "x": false
   },
   {
    "tag": "#shorts",
-   "posts": 87,
-   "viewsPerHour": 522224,
+   "posts": 100,
+   "viewsPerHour": 957743,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#LatestNews",
-   "posts": 191,
-   "viewsPerHour": 450751,
+   "posts": 179,
+   "viewsPerHour": 883466,
    "igLikes": 0,
    "x": false
   },
   {
-   "tag": "#ChatGPT",
-   "posts": 2,
-   "viewsPerHour": 362231,
+   "tag": "#news",
+   "posts": 97,
+   "viewsPerHour": 849945,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#hindi",
    "posts": 17,
-   "viewsPerHour": 321471,
-   "igLikes": 0,
-   "x": false
-  },
-  {
-   "tag": "#news",
-   "posts": 93,
-   "viewsPerHour": 320434,
+   "viewsPerHour": 647948,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#science",
-   "posts": 18,
-   "viewsPerHour": 304683,
-   "igLikes": 1766,
+   "posts": 17,
+   "viewsPerHour": 631432,
+   "igLikes": 0,
    "x": false
   },
   {
    "tag": "#fact",
    "posts": 16,
-   "viewsPerHour": 300629,
+   "viewsPerHour": 627524,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#facts",
    "posts": 16,
-   "viewsPerHour": 300629,
+   "viewsPerHour": 627524,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#हिंदी",
    "posts": 16,
-   "viewsPerHour": 300629,
+   "viewsPerHour": 627524,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#वीडियो",
    "posts": 16,
-   "viewsPerHour": 300629,
+   "viewsPerHour": 627524,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#mobile",
    "posts": 16,
-   "viewsPerHour": 300629,
+   "viewsPerHour": 627524,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#knowledge",
    "posts": 15,
-   "viewsPerHour": 291130,
+   "viewsPerHour": 605349,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#information",
    "posts": 15,
-   "viewsPerHour": 291130,
+   "viewsPerHour": 605349,
    "igLikes": 0,
    "x": false
   },
   {
-   "tag": "#ytshorts",
-   "posts": 24,
-   "viewsPerHour": 252182,
-   "igLikes": 0,
+   "tag": "#ViralNews",
+   "posts": 82,
+   "viewsPerHour": 186970,
+   "igLikes": 362022,
    "x": false
   },
   {
-   "tag": "#viral",
-   "posts": 31,
-   "viewsPerHour": 203943,
-   "igLikes": 0,
-   "x": false
-  },
-  {
-   "tag": "#worldnews",
-   "posts": 10,
-   "viewsPerHour": 4278,
-   "igLikes": 191089,
-   "x": false
-  },
-  {
-   "tag": "#entertainment",
-   "posts": 12,
-   "viewsPerHour": 194045,
-   "igLikes": 0,
-   "x": false
-  },
-  {
-   "tag": "#infotainment",
-   "posts": 23,
-   "viewsPerHour": 184071,
-   "igLikes": 0,
-   "x": false
-  },
-  {
-   "tag": "#upnews",
-   "posts": 27,
-   "viewsPerHour": 176187,
-   "igLikes": 0,
-   "x": false
-  },
-  {
-   "tag": "#UttarPradesh",
-   "posts": 26,
-   "viewsPerHour": 144489,
-   "igLikes": 28866,
-   "x": false
-  },
-  {
-   "tag": "#BJP",
-   "posts": 33,
-   "viewsPerHour": 162088,
+   "tag": "#sheikhhasina",
+   "posts": 78,
+   "viewsPerHour": 513076,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#viralvideo",
-   "posts": 35,
-   "viewsPerHour": 92239,
-   "igLikes": 53466,
+   "posts": 38,
+   "viewsPerHour": 445016,
+   "igLikes": 55179,
    "x": false
   },
   {
-   "tag": "#yogiadityanath",
-   "posts": 20,
-   "viewsPerHour": 141479,
+   "tag": "#LiveNews",
+   "posts": 48,
+   "viewsPerHour": 487548,
    "igLikes": 0,
    "x": false
   },
   {
-   "tag": "#Decode",
+   "tag": "#pmmodi",
+   "posts": 8,
+   "viewsPerHour": 438633,
+   "igLikes": 0,
+   "x": false
+  },
+  {
+   "tag": "#latestnewsinhindi",
+   "posts": 41,
+   "viewsPerHour": 430811,
+   "igLikes": 0,
+   "x": false
+  },
+  {
+   "tag": "#gold",
    "posts": 2,
-   "viewsPerHour": 140190,
+   "viewsPerHour": 371919,
    "igLikes": 0,
    "x": false
   },
   {
-   "tag": "#IndianHistory",
-   "posts": 4,
-   "viewsPerHour": 0,
-   "igLikes": 129515,
+   "tag": "#hindisamachar",
+   "posts": 91,
+   "viewsPerHour": 341364,
+   "igLikes": 0,
    "x": false
   },
   {
-   "tag": "#upgovernment",
+   "tag": "#NarendraModi",
+   "posts": 6,
+   "viewsPerHour": 335726,
+   "igLikes": 0,
+   "x": false
+  },
+  {
+   "tag": "#ChatGPT",
    "posts": 2,
-   "viewsPerHour": 117012,
+   "viewsPerHour": 325580,
    "igLikes": 0,
    "x": false
   },
   {
-   "tag": "#trending",
-   "posts": 17,
-   "viewsPerHour": 115883,
+   "tag": "#awamileague",
+   "posts": 45,
+   "viewsPerHour": 320896,
+   "igLikes": 0,
+   "x": false
+  },
+  {
+   "tag": "#petrapoleborder",
+   "posts": 28,
+   "viewsPerHour": 317506,
+   "igLikes": 0,
+   "x": false
+  },
+  {
+   "tag": "#sheikhhasinareturn",
+   "posts": 13,
+   "viewsPerHour": 271455,
+   "igLikes": 0,
+   "x": true
+  },
+  {
+   "tag": "#worldnews",
+   "posts": 24,
+   "viewsPerHour": 65952,
+   "igLikes": 197834,
+   "x": false
+  },
+  {
+   "tag": "#newsinhindi",
+   "posts": 43,
+   "viewsPerHour": 248775,
+   "igLikes": 0,
+   "x": false
+  },
+  {
+   "tag": "#samachar",
+   "posts": 43,
+   "viewsPerHour": 248775,
    "igLikes": 0,
    "x": false
   }
  ],
  "viral": [
   {
-   "title": "CM Kamal Yojana: सीएम कमल योजना को लेकर योगी का बड़ा बयान  | PM Modi | CM Yogi | UP Elections 2027",
+   "title": "AAJTAK 2 LIVE | शेख हसीना की घर वापसी की कोशिश नाकाम, किया नया एलान! | AT2 LIVE",
    "channel": "Aaj Tak",
-   "url": "https://youtu.be/uh51z5STEPE",
-   "views": 180618,
-   "perHour": 9927,
-   "times": 61.3,
-   "hours": 18,
+   "url": "https://youtu.be/b7cA3hIkDOU",
+   "views": 218743,
+   "perHour": 218743,
+   "times": 1208.5,
+   "hours": 1,
    "short": false
   },
   {
-   "title": "Sheikh Hasina Bangladesh Return LIVE: कोलकाता से वापस जाएंगी शेख हसीना? हो गया ऐलान! Tarique Rahman",
+   "title": "बांग्लादेश में शेख हसीना को नहीं मिली एंट्री!  Sheikh Hasina | Bangladesh Protest | Awami League",
+   "channel": "NDTV India",
+   "url": "https://youtu.be/ceKA8xPRHok",
+   "views": 135043,
+   "perHour": 103263,
+   "times": 69.7,
+   "hours": 1,
+   "short": false
+  },
+  {
+   "title": "Rahul Gandhi ने Parliament में ऐसा क्या बोला कि हो गया घमासान?",
+   "channel": "News Tak",
+   "url": "https://youtu.be/VvwXQIpgs7A",
+   "views": 151015,
+   "perHour": 32153,
+   "times": 47.1,
+   "hours": 5,
+   "short": false
+  },
+  {
+   "title": "Priyanka Gandhi के बयान पर SP की तरफ से Rajeev Rai ने क्या कहा?",
+   "channel": "News Tak",
+   "url": "https://youtu.be/zdPQkc5u45w",
+   "views": 149543,
+   "perHour": 21030,
+   "times": 30.8,
+   "hours": 7,
+   "short": false
+  },
+  {
+   "title": "Syed Suhail | ट्रेन में भूलकर भी न करें ये गलती, वरना होगी जेल! | #shorts #ndtv #indianrailways",
+   "channel": "NDTV India",
+   "url": "https://youtu.be/KyFtcjNsyus",
+   "views": 290430,
+   "perHour": 33505,
+   "times": 22.6,
+   "hours": 9,
+   "short": true
+  },
+  {
+   "title": "Heavy Snowfall In Kashmir LIVE : भयंकर बर्फबारी..12 जिलों में 'तबाही' का अलर्ट..सब कुछ बंद.. LIVE",
    "channel": "Zee News",
-   "url": "https://youtu.be/TZ24CTZ5ku8",
-   "views": 17159,
-   "perHour": 2016,
-   "times": 48,
+   "url": "https://youtu.be/9_yhewj_VPE",
+   "views": 15915,
+   "perHour": 15915,
+   "times": 23.6,
+   "hours": 1,
+   "short": false
+  },
+  {
+   "title": "रिचार्ज खत्म होते ही Jio Incoming बंद? Incoming, OTP और TRAI के 90 दिन का पूरा सच",
+   "channel": "The Lallantop",
+   "url": "https://youtu.be/gnez31IEFb8",
+   "views": 656222,
+   "perHour": 85353,
+   "times": 18.4,
+   "hours": 8,
+   "short": false
+  },
+  {
+   "title": "India-Bangladesh Border पर Camera के सामने रोने लगीं Sheikh Hasina !",
+   "channel": "Bharat Tak",
+   "url": "https://youtu.be/Rd45Nm2tE_0",
+   "views": 183800,
+   "perHour": 21234,
+   "times": 20.2,
    "hours": 9,
    "short": false
   },
   {
-   "title": "EP 2410:क्या Girlfriend का सिर Boyfriend साथ ले गया?, जिस स्वाति का गला काटा उससे शादी करना चाहता था",
+   "title": "Sheikh Hasina Petrapole Border LIVE : बांग्लादेश नहीं पहुंची शेख हसीना.. असली वजह चौंका डालेगी! LIVE",
+   "channel": "Zee News",
+   "url": "https://youtu.be/ncpm9mIZ6ts",
+   "views": 31841,
+   "perHour": 13818,
+   "times": 20.5,
+   "hours": 2,
+   "short": false
+  },
+  {
+   "title": "US Cuba War Big News LIVE: जिसका डर था ट्रंप ने वही किया LIVE | Trump | Miguel Diaz-Canel | Breaking",
+   "channel": "Zee News",
+   "url": "https://youtu.be/s3zCbP9pxnk",
+   "views": 13712,
+   "perHour": 13270,
+   "times": 19.7,
+   "hours": 1,
+   "short": false
+  },
+  {
+   "title": "EP 2411:चलती Scooty पर Girlfriend का गला काटा, Coimbatore मर्डर केसे की पूरी कहानी",
    "channel": "Crime Tak",
-   "url": "https://youtu.be/DIO2H-t3Uck",
-   "views": 510850,
-   "perHour": 8511,
-   "times": 25.2,
-   "hours": 60,
+   "url": "https://youtu.be/0a3FJNwerrA",
+   "views": 29388,
+   "perHour": 15166,
+   "times": 18.9,
+   "hours": 2,
    "short": false
   },
   {
-   "title": "EP 2409: एक ख़ूनी BirthDay और Breakup Party, पहले Cake काटा फिर Girlfriend का गला",
-   "channel": "Crime Tak",
-   "url": "https://youtu.be/JRg4rPCCzOQ",
-   "views": 517290,
-   "perHour": 6159,
-   "times": 25.5,
-   "hours": 84,
-   "short": false
-  },
-  {
-   "title": "Sheikh Hasina Bangladesh Return News LIVE Updates: बांग्लादेश की सड़कों पर घूम रहे टैंक | Aaj Tak",
-   "channel": "Aaj Tak",
-   "url": "https://youtu.be/M3f_G4IQyjI",
-   "views": 68161,
-   "perHour": 3697,
-   "times": 22.8,
-   "hours": 18,
-   "short": false
-  },
-  {
-   "title": "Chhattisgarh Municipal Results: नगर निगम चुनाव में कांग्रेस-बीजेपी में से किसने मारी बाजी?",
-   "channel": "News Tak",
-   "url": "https://youtu.be/EF8i7QVuGLI",
-   "views": 136082,
-   "perHour": 7810,
-   "times": 18.7,
-   "hours": 17,
-   "short": false
-  },
-  {
-   "title": "EP 2408: 2 बच्चियों की अस्पताल में अदला-बदली की इमोशनल कहानी 3 साल बाद DNA से ख़ुलासा",
-   "channel": "Crime Tak",
-   "url": "https://youtu.be/Lk6Ni5m_eZA",
-   "views": 412744,
-   "perHour": 3821,
-   "times": 20.3,
-   "hours": 108,
-   "short": false
-  },
-  {
-   "title": "Congress को कितनी सीटें दे रहे Akhilesh Yadav? आदेश रावल के पास अंदर की खबर",
-   "channel": "News Tak",
-   "url": "https://youtu.be/BB_ITSPDv3Q",
-   "views": 176676,
-   "perHour": 3840,
-   "times": 9.2,
-   "hours": 46,
-   "short": false
-  },
-  {
-   "title": "Nishad-Apna Dal Seat Sharing Demand LIVE: निषाद ने BJP को दिया झटका! | Anupriya Patel | Breaking UP",
+   "title": "Viral Shorts : अवैध टोल के विरोध में सपा नेता कार्तिकेय राणा ने चलाया ट्रैक्टर, हुई गिरफ़्तारी #viral",
    "channel": "ABP NEWS",
-   "url": "https://youtu.be/uv5Vxczwbo0",
-   "views": 102493,
-   "perHour": 5153,
-   "times": 8.1,
-   "hours": 20,
-   "short": false
-  },
-  {
-   "title": "A BIG PROBLEM in Indian Bullet Train! Why Its So SLOW Compare To Other Countries #shorts",
-   "channel": "FactTechz",
-   "url": "https://youtu.be/3Oe4fOq5hUo",
-   "views": 9091353,
-   "perHour": 13990,
-   "times": 6.5,
-   "hours": 650,
+   "url": "https://youtu.be/Ttbc8qgcDPA",
+   "views": 34694,
+   "perHour": 27457,
+   "times": 16.3,
+   "hours": 1,
    "short": true
   },
   {
-   "title": "Rahul Gandhi अब आर-पार के मूड में क्यों हैं? आदेश रावल की राय",
+   "title": "Priyanka Gandhi से पूछा यूपी में गठबंधन का सवाल तो आया ये बड़ा जवाब!",
    "channel": "News Tak",
-   "url": "https://youtu.be/1b94ncElhao",
-   "views": 66409,
-   "perHour": 3015,
-   "times": 7.2,
-   "hours": 22,
+   "url": "https://youtu.be/ZRTqu-BlB3E",
+   "views": 84947,
+   "perHour": 10698,
+   "times": 15.7,
+   "hours": 8,
    "short": false
   },
   {
-   "title": "Bareilly IPS Anshika Verma का तगड़ा काम, लफंगों का मीटर डाउन, Mission Shakti में Asarkari काम",
-   "channel": "The Lallantop",
-   "url": "https://youtu.be/Zikv3AAFWeM",
-   "views": 216221,
-   "perHour": 13497,
-   "times": 5.8,
-   "hours": 16,
-   "short": false
-  },
-  {
-   "title": "‘गांव में रहने नहीं दूंगा’: Truck Driver Encounter के बाद, परिवार को ‘धमकी’  | Murshidabad",
-   "channel": "The Lallantop",
-   "url": "https://youtu.be/grVQaOUbKIQ",
-   "views": 134935,
-   "perHour": 13372,
-   "times": 5.8,
-   "hours": 10,
-   "short": false
-  },
-  {
-   "title": "Chandigarh Election Results: कांग्रेस के लिए गुड न्यूज़, AAP को झटका, कहां पहुंची बीजेपी?",
+   "title": "Akhilesh Yadav ने Priyanka Gandhi के बयान पर दे दिया ये बड़ा जवाब!",
    "channel": "News Tak",
-   "url": "https://youtu.be/v8FOia6TDfk",
-   "views": 105651,
-   "perHour": 2793,
-   "times": 6.7,
-   "hours": 38,
+   "url": "https://youtu.be/h39X8oQPdIM",
+   "views": 28787,
+   "perHour": 9837,
+   "times": 14.4,
+   "hours": 3,
    "short": false
   },
   {
-   "title": "UP Politics: पूर्व सपा सांसद राधेश्याम सिंह BJP में शामिल, दयाशंकर सिंह ने किया स्वागत",
-   "channel": "Aaj Tak",
-   "url": "https://youtu.be/9QV6dSqj43w",
-   "views": 21522,
-   "perHour": 1197,
-   "times": 7.4,
-   "hours": 18,
-   "short": true
+   "title": "Rahul Gandhi: राहुल गांधी को आदिवासी महिला ने क्या कहा? सुनकर हिल गए राहुल! | Parliament Speech",
+   "channel": "Zee News",
+   "url": "https://youtu.be/Di9Z1pOlFxA",
+   "views": 44717,
+   "perHour": 9542,
+   "times": 14.2,
+   "hours": 5,
+   "short": false
   }
  ],
  "shorts": [
@@ -658,150 +670,158 @@
    "title": "250 KILO Silver VANISHED in India Without A Single Clue! Crazy Jaipur Heist #shorts",
    "channel": "FactTechz",
    "url": "https://youtu.be/-O1g_3yIf1I",
-   "views": 162342,
-   "perHour": 53835,
-   "times": 0.1,
-   "hours": 3,
+   "views": 6264434,
+   "perHour": 369941,
+   "times": 4.3,
+   "hours": 17,
    "short": true
   },
   {
    "title": "lol! Your 'Cooking Oil' Will Now Power AIRPLANES in India! SAF Fuel #shorts",
    "channel": "FactTechz",
    "url": "https://youtu.be/0xEuQXpPtjg",
-   "views": 5467575,
-   "perHour": 50113,
+   "views": 5588892,
+   "perHour": 45429,
    "times": 3.9,
-   "hours": 109,
-   "short": true
-  },
-  {
-   "title": "Christmas Trees HYPOCRISY Exposed!",
-   "channel": "Dhruv Rathee",
-   "url": "https://youtu.be/H0I1YOWHoZo",
-   "views": 2874148,
-   "perHour": 46653,
-   "times": 0.2,
-   "hours": 62,
+   "hours": 123,
    "short": true
   },
   {
    "title": "Why Bathroom is A 'HUGE Problem' in Vande Bharat Trains in India? #shorts",
    "channel": "FactTechz",
    "url": "https://youtu.be/J9dlTRV0V3M",
-   "views": 2812048,
-   "perHour": 46208,
-   "times": 2,
-   "hours": 61,
+   "views": 3084074,
+   "perHour": 41245,
+   "times": 2.1,
+   "hours": 75,
    "short": true
   },
   {
-   "title": "Why Indian Truck Drivers 'REJECTING Good Roads' & Choosing Old Bad NORMAL Roads? #shorts",
-   "channel": "FactTechz",
-   "url": "https://youtu.be/tNOrTJ9ufhs",
-   "views": 3097162,
-   "perHour": 28387,
-   "times": 2.2,
-   "hours": 109,
-   "short": true
-  },
-  {
-   "title": "Jio Airtel Plzzz Come To Our Country! India’s Huge Data Advantage #shorts",
-   "channel": "FactTechz",
-   "url": "https://youtu.be/B-BuSzS5nNw",
-   "views": 1360862,
-   "perHour": 22362,
-   "times": 1,
-   "hours": 61,
+   "title": "Christmas Trees HYPOCRISY Exposed!",
+   "channel": "Dhruv Rathee",
+   "url": "https://youtu.be/H0I1YOWHoZo",
+   "views": 2962954,
+   "perHour": 39231,
+   "times": 0.2,
+   "hours": 76,
    "short": true
   },
   {
    "title": "Why Railway Actually LAUGHS When YOU Travel Without Ticket? Insane Fine Economics #shorts",
    "channel": "FactTechz",
    "url": "https://youtu.be/8AHjHGtRV9M",
-   "views": 63176,
-   "perHour": 20888,
-   "times": 0,
-   "hours": 3,
+   "views": 656231,
+   "perHour": 38733,
+   "times": 0.5,
+   "hours": 17,
    "short": true
   },
   {
-   "title": "World's 1st 'FIRE Train' - Ghost Rider Train Shocked Everyone! #shorts",
-   "channel": "FactTechz",
-   "url": "https://youtu.be/vnt-n4--jGo",
-   "views": 6229587,
-   "perHour": 15200,
-   "times": 4.5,
-   "hours": 410,
+   "title": "Syed Suhail | ट्रेन में भूलकर भी न करें ये गलती, वरना होगी जेल! | #shorts #ndtv #indianrailways",
+   "channel": "NDTV India",
+   "url": "https://youtu.be/KyFtcjNsyus",
+   "views": 290430,
+   "perHour": 33505,
+   "times": 22.6,
+   "hours": 9,
    "short": true
   },
   {
-   "title": "From Today, I Will NEVER Type My Phone Password in PUBLIC! #shorts",
-   "channel": "FactTechz",
-   "url": "https://youtu.be/2bjb3KVhwak",
-   "views": 2960796,
-   "perHour": 14430,
-   "times": 2.1,
-   "hours": 205,
+   "title": "Viral Shorts : अवैध टोल के विरोध में सपा नेता कार्तिकेय राणा ने चलाया ट्रैक्टर, हुई गिरफ़्तारी #viral",
+   "channel": "ABP NEWS",
+   "url": "https://youtu.be/Ttbc8qgcDPA",
+   "views": 34694,
+   "perHour": 27457,
+   "times": 16.3,
+   "hours": 1,
    "short": true
   },
   {
-   "title": "A BIG PROBLEM in Indian Bullet Train! Why Its So SLOW Compare To Other Countries #shorts",
+   "title": "Why Indian Truck Drivers 'REJECTING Good Roads' & Choosing Old Bad NORMAL Roads? #shorts",
    "channel": "FactTechz",
-   "url": "https://youtu.be/3Oe4fOq5hUo",
-   "views": 9091353,
-   "perHour": 13990,
-   "times": 6.5,
-   "hours": 650,
+   "url": "https://youtu.be/tNOrTJ9ufhs",
+   "views": 3219515,
+   "perHour": 26170,
+   "times": 2.2,
+   "hours": 123,
+   "short": true
+  },
+  {
+   "title": "lol! Why UPI Still FREE? The REAL Crazy Reason! India’s Digital Infra #shorts",
+   "channel": "FactTechz",
+   "url": "https://youtu.be/mVvlAT0jnYc",
+   "views": 375521,
+   "perHour": 22175,
+   "times": 0.3,
+   "hours": 17,
+   "short": true
+  },
+  {
+   "title": "Viral Car Stunt : चलती कार पर के उपर बैठकर ही नहाने लगा युवक! #shorts #carstunts",
+   "channel": "ABP NEWS",
+   "url": "https://youtu.be/oGrUKlrqeDQ",
+   "views": 20293,
+   "perHour": 20293,
+   "times": 12.1,
+   "hours": 1,
    "short": true
   }
  ],
  "instagram": [
   {
-   "title": "A baby boy was born mid-air aboard an Air Caraïbes flight travelling from Guadeloupe to Paris. 👶 The airline has gifted him one free flight",
-   "url": "https://www.instagram.com/p/DhVP9_OySnB/",
-   "likes": 130548,
-   "comments": 151,
+   "title": "A U.S. warship sailing within sight of Cuba on Christmas Eve has many wondering if a strike is imminent. ",
+   "url": "https://www.instagram.com/p/DhbTQdCGOgP/",
+   "likes": 59249,
+   "comments": 3673,
    "reel": false,
-   "hours": 87
+   "hours": 44
   },
   {
    "title": "Dr. Homi Jehangir Bhabha 🇮🇳 — The visionary scientist who helped India build the foundation of its nuclear independence.",
    "url": "https://www.instagram.com/p/DhNsg5XxZVs/",
-   "likes": 64771,
-   "comments": 716,
+   "likes": 65945,
+   "comments": 728,
    "reel": false,
-   "hours": 157
-  },
-  {
-   "title": "A U.S. warship sailing within sight of Cuba on Christmas Eve has many wondering if a strike is imminent. ",
-   "url": "https://www.instagram.com/p/DhbTQdCGOgP/",
-   "likes": 56204,
-   "comments": 3554,
-   "reel": false,
-   "hours": 30
+   "hours": 171
   },
   {
    "title": "क्या रूस अपनी घटती आबादी को बढ़ाने के लिए विदेशी पुरुषों को शादी और परिवार बसाने के लिए आर्थिक प्रोत्साहन दे रहा है? 🇷🇺",
    "url": "https://www.instagram.com/p/DhPpQjONebT/",
-   "likes": 54560,
-   "comments": 2327,
+   "likes": 55999,
+   "comments": 2398,
    "reel": false,
-   "hours": 139
+   "hours": 153
   },
   {
-   "title": "अल जज़ीरा को दिए एक इंटरव्यू में इतिहासकार विलियम डेलरिम्पल ने कहा कि भारत के पास दुनिया को बताने के लिए गौरवशाली और असाधारण इतिहास है, लेकि",
-   "url": "https://www.instagram.com/p/DhXembwAl03/",
-   "likes": 42382,
-   "comments": 1291,
+   "title": "हरियाणा के पानीपत में हिंदू सेना के जितेंद्र शास्त्री द्वारा सांता क्लॉज के पुतले को बाइक से बांधकर सड़क पर घसीटने का मामला सामने आया है। इस",
+   "url": "https://www.instagram.com/p/DhVYjFypHBu/",
+   "likes": 46445,
+   "comments": 4695,
    "reel": false,
-   "hours": 66
+   "hours": 99
+  },
+  {
+   "title": "🔥 20 साल बाद पिता की हत्या का बदला! 8 महीने का था जब पिता को मार दिया गया था",
+   "url": "https://www.instagram.com/p/DhGEE-RBtVX/",
+   "likes": 23532,
+   "comments": 1607,
+   "reel": false,
+   "hours": 242
+  },
+  {
+   "title": "🚨 BTS CRAZE: FIVE MINOR GIRLS LEAVE HOME IN DELHI WITH A DREAM OF REACHING SOUTH KOREA! 🇰🇷",
+   "url": "https://www.instagram.com/p/DhKioESymaX/",
+   "likes": 26770,
+   "comments": 257,
+   "reel": false,
+   "hours": 200
   }
  ],
  "ours": [
   {
    "title": "शेख हसीना की वतन वापसी का ऐलान और दिल्ली में हाई-लेवल सीक्रेट बैठक: 25 दिसंबर से पहले क्या पक रहा है?",
    "url": "https://www.facebook.com/reel/1047760810993018/",
-   "views": 524,
+   "views": 525,
    "likes": 3,
    "comments": 0
   },
@@ -839,245 +859,245 @@
    "id": "colon",
    "name": "नाम: फिर बात वाला title",
    "lift": 1.11,
-   "videos": 299
+   "videos": 323
   },
   {
    "id": "number",
    "name": "title में संख्या",
    "lift": 1.1,
-   "videos": 134
+   "videos": 143
   },
   {
    "id": "question",
    "name": "सवाल वाला title",
-   "lift": 0.9,
-   "videos": 184
+   "lift": 1,
+   "videos": 183
   },
   {
    "id": "short",
    "name": "60 अक्षर से छोटा title",
-   "lift": 0.9,
-   "videos": 206
+   "lift": 1,
+   "videos": 168
   },
   {
    "id": "hashtag",
    "name": "title में hashtag",
-   "lift": 0.8,
-   "videos": 158
+   "lift": 0.9,
+   "videos": 133
   }
  ],
  "competitors": [
   {
    "name": "Aaj Tak",
    "subs": 75700000,
-   "normal": 162,
+   "normal": 181,
    "unit": "views/hour",
-   "shorts": 80,
+   "shorts": 82,
    "best": {
-    "title": "Virat Kohli News LIVE: फैंस ने घेरी कार, विराट कोहली को गुस्सा आया | Karnataka | Kabini | Aaj Tak",
+    "title": "AAJTAK 2 LIVE | शेख हसीना की घर वापसी की कोशिश नाकाम, किया नया एलान! | AT2 LIVE",
     "channel": "Aaj Tak",
-    "url": "https://youtu.be/kOdhGTnTPOg",
-    "views": 354706,
-    "perHour": 32410,
-    "times": 200.1,
-    "hours": 11,
+    "url": "https://youtu.be/b7cA3hIkDOU",
+    "views": 218743,
+    "perHour": 218743,
+    "times": 1208.5,
+    "hours": 1,
     "short": false
    }
   },
   {
    "name": "ABP NEWS",
    "subs": 51600000,
-   "normal": 636,
+   "normal": 1681,
    "unit": "views/hour",
-   "shorts": 66,
+   "shorts": 55,
    "best": {
-    "title": "Viral Video: Delhi में गड्ढे में गिरा Delivery Boy का Phone, फिर जो हुआ... #ytshorts #viralshorts",
+    "title": "Viral Shorts : अवैध टोल के विरोध में सपा नेता कार्तिकेय राणा ने चलाया ट्रैक्टर, हुई गिरफ़्तारी #viral",
     "channel": "ABP NEWS",
-    "url": "https://youtu.be/9nq9Bb-H5xk",
-    "views": 218229,
-    "perHour": 10460,
-    "times": 16.4,
-    "hours": 21,
+    "url": "https://youtu.be/Ttbc8qgcDPA",
+    "views": 34694,
+    "perHour": 27457,
+    "times": 16.3,
+    "hours": 1,
     "short": true
    }
   },
   {
    "name": "Zee News",
    "subs": 42500000,
-   "normal": 42,
+   "normal": 674,
    "unit": "views/hour",
-   "shorts": 88,
+   "shorts": 62,
    "best": {
-    "title": "Jammu Kashmir Snowfall LIVE: कश्मीर में लगी इमरजेंसी? 24 घंटों में 'महातबाही'? | Heavy Snofall Alert",
+    "title": "Heavy Snowfall In Kashmir LIVE : भयंकर बर्फबारी..12 जिलों में 'तबाही' का अलर्ट..सब कुछ बंद.. LIVE",
     "channel": "Zee News",
-    "url": "https://youtu.be/gx7Txs1SjSw",
-    "views": 25101,
-    "perHour": 2912,
-    "times": 69.3,
-    "hours": 9,
+    "url": "https://youtu.be/9_yhewj_VPE",
+    "views": 15915,
+    "perHour": 15915,
+    "times": 23.6,
+    "hours": 1,
     "short": false
    }
   },
   {
    "name": "NDTV India",
-   "subs": 27700000,
-   "normal": 2188,
+   "subs": 27800000,
+   "normal": 1482,
    "unit": "views/hour",
-   "shorts": 59,
+   "shorts": 42,
    "best": {
-    "title": "Syed Suhail | Gold Price Crash | सोना खरीदना कितना महंगा हुआ? #shorts #goldprice",
+    "title": "बांग्लादेश में शेख हसीना को नहीं मिली एंट्री!  Sheikh Hasina | Bangladesh Protest | Awami League",
     "channel": "NDTV India",
-    "url": "https://youtu.be/JRo6PX88H4w",
-    "views": 28707,
-    "perHour": 14823,
-    "times": 6.8,
-    "hours": 2,
-    "short": true
+    "url": "https://youtu.be/ceKA8xPRHok",
+    "views": 135043,
+    "perHour": 103263,
+    "times": 69.7,
+    "hours": 1,
+    "short": false
    }
   },
   {
    "name": "The Lallantop",
    "subs": 35100000,
-   "normal": 2319,
+   "normal": 4630,
    "unit": "views/hour",
-   "shorts": 38,
+   "shorts": 30,
    "best": {
-    "title": "Kashmir Snowfall: कार में दम घुटा, घरों में घुसा बर्फ, Sonmarg से Gurez Valley तक तबाही",
+    "title": "रिचार्ज खत्म होते ही Jio Incoming बंद? Incoming, OTP और TRAI के 90 दिन का पूरा सच",
     "channel": "The Lallantop",
-    "url": "https://youtu.be/34_QFZ4tkjQ",
-    "views": 404038,
-    "perHour": 27857,
-    "times": 12,
-    "hours": 15,
+    "url": "https://youtu.be/gnez31IEFb8",
+    "views": 656222,
+    "perHour": 85353,
+    "times": 18.4,
+    "hours": 8,
     "short": false
    }
   },
   {
    "name": "News Tak",
    "subs": 12200000,
-   "normal": 418,
+   "normal": 683,
    "unit": "views/hour",
-   "shorts": 28,
+   "shorts": 29,
    "best": {
-    "title": "Chhattisgarh Municipal Results: नगर निगम चुनाव में कांग्रेस-बीजेपी में से किसने मारी बाजी?",
+    "title": "Rahul Gandhi ने Parliament में ऐसा क्या बोला कि हो गया घमासान?",
     "channel": "News Tak",
-    "url": "https://youtu.be/EF8i7QVuGLI",
-    "views": 136082,
-    "perHour": 7810,
-    "times": 18.7,
-    "hours": 17,
+    "url": "https://youtu.be/VvwXQIpgs7A",
+    "views": 151015,
+    "perHour": 32153,
+    "times": 47.1,
+    "hours": 5,
     "short": false
    }
   },
   {
    "name": "Bharat Tak",
    "subs": 7490000,
-   "normal": 557,
+   "normal": 1051,
    "unit": "views/hour",
-   "shorts": 26,
+   "shorts": 28,
    "best": {
-    "title": "Tejas Mk2 Fighter Jet का पहला Prototype हुआ तैयार, उड़ान भरने के लिए तैयार?",
+    "title": "India-Bangladesh Border पर Camera के सामने रोने लगीं Sheikh Hasina !",
     "channel": "Bharat Tak",
-    "url": "https://youtu.be/wpB7NLmsKvU",
-    "views": 46017,
-    "perHour": 1840,
-    "times": 3.3,
-    "hours": 25,
+    "url": "https://youtu.be/Rd45Nm2tE_0",
+    "views": 183800,
+    "perHour": 21234,
+    "times": 20.2,
+    "hours": 9,
     "short": false
    }
   },
   {
    "name": "Crime Tak",
    "subs": 13600000,
-   "normal": 20301,
-   "unit": "views",
-   "shorts": 16,
+   "normal": 801,
+   "unit": "views/hour",
+   "shorts": 10,
    "best": {
-    "title": "हादसे से उभरकर पटना लौटे Khan Sir, महावीर मंदिर और हाईकोर्ट मजार पहुंचे",
+    "title": "EP 2411:चलती Scooty पर Girlfriend का गला काटा, Coimbatore मर्डर केसे की पूरी कहानी",
     "channel": "Crime Tak",
-    "url": "https://youtu.be/EK1rIu8gaUY",
-    "views": 525627,
-    "perHour": 5681,
-    "times": 25.9,
-    "hours": 93,
+    "url": "https://youtu.be/0a3FJNwerrA",
+    "views": 29388,
+    "perHour": 15166,
+    "times": 18.9,
+    "hours": 2,
     "short": false
    }
   },
   {
    "name": "Nitish Rajput",
    "subs": 8730000,
-   "normal": 10245252,
+   "normal": 10246630,
    "unit": "views",
    "shorts": 0,
    "best": {
     "title": "Planning Of Article 370 Removal",
     "channel": "Nitish Rajput",
     "url": "https://youtu.be/3wCnVvdrqy8",
-    "views": 46353888,
-    "perHour": 1902,
+    "views": 46356753,
+    "perHour": 1901,
     "times": 4.5,
-    "hours": 24373,
+    "hours": 24387,
     "short": false
    }
   },
   {
    "name": "Dhruv Rathee",
    "subs": 33500000,
-   "normal": 13172507,
+   "normal": 13173217,
    "unit": "views",
    "shorts": 28,
    "best": {
     "title": "How Japan Became a SUPERPOWER? | World's Greatest Comeback | Dhruv Rathee",
     "channel": "Dhruv Rathee",
     "url": "https://youtu.be/Clzax3wVBtg",
-    "views": 28818835,
-    "perHour": 9964,
+    "views": 28842805,
+    "perHour": 9924,
     "times": 2.2,
-    "hours": 2892,
+    "hours": 2906,
     "short": false
    }
   },
   {
    "name": "FactTechz",
-   "subs": 21700000,
-   "normal": 1391209,
+   "subs": 21800000,
+   "normal": 1440997,
    "unit": "views",
    "shorts": 90,
    "best": {
     "title": "A BIG PROBLEM in Indian Bullet Train! Why Its So SLOW Compare To Other Countries #shorts",
     "channel": "FactTechz",
     "url": "https://youtu.be/3Oe4fOq5hUo",
-    "views": 9091353,
-    "perHour": 13990,
-    "times": 6.5,
-    "hours": 650,
+    "views": 9153665,
+    "perHour": 13790,
+    "times": 6.4,
+    "hours": 664,
     "short": true
    }
   },
   {
    "name": "Abhi and Niyu",
    "subs": 6640000,
-   "normal": 663433,
+   "normal": 664249,
    "unit": "views",
-   "shorts": 40,
+   "shorts": 38,
    "best": {
     "title": "Mystery of Indus Valley Civilization explained | Abhi and Niyu",
     "channel": "Abhi and Niyu",
     "url": "https://youtu.be/Es_VAOsNrUQ",
-    "views": 2445507,
-    "perHour": 1219,
+    "views": 2445755,
+    "perHour": 1210,
     "times": 3.7,
-    "hours": 2007,
+    "hours": 2021,
     "short": false
    }
   }
  ],
  "advice": [
-  "नाम: फिर बात वाला title वाले videos अपने channel के बाकी videos से 1.11 गुना चले (299 videos पर मापा गया)।",
-  "“EP 2409: एक ख़ूनी BirthDay और Breakup Party, पहले Cake काटा ” की तरह क्राइम मिस्ट्री में टाइटल में नंबर और colon का उपयोग करें, जिससे व्यूज और ऑडियंस रिटेंशन बढ़ता है।",
-  "“A BIG PROBLEM in Indian Bullet Train! Why Its So SLOW Compar” की तरह इंफ्रास्ट्रक्चर के फैक्ट्स पर तुलनात्मक केस स्टडी बनाएं और थंबनेल में असली वजह को सस्पेंस में रखें।",
-  "““Supernova Tower se chal raha tha ₹50 Lakh ka international ” की तरह सुपरनोवा टॉवर जैसे हाई-प्रोफाइल साइबर फ्रॉड मामलों पर पहला 5 सेकंड का दमदार ऑडियो hook तैयार करें।",
-  "“Bareilly IPS Anshika Verma का तगड़ा काम, लफंगों का मीटर डाउन” की तरह यूपी पुलिस के रियल एक्शन और जांबाज अफसरों पर बायोग्राफिकल क्राइम रील्स बनाकर शेयर्स बढ़ाएं।",
-  "“सावधान! आप जिस ब्रांडेड शराब को पी रहे हैं, कहीं वो कबाड़ की” की तरह नकली सामान के बड़े रैकेट का पर्दाफाश करने वाले अवेयरनेस कंटेंट में व्यावहारिक चेतावनी के साथ वीडियो खत्म करें।"
+  "नाम: फिर बात वाला title वाले videos अपने channel के बाकी videos से 1.11 गुना चले (323 videos पर मापा गया)।",
+  "“रिचार्ज खत्म होते ही Jio Incoming बंद? Incoming, OTP और TRAI” की तरह टाइटल में संख्या और कोलन का इस्तेमाल करें, जैसे 'Jio Rules: 90 दिन का सच', इससे सीटीआर बढ़ता है।",
+  "““Supernova Tower se chal raha tha ₹50 Lakh ka international ” की तरह हुक में सीधे लोकेशन और रकम (जैसे सुपरनोवा टावर ₹50 लाख स्कैम) बताकर दर्शकों की उत्सुकता बढ़ाएं।",
+  "“सावधान! आप जिस ब्रांडेड शराब को पी रहे हैं, कहीं वो कबाड़ की” की तरह दैनिक जीवन से जुड़े खतरों पर अवेयरनेस वाले Shorts बनाएं, जिससे लोग तुरंत कमेंट्स में शेयर करें।",
+  "“EP 2411:चलती Scooty पर Girlfriend का गला काटा, Coimbatore मर” की तरह क्राइम स्टोरीज़ में केस का सस्पेंस टाइटल में कोलन और नंबर के साथ जोड़कर रिटेंशन बेहतर करें।",
+  "“🔥 20 साल बाद पिता की हत्या का बदला! 8 महीने का था जब पिता क” की तरह सस्पेंस और बदले वाली सच्ची कहानियों में '20 साल बाद बदला' जैसे स्ट्रॉन्ग हुक का इस्तेमाल करें।"
  ]
 }
