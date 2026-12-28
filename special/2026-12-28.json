@@ -1,0 +1,441 @@
+{
+ "slot": "2026-12-28T17:50:00+05:30",
+ "topicInfo": {
+  "topic": "भारतीय बैंकों पर लगातार साइबर अटैक: क्यों नहीं रुक रहे, और आप कैसे बचें",
+  "entity": "Cyberattacks on Indian banks",
+  "category": "news",
+  "angle": "Bank after bank in India reports cyber incidents in December 2026; why banks and RBI cannot stop them and how customers protect themselves",
+  "why_watch": "आखिर एक के बाद एक बैंक ही क्यों?",
+  "evergreen": false,
+  "search_queries": [
+   "India banks cyberattack December 2026"
+  ],
+  "news_query": "bank cyber attack RBI",
+  "sources": [
+   "https://www.etvbharat.com/hi/business/banking-cyber-attack-from-sbi-bank-of-india-to-sbi-life-insurance-several-financial-institutions-face-digital-threats-in-2-months-hin26122502264",
+   "https://www.outlookmoney.com/banking/cyberattacks-hit-sbi-bank-of-india-and-six-other-banks-is-your-bank-among-them",
+   "https://edgeconsultancykw.com/indian-banks-cyber-incidents-bank-of-india-suspends-transfers/",
+   "https://pressinsider.com/technology/rbi-banks-cyberattack-checks-software-flaws/",
+   "https://insight.tmcnet.com/insight/indian-bank-cyberattacks-prompt-calls-for-ethical-hacking-384b88",
+   "https://thefederal.com/category/states/west/maharashtra/rs-9254-cr-bank-of-maharashtra-cyber-fraud-couple-arrested-in-pune-cash-cards-seized-267609",
+   "https://www.etvbharat.com/hi/business/bank-cyber-fraud-rbi-cyber-security-rules-mandates-6-hour-incident-reporting-and-offers-victim-compensation-from-1-january-2027-hin26122601889",
+   "https://finance.yahoo.com/markets/crypto/articles/indian-banks-under-attack-pays-102521797.html"
+  ]
+ },
+ "story": {
+  "title": "एक के बाद एक बैंक पर साइबर अटैक: RBI भी क्यों नहीं रोक पा रहा?",
+  "seo_title": "एक के बाद एक बैंक पर साइबर अटैक: RBI भी क्यों नहीं रोक पा रहा? | Bank Cyber Attack",
+  "hook_type": "direct-address",
+  "backdrops": [
+   "server room dark",
+   "bank vault door",
+   "dark city night"
+  ],
+  "mood": "suspense",
+  "hero": "",
+  "cover": {
+   "small": "बैंकों पर लगातार",
+   "big": "साइबर अटैक",
+   "end": "RBI क्यों नहीं रोक पाया",
+   "strip": "आप कैसे बचें?",
+   "tag": "बैंक अलर्ट"
+  },
+  "beats": [
+   {
+    "text": "सोचिए, आप सुबह उठें और पता चले कि आपका बैंक ही hackers के निशाने पर है!",
+    "key": [
+     "hackers"
+    ],
+    "visual": {
+     "type": "broll",
+     "subject": "hacker typing on a laptop in a dark room",
+     "must_show": "A person typing on a computer or code on a screen in the dark",
+     "place": "",
+     "era": "2020s",
+     "wiki": "",
+     "queries": [
+      "hacker typing dark",
+      "computer code screen"
+     ],
+     "generic": true,
+     "label": "",
+     "sub": "",
+     "illustration": "",
+     "stock": "hacker typing dark",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "इसी दिसंबर में देश के कम से कम 8 बैंकों में साइबर हमले या गड़बड़ी सामने आई। आखिर क्यों?",
+    "key": [
+     "8 बैंकों"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Bank branch or ATM in India",
+     "must_show": "A bank building, bank branch or ATM in India",
+     "place": "India",
+     "era": "2010s-2020s",
+     "wiki": "",
+     "queries": [
+      "bank branch India",
+      "ATM India bank"
+     ],
+     "generic": false,
+     "label": "",
+     "sub": "",
+     "illustration": "",
+     "stock": "atm cash machine",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "14 दिसंबर को कोटक महिंद्रा, फिर इंडियन बैंक, बैंक ऑफ इंडिया और CSB बैंक!",
+    "key": [
+     "कोटक महिंद्रा"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Kotak Mahindra Bank building",
+     "must_show": "A building, office or branch of Kotak Mahindra Bank, Indian Bank or Bank of India",
+     "place": "India",
+     "era": "2010s-2020s",
+     "wiki": "Kotak Mahindra Bank",
+     "queries": [
+      "Kotak Mahindra Bank building",
+      "Bank of India headquarters Mumbai",
+      "Indian Bank building"
+     ],
+     "generic": false,
+     "label": "कोटक महिंद्रा बैंक",
+     "sub": "14 दिसंबर",
+     "illustration": "",
+     "stock": "office building glass",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "कई बैंकों ने कहा, नुकसान नहीं हुआ। लेकिन बैंक ऑफ महाराष्ट्र से करीब 92 करोड़ रुपये उड़ा लिए गए!",
+    "key": [
+     "92 करोड़"
+    ],
+    "visual": {
+     "type": "stat",
+     "subject": "",
+     "must_show": "",
+     "place": "",
+     "era": "",
+     "wiki": "",
+     "queries": [],
+     "generic": false,
+     "label": "",
+     "sub": "",
+     "illustration": "",
+     "stock": "",
+     "fx": "none"
+    },
+    "stat": {
+     "value": 92,
+     "unit": "करोड़ रुपये",
+     "label": "बैंक ऑफ महाराष्ट्र, 14-17 दिसंबर"
+    }
+   },
+   {
+    "text": "पुलिस के मुताबिक hackers ने OTP और payment मंजूर करने वाले सिस्टम से छेड़छाड़ की, और रकम 57 बैंकों में भेज दी।",
+    "key": [
+     "OTP",
+     "57 बैंकों"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Bank of Maharashtra building",
+     "must_show": "A building, office or branch of Bank of Maharashtra",
+     "place": "India",
+     "era": "2010s-2020s",
+     "wiki": "Bank of Maharashtra",
+     "queries": [
+      "Bank of Maharashtra building Pune",
+      "Bank of Maharashtra branch"
+     ],
+     "generic": false,
+     "label": "बैंक ऑफ महाराष्ट्र",
+     "sub": "पुणे",
+     "illustration": "",
+     "stock": "mobile phone payment",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "तो हमले रुक क्यों नहीं रहे? एक्सपर्ट के मुताबिक बैंक आज भी पुराने servers और network पर चल रहे हैं।",
+    "key": [
+     "पुराने servers"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Server room with old servers",
+     "must_show": "Computer servers, server racks or network cables in a server room",
+     "place": "India",
+     "era": "2010s-2020s",
+     "wiki": "",
+     "queries": [
+      "server room racks",
+      "old computer servers",
+      "network cables server"
+     ],
+     "generic": false,
+     "label": "",
+     "sub": "",
+     "illustration": "",
+     "stock": "server room",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "ऊपर से AI! जिस हमले की तैयारी में महीने लगते थे, उसका कुछ काम अब घंटों में हो सकता है।",
+    "key": [
+     "AI"
+    ],
+    "visual": {
+     "type": "broll",
+     "subject": "artificial intelligence data on screens",
+     "must_show": "Lines of code, data or digital network on a screen",
+     "place": "",
+     "era": "2020s",
+     "wiki": "",
+     "queries": [
+      "data code screen",
+      "digital network"
+     ],
+     "generic": true,
+     "label": "",
+     "sub": "",
+     "illustration": "",
+     "stock": "data code screen",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "और RBI? वो नियम और चेतावनी देता है, लेकिन पहरेदारी हर बैंक को खुद करनी होती है।",
+    "key": [
+     "RBI"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Reserve Bank of India building",
+     "must_show": "The Reserve Bank of India building, its sign or seal",
+     "place": "India",
+     "era": "2010s-2020s",
+     "wiki": "Reserve Bank of India",
+     "queries": [
+      "Reserve Bank of India building Mumbai",
+      "Reserve Bank of India headquarters"
+     ],
+     "generic": false,
+     "label": "भारतीय रिजर्व बैंक",
+     "sub": "मुंबई",
+     "illustration": "",
+     "stock": "mumbai buildings",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "रिपोर्ट के मुताबिक RBI ने 20 दिसंबर को 22 कमजोरियों का alert भेजा, जिनका फायदा hackers पहले से उठा रहे थे।",
+    "key": [
+     "22",
+     "alert"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Sanjay Malhotra, Governor of the Reserve Bank of India",
+     "must_show": "Sanjay Malhotra, or the Reserve Bank of India building or office",
+     "place": "India",
+     "era": "2010s-2020s",
+     "wiki": "Sanjay Malhotra",
+     "queries": [
+      "Sanjay Malhotra RBI Governor",
+      "Reserve Bank of India New Delhi"
+     ],
+     "generic": false,
+     "label": "RBI का alert",
+     "sub": "20 दिसंबर",
+     "illustration": "",
+     "stock": "warning red light",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "यानी चोर को खिड़की पहले से पता थी!",
+    "key": [
+     "खिड़की"
+    ],
+    "visual": {
+     "type": "text",
+     "subject": "",
+     "must_show": "",
+     "place": "",
+     "era": "",
+     "wiki": "",
+     "queries": [],
+     "generic": false,
+     "label": "",
+     "sub": "",
+     "illustration": "an old Indian house at night with one open window, moonlight, no people, seen from outside",
+     "stock": "",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "पुणे पुलिस ने एक दंपति को गिरफ्तार किया है, पर सभी हमलों में एक ही गैंग का सबूत नहीं मिला।",
+    "key": [
+     "पुणे पुलिस"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Police in Pune, Maharashtra",
+     "must_show": "Indian police officers, a police vehicle or a police station in Maharashtra",
+     "place": "India",
+     "era": "2010s-2020s",
+     "wiki": "Pune City Police",
+     "queries": [
+      "Pune police",
+      "Maharashtra police vehicle",
+      "Maharashtra Police"
+     ],
+     "generic": false,
+     "label": "पुणे पुलिस",
+     "sub": "27 दिसंबर",
+     "illustration": "",
+     "stock": "police lights night",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "तो आप कैसे बचें? OTP, PIN किसी को न बताएं, अनजान link न खोलें, और refund दिलाने वाले फोन से सावधान रहें।",
+    "key": [
+     "OTP, PIN"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Person using a smartphone for digital payment in India",
+     "must_show": "A hand or person using a mobile phone, or a debit card with a phone",
+     "place": "India",
+     "era": "2010s-2020s",
+     "wiki": "",
+     "queries": [
+      "mobile payment India smartphone",
+      "person using smartphone India",
+      "debit card phone"
+     ],
+     "generic": false,
+     "label": "",
+     "sub": "",
+     "illustration": "",
+     "stock": "using smartphone hand",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "पैसा कट जाए, तो फौरन बैंक को बताएं और 1930 पर call करें।",
+    "key": [
+     "1930"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Phone call on a mobile phone",
+     "must_show": "A person making a phone call or a hand holding a mobile phone",
+     "place": "India",
+     "era": "2010s-2020s",
+     "wiki": "",
+     "queries": [
+      "phone call mobile India",
+      "man talking on mobile phone India"
+     ],
+     "generic": false,
+     "label": "साइबर हेल्पलाइन",
+     "sub": "1930",
+     "illustration": "",
+     "stock": "man calling phone",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "1 जनवरी से नया नियम है, गलती बैंक की तो आपकी जिम्मेदारी zero, पर बाहरी सेंध में 5 दिन के अंदर शिकायत जरूरी है।",
+    "key": [
+     "zero",
+     "5 दिन"
+    ],
+    "visual": {
+     "type": "text",
+     "subject": "",
+     "must_show": "",
+     "place": "",
+     "era": "",
+     "wiki": "",
+     "queries": [],
+     "generic": false,
+     "label": "",
+     "sub": "",
+     "illustration": "an old bank vault door slightly open, dramatic light, no text",
+     "stock": "",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "यानी एक तरफ digital रफ्तार, दूसरी तरफ पुराने ताले! अब देखना यह है कि पहले बैंक जागेंगे या अगला हमला होगा?",
+    "key": [
+     "पुराने ताले"
+    ],
+    "visual": {
+     "type": "text",
+     "subject": "",
+     "must_show": "",
+     "place": "",
+     "era": "",
+     "wiki": "",
+     "queries": [],
+     "generic": false,
+     "label": "",
+     "sub": "",
+     "illustration": "a rusty old padlock on a heavy iron door, dramatic side light, no text",
+     "stock": "",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "आपको क्या लगता है, आपका पैसा कितना सुरक्षित है? Comment में बताइए, और ऐसी खबरों के लिए infax को Follow करें।",
+    "key": [
+     "infax"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Indian rupee banknotes",
+     "must_show": "Indian rupee currency notes",
+     "place": "India",
+     "era": "2010s-2020s",
+     "wiki": "",
+     "queries": [
+      "Indian rupee banknotes",
+      "500 rupee notes India"
+     ],
+     "generic": false,
+     "label": "",
+     "sub": "",
+     "illustration": "",
+     "stock": "counting money",
+     "fx": "none"
+    }
+   }
+  ],
+  "caption": "दिसंबर में एक के बाद एक बैंकों से साइबर हमले की खबरें आईं। आखिर ये रुक क्यों नहीं रहे, और आपका पैसा कैसे सुरक्षित रहेगा?\nपैसा कट जाए तो तुरंत 1930 पर call करें या cybercrime.gov.in पर शिकायत करें।",
+  "question": "क्या आपको अपने बैंक पर पूरा भरोसा है?",
+  "hashtags": [
+   "BankCyberAttack",
+   "CyberFraud",
+   "RBI",
+   "BankOfMaharashtra",
+   "CyberSecurity",
+   "1930Helpline"
+  ],
+  "claims": []
+ }
+}

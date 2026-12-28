@@ -978,10 +978,16 @@ async function mySheetTopic() {
   return null;
 }
 const topicsLib = require('./topics.js');
+// the owner's topic for one fixed slot: "special:<name>" as topic reads special/<name>.json; the reel waits until its slot (2026-12-28)
+function special() {
+  const m = (process.env.TOPIC_OVERRIDE || '').trim().match(/^special:([\w-]+)$/);
+  return m ? JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'special', m[1] + '.json'), 'utf8')) : null;
+}
 async function storyScript(s) {
   if (!STORY()) return stepScript(s);
   need('GEMINI_API_KEY');
   if (process.env.REEL_KIND === 'bulletin') return engine.bulletinScript(s, kit());
+  if (special()) return engine.specialScript(s, kit(), special());
   const manual = (process.env.TOPIC_OVERRIDE || '').trim(), voiceUrl = (process.env.VOICE_URL || '').trim();
   const voice = voiceUrl ? await prepareOwnVoice(s, voiceUrl) : null;
   await engine.script(s, kit(), { manual, voice, sheetTopic: mySheetTopic, isBlocked: (t, entity) => isBlockedTopic(t) || REJECTED.has(t) || REJECTED.has(entity) });
@@ -1364,7 +1370,11 @@ async function doStep(step, runId) {
 // "post-ready" (exactly at the slot, started by the Cloudflare timer): posts the oldest ready reel; if none is ready
 // it makes one on the spot, so a slot is never missed.
 const READY = () => path.join(DIR.logs, 'ready.json');
-const readyQueue = () => { try { return JSON.parse(fs.readFileSync(READY(), 'utf8')); } catch { return []; } };
+const HELD = () => path.join(DIR.logs, 'held.json'); // { runId: "not before this time" }: a reel made for one fixed slot
+const heldTill = (id) => { try { return Date.parse(JSON.parse(fs.readFileSync(HELD(), 'utf8'))[id]) || 0; } catch { return 0; } };
+const allReady = () => { try { return JSON.parse(fs.readFileSync(READY(), 'utf8')); } catch { return []; } };
+// ready for a slot at that time; the reel made for exactly this slot goes first
+const readyQueue = (at = Date.now()) => allReady().filter((id) => heldTill(id) <= at).sort((a, b) => heldTill(b) - heldTill(a));
 const saveReady = (q) => fs.writeFileSync(READY(), JSON.stringify(q, null, 1));
 // script -> pictures -> voice -> render; a topic rejected for its pictures is dropped and the next one is tried (3 topics at most)
 async function makeReel() {
@@ -1381,10 +1391,11 @@ async function makeReel() {
 }
 async function makeAhead() {
   // GitHub starts this up to 3 h late, sometimes after its slot; then a reel was already waiting or made on the spot
-  if (readyQueue().length) { log('a reel is already waiting for the next slot: nothing to make'); return { status: 'already-ready' }; }
+  if (!special() && readyQueue(Date.now() + 4 * 3600e3).length) { log('a reel is already waiting for the next slot: nothing to make'); return { status: 'already-ready' }; }
   const s = await makeReel(), id = s.runId;
   fs.writeFileSync(path.join(DIR.output, `ready_${id}.json`), JSON.stringify(s, null, 1));
-  saveReady([...readyQueue().filter((x) => x !== id), id]);
+  saveReady([...allReady().filter((x) => x !== id), id]);
+  if (special()) fs.writeFileSync(HELD(), JSON.stringify({ [id]: special().slot }));
   fs.appendFileSync(path.join(DIR.output, 'ready-save.txt'), id + '\n');
   log(`reel made ahead and waiting for its slot: ${id} (${s.renderDur.toFixed(1)} s)`);
   return { runId: id, status: 'ready', output: s.output };
@@ -1392,7 +1403,7 @@ async function makeAhead() {
 async function postReady() {
   for (const id of readyQueue()) {
     const meta = path.join(DIR.output, `ready_${id}.json`), mp4 = path.join(DIR.output, `reel_${id}.mp4`);
-    if (!fs.existsSync(meta) || !fs.existsSync(mp4)) { log(`ready reel ${id}: files not found, skipped`); saveReady(readyQueue().filter((x) => x !== id)); continue; }
+    if (!fs.existsSync(meta) || !fs.existsSync(mp4)) { log(`ready reel ${id}: files not found, skipped`); saveReady(allReady().filter((x) => x !== id)); continue; }
     const s = JSON.parse(fs.readFileSync(meta, 'utf8'));
     s.output = mp4; s.status = 'ok:render';
     fs.mkdirSync(runDir(id), { recursive: true });
@@ -1401,7 +1412,7 @@ async function postReady() {
     log('posting the reel made ahead: ' + id);
     let st;
     for (const step of ['post', 'finish']) st = await doStep(step, id);
-    saveReady(readyQueue().filter((x) => x !== id));
+    saveReady(allReady().filter((x) => x !== id));
     fs.appendFileSync(path.join(DIR.output, 'ready-posted.txt'), id + '\n');
     return { runId: id, status: st.status, output: st.output, postUrl: st.postUrl || null, igUrl: st.igUrl || null, ytUrl: st.ytUrl || null };
   }

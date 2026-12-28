@@ -6,7 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 const topics = require('./topics.js');
-const { writeStory, factCheck } = require('./story.js');
+const { writeStory, factCheck, normalise } = require('./story.js');
 const { pickVisuals } = require('./visuals.js');
 const { askJson } = require('./ai.js');
 const studio = require('./studio.js');
@@ -94,6 +94,16 @@ async function script(s, c, { manual, voice, sheetTopic, isBlocked }) {
     }
   }
   throw new Error('no topic passed research and fact-check: ' + why);
+}
+
+// a story written and checked by hand for one slot (special/<name>.json, started with the topic "special:<name>")
+async function specialScript(s, c, sp) {
+  const live = research.saved(c.DIR.logs), story = normalise(JSON.parse(JSON.stringify(sp.story)), undefined, 300);
+  Object.assign(s, { engine: 'story', topic: sp.topicInfo.topic, topicSource: 'manual', topicInfo: sp.topicInfo, story,
+    gen: { title: story.title, seo_title: story.seo_title, script: story.script, caption: [story.caption, story.question].join('\n\n'), hashtags: story.hashtags.map((h) => '#' + h), model: 'hand-written', words: story.words } });
+  await addSeo(s, c, live);
+  fs.writeFileSync(path.join(c.runDir(s.runId), 'script.txt'), story.beats.map((b) => b.text).join('\n'), 'utf8');
+  c.log(`special script ok: ${story.words} words, ${story.beats.length} beats`);
 }
 
 // YouTube title, description, tags and hashtags from real searches; without them the reel keeps the writer's own texts
@@ -191,4 +201,4 @@ function remember(s, c) {
   topics.remember(c.DIR.logs, { at: new Date().toISOString(), runId: s.runId, topic: s.topic, entity: s.topicInfo?.entity || '', category: s.topicInfo?.category || '', score: s.topicInfo?.total || null, hook: s.story?.hook_type || '', mood: s.story?.mood || '', dur: s.renderDur, hour: t.getUTCHours() + ':00',
     title: s.gen.title, sources: s.topicInfo?.sources || [], pictures: (s.story?.beats || []).flatMap((b) => (b.shots || []).map((x) => ({ line: b.text.slice(0, 40), score: x.score, src: x.src, page: x.page || '' }))), links: { fb: s.postUrl || '', fbId: s.videoId || '', ig: s.igUrl || '', yt: s.ytUrl || '' } });
 }
-module.exports = { script, bulletinScript, images, render, remember, understand };
+module.exports = { script, specialScript, bulletinScript, images, render, remember, understand };
