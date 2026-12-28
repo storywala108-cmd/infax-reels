@@ -1494,7 +1494,7 @@ if (require.main === module) (async () => {
     if (step === 'retry-yt') return out(await retryYouTube());
     // two strong story reels a day (12 PM and 6 PM); the timer's old midnight / 6 AM calls end here
     if (STORY() && ['make', 'post-ready', 'check'].includes(step)) {
-      const h = new Date(Date.now() + 5.5 * 3600e3).getUTCHours(), ok = step === 'make' ? h >= 8 && h < 18 : h >= 11 && h < 22;
+      const h = new Date(Date.now() + 5.5 * 3600e3).getUTCHours(), ok = step === 'make' ? (h >= 8 && h < 18) || (h >= 20 && process.env.GITHUB_EVENT_NAME === 'workflow_dispatch') /* started by hand in the evening: tomorrow's 12 PM reel */ : h >= 11 && h < 22;
       if (!ok) { log(`${step}: no story reel at this hour (2 a day: 12 PM and 6 PM)`); return out({ status: 'not-this-hour' }); }
     }
     if (step === 'make') { cur = 'make'; return out(await makeAhead()); }
