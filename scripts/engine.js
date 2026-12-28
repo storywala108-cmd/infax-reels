@@ -49,7 +49,7 @@ async function understand(c, topic) {
   return askJson(c.ENV, c.log, {
     name: 'topic plan', temperature: 0.5,
     check: (j) => { if (Array.isArray(j)) j = j[0]; if (!j || !j.entity || !j.search_queries?.length) throw new Error('entity and search_queries are required'); if (!topics.CATEGORIES[j.category]) j.category = 'viral'; return j; },
-    parts: `Topic for a 55-second Hindi documentary video, given by the channel owner: "${topic}". Today is ${new Date().toISOString().slice(0, 10)}.
+    parts: `Topic for a 2-minute Hindi documentary video, given by the channel owner: "${topic}". Today is ${new Date().toISOString().slice(0, 10)}.
 Find the best true story in it. Return JSON {"entity":"main person/place/event in English as Wikipedia titles it","category":"${Object.keys(topics.CATEGORIES).join('|')}","angle":"the story in one English sentence incl. the turn","why_watch":"Hindi question that holds the viewer","evergreen":true,"search_queries":["2-3 English web queries"],"news_query":"short news query if it is a recent event, else empty"}`,
   }).then((j) => ({ ...j, topic }));
 }
@@ -98,7 +98,7 @@ async function script(s, c, { manual, voice, sheetTopic, isBlocked }) {
 
 // a story written and checked by hand for one slot (special/<name>.json, started with the topic "special:<name>")
 async function specialScript(s, c, sp) {
-  const live = research.saved(c.DIR.logs), story = normalise(JSON.parse(JSON.stringify(sp.story)), undefined, 300);
+  const live = research.saved(c.DIR.logs), story = normalise(JSON.parse(JSON.stringify(sp.story)));
   Object.assign(s, { engine: 'story', topic: sp.topicInfo.topic, topicSource: 'manual', topicInfo: sp.topicInfo, story,
     gen: { title: story.title, seo_title: story.seo_title, script: story.script, caption: [story.caption, story.question].join('\n\n'), hashtags: story.hashtags.map((h) => '#' + h), model: 'hand-written', words: story.words } });
   await addSeo(s, c, live);

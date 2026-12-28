@@ -3,10 +3,10 @@
 'use strict';
 const { askJson, WEAK } = require('./ai.js');
 
-const WORDS = { min: 195, target: '210-240', max: 285 }; // ~62-72 s at my 1.1x voice (3.4 words/s); Facebook's API stops at 90 s
+const WORDS = { min: 330, target: '380-440', max: 480 }; // ~110-130 s at my 1.1x voice (3.5 words/s), like the owner's script of 2026-12-28 (454 words)
 const VISUALS = ['photo', 'scene', 'broll', 'map', 'stat', 'timeline', 'quote', 'text'];
 const HOOKS = ['paradox', 'question', 'in-the-action', 'shocking-number', 'object', 'direct-address'];
-const STOCK = /आइए जानते हैं|दोस्तों|रोचक तथ्य|दिलचस्प|हैरान रह जा|पूरा सच यहाँ|कोई नहीं बताएगा|हमने जांच|हमारी पड़ताल|मुझे लगता है|मेरे हिसाब से|आपको बता दें|गौरतलब|उल्लेखनीय|तत्पश्चात|किंतु|अतः|एवं|हेतु|द्वारा किया गया|साबित हो रह|नमस्कार/;
+const STOCK = /आइए जानते हैं|दोस्तों|रोचक तथ्य|हैरान रह जा|पूरा सच यहाँ|कोई नहीं बताएगा|हमने जांच|हमारी पड़ताल|मुझे लगता है|मेरे हिसाब से|आपको बता दें|गौरतलब|उल्लेखनीय|तत्पश्चात|किंतु|अतः|एवं|हेतु|द्वारा किया गया|साबित हो रह|नमस्कार/;
 const count = (s) => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 const clean = (s) => String(s || '').replace(/[\u0966-\u096F]/g, (d) => String(d.charCodeAt(0) - 0x0966)).replace(/\p{Extended_Pictographic}|\uFE0F/gu, '').replace(/[*_#`"“”]/g, '').replace(/\s+/g, ' ').trim();
 
@@ -17,14 +17,36 @@ const SHAPE = `{"title":"","seo_title":"","hook_type":"${HOOKS.join('|')}","back
 "caption":"","question":"","hashtags":[""],"claims":[{"claim":"","source":1}]}`;
 
 const CRIME = `IF THIS IS A CRIME CASE: tell it like a cinematic crime documentary: the time, the street, the seconds before it happened, what the CCTV or witnesses showed according to the reports, the question nobody could answer, the police trail, where the case stands today. Suspense, never gore. Until a court has decided, people are "आरोपी" and acts are "पुलिस के मुताबिक" / "आरोप है". In a rape / sexual assault allegation report only the case itself (complaint, police action, court, protest, questions to the system): never the act, and NOTHING that could identify the victim (name, photo, age with village, family, workplace, school) because Indian law forbids it. If the victim is a minor say only "एक नाबालिग", name nothing smaller than the district, do not name the accused if they are related to the victim, use no scene or photo of any child (only map, court/police footage, text), and keep the focus on the accused's arrest, charges and justice. In a political case stay neutral: what the complaint or agency says, what the other side answers. Never describe HOW to do a crime, never glorify the criminal, never name a victim's family, a minor or a witness, never blame a caste, religion or community. End on what it means for people or what is still unanswered. Visuals: map of the town, stat, real photos of the town/station/road, "broll" (police lights, night road, rain, typing), "text" for the twist; scenes show anonymous people from behind or in silhouette.`;
-// the owner's own script (2026-12-22): every story reel is an explainer told like this
-const SAMPLE = `सोचिए, एक ऐसी नेता, जिसने 15 साल तक बांग्लादेश पर शासन किया, आज उसी देश में उसे मौत की सजा सुनाई जा चुकी है। लेकिन हैरानी की बात यह है कि शेख हसीना फिर भी अपने देश लौटने का ऐलान कर रही हैं! आखिर क्यों?
-5 अगस्त 2024 को छात्र आंदोलन के बाद सत्ता गंवाकर भारत आईं शेख हसीना को नवंबर 2025 में बांग्लादेश की अदालत ने मानवता के खिलाफ अपराधों का दोषी ठहराते हुए मौत की सजा सुनाई थी।
-लेकिन हसीना इस फैसले को राजनीतिक बदले की कार्रवाई बताती हैं। उनका कहना है कि वह अपने लोगों के बीच रहना और आरोपों का सामना करना चाहती हैं।
-लेकिन कहानी में एक और बड़ा मोड़ है! उनकी पार्टी अवामी लीग की राजनीतिक गतिविधियों पर प्रतिबंध है। ऐसे में यह वापसी अपनी पार्टी को दोबारा मजबूत करने की कोशिश भी हो सकती है।
-अब ताजा खबर के मुताबिक, उन्होंने 25 से 27 दिसंबर के बीच लौटने का ऐलान किया है। वहीं बांग्लादेश सरकार का कहना है कि वापसी पर उन्हें कानूनी कार्रवाई का सामना करना पड़ेगा।
-यानी एक तरफ वापसी की जिद, दूसरी तरफ मौत की सजा का खतरा!
-अब देखना यह है कि क्या वो सच में लौटेंगी, या यह सिर्फ एक बड़ा राजनीतिक दांव है? आपको क्या लगता है? Comment में अपनी राय जरूर बताइए। और ऐसी ही देश दुनिया की बड़ी खबरों के पीछे की पूरी कहानी जानने के लिए infax को Follow करना न भूलें।`;
+// the owner's own script (2026-12-28, "always write like this"): the model for every story reel
+const SAMPLE = `सोचिए, आप सुबह उठें और पता चले कि जिस बैंक में आपकी जिंदगीभर की कमाई जमा है, वही बैंक Hackers के निशाने पर है!
+
+दिसंबर में देश के कम से कम 8 बैंकों में Cyber Attack या तकनीकी गड़बड़ी की खबरें सामने आईं। आखिर अचानक बैंकों पर इतने हमले क्यों हो रहे हैं?
+
+14 दिसंबर को Kotak Mahindra Bank, फिर Indian Bank, Bank of India और CSB Bank! कई बैंकों ने दावा किया कि ग्राहकों के पैसों का कोई नुकसान नहीं हुआ। लेकिन Bank of Maharashtra से करीब 92 करोड़ रुपये की धोखाधड़ी का मामला सामने आया। पुलिस के मुताबिक, Hackers ने OTP और Payment Approval सिस्टम से छेड़छाड़ की और रकम 57 अलग-अलग बैंकों में ट्रांसफर कर दी।
+
+लेकिन सवाल है, आखिर ये Cyber Attacks रुक क्यों नहीं रहे?
+
+Experts के मुताबिक, आज भी कई बैंक पुराने Servers और Network Systems पर निर्भर हैं। और अब AI ने Hackers का काम और आसान कर दिया है। जिस Cyber Attack की तैयारी में पहले महीनों लगते थे, उसका कुछ काम अब कुछ ही घंटों में किया जा सकता है।
+
+वहीं RBI नियम और चेतावनियां तो जारी करता है, लेकिन हर बैंक की Security की जिम्मेदारी उसी बैंक की होती है।
+
+रिपोर्ट्स के मुताबिक, RBI ने 20 दिसंबर को बैंकों को 22 ऐसी कमजोरियों को लेकर Alert किया था, जिनका फायदा Hackers पहले से उठा रहे थे। यानी Hackers को बैंक की Security में सेंध लगाने का रास्ता पहले से पता था!
+
+इस मामले में Pune Police ने एक दंपति को गिरफ्तार भी किया है। हालांकि, अभी तक सभी Cyber Attacks के पीछे एक ही गैंग होने का कोई सबूत नहीं मिला है।
+
+अब सवाल है कि आप अपना पैसा कैसे सुरक्षित रखें?
+
+कभी भी अपना OTP या PIN किसी के साथ शेयर न करें। अनजान Links पर क्लिक न करें और Refund दिलाने के नाम पर आने वाले कॉल से सावधान रहें।
+
+अगर आपके खाते से पैसे कट जाते हैं, तो तुरंत अपने बैंक को सूचना दें और Cyber Fraud Helpline 1930 पर कॉल करें।
+
+1 जनवरी से लागू नए नियमों के मुताबिक, अगर गलती बैंक की है, तो ग्राहक की जिम्मेदारी Zero हो सकती है। लेकिन बाहरी Cyber Fraud के मामलों में तय समय के अंदर, यानी 5 दिनों के भीतर शिकायत करना बेहद जरूरी है।
+
+यानी एक तरफ Digital Banking तेजी से आगे बढ़ रही है, तो दूसरी तरफ बैंकों की Security में अब भी पुराने ताले लगे हुए हैं!
+
+अब देखना ये है कि बैंक अपनी Security मजबूत करते हैं या फिर Hackers का अगला निशाना कोई और बैंक बनता है?
+
+आपको क्या लगता है, Digital India में आपका पैसा वाकई सुरक्षित है? Comment में अपनी राय बताइए और ऐसी ही दिलचस्प खबरों के लिए Infax को Follow करना न भूलें!`;
 // the owner's corrected IC-814 script (2026-12-24): the model for finished events: history, facts, old cases
 const SAMPLE_PAST = `क्या आप जानते हैं कि भारत में मौजूद होने के बावजूद एक Hijack हुआ विमान आखिर अमृतसर से कंधार कैसे पहुंच गया? बात 1999 के IC-814 Hijack की है। आखिर भारत में मौजूद होने पर भी यह विमान आतंकियों के हाथ से क्यों निकल गया?
 24 दिसंबर 1999 को काठमांडू से दिल्ली आ रही फ्लाइट IC-814 को पांच पाकिस्तानी आतंकियों ने हाईजैक किया। ईंधन घटने पर कैप्टन देवी शरण ने विमान को अमृतसर हवाई अड्डे पर उतारा। उन्हें उम्मीद थी कि भारतीय एजेंसियां यहीं कार्रवाई करके संकट खत्म कर देंगी। लेकिन दिल्ली में आपदा प्रबंधन टीम की देरी से NSG कमांडो वक्त पर अमृतसर नहीं पहुंचे।
@@ -37,16 +59,20 @@ const isPast = (t) => ['history', 'facts'].includes(t.category) || (t.evergreen 
 const rules = (past) => `HOW TO WRITE (this decides whether people stay)
 - This is an EXPLAINER: someone who has never heard of the subject understands the whole matter at the end: who, what happened, why, what each side says, where it stands now, what may come next.
 - THE MODEL. The channel owner wrote the following script himself. Copy its voice, sentence rhythm, order and connecting words, NOT its facts:
-"""${past ? SAMPLE_PAST : SAMPLE}"""
-- Voice: a confident Hindi storyteller explaining to one person, in clear everyday spoken Hindi, written in HINGLISH exactly like the model: Hindi in Devanagari, and the English words people really use in speech in English letters (Hijack, Action, Comment, Follow, Police, Plan, Flight, Report, Share Market, news, NSG, infax), about 4 to 15 of them in a script. Never Hindi in English letters ("kya", "hai"), never a whole English phrase or sentence; names of people and places stay in Devanagari. Full, flowing sentences of 10 to 28 words that carry cause and effect, broken now and then by a very short punch ("आखिर क्यों?", "लेकिन यहीं कहानी पलट गई!"). Never a chain of chopped 4-word sentences, never a list of facts, never bookish or translated Hindi.
+"""${SAMPLE}"""${past ? `
+This story is OVER, so take the voice, the depth and the length from the model above, and the order of a finished event from this second script of his (yours must be about twice as long and explain more):
+"""${SAMPLE_PAST}"""` : ''}
+- Voice: a confident Hindi storyteller explaining to one person, in clear everyday spoken Hindi, written in HINGLISH exactly like the model: Hindi in Devanagari, and the English words people really use in speech in English letters (Hijack, Action, Comment, Follow, Police, Plan, Flight, Report, Share Market, news, NSG, infax), like the model: about one word in eight. Write the English word with a capital first letter as he does (Hackers, Security, Alert, Experts), and well-known companies, banks, offices and organisations by their English name (Bank of India, Pune Police, RBI). Never Hindi in English letters ("kya", "hai"), never a whole English phrase or sentence; names of people, cities and countries stay in Devanagari. Full, flowing sentences of 10 to 28 words that carry cause and effect, broken now and then by a very short punch ("आखिर क्यों?", "लेकिन यहीं कहानी पलट गई!"). Never a chain of chopped 4-word sentences, never a list of facts, never bookish or translated Hindi.
 - ORDER:
-  1. HOOK (beat 1-2, 25 to 45 words): "सोचिए, ..." / "क्या आप जानते हैं, ..." / "एक ऐसा ..., जिसने ..." builds a picture of the person or thing at its height, then the shocking contradiction, then the short question "आखिर क्यों?" / "आखिर कैसे?" / "लेकिन ऐसा हुआ क्या?". The main name is spoken inside the hook. Vary the opening from the recent hooks.
+  1. HOOK (beats 1-4, 40 to 65 words): "सोचिए, ..." / "क्या आप जानते हैं, ..." / "एक ऐसा ..., जिसने ..." builds a picture of the person or thing at its height, then the shocking contradiction, then the short question "आखिर क्यों?" / "आखिर कैसे?" / "लेकिन ऐसा हुआ क्या?". The main name is spoken inside the hook. Vary the opening from the recent hooks.
   2. BACKGROUND: the one or two dated events that made it happen, told so that the hook makes sense.
   3. THE OTHER SIDE / THE REASON: "लेकिन ..." what the person, the accused, the government or the opponents say; in history or facts: why everybody believed otherwise.
   4. THE TWIST around the middle: "लेकिन कहानी में एक और बड़ा मोड़ है!" (new wording each time) and the fact that changes how you see it, with what it means ("ऐसे में ... भी हो सकती है").
   5. ${past ? 'HOW IT ENDED: step by step to the final outcome and its price, each step caused by the one before; then what came of it. This story is over: never "अब ताजा खबर" or "अब देखना यह है कि".' : 'NOW: the newest development with its date ("अब ताजा खबर के मुताबिक ..."), and the answer of the other side ("वहीं ...").'}
+  5b. ${past ? 'WHAT IT CHANGED: what this event changed for people or the country, and what we learn from it.' : 'WHAT IT MEANS FOR THE VIEWER: "अब सवाल है कि ...": how it touches ordinary people, and, whenever the sources give it, what exactly to do, which number to call, which rule or right or deadline applies (as in the model). Leave the advice out when the story touches no one\'s daily life.'}
   6. THE SUM in one line with two halves: "यानी एक तरफ ..., तो दूसरी तरफ ..."
   7. THE OPEN QUESTION: ${past ? '"लेकिन सबसे बड़ा सवाल यही है कि अगर ... , तो क्या ... सकता था?" (the turning point, seen the other way)' : '"अब देखना यह है कि ... या ...?"'} then "आपको क्या लगता है?" with one specific question and an invitation to comment, then the follow line that names the channel "infax" ("ऐसी ही ... के पीछे की पूरी कहानी जानने के लिए infax को Follow करना न भूलें"; vary the wording a little).
+- DETAIL: explain in depth like the model. Every WHY gets its reasons one by one, each in a full sentence of its own; the viewer must not be left with an open "how?" or "why?" that the sources answer. Never stretch with repetition or empty lines: if the sources give less, stay at the lower end of the length.
 - At least 4 questions in the whole script. Suspense comes from the contradiction and the turns, not from empty lines like "जो हुआ वो चौंकाने वाला था".
 - The first question must be understood at once by a listener who has never heard of it: plain word order, joined with "कि" ("क्या आप जानते हैं कि ..."), and "आखिर ... कैसे/क्यों" next to the verb.
 - Use the word people SAY, not the dictionary word: Hijack हुआ विमान (not अपहृत विमान), Flight, Action, Plan, Comment. At most two exclamation marks in the script.
@@ -54,8 +80,8 @@ const rules = (past) => `HOW TO WRITE (this decides whether people stay)
 - Explain an unknown party, law, place or office in a few words when it first appears.
 - Interpretation is welcome only as a clearly marked possibility ("हो सकती है", "माना जा रहा है" if a source says so) that follows from the facts in the sources; never as a fact, never for or against a party.
 - Facts carry the drama: exact names, year, number, place. No exaggeration, no invented dialogue, thoughts, weather or scenes; if sources disagree say "कहा जाता है". For unproven allegations say "आरोप है". Never claim we investigated.
-- Numbers from 10 up, years, dates and durations with 0-9 digits; one to nine people or things in words (पांच आतंकी, तीन आरोपी). At most 9 numbers in the script. Say "करीब 400 साल पहले" when that is easier to feel than a date.
-- FORBIDDEN phrases: आइए जानते हैं, दोस्तों, रोचक, दिलचस्प, हैरान रह जाएंगे, आपको बता दें, मुझे लगता है, हमने जांच की, गौरतलब, एवं, हेतु, द्वारा.`;
+- Numbers from 10 up, years, dates and durations with 0-9 digits; one to nine people or things in words (पांच आतंकी, तीन आरोपी). At most 12 numbers in the script. Say "करीब 400 साल पहले" when that is easier to feel than a date.
+- FORBIDDEN phrases: आइए जानते हैं, दोस्तों, रोचक, दिलचस्प (allowed only in the follow line), हैरान रह जाएंगे, आपको बता दें, मुझे लगता है, हमने जांच की, गौरतलब, एवं, हेतु, द्वारा.`;
 
 const visualRules = (art) => `VISUALS: for every beat decide what the viewer must SEE while that exact line is spoken.
 - "photo": a REAL photo / painting / document of the exact person, place, object or event. subject = exact English name. must_show = one English sentence a picture checker can verify. place, era = country/city and year or period. wiki = exact English Wikipedia article title of what is pictured (empty if none). queries = 2 precise English search phrases for Wikimedia Commons (e.g. "Chandrayaan-3 lander Vikram", never "space rocket"). 
@@ -63,16 +89,16 @@ ${art > 0 ? `- "scene": a moment of the story shown as a frame of a high-end 3D 
 - hero: one English sentence describing the main character's look (age, build, clothes, colours, hair) so every scene shows the same character; empty if the story has none.` : `- Do not use the type "scene" today.`}
 - backdrops: 3 simple English stock-photo searches (2-3 words each, no names, no people's faces) for dark, dramatic mood pictures of this story's world, used behind numbers and text and on the cover, e.g. "stormy sea night", "old railway track", "police lights night".
 - fx: weather/air in the picture when the line has it (rain, snow, embers for fire/war, stars for space, dust for forts/deserts), else "none".
-- "broll": moving stock footage only for something generic that needs no identity (sea waves, night rain, typing hands). generic=true, queries = 2 simple English stock-video words. At most 3 beats.
-- "map": when a place, distance or route matters: map = 1-3 points with exact lat/lon, in travel order. At most 2 beats.
-- "stat": one powerful number: stat.value (plain number), unit ("साल", "करोड़ रुपये", "किलोमीटर"), label (short Hindi). At most 2.
-- "timeline": 2-4 dated steps, at most 1 beat. "quote": only a real documented quote with its speaker, at most 1. "text": the turn or question as giant words on screen, at most 2, only on beats of at most 14 words (great for the question or the twist).
+- "broll": moving stock footage only for something generic that needs no identity (sea waves, night rain, typing hands). generic=true, queries = 2 simple English stock-video words. At most 7 beats.
+- "map": when a place, distance or route matters: map = 1-3 points with exact lat/lon, in travel order. At most 3 beats.
+- "stat": one powerful number: stat.value (plain number), unit ("साल", "करोड़ रुपये", "किलोमीटर"), label (short Hindi). At most 3.
+- "timeline": 2-4 dated steps, at most 1 beat. "quote": only a real documented quote with its speaker, at most 1. "text": the turn or question as giant words on screen, at most 4, only on beats of at most 14 words (great for the question or the twist).
 - At least ${art > 0 ? 'four' : 'half of the'} beats must be "photo". Spread different subjects; do not ask for the same picture twice. label = who/where in Hindi (max 4 words), sub = year/role (max 4 words); label only when a new person/place/object first appears, else "".
 - illustration: for "photo" and "text" beats, an English prompt for a cinematic painted illustration used ONLY if no real photo is found: period-correct place, clothes, objects, light, camera angle; people anonymous, seen from behind or far away; no text.`;
 
 function normalise(j, minWords = WORDS.min, maxWords = WORDS.max) {
-  if (!Array.isArray(j.beats) || j.beats.length < 8) throw new Error('need 12-16 beats');
-  j.beats = j.beats.filter((b) => b && clean(b.text)).slice(0, 16);
+  if (!Array.isArray(j.beats) || j.beats.length < 8) throw new Error('need more beats');
+  j.beats = j.beats.filter((b) => b && clean(b.text)).slice(0, 34);
   for (const b of j.beats) {
     b.text = clean(b.text);
     b.key = (b.key || []).map(clean).filter((k) => k && b.text.includes(k)).slice(0, 2);
@@ -91,8 +117,8 @@ function normalise(j, minWords = WORDS.min, maxWords = WORDS.max) {
   const n = count(j.script);
   if (n < minWords || n > maxWords) throw new Error(`script has ${n} words, it must have ${minWords === WORDS.min ? WORDS.target : `${minWords}-${maxWords}`} (count them)`);
   if (minWords >= WORDS.min) {
-    const open = `${j.beats[0].text} ${j.beats[1].text} ${j.beats[2].text}`;
-    if (!/\?/.test(open) || !/(क्या|क्यों|कैसे|कौन|किस|कहां|कहाँ|आखिर)/.test(open)) throw new Error('the hook (beats 1-2) must end in a short question such as आखिर क्यों?');
+    const open = j.beats.slice(0, 5).map((b) => b.text).join(' ');
+    if (!/\?/.test(open) || !/(क्या|क्यों|कैसे|कौन|किस|कहां|कहाँ|आखिर)/.test(open)) throw new Error('the hook (beats 1-4) must end in a short question such as आखिर क्यों?');
     if ((j.script.match(/\?/g) || []).length < 3) throw new Error('the script needs at least 4 questions (?)');
     const last = j.beats.slice(-3).map((b) => b.text).join(' ');
     if (!/इन्फैक्स|infax/i.test(last) || !/कमेंट|comment|राय/i.test(last)) throw new Error('the ending must ask for an opinion in the comments and then ask to follow infax');
@@ -125,11 +151,11 @@ const COVER_RULES = `- title: Hindi (Devanagari, proper English names allowed), 
 
 async function writeStory(env, log, topic, pack, { recent = [], learnings = '', voiceText = '', art = 0 } = {}) {
   const src = sourcesText(pack);
-  const own = voiceText ? `\nThis video uses the owner's own recorded voice. The beats' text joined together must be EXACTLY this transcript, same words in the same order (only fix obvious spelling), just cut into 9-16 beats:\n${voiceText}\n` : '';
-  const check = (j) => normalise(j, voiceText ? 15 : WORDS.min, voiceText ? 400 : WORDS.max);
+  const own = voiceText ? `\nThis video uses the owner's own recorded voice. The beats' text joined together must be EXACTLY this transcript, same words in the same order (only fix obvious spelling), just cut into beats of 8-24 words:\n${voiceText}\n` : '';
+  const check = (j) => normalise(j, voiceText ? 15 : WORDS.min, voiceText ? 600 : WORDS.max);
   const draft = await askJson(env, log, {
     name: 'story', temperature: 0.95, check,
-    parts: `You are India's best short-documentary writer. Write a 65-70 second vertical explainer video for "Infax".
+    parts: `You are India's best short-documentary writer. Write a detailed 2-minute vertical explainer video for "Infax".
 TOPIC: ${topic.topic}
 ANGLE: ${topic.angle || ''}
 QUESTION THAT HOLDS THE VIEWER: ${topic.why_watch || ''}
@@ -138,7 +164,7 @@ ${topic.category === 'viral' ? CRIME : ''}
 ${topic.category === 'viral' || topic.category === 'news' ? 'This is a recent event: use only what the sources report, name the date, and separate confirmed from claimed.' : ''}
 ${own}
 ${rules(isPast(topic))}
-- LENGTH: ${WORDS.target} words in total, in 13-16 beats (a beat = the words spoken over one picture: 8-24 words, never more than 30; cut a long sentence at a natural pause into two beats).
+- LENGTH: ${WORDS.target} words in total, in 24-32 beats (a beat = the words spoken over one picture: 8-24 words, never more than 30; cut a long sentence at a natural pause into two beats).
 
 ${visualRules(art)}
 
@@ -167,7 +193,7 @@ ${SHAPE}`,
 5. Does the ending pay off the hook, land emotionally, and give a natural reason to follow?
 6. Is each beat's visual exactly what that line talks about?
 7. Cover text: complete, correct, suspenseful Hindi?
-Keep ${WORDS.target} words, 13-16 beats.
+Keep ${WORDS.target} words, 24-32 beats.
 ${rules(isPast(topic))}
 ${visualRules(art)}
 ${COVER_RULES}

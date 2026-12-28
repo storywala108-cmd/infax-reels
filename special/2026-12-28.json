@@ -42,16 +42,40 @@
   },
   "beats": [
    {
-    "text": "सोचिए, आप सुबह उठें और पता चले कि आपका बैंक ही hackers के निशाने पर है!",
+    "text": "सोचिए, आप सुबह उठें और पता चले कि जिस बैंक में आपकी जिंदगीभर की कमाई जमा है,",
     "key": [
-     "hackers"
+     "जिंदगीभर की"
+    ],
+    "visual": {
+     "type": "broll",
+     "subject": "counting money or savings",
+     "must_show": "Money, cash notes, coins or a hand with savings",
+     "place": "",
+     "era": "2010s-2020s",
+     "wiki": "",
+     "queries": [
+      "counting money cash",
+      "money savings"
+     ],
+     "generic": true,
+     "label": "",
+     "sub": "",
+     "illustration": "cinematic painted illustration, an anonymous Indian man at sunrise looking worried at his phone in a modest home, seen from behind",
+     "stock": "counting money cash",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "वही बैंक Hackers के निशाने पर है!",
+    "key": [
+     "Hackers"
     ],
     "visual": {
      "type": "broll",
      "subject": "hacker typing on a laptop in a dark room",
      "must_show": "A person typing on a computer or code on a screen in the dark",
      "place": "",
-     "era": "2020s",
+     "era": "2010s-2020s",
      "wiki": "",
      "queries": [
       "hacker typing dark",
@@ -60,62 +84,110 @@
      "generic": true,
      "label": "",
      "sub": "",
-     "illustration": "",
+     "illustration": "cinematic painted illustration, a hooded anonymous figure from behind before glowing computer screens in a dark room",
      "stock": "hacker typing dark",
      "fx": "none"
     }
    },
    {
-    "text": "इसी दिसंबर में देश के कम से कम 8 बैंकों में साइबर हमले या गड़बड़ी सामने आई। आखिर क्यों?",
+    "text": "दिसंबर में देश के कम से कम 8 बैंकों में Cyber Attack या तकनीकी गड़बड़ी की खबरें सामने आईं।",
     "key": [
      "8 बैंकों"
     ],
     "visual": {
      "type": "photo",
-     "subject": "Bank branch or ATM in India",
-     "must_show": "A bank building, bank branch or ATM in India",
+     "subject": "State Bank of India branch or ATM",
+     "must_show": "A bank branch, bank building or ATM in India",
      "place": "India",
      "era": "2010s-2020s",
-     "wiki": "",
+     "wiki": "State Bank of India",
      "queries": [
-      "bank branch India",
-      "ATM India bank"
+      "State Bank of India branch",
+      "bank ATM India"
      ],
      "generic": false,
      "label": "",
      "sub": "",
-     "illustration": "",
+     "illustration": "cinematic painted illustration, an Indian city street at dusk with a closed bank branch and an empty ATM, no readable text",
      "stock": "atm cash machine",
      "fx": "none"
     }
    },
    {
-    "text": "14 दिसंबर को कोटक महिंद्रा, फिर इंडियन बैंक, बैंक ऑफ इंडिया और CSB बैंक!",
+    "text": "आखिर अचानक बैंकों पर इतने हमले क्यों हो रहे हैं?",
     "key": [
-     "कोटक महिंद्रा"
+     "हमले क्यों"
     ],
     "visual": {
      "type": "photo",
-     "subject": "Kotak Mahindra Bank building",
-     "must_show": "A building, office or branch of Kotak Mahindra Bank, Indian Bank or Bank of India",
+     "subject": "Bank building in India",
+     "must_show": "A bank building or bank office in India",
      "place": "India",
      "era": "2010s-2020s",
-     "wiki": "Kotak Mahindra Bank",
+     "wiki": "Bank buildings in India",
      "queries": [
-      "Kotak Mahindra Bank building",
-      "Bank of India headquarters Mumbai",
-      "Indian Bank building"
+      "bank building India",
+      "bank headquarters Mumbai"
      ],
      "generic": false,
-     "label": "कोटक महिंद्रा बैंक",
-     "sub": "14 दिसंबर",
-     "illustration": "",
-     "stock": "office building glass",
+     "label": "",
+     "sub": "",
+     "illustration": "cinematic painted illustration, tall bank headquarters in an Indian city under dark storm clouds, no readable text",
+     "stock": "city bank building",
      "fx": "none"
     }
    },
    {
-    "text": "कई बैंकों ने कहा, नुकसान नहीं हुआ। लेकिन बैंक ऑफ महाराष्ट्र से करीब 92 करोड़ रुपये उड़ा लिए गए!",
+    "text": "14 दिसंबर को Kotak Mahindra Bank, फिर Indian Bank, Bank of India और CSB Bank!",
+    "key": [
+     "Kotak Mahindra",
+     "Indian Bank"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Kotak Mahindra Bank ATM or branch, or an Indian Bank branch",
+     "must_show": "An ATM, branch or building of Kotak Mahindra Bank, Indian Bank, Bank of India or CSB Bank",
+     "place": "India",
+     "era": "2010s-2020s",
+     "wiki": "Kotak Mahindra Bank",
+     "queries": [
+      "Kotak Mahindra Bank ATM",
+      "Indian Bank branch"
+     ],
+     "generic": false,
+     "label": "Kotak Mahindra Bank",
+     "sub": "",
+     "illustration": "cinematic painted illustration, a row of modern bank branches on an Indian street at night, no readable text",
+     "stock": "bank building",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "कई बैंकों ने दावा किया कि ग्राहकों के पैसों का कोई नुकसान नहीं हुआ।",
+    "key": [
+     "कोई नुकसान"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Indian Bank branch or customers at a bank in India",
+     "must_show": "A bank branch or customers at a bank in India",
+     "place": "India",
+     "era": "2010s-2020s",
+     "wiki": "Indian Bank",
+     "queries": [
+      "Indian Bank branch",
+      "bank customers queue India"
+     ],
+     "generic": false,
+     "label": "",
+     "sub": "",
+     "illustration": "cinematic painted illustration, customers waiting at the counter of an Indian bank, seen from behind",
+     "stock": "bank customer money",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "लेकिन Bank of Maharashtra से करीब 92 करोड़ रुपये की धोखाधड़ी का मामला सामने आया।",
     "key": [
      "92 करोड़"
     ],
@@ -123,10 +195,12 @@
      "type": "stat",
      "subject": "",
      "must_show": "",
-     "place": "",
-     "era": "",
+     "place": "India",
+     "era": "2010s-2020s",
      "wiki": "",
-     "queries": [],
+     "queries": [
+      ""
+     ],
      "generic": false,
      "label": "",
      "sub": "",
@@ -137,14 +211,14 @@
     "stat": {
      "value": 92,
      "unit": "करोड़ रुपये",
-     "label": "बैंक ऑफ महाराष्ट्र, 14-17 दिसंबर"
+     "label": "Bank of Maharashtra"
     }
    },
    {
-    "text": "पुलिस के मुताबिक hackers ने OTP और payment मंजूर करने वाले सिस्टम से छेड़छाड़ की, और रकम 57 बैंकों में भेज दी।",
+    "text": "पुलिस के मुताबिक, Hackers ने OTP और Payment Approval सिस्टम से छेड़छाड़ की",
     "key": [
      "OTP",
-     "57 बैंकों"
+     "Payment Approval"
     ],
     "visual": {
      "type": "photo",
@@ -158,17 +232,64 @@
       "Bank of Maharashtra branch"
      ],
      "generic": false,
-     "label": "बैंक ऑफ महाराष्ट्र",
-     "sub": "पुणे",
-     "illustration": "",
+     "label": "Bank of Maharashtra",
+     "sub": "",
+     "illustration": "cinematic painted illustration, a phone on a dark desk with a glowing lock symbol, no readable text",
      "stock": "mobile phone payment",
      "fx": "none"
     }
    },
    {
-    "text": "तो हमले रुक क्यों नहीं रहे? एक्सपर्ट के मुताबिक बैंक आज भी पुराने servers और network पर चल रहे हैं।",
+    "text": "और रकम 57 अलग-अलग बैंकों में ट्रांसफर कर दी।",
     "key": [
-     "पुराने servers"
+     "57 अलग-अलग"
+    ],
+    "visual": {
+     "type": "broll",
+     "subject": "digital network or data moving",
+     "must_show": "A digital network, data lines or money moving",
+     "place": "",
+     "era": "2010s-2020s",
+     "wiki": "",
+     "queries": [
+      "digital network connection",
+      "data network"
+     ],
+     "generic": true,
+     "label": "",
+     "sub": "",
+     "illustration": "cinematic painted illustration, glowing lines spreading from one building to many buildings over a dark map",
+     "stock": "digital network connection",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "लेकिन सवाल है, आखिर ये Cyber Attacks रुक क्यों नहीं रहे?",
+    "key": [
+     "क्यों नहीं"
+    ],
+    "visual": {
+     "type": "text",
+     "subject": "",
+     "must_show": "",
+     "place": "India",
+     "era": "2010s-2020s",
+     "wiki": "",
+     "queries": [
+      ""
+     ],
+     "generic": false,
+     "label": "",
+     "sub": "",
+     "illustration": "",
+     "stock": "",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "Experts के मुताबिक, आज भी कई बैंक पुराने Servers और Network Systems पर निर्भर हैं।",
+    "key": [
+     "पुराने Servers"
     ],
     "visual": {
      "type": "photo",
@@ -179,43 +300,66 @@
      "wiki": "",
      "queries": [
       "server room racks",
-      "old computer servers",
-      "network cables server"
+      "old computer servers"
      ],
      "generic": false,
      "label": "",
      "sub": "",
-     "illustration": "",
+     "illustration": "cinematic painted illustration, an old dusty server room with tangled cables and dim blinking lights",
      "stock": "server room",
      "fx": "none"
     }
    },
    {
-    "text": "ऊपर से AI! जिस हमले की तैयारी में महीने लगते थे, उसका कुछ काम अब घंटों में हो सकता है।",
+    "text": "और अब AI ने Hackers का काम और आसान कर दिया है।",
     "key": [
      "AI"
     ],
     "visual": {
      "type": "broll",
-     "subject": "artificial intelligence data on screens",
-     "must_show": "Lines of code, data or digital network on a screen",
+     "subject": "artificial intelligence",
+     "must_show": "Artificial intelligence, robot, or digital brain graphics, or code on a screen",
      "place": "",
-     "era": "2020s",
+     "era": "2010s-2020s",
      "wiki": "",
      "queries": [
-      "data code screen",
-      "digital network"
+      "artificial intelligence",
+      "data code screen"
      ],
      "generic": true,
      "label": "",
      "sub": "",
-     "illustration": "",
-     "stock": "data code screen",
+     "illustration": "cinematic painted illustration, a glowing digital brain made of light above a dark keyboard",
+     "stock": "artificial intelligence",
      "fx": "none"
     }
    },
    {
-    "text": "और RBI? वो नियम और चेतावनी देता है, लेकिन पहरेदारी हर बैंक को खुद करनी होती है।",
+    "text": "जिस Cyber Attack की तैयारी में पहले महीनों लगते थे, उसका कुछ काम अब कुछ ही घंटों में किया जा सकता है।",
+    "key": [
+     "कुछ ही घंटों"
+    ],
+    "visual": {
+     "type": "broll",
+     "subject": "clock running fast",
+     "must_show": "A clock, watch or time passing quickly",
+     "place": "",
+     "era": "2010s-2020s",
+     "wiki": "",
+     "queries": [
+      "clock time lapse",
+      "clock ticking"
+     ],
+     "generic": true,
+     "label": "",
+     "sub": "",
+     "illustration": "cinematic painted illustration, a large clock with fast spinning hands in a dark room lit by a computer screen",
+     "stock": "clock time lapse",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "वहीं RBI नियम और चेतावनियां तो जारी करता है,",
     "key": [
      "RBI"
     ],
@@ -232,179 +376,234 @@
      ],
      "generic": false,
      "label": "भारतीय रिजर्व बैंक",
-     "sub": "मुंबई",
-     "illustration": "",
+     "sub": "",
+     "illustration": "cinematic painted illustration, a tall white central bank tower in Mumbai under a cloudy sky, no readable text",
      "stock": "mumbai buildings",
      "fx": "none"
     }
    },
    {
-    "text": "रिपोर्ट के मुताबिक RBI ने 20 दिसंबर को 22 कमजोरियों का alert भेजा, जिनका फायदा hackers पहले से उठा रहे थे।",
+    "text": "लेकिन हर बैंक की Security की जिम्मेदारी उसी बैंक की होती है।",
     "key": [
-     "22",
-     "alert"
+     "Security"
     ],
     "visual": {
      "type": "photo",
-     "subject": "Sanjay Malhotra, Governor of the Reserve Bank of India",
-     "must_show": "Sanjay Malhotra, or the Reserve Bank of India building or office",
+     "subject": "Bank vault, safe or security guard at a bank",
+     "must_show": "A bank vault, a safe, a lock or a guard at a bank",
      "place": "India",
      "era": "2010s-2020s",
-     "wiki": "Sanjay Malhotra",
-     "queries": [
-      "Sanjay Malhotra RBI Governor",
-      "Reserve Bank of India New Delhi"
-     ],
-     "generic": false,
-     "label": "RBI का alert",
-     "sub": "20 दिसंबर",
-     "illustration": "",
-     "stock": "warning red light",
-     "fx": "none"
-    }
-   },
-   {
-    "text": "यानी चोर को खिड़की पहले से पता थी!",
-    "key": [
-     "खिड़की"
-    ],
-    "visual": {
-     "type": "text",
-     "subject": "",
-     "must_show": "",
-     "place": "",
-     "era": "",
      "wiki": "",
-     "queries": [],
+     "queries": [
+      "bank vault door",
+      "bank security guard India"
+     ],
      "generic": false,
      "label": "",
      "sub": "",
-     "illustration": "an old Indian house at night with one open window, moonlight, no people, seen from outside",
-     "stock": "",
+     "illustration": "cinematic painted illustration, a heavy steel bank vault door half open, dramatic light",
+     "stock": "vault safe lock",
      "fx": "none"
     }
    },
    {
-    "text": "पुणे पुलिस ने एक दंपति को गिरफ्तार किया है, पर सभी हमलों में एक ही गैंग का सबूत नहीं मिला।",
+    "text": "रिपोर्ट्स के मुताबिक, RBI ने 20 दिसंबर को बैंकों को 22 ऐसी कमजोरियों को लेकर Alert किया था,",
     "key": [
-     "पुणे पुलिस"
+     "22",
+     "Alert"
     ],
     "visual": {
      "type": "photo",
-     "subject": "Police in Pune, Maharashtra",
+     "subject": "Reserve Bank of India office or Governor Sanjay Malhotra",
+     "must_show": "The Reserve Bank of India building or office, or its Governor Sanjay Malhotra",
+     "place": "India",
+     "era": "2010s-2020s",
+     "wiki": "Reserve Bank of India",
+     "queries": [
+      "Reserve Bank of India New Delhi",
+      "Sanjay Malhotra RBI Governor"
+     ],
+     "generic": false,
+     "label": "RBI का Alert",
+     "sub": "",
+     "illustration": "cinematic painted illustration, a red warning light glowing over a dark control room with screens, no readable text",
+     "stock": "red warning light",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "जिनका फायदा Hackers पहले से उठा रहे थे।",
+    "key": [
+     "पहले से"
+    ],
+    "visual": {
+     "type": "broll",
+     "subject": "hacker at a computer",
+     "must_show": "A person at a computer in the dark, or code on a screen",
+     "place": "",
+     "era": "2010s-2020s",
+     "wiki": "",
+     "queries": [
+      "cyber security hacker",
+      "programming code dark"
+     ],
+     "generic": true,
+     "label": "",
+     "sub": "",
+     "illustration": "cinematic painted illustration, an anonymous hooded figure seen from behind, face hidden, typing in the dark",
+     "stock": "cyber security hacker",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "यानी Hackers को बैंक की Security में सेंध लगाने का रास्ता पहले से पता था!",
+    "key": [
+     "सेंध",
+     "रास्ता"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "An open padlock or a broken lock",
+     "must_show": "A lock, an open padlock, a key or a door with a lock",
+     "place": "India",
+     "era": "2010s-2020s",
+     "wiki": "",
+     "queries": [
+      "open padlock",
+      "broken lock door"
+     ],
+     "generic": false,
+     "label": "",
+     "sub": "",
+     "illustration": "cinematic painted illustration, an open old padlock hanging on a heavy iron door at night, moonlight",
+     "stock": "padlock door",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "इस मामले में Pune Police ने एक दंपति को गिरफ्तार भी किया है।",
+    "key": [
+     "Pune Police"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Police in Pune or Maharashtra",
      "must_show": "Indian police officers, a police vehicle or a police station in Maharashtra",
      "place": "India",
      "era": "2010s-2020s",
-     "wiki": "Pune City Police",
+     "wiki": "Maharashtra Police",
      "queries": [
-      "Pune police",
-      "Maharashtra police vehicle",
-      "Maharashtra Police"
+      "Maharashtra Police vehicle",
+      "Pune police"
      ],
      "generic": false,
-     "label": "पुणे पुलिस",
-     "sub": "27 दिसंबर",
-     "illustration": "",
+     "label": "Pune Police",
+     "sub": "",
+     "illustration": "cinematic painted illustration, an Indian police jeep with flashing lights on a wet city street at night, no people visible",
      "stock": "police lights night",
      "fx": "none"
     }
    },
    {
-    "text": "तो आप कैसे बचें? OTP, PIN किसी को न बताएं, अनजान link न खोलें, और refund दिलाने वाले फोन से सावधान रहें।",
+    "text": "हालांकि, अभी तक सभी Cyber Attacks के पीछे एक ही गैंग होने का कोई सबूत नहीं मिला है।",
     "key": [
-     "OTP, PIN"
+     "कोई सबूत"
     ],
     "visual": {
      "type": "photo",
-     "subject": "Person using a smartphone for digital payment in India",
-     "must_show": "A hand or person using a mobile phone, or a debit card with a phone",
+     "subject": "Investigation desk or magnifying glass on papers",
+     "must_show": "A magnifying glass, files, documents or an investigation desk",
      "place": "India",
      "era": "2010s-2020s",
      "wiki": "",
      "queries": [
-      "mobile payment India smartphone",
-      "person using smartphone India",
-      "debit card phone"
+      "magnifying glass documents",
+      "investigation files desk"
+     ],
+     "generic": false,
+     "label": "",
+     "sub": "",
+     "illustration": "cinematic painted illustration, an investigator's desk at night with files, a lamp and a magnifying glass, no people",
+     "stock": "magnifying glass",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "अब सवाल है कि आप अपना पैसा कैसे सुरक्षित रखें?",
+    "key": [
+     "सुरक्षित"
+    ],
+    "visual": {
+     "type": "text",
+     "subject": "",
+     "must_show": "",
+     "place": "India",
+     "era": "2010s-2020s",
+     "wiki": "",
+     "queries": [
+      ""
      ],
      "generic": false,
      "label": "",
      "sub": "",
      "illustration": "",
+     "stock": "",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "कभी भी अपना OTP या PIN किसी के साथ शेयर न करें।",
+    "key": [
+     "OTP या PIN"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Hand entering a PIN or a debit card",
+     "must_show": "A hand entering a PIN, a card machine, a debit card or a phone keypad",
+     "place": "India",
+     "era": "2010s-2020s",
+     "wiki": "",
+     "queries": [
+      "entering PIN card machine",
+      "debit card hand"
+     ],
+     "generic": false,
+     "label": "",
+     "sub": "",
+     "illustration": "cinematic painted illustration, a hand covering a keypad while entering a secret number, close-up",
+     "stock": "card pin keypad",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "अनजान Links पर क्लिक न करें और Refund दिलाने के नाम पर आने वाले कॉल से सावधान रहें।",
+    "key": [
+     "अनजान Links",
+     "सावधान"
+    ],
+    "visual": {
+     "type": "broll",
+     "subject": "using a smartphone",
+     "must_show": "A hand or person using a smartphone",
+     "place": "",
+     "era": "2010s-2020s",
+     "wiki": "",
+     "queries": [
+      "using smartphone hand",
+      "smartphone scrolling"
+     ],
+     "generic": true,
+     "label": "",
+     "sub": "",
+     "illustration": "cinematic painted illustration, a hand holding a ringing phone in a dark room, blank glowing screen",
      "stock": "using smartphone hand",
      "fx": "none"
     }
    },
    {
-    "text": "पैसा कट जाए, तो फौरन बैंक को बताएं और 1930 पर call करें।",
+    "text": "अगर आपके खाते से पैसे कट जाते हैं, तो तुरंत अपने बैंक को सूचना दें",
     "key": [
-     "1930"
-    ],
-    "visual": {
-     "type": "photo",
-     "subject": "Phone call on a mobile phone",
-     "must_show": "A person making a phone call or a hand holding a mobile phone",
-     "place": "India",
-     "era": "2010s-2020s",
-     "wiki": "",
-     "queries": [
-      "phone call mobile India",
-      "man talking on mobile phone India"
-     ],
-     "generic": false,
-     "label": "साइबर हेल्पलाइन",
-     "sub": "1930",
-     "illustration": "",
-     "stock": "man calling phone",
-     "fx": "none"
-    }
-   },
-   {
-    "text": "1 जनवरी से नया नियम है, गलती बैंक की तो आपकी जिम्मेदारी zero, पर बाहरी सेंध में 5 दिन के अंदर शिकायत जरूरी है।",
-    "key": [
-     "zero",
-     "5 दिन"
-    ],
-    "visual": {
-     "type": "text",
-     "subject": "",
-     "must_show": "",
-     "place": "",
-     "era": "",
-     "wiki": "",
-     "queries": [],
-     "generic": false,
-     "label": "",
-     "sub": "",
-     "illustration": "an old bank vault door slightly open, dramatic light, no text",
-     "stock": "",
-     "fx": "none"
-    }
-   },
-   {
-    "text": "यानी एक तरफ digital रफ्तार, दूसरी तरफ पुराने ताले! अब देखना यह है कि पहले बैंक जागेंगे या अगला हमला होगा?",
-    "key": [
-     "पुराने ताले"
-    ],
-    "visual": {
-     "type": "text",
-     "subject": "",
-     "must_show": "",
-     "place": "",
-     "era": "",
-     "wiki": "",
-     "queries": [],
-     "generic": false,
-     "label": "",
-     "sub": "",
-     "illustration": "a rusty old padlock on a heavy iron door, dramatic side light, no text",
-     "stock": "",
-     "fx": "none"
-    }
-   },
-   {
-    "text": "आपको क्या लगता है, आपका पैसा कितना सुरक्षित है? Comment में बताइए, और ऐसी खबरों के लिए infax को Follow करें।",
-    "key": [
-     "infax"
+     "तुरंत"
     ],
     "visual": {
      "type": "photo",
@@ -412,7 +611,7 @@
      "must_show": "Indian rupee currency notes",
      "place": "India",
      "era": "2010s-2020s",
-     "wiki": "",
+     "wiki": "Banknotes of the Indian rupee",
      "queries": [
       "Indian rupee banknotes",
       "500 rupee notes India"
@@ -420,8 +619,200 @@
      "generic": false,
      "label": "",
      "sub": "",
+     "illustration": "cinematic painted illustration, an open empty wallet on a wooden table, dramatic light",
+     "stock": "empty wallet",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "और Cyber Fraud Helpline 1930 पर कॉल करें।",
+    "key": [
+     "1930"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Person making a phone call",
+     "must_show": "A person making a phone call, a telephone or a hand holding a mobile phone",
+     "place": "India",
+     "era": "2010s-2020s",
+     "wiki": "",
+     "queries": [
+      "phone call mobile India",
+      "telephone handset"
+     ],
+     "generic": false,
+     "label": "Cyber Helpline",
+     "sub": "",
+     "illustration": "cinematic painted illustration, a hand holding a phone to the ear, seen from behind, evening light",
+     "stock": "man calling phone",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "1 जनवरी से लागू नए नियमों के मुताबिक, अगर गलती बैंक की है, तो ग्राहक की जिम्मेदारी Zero हो सकती है।",
+    "key": [
+     "Zero"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Documents, rules or signing papers",
+     "must_show": "Documents, a rule book, papers being signed or a judge's gavel",
+     "place": "India",
+     "era": "2010s-2020s",
+     "wiki": "",
+     "queries": [
+      "signing documents",
+      "law book gavel"
+     ],
+     "generic": false,
+     "label": "",
+     "sub": "",
+     "illustration": "cinematic painted illustration, official papers and a pen on a desk in warm light, no readable text",
+     "stock": "signing documents",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "लेकिन बाहरी Cyber Fraud के मामलों में तय समय के अंदर, यानी 5 दिनों के भीतर शिकायत करना बेहद जरूरी है।",
+    "key": [
+     "5 दिनों"
+    ],
+    "visual": {
+     "type": "broll",
+     "subject": "calendar or writing a complaint",
+     "must_show": "A calendar, a clock, or a person writing or typing",
+     "place": "",
+     "era": "2010s-2020s",
+     "wiki": "",
+     "queries": [
+      "calendar",
+      "writing paper pen"
+     ],
+     "generic": true,
+     "label": "",
+     "sub": "",
+     "illustration": "cinematic painted illustration, a wall calendar with torn pages beside a ticking clock, no readable text",
+     "stock": "calendar",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "यानी एक तरफ Digital Banking तेजी से आगे बढ़ रही है,",
+    "key": [
+     "Digital Banking"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Digital payment by phone in India",
+     "must_show": "A phone or QR code used for payment, or a shop taking digital payment",
+     "place": "India",
+     "era": "2010s-2020s",
+     "wiki": "",
+     "queries": [
+      "UPI payment India QR code",
+      "mobile payment QR code"
+     ],
+     "generic": false,
+     "label": "",
+     "sub": "",
+     "illustration": "cinematic painted illustration, a street shop in India taking a phone payment, seen from behind, evening lights",
+     "stock": "mobile payment",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "तो दूसरी तरफ बैंकों की Security में अब भी पुराने ताले लगे हुए हैं!",
+    "key": [
+     "पुराने ताले"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Old rusty padlock",
+     "must_show": "An old padlock or an old locked door",
+     "place": "India",
+     "era": "2010s-2020s",
+     "wiki": "",
+     "queries": [
+      "old rusty padlock",
+      "old lock door India"
+     ],
+     "generic": false,
+     "label": "",
+     "sub": "",
+     "illustration": "cinematic painted illustration, a rusty old padlock on a heavy iron door, dramatic side light",
+     "stock": "old rusty padlock",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "अब देखना ये है कि बैंक अपनी Security मजबूत करते हैं या फिर Hackers का अगला निशाना कोई और बैंक बनता है?",
+    "key": [
+     "अगला निशाना"
+    ],
+    "visual": {
+     "type": "broll",
+     "subject": "city buildings at night",
+     "must_show": "City buildings or offices at night",
+     "place": "",
+     "era": "2010s-2020s",
+     "wiki": "",
+     "queries": [
+      "city buildings night",
+      "office building night"
+     ],
+     "generic": true,
+     "label": "",
+     "sub": "",
+     "illustration": "cinematic painted illustration, a dark city skyline at night with one bank tower glowing red",
+     "stock": "city buildings night",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "आपको क्या लगता है, Digital India में आपका पैसा वाकई सुरक्षित है?",
+    "key": [
+     "वाकई सुरक्षित"
+    ],
+    "visual": {
+     "type": "photo",
+     "subject": "Indian rupee notes or coins",
+     "must_show": "Indian rupee notes or coins",
+     "place": "India",
+     "era": "2010s-2020s",
+     "wiki": "",
+     "queries": [
+      "Indian rupee coins",
+      "rupee notes hand"
+     ],
+     "generic": false,
+     "label": "",
+     "sub": "",
+     "illustration": "cinematic painted illustration, a clay piggy bank and coins on a table in dramatic light",
+     "stock": "coins money",
+     "fx": "none"
+    }
+   },
+   {
+    "text": "Comment में अपनी राय बताइए और ऐसी ही दिलचस्प खबरों के लिए Infax को Follow करना न भूलें!",
+    "key": [
+     "Infax",
+     "Follow"
+    ],
+    "visual": {
+     "type": "text",
+     "subject": "",
+     "must_show": "",
+     "place": "India",
+     "era": "2010s-2020s",
+     "wiki": "",
+     "queries": [
+      ""
+     ],
+     "generic": false,
+     "label": "",
+     "sub": "",
      "illustration": "",
-     "stock": "counting money",
+     "stock": "",
      "fx": "none"
     }
    }

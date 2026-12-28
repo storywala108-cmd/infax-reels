@@ -292,7 +292,7 @@ async function prepareOwnVoice(s, url) {
     '-ac', '1', '-ar', '44100', '-c:a', 'pcm_s16le', 'voice.wav'], rd);
   if (r.code !== 0) throw new Error('voice clean-up failed: ' + r.stderr.slice(-300));
   const dur = parseFloat(ffprobe(path.join(rd, 'voice.wav')).format.duration);
-  if (!(dur >= 5 && dur <= 88)) throw new Error(`cleaned voice is ${dur.toFixed(1)} s; it must be 5-88 s (Reels max 90 s)`);
+  if (!(dur >= 5 && dur <= MAX_S)) throw new Error(`cleaned voice is ${dur.toFixed(1)} s; it must be 5-${MAX_S} s (Shorts end at 3 minutes)`);
   // transcription input: 16 kHz mono WAV, as my Hindi transcription rule says
   run('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', 'voice.wav', '-ar', '16000', '-ac', '1', 'voice16.wav'], rd);
   const tr = run(process.platform === 'win32' ? 'python' : 'python3', [path.join(__dirname, 'transcribe.py'), 'voice16.wav', 'words.json'], rd);
@@ -531,6 +531,7 @@ async function geminiVoice(s, spoken, RATE) {
   }
   throw new Error(last);
 }
+const MAX_S = 174; // story reels last ~2 minutes since 2026-12-28; YouTube Shorts end at 180 s
 async function stepVoice(s) {
   if (s.ownVoice) { log('own voice used: Cartesia skipped'); return; }
   const spoken = spokenNumbers(s.gen.script);
@@ -578,13 +579,13 @@ async function stepVoice(s) {
   const rd = runDir(s.runId);
   // my voice at 1.1x (my rule 2026-10-31): atempo keeps the pitch; timestamps are scaled to match
   let speed = Math.min(1.3, Math.max(1, parseFloat(ENV.VOICE_SPEED || '1.1')));
-  const raw = result.pcm.length / 2 / RATE; if (raw / speed > 85) speed = Math.min(1.3, +(raw / 85).toFixed(3)); // Facebook stops at 90 s: a long text is read a little faster
+  const raw = result.pcm.length / 2 / RATE; const room = s.kind === 'bulletin' ? 85 : MAX_S - 6; if (raw / speed > room) speed = Math.min(1.3, +(raw / room).toFixed(3)); // a text that is too long is read a little faster
   fs.writeFileSync(path.join(rd, 'voice_raw.wav'), Buffer.concat([wavHeader(result.pcm.length, RATE), result.pcm]));
   run('ffmpeg', ['-y', '-v', 'error', '-i', 'voice_raw.wav', '-af', `atempo=${speed}`, '-ar', String(RATE), '-ac', '1', '-c:a', 'pcm_s16le', 'voice.wav'], rd);
   result.words = result.words.map((w) => ({ ...w, s: w.s / speed, e: w.e / speed }));
   run('ffmpeg', ['-y', '-v', 'error', '-i', 'voice.wav', '-c:a', 'libmp3lame', '-b:a', '192k', 'voice.mp3'], rd);
   const dur = parseFloat(ffprobe(path.join(rd, 'voice.wav')).format.duration);
-  if (dur < 5 || dur > 88) throw new Error(`voice length ${dur.toFixed(1)} s is outside 5-88 s (Reels max 90 s)`);
+  if (dur < 5 || dur > MAX_S) throw new Error(`voice length ${dur.toFixed(1)} s is outside 5-${MAX_S} s (Shorts end at 3 minutes)`);
   s.gen.voice = String(result.account).startsWith('Gemini') ? 'gemini' : 'own';
   Object.assign(s, { voiceDur: dur, words: foldNumberWords(result.words, spoken.tokens), cartesiaAccount: result.account });
   log(`voice ok: ${dur.toFixed(2)} s at ${speed}x, ${result.words.length} timed words, voice: ${typeof result.account === 'number' ? 'Cartesia account ' : ''}${result.account}`);
@@ -1195,8 +1196,8 @@ async function publishInstagram(file, gen) {
   need('FB_PAGE_ACCESS_TOKEN', 'IG_USER_ID');
   // @infaxinsta's API uploads fail above ~45 s (42 s OK, 48 s fails, tested 2026-10-27)
   const secs = parseFloat(ffprobe(file).format.duration);
-  // Meta's own limit is 15 minutes (docs, 2026-12-22); a 46 s reel went through on 2026-12-22; ours end at 88 s for Facebook
-  if (secs > 90) throw new Error(`reel is ${secs.toFixed(1)} s; reels are kept under 90 s`);
+  // Meta's own limit is 15 minutes (docs, 2026-12-22); a 46 s reel went through on 2026-12-22; ours end at 176 s for YouTube Shorts
+  if (secs > 178) throw new Error(`reel is ${secs.toFixed(1)} s; reels are kept under 3 minutes`);
   // Instagram's upload server fails at random ("ProcessingFailedError", seen 2026-10-30/31: the same file failed,
   // then passed minutes later) -> try up to 4 times, each with a fresh container and a longer wait
   for (let attempt = 1; ; attempt++) {
@@ -1256,6 +1257,16 @@ async function instagramSend(file, gen, link) {
   log('instagram posted: ' + url);
   return { mediaId: pub.body.id, url };
 }
+// Facebook's Reels API takes 90 s at most; a longer vertical video goes through the normal video API (every new Facebook video is shown as a reel)
+async function longVideo(file, title, description, published = true) {
+  const fd = new FormData();
+  for (const [k, v] of Object.entries({ access_token: ENV.FB_PAGE_ACCESS_TOKEN, title, description, published: String(published), is_ai_generated: 'true' })) fd.append(k, v);
+  fd.append('source', new Blob([fs.readFileSync(file)], { type: 'video/mp4' }), 'reel.mp4');
+  const r = await httpJson(`https://graph-video.facebook.com/v26.0/${ENV.FB_PAGE_ID}/videos`, { method: 'POST', body: fd }, 900000);
+  if (!r.ok || !r.body.id) throw new Error('FB long video failed: ' + JSON.stringify(r.body).slice(0, 300));
+  log(`facebook upload ok (long video ${r.body.id})`);
+  return r.body.id;
+}
 async function publishReel(file, gen) {
   need('FB_PAGE_ID', 'FB_PAGE_ACCESS_TOKEN');
   const tok = ENV.FB_PAGE_ACCESS_TOKEN, page = ENV.FB_PAGE_ID;
@@ -1263,10 +1274,13 @@ async function publishReel(file, gen) {
   const description = postText(gen);
   const s = { output: file };
 
+  let videoId;
+  if (parseFloat(ffprobe(file).format.duration) > 89) videoId = await longVideo(file, title, description);
+  else {
   const start = await httpJson(`${GRAPH}/${page}/video_reels`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ upload_phase: 'start', access_token: tok }) }, 60000);
   if (!start.ok || !start.body.video_id) throw new Error('FB start failed: ' + JSON.stringify(start.body).slice(0, 300));
-  const videoId = start.body.video_id;
+  videoId = start.body.video_id;
   const size = fs.statSync(s.output).size;
   const up = await httpJson(`https://rupload.facebook.com/video-upload/v26.0/${videoId}`, {
     method: 'POST', body: fs.readFileSync(s.output),
@@ -1277,6 +1291,7 @@ async function publishReel(file, gen) {
   const fin = await httpJson(`${GRAPH}/${page}/video_reels`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ upload_phase: 'finish', video_id: videoId, video_state: 'PUBLISHED', title, description, is_ai_generated: true, access_token: tok }) }, 120000);
   if (!fin.ok || !fin.body.success) throw new Error('FB publish failed: ' + JSON.stringify(fin.body).slice(0, 300));
+  }
   let status = null;
   for (let k = 0; k < 60; k++) { // up to ~10 min
     await new Promise((r) => setTimeout(r, 10000));
@@ -1316,7 +1331,7 @@ async function stepFinish(s) {
   fs.appendFileSync(path.join(DIR.logs, 'used-topics.txt'), s.topic + '\n', 'utf8');
   rememberTitle(s.gen?.title);
   // every platform gets its own cell in the Sheet: "✅ link", or why it was skipped / failed
-  const why = (e) => (/kept under 90 s/.test(e || '') ? '⏭️ longer than 90 s' : '❌ ' + String(e || '').slice(0, 90));
+  const why = (e) => (/kept under 3 minutes/.test(e || '') ? '⏭️ longer than 3 minutes' : '❌ ' + String(e || '').slice(0, 90));
   if (s.sheetRow) await sheetCall({ action: 'done', row: s.sheetRow, dry: s.posted ? '0' : '1', fb: s.postUrl || '',
     ig: s.igUrl || '', igNote: s.igUrl ? '' : s.igError ? why(s.igError) : on('IG_ENABLED') ? '' : '⏭️ Instagram off',
     yt: s.ytUrl || '', ytNote: s.ytUrl ? '' : s.ytError ? '❌ ' + s.ytError.slice(0, 90) : s.ytNote || (on('YT_ENABLED') ? '' : '⏭️ YouTube off') });
@@ -1455,7 +1470,7 @@ async function checkRun() {
   log('check: ' + JSON.stringify(report).slice(0, 400));
   return report;
 }
-module.exports = { buildThumbnail, pixabayImages, publishInstagram, publishYouTube, postText, spokenNumbers, trendingTopic, ENV, GRAPH };
+module.exports = { longVideo, buildThumbnail, pixabayImages, publishInstagram, publishYouTube, postText, spokenNumbers, trendingTopic, ENV, GRAPH };
 if (require.main === module) (async () => {
   const [step, runId] = process.argv.slice(2);
   let s = null, cur = step;
