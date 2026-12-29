@@ -1,5 +1,196 @@
 [
  {
+  "at": "2026-12-29T06:34:49.769Z",
+  "runId": "20261229-060119",
+  "topic": "डॉ. होमी भाभा: भारत का परमाणु सपना और 1966 की एयर इंडिया 101 दुर्घटना",
+  "entity": "Homi J. Bhabha",
+  "category": "history",
+  "score": 75,
+  "hook": "question",
+  "mood": "suspense",
+  "dur": 120.066667,
+  "hour": "12:00",
+  "title": "डॉ. होमी भाभा: उनके अचानक निधन के बाद भारत परमाणु शक्ति कैसे बना?",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Homi_J._Bhabha",
+   "https://hi.wikipedia.org/wiki/%E0%A4%B9%E0%A5%8B%E0%A4%AE%E0%A5%80_%E0%A4%9C%E0%A4%B9%E0%A4%BE%E0%A4%82%E0%A4%97%E0%A5%80%E0%A4%B0_%E0%A4%AD%E0%A4%BE%E0%A4%AD%E0%A4%BE",
+   "https://homi.io/",
+   "https://homi.com/",
+   "https://www.bbc.co.uk/news/world-asia-india-19419781",
+   "http://www.gwu.edu/~nsarchiv/NSAEBB/NSAEBB187/index.htm"
+  ],
+  "pictures": [
+   {
+    "line": "क्या आप जानते हैं कि डॉ. होमी जहांगीर भा",
+    "score": 95,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "लेकिन सपना पूरा होने से पहले ही एक Plane",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Air_India_Boeing_707-437_VT-DMN,_Heathrow_Airprort_11_July_1965.jpg"
+   },
+   {
+    "line": "लेकिन सपना पूरा होने से पहले ही एक Plane",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Kanchenjunga_engine_@_Belv%C3%A9d%C3%A8re_du_chalet_de_Cerro_02.jpg"
+   },
+   {
+    "line": "आखिर उनके बिना भारत का यह मिशन पूरा कैसे",
+    "score": 100,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "मुंबई के पारसी परिवार में जन्मे होमी को ",
+    "score": 100,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "पढ़ाई के लिए वे इंग्लैंड की Cambridge Un",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Interior_North-East_Corner_of_Waterhouse_Building,_Tree_Court,_Gonville_%26_Caius_(full).jpg"
+   },
+   {
+    "line": "पढ़ाई के लिए वे इंग्लैंड की Cambridge Un",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Cambridge_Gonville_and_Caius_College.jpg"
+   },
+   {
+    "line": "PhD के बाद विश्व युद्ध छिड़ने पर वे बेंग",
+    "score": 92,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:IISC_Bangalore_01.jpg"
+   },
+   {
+    "line": "PhD के बाद विश्व युद्ध छिड़ने पर वे बेंग",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:IISc_Admin_Building_Right_Side.jpg"
+   },
+   {
+    "line": "1945 में दोराबजी टाटा ट्रस्ट की मदद से उ",
+    "score": 92,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:TIFR_(Tata_Institute_for_Fundamental_Research)_Mumbai_(VMCAI_2015).jpg"
+   },
+   {
+    "line": "1945 में दोराबजी टाटा ट्रस्ट की मदद से उ",
+    "score": 88,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Vice_President,_Shri_Mohd._Hamid_Ansari_visiting_the_Tata_Institute_of_Fundamental_Research,_at_Homi_Baba_Auditorium,_in_Mumbai_on_September_23,_2014._The_Governor_of_Maharashtra,_Shri_C._Vidyasagar_Rao_is_also_seen.jpg"
+   },
+   {
+    "line": "आज़ादी के कुछ साल बाद वे नेहरू सरकार के ",
+    "score": 95,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "सरकार ने Uranium और Thorium को नियंत्रण ",
+    "score": 90,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/yellowstone-lake-black-sand-sand-3830960/"
+   },
+   {
+    "line": "1956 में मुंबई के ट्रांबे में एशिया का प",
+    "score": 90,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "अमेरिकी Documents के मुताबिक CIA भारत की",
+    "score": 95,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "लेकिन तभी एक दर्दनाक हादसे ने भारत का सब",
+    "score": 95,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "आधी सदी बाद, 2012 में उसी पहाड़ के बॉसन्",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Glacier_des_Bossons_%26_Glacier_de_Taconnaz_from_Aiguille_du_Midi.JPG"
+   },
+   {
+    "line": "BBC के मुताबिक उस पर Diplomatic Mail और ",
+    "score": 90,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "भाभा के बिना मिशन कैसे चला? जवाब थे डॉ. ",
+    "score": 90,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "सेठना की टीम ने ट्रांबे में पहला Plutoni",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:BARC_-_panoramio.jpg"
+   },
+   {
+    "line": "भाभा के निधन के आठ साल बाद सेठना ने इंदि",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Dr_Banda_presents_a_gift_to_Indira_Gandhi,_then_Prime_Minister_of_India.jpg"
+   },
+   {
+    "line": "भाभा के निधन के आठ साल बाद सेठना ने इंदि",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Jacqueline_Kennedy_and_Indira_Gandhi.jpg"
+   },
+   {
+    "line": "मंजूरी मिलते ही 18 मई 1974 को पोखरण में ",
+    "score": 85,
+    "src": "AI illustration",
+    "page": ""
+   },
+   {
+    "line": "CIA को भनक न लगी और अमेरिका के Uranium र",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Tarapur_Atomic_Power_Station_turbine_hall.jpg"
+   },
+   {
+    "line": "CIA को भनक न लगी और अमेरिका के Uranium र",
+    "score": 88,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Yukiya_Amano_tours_Tarapur_Atomic_Power_Station_(01890225)_(8638150864).jpg"
+   },
+   {
+    "line": "यानी एक तरफ भाभा को छीनने वाला हादसा, तो",
+    "score": 90,
+    "src": "AI scene",
+    "page": ""
+   },
+   {
+    "line": "लेकिन सबसे बड़ा सवाल यही है कि अगर वह हा",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-202877/"
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/4948568272021381/",
+   "fbId": "4948568272021381",
+   "ig": "https://www.instagram.com/reel/DhhcSwZge1Q/",
+   "yt": "https://youtube.com/shorts/sNM9ixi3Tfw"
+  }
+ },
+ {
   "at": "2026-12-28T12:33:22.800Z",
   "runId": "20261228-093135",
   "topic": "भारतीय बैंकों पर लगातार साइबर अटैक: क्यों नहीं रुक रहे, और आप कैसे बचें",
