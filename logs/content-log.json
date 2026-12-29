@@ -1,5 +1,136 @@
 [
  {
+  "at": "2026-12-29T14:02:43.215Z",
+  "runId": "20261229-185104",
+  "topic": "आज की 10 बड़ी खबरें (29 दिसंबर)",
+  "entity": "",
+  "category": "bulletin",
+  "score": null,
+  "hook": "bulletin",
+  "mood": "epic",
+  "dur": 71.708,
+  "hour": "19:00",
+  "title": "29 दिसंबर की टॉप 10 न्यूज़: मणिपुर हमला और कश्मीर में 23 मौतें",
+  "sources": [
+   "https://tribune.com.pk/story/2648001/seven-killed-as-ethnic-violence-flares-in-indias-manipur",
+   "https://www.thehansindia.com/news/national/seven-naga-community-members-killed-in-suspected-militant-attack-in-manipurs-kamjong-one-injured-1157115",
+   "https://www.indianewsnetwork.com/en/seven-killed-ethnic-violence-flare-up-india-manipur-20261229",
+   "https://www.bbc.com/news/live/c3y0xv8jlpgwt?at_link_type=web_link&at_campaign_type=owned&at_link_origin=BBCBreaking&at_ptr_name=twitter&at_format=link&at_link_id=06FCEAD2-028F-11F2-9FFE-E8CE34A0486D&at_bbc_team=editorial&post=asset%3Abc8de5ec-4485-466f-95fd-8239663cc2c6",
+   "https://informat.ro/en/international/kremlin-trump-did-not-inform-putin-about-attack-on-cuba-154131",
+   "https://www.ndtv.com/video/us-cuba-strikes-russia-condemns-us-strikes-on-cuba-calls-attack-unprovoked-act-of-aggression-1217423",
+   "https://www.news9live.com/india/sonamarg-avalanche-rescue-ops-continue-as-tourists-evacuated-from-vulnerable-hotels-death-toll-reaches-17-3037849",
+   "https://www.thehansindia.com/news/national/kashmir-snowfall-16-dead-in-avalanches-and-rockslide-hundreds-evacuated-from-sonamarg-1157168",
+   "https://kimskashmir.com/jk-snow-death-toll-rises-to-23-as-six-more-bodies-recovered-in-gurez/",
+   "https://www.dynamitenews.com/national/mallikarjun-kharge-targets-centre-in-rajya-sabha-over-vanvasi-term-says-tribal-rights-under-threat",
+   "https://www.cityairnews.com/content/kharge-targets-centre-in-rajya-sabha-over-vanvasi-terminology-weakening-of-tribal-laws",
+   "https://timesofindia.indiatimes.com/india/my-community-was-ruined-by-you-mallikarjun-kharge-tears-into-bjp-rss-over-vanvasi-row-in-rajya-sabha/articleshow/137133053.cms",
+   "https://www.deccanherald.com/india/plea-filed-in-supreme-court-seeking-cbi-probe-into-seven-alleged-encounter-killings-in-west-bengal-4271318",
+   "https://www.hindustantimes.com/cities/kolkata-news/truck-driver-death-plea-in-sc-seeks-cbi-probe-into-encounter-killings-in-west-bengal-101798537890117.html",
+   "https://www.telegraphindia.com/west-bengal/plea-in-supreme-court-seeks-cbi-probe-into-bengal-police-encounter-killings-after-truck-driver-death/cid/2196648",
+   "https://www.thehindu.com/news/national/tamil-nadu/northeast-monsoon-deficit-tamil-nadu-govt-declares-entire-state-drought-affected/article71867440.ece",
+   "https://www.thequint.com/news/breaking-news/tamil-nadu-declares-statewide-drought-announces-major-relief-package",
+   "https://www.thenewsminute.com/tamil-nadu/tn-declares-all-38-districts-drought-hit-allocates-rs-6000-crore-for-relief",
+   "https://www.oneindia.com/india/anti-doping-amendment-bill-2026-passed-in-lok-sabha-doping-offenders-face-up-to-10-years-in-jail-8303287.html",
+   "https://thenewsmill.com/2026/12/national-anti-doping-amendment-bill-2026-passed-by-lok-sabha/",
+   "https://ianslive.in/lok-sabha-passes-anti-doping-amendment-bill-criminalises-organised-doping-activities--20261229182409",
+   "https://www.thehindu.com/news/national/jharkhand/jharkhand-final-electoral-roll-lists-230-crore-voters-4527-lakh-names-deleted/article71868644.ece",
+   "https://theprint.in/india/jharkhand-sir-final-voters-list-released-after-removing-45-lakh-names-adding-10-lakh-new-electors/3139236/",
+   "https://www.rediff.com/news/commentary/2026/dec/29/jharkhand-sir-45-lakh-names-removed-10-lakh-new-electors-added-in-final-list/f0847c6fcf2b8a61b9fc4dc111f1d7fe",
+   "https://english.mathrubhumi.com/news/money/income-tax-changes-january-2027-deadlines-itr-fees-fa5vhia8",
+   "https://www.moneycontrol.com/news/business/personal-finance/income-tax-rules-from-january-1-2027-key-deadlines-foreign-asset-disclosures-and-new-tax-filing-framework-taxpayers-should-know-14105358.html",
+   "https://www.newsbytesapp.com/news/business/income-tax-changes-from-january-1-things-taxpayers-should-know/story",
+   "https://www.outlookindia.com/business/sbi-digital-services-disrupted-for-over-5-hours-amid-cyber-incidents-in-indian-banking",
+   "https://www.business-standard.com/companies/news/bandhan-bank-latest-to-report-cyber-incident-as-attacks-on-lenders-mount-126122900919_1.html",
+   "https://www.telegraphindia.com/business/nine-indian-banks-face-cyber-attacks-in-december-amid-rising-digital-security-threats-prnt/cid/2196554"
+  ],
+  "pictures": [
+   {
+    "line": "लोकसभा ने राष्ट्रीय एंटी डोपिंग संशोधन b",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Glimpses_of_the_new_Parliament_Building,_in_New_Delhi_(2).jpg"
+   },
+   {
+    "line": "लोकसभा ने राष्ट्रीय एंटी डोपिंग संशोधन b",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Side_view_of_the_New_%26_Old_Parliament.jpg"
+   },
+   {
+    "line": "वहीं, राज्यसभा में कांग्रेस अध्यक्ष मल्ल",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Lok_Sabha_Mallikarjun_Kharge_(cropped).jpg"
+   },
+   {
+    "line": "वहीं, राज्यसभा में कांग्रेस अध्यक्ष मल्ल",
+    "score": 82,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Union_Minister_for_Railways,_Shri_Mallikarjun_Kharge_arrives_at_Parliament_House_to_present_the_Interim_Railway_Budget_2014-15documents,_in_New_Delhi_on_February_12,_2014.jpg"
+   },
+   {
+    "line": "इस बीच, सुप्रीम कोर्ट में बंगाल के 7 कथि",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India_-_Central_Wing.jpg"
+   },
+   {
+    "line": "इस बीच, सुप्रीम कोर्ट में बंगाल के 7 कथि",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Building_of_The_Supreme_Court_of_India.jpg"
+   },
+   {
+    "line": "1 जनवरी 2027 से tax के तहत रिटर्न और विद",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Union_Finance_Minister,_Shri_Pranab_Mukherjee_addresses_after_laying_the_foundation_stone_of_new_office_building_of_Income_Tax_Department,_in_Ahmedabad_on_June_16,_2010.jpg"
+   },
+   {
+    "line": "एसबीआई की digital सेवाएं 5 घंटे से ज्याद",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:State_Bank_of_India_Corporate_Centre_Mumbai.jpg"
+   },
+   {
+    "line": "एसबीआई की digital सेवाएं 5 घंटे से ज्याद",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:SBImumbai.jpg"
+   },
+   {
+    "line": "तमिलनाडु के मुख्यमंत्री विजय ने सभी 38 ज",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:JosephVijay.jpg"
+   },
+   {
+    "line": "तमिलनाडु के मुख्यमंत्री विजय ने सभी 38 ज",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Vijay_meeting_PM_Modi.jpg"
+   },
+   {
+    "line": "अंतरराष्ट्रीय मामलों में, क्यूबा पर अमेर",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:DJI_0197_crp_wiki.jpg"
+   },
+   {
+    "line": "अंतरराष्ट्रीय मामलों में, क्यूबा पर अमेर",
+    "score": 80,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:El_Capitolio_Havana_Cuba.jpg"
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/1086354227198001/",
+   "fbId": "1086354227198001",
+   "ig": "https://www.instagram.com/reel/DhiPmjdBzvR/",
+   "yt": "https://youtube.com/shorts/MMmSiHl3Aq4"
+  }
+ },
+ {
   "at": "2026-12-29T12:35:55.130Z",
   "runId": "20261229-150118",
   "topic": "अपोलो 17 के चंद्रमा पत्थरों का रहस्य: 50 साल बाद वैज्ञानिकों को क्या मिला?",
