@@ -1,5 +1,226 @@
 [
  {
+  "at": "2026-12-29T12:35:55.130Z",
+  "runId": "20261229-150118",
+  "topic": "अपोलो 17 के चंद्रमा पत्थरों का रहस्य: 50 साल बाद वैज्ञानिकों को क्या मिला?",
+  "entity": "Apollo 17 moon rocks analysis",
+  "category": "facts",
+  "score": 89,
+  "hook": "contradiction",
+  "mood": "suspense",
+  "dur": 143.673,
+  "hour": "18:00",
+  "title": "क्या Apollo 17 वाकई चांद पर उतरा? सोवियत संघ ने भी रखी थी नजर!",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Third-party_evidence_for_Apollo_Moon_landings",
+   "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A5%83%E0%A4%A5%E0%A5%8D%E0%A4%B5%E0%A5%80",
+   "https://www.apollo.com/",
+   "https://science.nasa.gov/moon/",
+   "http://www.astr.ua.edu/keel/space/apollo.html",
+   "https://moonphase.today/"
+  ],
+  "pictures": [
+   {
+    "line": "सोचिए, अगर Apollo Missions नकली होते, तो",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Eugene_Cernan_at_the_LM,_Apollo_17,_AS17-134-20378.jpg"
+   },
+   {
+    "line": "सोचिए, अगर Apollo Missions नकली होते, तो",
+    "score": 80,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:001_Pre-EVA-1_Window_Pans.webp"
+   },
+   {
+    "line": "फिर भी कई लोग आज तक दावा करते हैं कि इंस",
+    "score": 98,
+    "src": "NASA",
+    "page": "https://images.nasa.gov/details/PIA24439"
+   },
+   {
+    "line": "फिर भी कई लोग आज तक दावा करते हैं कि इंस",
+    "score": 98,
+    "src": "NASA",
+    "page": "https://images.nasa.gov/details/as11-40-5878"
+   },
+   {
+    "line": "आखिर दुनिया ने खुद इन Missions का सच कैस",
+    "score": 95,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-319898/"
+   },
+   {
+    "line": "जब Apollo 8 पहली बार चांद की कक्षा में ग",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg"
+   },
+   {
+    "line": "जब Apollo 8 पहली बार चांद की कक्षा में ग",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Earth-moon.jpg"
+   },
+   {
+    "line": "यही नहीं, Apollo 13 में Oxygen Tank फटने",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Rachel-2-modern.jpg"
+   },
+   {
+    "line": "यही नहीं, Apollo 13 में Oxygen Tank फटने",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:8-inch-Telescope-Leah.jpg"
+   },
+   {
+    "line": "लेकिन शक करने वालों का कहना था कि NASA क",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Apollo_13_Mailbox_at_Mission_Control.jpg"
+   },
+   {
+    "line": "लेकिन शक करने वालों का कहना था कि NASA क",
+    "score": 85,
+    "src": "NASA",
+    "page": "https://images.nasa.gov/details/S71-41424"
+   },
+   {
+    "line": "सबसे पहले सोवियत संघ ने अपने Space Trans",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:70-%D0%BC_%D0%B0%D0%BD%D1%82%D0%B5%D0%BD%D0%BD%D0%B0_%D0%9F-2500_(%D0%A0%D0%A2-70).jpg"
+   },
+   {
+    "line": "सबसे पहले सोवियत संघ ने अपने Space Trans",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Radio_telescope_RT-70.jpg"
+   },
+   {
+    "line": "जर्मनी के Bochum Observatory और अमेरिका ",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Bochum_Sternwarte.jpg"
+   },
+   {
+    "line": "ब्रिटेन के Kettering Grammar School के ए",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-143126/"
+   },
+   {
+    "line": "लेकिन कहानी में सबसे बड़ा मोड़ दशकों बाद",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-166239/"
+   },
+   {
+    "line": "साल 2008 में जापान के SELENE Probe ने बि",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:H-IIA_F13_launching_KAGUYA.jpg"
+   },
+   {
+    "line": "वहां Engine से उड़ी हल्की धूल और सतह का ",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Station_2_Rille,_Lunar_Rover,_Scott.jpg"
+   },
+   {
+    "line": "वहां Engine से उड़ी हल्की धूल और सतह का ",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Apollo_15_Hadley_Rille.jpg"
+   },
+   {
+    "line": "सवाल यह है कि दुनिया के कई देश बार-बार च",
+    "score": 95,
+    "src": "NASA",
+    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001861"
+   },
+   {
+    "line": "सवाल यह है कि दुनिया के कई देश बार-बार च",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg"
+   },
+   {
+    "line": "NASA चांद को अंतरिक्ष के ठंडे Vacuum में",
+    "score": 85,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/moon-landing-apollo-11-buzz-aldrin-60543/"
+   },
+   {
+    "line": "वहीं चांद पर न पानी है न हवा, इसलिए अरबो",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:AS10-29-4324.jpg"
+   },
+   {
+    "line": "वहीं चांद पर न पानी है न हवा, इसलिए अरबो",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Webb_crater.png"
+   },
+   {
+    "line": "शुरुआत में चांद पिघली दुनिया था, जहां लो",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:PIA18821-LunarGrailMission-OceanusProcellarum-Rifts-Closeup-20141001.jpg"
+   },
+   {
+    "line": "हल्की चट्टानें ऊपर जम गईं, जिससे बाहर पत",
+    "score": 95,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/mars-planet-construction-core-11603/"
+   },
+   {
+    "line": "इसी विज्ञान को समझने के लिए आधी सदी बाद ",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Earthset_(art002e009288).jpg"
+   },
+   {
+    "line": "इसी विज्ञान को समझने के लिए आधी सदी बाद ",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Artemis_2_Crew_Portrait.jpg"
+   },
+   {
+    "line": "यानी एक तरफ दशकों पुराने शक थे, तो दूसरी",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-6797/"
+   },
+   {
+    "line": "लेकिन सबसे बड़ा सवाल है कि अगर दूसरे देश",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise-b.jpg"
+   },
+   {
+    "line": "आपको क्या लगता है, क्या आने वाले Moon Mi",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-7093/"
+   },
+   {
+    "line": "Comment में अपनी राय बताइए और ऐसी ही विज",
+    "score": 90,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-283431/"
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/2272125760396337/",
+   "fbId": "2272125760396337",
+   "ig": "https://www.instagram.com/reel/DhiFhrDBqst/",
+   "yt": "https://youtube.com/shorts/-ZUw1IvxF-M"
+  }
+ },
+ {
   "at": "2026-12-29T06:34:49.769Z",
   "runId": "20261229-060119",
   "topic": "डॉ. होमी भाभा: भारत का परमाणु सपना और 1966 की एयर इंडिया 101 दुर्घटना",
