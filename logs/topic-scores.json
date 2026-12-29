@@ -1,13 +1,41 @@
 {
- "at": "2026-12-29T09:39:36.208Z",
- "model": "gemini-3.6-flash",
+ "at": "2026-12-29T16:10:53.430Z",
+ "model": "gemini-3.1-flash-lite",
  "topics": [
   {
-   "topic": "औरंगाबाद 6.23 करोड़ बैंक डकैती: दमदम जेल से रची गई साजिश और 83 लाख का जमीन से निकलना",
+   "topic": "ग्रेटर नोएडा की बस वाली घटना: मासूम के साथ हुआ वो खौफनाक वाकया",
    "category": "viral",
    "scores": {
     "trending": 25,
-    "audience": 24,
+    "audience": 25,
+    "story": 20,
+    "information": 15,
+    "freshness": 15
+   },
+   "total": 100,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "बेतिया का खौफनाक ठेकेदार हत्याकांड: CCTV में कैद आखिरी पल",
+   "category": "viral",
+   "scores": {
+    "trending": 24,
+    "audience": 25,
+    "story": 20,
+    "information": 15,
+    "freshness": 15
+   },
+   "total": 99,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "नाबालिगों से बर्बरता: रतलाम में पेड़ से उल्टा लटकाने का सच",
+   "category": "viral",
+   "scores": {
+    "trending": 24,
+    "audience": 25,
     "story": 19,
     "information": 14,
     "freshness": 15
@@ -17,185 +45,157 @@
    "note": ""
   },
   {
-   "topic": "शेख हसीना का ऑडियो लीक और ढाका-दिल्ली तनाव: जानिए इसके पीछे की पूरी कूटनीतिक कहानी",
+   "topic": "पटना में 11वीं के छात्र की हत्या: दोस्ती के नाम पर रची गई खौफनाक साजिश",
+   "category": "viral",
+   "scores": {
+    "trending": 23,
+    "audience": 24,
+    "story": 19,
+    "information": 14,
+    "freshness": 15
+   },
+   "total": 95,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "कश्मीर में बर्फीली तबाही: गुरेज घाटी का वो खौफनाक दिन",
    "category": "news",
    "scores": {
-    "trending": 24,
+    "trending": 25,
     "audience": 22,
     "story": 18,
-    "information": 14,
-    "freshness": 14
+    "information": 15,
+    "freshness": 15
+   },
+   "total": 95,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "पटना में दिलीप सिंह हत्याकांड: एनकाउंटर की कहानी",
+   "category": "viral",
+   "scores": {
+    "trending": 22,
+    "audience": 23,
+    "story": 18,
+    "information": 15,
+    "freshness": 15
+   },
+   "total": 93,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "क्या आपका बैंक अकाउंट खाली हो सकता है? 419 करोड़ का डिजिटल फ्रॉड",
+   "category": "facts",
+   "scores": {
+    "trending": 22,
+    "audience": 25,
+    "story": 18,
+    "information": 15,
+    "freshness": 12
    },
    "total": 92,
    "band": "very high",
-   "note": "already done: शेख हसीना की वतन वापसी का ऐलान और दिल्ली में हाई-लेवल सीक्रे"
+   "note": ""
   },
   {
-   "topic": "सोनमर्ग में माइनस तापमान का खौफ: बर्फ में फंसे 500 पर्यटकों का सांस रोक देने वाला रेस्क्यू",
+   "topic": "पिनाका मिसाइल का नया अवतार: 44 सेकंड में 72 रॉकेट का दम",
    "category": "news",
    "scores": {
-    "trending": 23,
-    "audience": 23,
-    "story": 17,
-    "information": 14,
-    "freshness": 14
-   },
-   "total": 91,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "'नथुनी बेच के राइफल' वायरल रील: पिस्तौल लहराने वाली लड़की के घर जब पहुंची पुलिस",
-   "category": "viral",
-   "scores": {
-    "trending": 24,
-    "audience": 23,
-    "story": 18,
-    "information": 13,
-    "freshness": 13
-   },
-   "total": 91,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "नालंदा मंदिर का घूमता त्रिशूल: वीडियो वायरल होने के बाद सामने आई वैज्ञानिक सच्चाई",
-   "category": "viral",
-   "scores": {
-    "trending": 23,
-    "audience": 24,
-    "story": 17,
-    "information": 13,
-    "freshness": 13
-   },
-   "total": 90,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "30 दिसंबर 1943: जब पोर्ट ब्लेयर में नेताजी सुभाष चंद्र बोस ने फहराया था पहला तिरंगा",
-   "category": "history",
-   "scores": {
-    "trending": 21,
-    "audience": 24,
-    "story": 19,
-    "information": 14,
-    "freshness": 12
-   },
-   "total": 90,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "डॉ. विक्रम साराभाई की अंतिम रात: भारतीय अंतरिक्ष विज्ञान के जनक का अनसुलझा प्रस्थान",
-   "category": "history",
-   "scores": {
-    "trending": 21,
-    "audience": 24,
-    "story": 19,
-    "information": 14,
-    "freshness": 12
-   },
-   "total": 90,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "अपोलो 17 के चंद्रमा पत्थरों का रहस्य: 50 साल बाद वैज्ञानिकों को क्या मिला?",
-   "category": "facts",
-   "scores": {
     "trending": 20,
-    "audience": 22,
-    "story": 18,
-    "information": 15,
-    "freshness": 14
-   },
-   "total": 89,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "बदायूं हाईवे लूट कांड: तमंचे की नोक पर वारदात और आधी रात को पुलिस एनकाउंटर",
-   "category": "viral",
-   "scores": {
-    "trending": 22,
-    "audience": 22,
-    "story": 17,
-    "information": 13,
-    "freshness": 14
-   },
-   "total": 88,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "कानपुर का वायरल स्टॉकिंग केस: 4 महीने तक चकमा देने वाला आरोपी कैसे दबोचा गया",
-   "category": "viral",
-   "scores": {
-    "trending": 22,
-    "audience": 22,
-    "story": 17,
-    "information": 13,
-    "freshness": 14
-   },
-   "total": 88,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "चांगो का घूमता बर्फीला चक्र: हिमाचल की नदी में कुदरत का अनोखा चमत्कार",
-   "category": "facts",
-   "scores": {
-    "trending": 21,
-    "audience": 23,
-    "story": 16,
-    "information": 14,
-    "freshness": 13
-   },
-   "total": 87,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "कैम्पा कोला की कहानी: कोका-कोला के भारत छोड़ने से लेकर स्वदेशी ब्रांड के राज तक",
-   "category": "history",
-   "scores": {
-    "trending": 20,
-    "audience": 22,
-    "story": 18,
-    "information": 14,
-    "freshness": 13
-   },
-   "total": 87,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "पारदर्शी सुपर-वुड: साधारण लकड़ी को एल्युमिनियम जितना मजबूत बनाने वाली तकनीक",
-   "category": "facts",
-   "scores": {
-    "trending": 19,
-    "audience": 21,
-    "story": 16,
-    "information": 15,
-    "freshness": 14
-   },
-   "total": 85,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "व्योमेश चंद्र बनर्जी: कांग्रेस के पहले अध्यक्ष और ब्रिटिश राज को ललकारने वाले बैरिस्टर",
-   "category": "history",
-   "scores": {
-    "trending": 18,
     "audience": 20,
-    "story": 17,
-    "information": 14,
-    "freshness": 11
+    "story": 16,
+    "information": 15,
+    "freshness": 15
    },
-   "total": 80,
+   "total": 86,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "नेमावर हत्याकांड: 5 जिंदगियों का अंत और 9 दोषियों की सजा",
+   "category": "history",
+   "scores": {
+    "trending": 15,
+    "audience": 22,
+    "story": 20,
+    "information": 14,
+    "freshness": 10
+   },
+   "total": 81,
    "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "ऑपरेशन सुभास: 30 दिसंबर 1943, जब पोर्ट ब्लेयर में फहराया तिरंगा",
+   "category": "history",
+   "scores": {
+    "trending": 15,
+    "audience": 20,
+    "story": 18,
+    "information": 15,
+    "freshness": 10
+   },
+   "total": 78,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "क्या सांप के काटने पर निशान नहीं पड़ते? एक्सपर्ट्स का हैरान करने वाला सच",
+   "category": "facts",
+   "scores": {
+    "trending": 15,
+    "audience": 22,
+    "story": 16,
+    "information": 15,
+    "freshness": 10
+   },
+   "total": 78,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "यूरेनस का रहस्य: क्या अंतरिक्ष में भी होती है अंगूठियां?",
+   "category": "facts",
+   "scores": {
+    "trending": 10,
+    "audience": 18,
+    "story": 17,
+    "information": 15,
+    "freshness": 15
+   },
+   "total": 75,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "वूडेड नी नरसंहार: इतिहास का वो काला दिन जब 300 लोग मारे गए",
+   "category": "history",
+   "scores": {
+    "trending": 10,
+    "audience": 18,
+    "story": 20,
+    "information": 15,
+    "freshness": 10
+   },
+   "total": 73,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "एक्सपायर्ड शैम्पू फेंकने की गलती न करें! ये हैं इसके अनोखे इस्तेमाल",
+   "category": "facts",
+   "scores": {
+    "trending": 15,
+    "audience": 20,
+    "story": 15,
+    "information": 10,
+    "freshness": 10
+   },
+   "total": 70,
+   "band": "if needed",
    "note": ""
   }
  ]
