@@ -1,201 +1,201 @@
 {
- "at": "2026-12-28T17:30:32.082Z",
- "model": "gemini-4-helium",
+ "at": "2026-12-29T09:39:36.208Z",
+ "model": "gemini-3.6-flash",
  "topics": [
   {
-   "topic": "अमेरिका-क्यूबा जंग: 65 साल पुरानी दुश्मनी और ट्रंप के नए हमले का असली सच",
-   "category": "news",
+   "topic": "औरंगाबाद 6.23 करोड़ बैंक डकैती: दमदम जेल से रची गई साजिश और 83 लाख का जमीन से निकलना",
+   "category": "viral",
    "scores": {
-    "trending": 22,
-    "audience": 20,
-    "story": 16,
-    "information": 13,
-    "freshness": 13
+    "trending": 25,
+    "audience": 24,
+    "story": 19,
+    "information": 14,
+    "freshness": 15
    },
-   "total": 84,
-   "band": "high",
+   "total": 97,
+   "band": "very high",
    "note": ""
   },
   {
-   "topic": "डॉक्टर के शरीर में मिला थैलियम ज़हर: पुलिस जांच और बड़ी साज़िश का राज़",
-   "category": "viral",
+   "topic": "शेख हसीना का ऑडियो लीक और ढाका-दिल्ली तनाव: जानिए इसके पीछे की पूरी कूटनीतिक कहानी",
+   "category": "news",
    "scores": {
-    "trending": 16,
+    "trending": 24,
     "audience": 22,
-    "story": 19,
-    "information": 11,
+    "story": 18,
+    "information": 14,
     "freshness": 14
    },
-   "total": 82,
-   "band": "high",
-   "note": ""
+   "total": 92,
+   "band": "very high",
+   "note": "already done: शेख हसीना की वतन वापसी का ऐलान और दिल्ली में हाई-लेवल सीक्रे"
   },
   {
-   "topic": "Jio-Airtel नियम: रिचार्ज खत्म होने पर कितने दिन में SIM बंद? TRAI का पूरा सच",
+   "topic": "सोनमर्ग में माइनस तापमान का खौफ: बर्फ में फंसे 500 पर्यटकों का सांस रोक देने वाला रेस्क्यू",
    "category": "news",
    "scores": {
-    "trending": 19,
+    "trending": 23,
     "audience": 23,
-    "story": 13,
-    "information": 13,
-    "freshness": 11
-   },
-   "total": 79,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "सुपरनोवा टावर नोएडा: ₹50 लाख के इंटरनेशनल स्कैम का पूरा पर्दाफाश",
-   "category": "viral",
-   "scores": {
-    "trending": 18,
-    "audience": 21,
-    "story": 16,
-    "information": 11,
-    "freshness": 13
-   },
-   "total": 79,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "नकली शराब का खेल: कबाड़ की खाली बोतलों से कैसे बनती है ब्रांडेड बोतल?",
-   "category": "viral",
-   "scores": {
-    "trending": 18,
-    "audience": 22,
-    "story": 15,
-    "information": 12,
-    "freshness": 11
-   },
-   "total": 78,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "सरदार मोहन सिंह: जो Coca-Cola भारत लाए, फिर Campa बनाकर साम्राज्य खो बैठे",
-   "category": "history",
-   "scores": {
-    "trending": 12,
-    "audience": 21,
-    "story": 19,
-    "information": 13,
-    "freshness": 13
-   },
-   "total": 78,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "1972 की सील बंद चाँद की चट्टानें: 54 साल बाद खुलते ही NASA को मिला अनोखा राज़",
-   "category": "facts",
-   "scores": {
-    "trending": 13,
-    "audience": 20,
     "story": 17,
     "information": 14,
     "freshness": 14
    },
-   "total": 78,
-   "band": "high",
+   "total": 91,
+   "band": "very high",
    "note": ""
   },
   {
-   "topic": "AI ने सुलझाई गणित की पहेली: पर कोई इंसान इसका प्रूफ समझ ही नहीं पा रहा!",
-   "category": "facts",
+   "topic": "'नथुनी बेच के राइफल' वायरल रील: पिस्तौल लहराने वाली लड़की के घर जब पहुंची पुलिस",
+   "category": "viral",
    "scores": {
-    "trending": 15,
-    "audience": 20,
-    "story": 16,
-    "information": 12,
-    "freshness": 14
+    "trending": 24,
+    "audience": 23,
+    "story": 18,
+    "information": 13,
+    "freshness": 13
    },
-   "total": 77,
-   "band": "high",
+   "total": 91,
+   "band": "very high",
    "note": ""
   },
   {
-   "topic": "Indian Railways नियम: ट्रेन से चादर चोरी और पथराव पर अब कौन सी नई सजा?",
-   "category": "news",
+   "topic": "नालंदा मंदिर का घूमता त्रिशूल: वीडियो वायरल होने के बाद सामने आई वैज्ञानिक सच्चाई",
+   "category": "viral",
    "scores": {
-    "trending": 17,
-    "audience": 22,
-    "story": 13,
-    "information": 12,
+    "trending": 23,
+    "audience": 24,
+    "story": 17,
+    "information": 13,
+    "freshness": 13
+   },
+   "total": 90,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "30 दिसंबर 1943: जब पोर्ट ब्लेयर में नेताजी सुभाष चंद्र बोस ने फहराया था पहला तिरंगा",
+   "category": "history",
+   "scores": {
+    "trending": 21,
+    "audience": 24,
+    "story": 19,
+    "information": 14,
     "freshness": 12
    },
-   "total": 76,
-   "band": "high",
+   "total": 90,
+   "band": "very high",
    "note": ""
   },
   {
-   "topic": "नवादा वायरल वीडियो: अंतिम संस्कार की लाचारी या कुछ और? DM जांच में पलटा सच",
-   "category": "viral",
-   "scores": {
-    "trending": 15,
-    "audience": 20,
-    "story": 16,
-    "information": 11,
-    "freshness": 13
-   },
-   "total": 75,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "डॉ. होमी भाभा: भारत का परमाणु सपना और 1966 की एयर इंडिया 101 दुर्घटना",
+   "topic": "डॉ. विक्रम साराभाई की अंतिम रात: भारतीय अंतरिक्ष विज्ञान के जनक का अनसुलझा प्रस्थान",
    "category": "history",
    "scores": {
-    "trending": 17,
-    "audience": 21,
-    "story": 17,
-    "information": 13,
-    "freshness": 7
+    "trending": 21,
+    "audience": 24,
+    "story": 19,
+    "information": 14,
+    "freshness": 12
    },
-   "total": 75,
-   "band": "high",
+   "total": 90,
+   "band": "very high",
    "note": ""
   },
   {
-   "topic": "स्पेन की 3,800 साल पुरानी 2 विशाल कब्रें: समुद्र किनारे मिले रहस्यमयी सबूत",
-   "category": "history",
+   "topic": "अपोलो 17 के चंद्रमा पत्थरों का रहस्य: 50 साल बाद वैज्ञानिकों को क्या मिला?",
+   "category": "facts",
    "scores": {
-    "trending": 14,
-    "audience": 18,
-    "story": 16,
-    "information": 12,
+    "trending": 20,
+    "audience": 22,
+    "story": 18,
+    "information": 15,
     "freshness": 14
    },
-   "total": 74,
-   "band": "if needed",
+   "total": 89,
+   "band": "very high",
    "note": ""
   },
   {
-   "topic": "कोल्हापुर का युद्ध (1659): शिवाजी महाराज ने सिर्फ 18 दिन बाद कैसे पलटा खेल?",
-   "category": "history",
+   "topic": "बदायूं हाईवे लूट कांड: तमंचे की नोक पर वारदात और आधी रात को पुलिस एनकाउंटर",
+   "category": "viral",
    "scores": {
-    "trending": 9,
-    "audience": 21,
-    "story": 18,
-    "information": 12,
-    "freshness": 13
+    "trending": 22,
+    "audience": 22,
+    "story": 17,
+    "information": 13,
+    "freshness": 14
    },
-   "total": 73,
-   "band": "if needed",
+   "total": 88,
+   "band": "very high",
    "note": ""
   },
   {
-   "topic": "28 दिसंबर 1885: क्या वाकई अंग्रेज़ों ने 'सेफ्टी वाल्व' के लिए बनाई थी Congress?",
-   "category": "history",
+   "topic": "कानपुर का वायरल स्टॉकिंग केस: 4 महीने तक चकमा देने वाला आरोपी कैसे दबोचा गया",
+   "category": "viral",
    "scores": {
-    "trending": 14,
-    "audience": 18,
+    "trending": 22,
+    "audience": 22,
+    "story": 17,
+    "information": 13,
+    "freshness": 14
+   },
+   "total": 88,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "चांगो का घूमता बर्फीला चक्र: हिमाचल की नदी में कुदरत का अनोखा चमत्कार",
+   "category": "facts",
+   "scores": {
+    "trending": 21,
+    "audience": 23,
     "story": 16,
     "information": 14,
-    "freshness": 9
+    "freshness": 13
    },
-   "total": 71,
-   "band": "if needed",
+   "total": 87,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "कैम्पा कोला की कहानी: कोका-कोला के भारत छोड़ने से लेकर स्वदेशी ब्रांड के राज तक",
+   "category": "history",
+   "scores": {
+    "trending": 20,
+    "audience": 22,
+    "story": 18,
+    "information": 14,
+    "freshness": 13
+   },
+   "total": 87,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "पारदर्शी सुपर-वुड: साधारण लकड़ी को एल्युमिनियम जितना मजबूत बनाने वाली तकनीक",
+   "category": "facts",
+   "scores": {
+    "trending": 19,
+    "audience": 21,
+    "story": 16,
+    "information": 15,
+    "freshness": 14
+   },
+   "total": 85,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "व्योमेश चंद्र बनर्जी: कांग्रेस के पहले अध्यक्ष और ब्रिटिश राज को ललकारने वाले बैरिस्टर",
+   "category": "history",
+   "scores": {
+    "trending": 18,
+    "audience": 20,
+    "story": 17,
+    "information": 14,
+    "freshness": 11
+   },
+   "total": 80,
+   "band": "high",
    "note": ""
   }
  ]
