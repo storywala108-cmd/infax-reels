@@ -1,5 +1,130 @@
 [
  {
+  "at": "2026-12-30T14:03:23.990Z",
+  "runId": "20261230-185112",
+  "topic": "आज की 10 बड़ी खबरें (30 दिसंबर)",
+  "entity": "",
+  "category": "bulletin",
+  "score": null,
+  "hook": "bulletin",
+  "mood": "epic",
+  "dur": 77.875,
+  "hour": "19:00",
+  "title": "30 दिसंबर की बड़ी खबरें: बर्फबारी से 28 मौतें, संसद का सत्र समाप्त",
+  "sources": [
+   "https://www.firstpost.com/india/avalanche-red-alert-in-himachals-lahaul-spiti-schools-shut-as-326-roads-blocked-amid-heavy-snowfall-14069849.html",
+   "https://www.outlookindia.com/national/kashmir-ladakh-himachal-reel-under-snowfall-28-fatalities-reported",
+   "https://www.indiatvnews.com/news/india/27-dead-as-weather-fury-turns-lethal-in-jammu-kashmir-ladakh-himachal-two-rescued-from-snow-after-4-days-2026-12-30-1063170",
+   "https://www.wionews.com/world/us-defends-cuba-strikes-as-homeland-protection-move-faces-condemnation-from-un-russia-and-china-1798568958820",
+   "https://www.outlookindia.com/international/un-security-council-to-meet-on-us-strikes-on-cuba-after-russia-china-request",
+   "https://www.deccanherald.com/world/us-cites-cubas-ties-to-russia-and-china-but-trump-befriends-their-leaders-4271965",
+   "https://www.thehindu.com/news/national/lok-sabha-winter-session-parliament-adjourned-sine-die-productivity/article71871729.ece",
+   "https://www.thedailyjagran.com/india/news/parliament-winter-session-ends-from-railway-safety-to-gst-reforms-7-bills-passed-key-tribal-issues-raised-10341908",
+   "https://www.newsbytesapp.com/news/india/parliament-winter-session-concludes-with-high-productivity/story",
+   "https://www.freepressjournal.in/india/andhra-pradesh-btech-student-found-dead-with-head-injury-in-jnu-hostel-family-awaits-post-mortem-seeks-cctv-footage-examination-video",
+   "https://www.news18.com/india/jnu-student-found-dead-ravi-third-year-btech-student-death-barak-hostel-probe-underway-ws-l-10489265.html",
+   "https://www.deccanherald.com/india/delhi/jnu-btech-student-from-andhra-found-dead-in-hostel-was-quiet-withdrawn-say-students-family-seeks-clarity-4272476",
+   "https://www.deccanherald.com/india/india-cites-foiled-assassination-plot-to-justify-security-cover-for-sheikh-hasina-at-bangladesh-border-4271828",
+   "https://www.indiatoday.in/india/video/sheikh-hasinas-return-attempt-and-political-tensions-between-bangladesh-and-india-ytvd-3071241-2026-12-29",
+   "https://www.cnbctv18.com/world/sheikh-hasinas-failed-return-threatens-indias-bangladesh-reset-20062191.htm",
+   "https://www.indiatoday.in/india/video/sp-and-congress-face-seat-sharing-deadlock-in-up-elections-ytvd-3071206-2026-12-29",
+   "https://www.outlookindia.com/elections/up-elections-2027-sp-congress-seat-sharing-row-candidate-list-akhilesh-rahul",
+   "https://www.oneindia.com/india/up-elections-2027-priyanka-gandhi-hopes-congress-sp-seat-sharing-deal-will-be-announced-today-8303889.html",
+   "https://indianmasterminds.com/news/judiciary/supreme-court-cbi-probe-bengal-encounter-killings-262574/",
+   "https://thenewsmill.com/2026/12/plea-in-sc-seeks-cbi-probe-judicial-panel-on-bengal-encounters/",
+   "https://lawchakra.in/supreme-court/bengal-encounter-cbi-plea/",
+   "https://coinedition.com/delhi-police-arrest-23-in-cyber-fraud-crackdown-uncover-%e2%82%b98000-crore-usdt-trail/",
+   "https://www.thehindubusinessline.com/info-tech/delhi-cyber-fraud-network-busted-23-arrested-suspected-8000-crore-usdt-trail-exposed/article71871306.ece",
+   "https://www.oneindia.com/india/8096-crore-crypto-hawala-trail-exposed-delhi-police-arrests-23-in-nationwide-cyber-fraud-crackdown-8304171.html",
+   "https://www.deccanherald.com/india/telangana/telangana-assembly-passes-resolution-against-delimitation-4272527",
+   "https://www.thehansindia.com/telangana/cm-revanth-reddy-tables-bill-opposing-delimitation-bill-in-assembly-1157571",
+   "https://www.republicworld.com/india/telangana-assembly-rejects-centre-s-delimitation-bill-bjp-calls-resolution-futile-brs-questions-consensus-2026-12-30-144396",
+   "https://www.firstpost.com/health/new-covid-variant-perijove-spreads-across-russia-and-europe-should-india-be-concerned-14069748.html",
+   "https://www.timesnownews.com/health/11-lakh-respiratory-infections-in-russia-564-schools-shut-should-india-worry-about-perijove-covid-variant-article-156736026",
+   "https://www.moneycontrol.com/world/new-covid-variant-perijove-spreads-to-24-countries-has-it-reached-india-and-what-are-the-symptoms-article-14112850.html"
+  ],
+  "pictures": [
+   {
+    "line": "संसद का शीतकालीन सत्र समाप्त हुआ, जिसमें",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Glimpses_of_the_new_Parliament_Building,_in_New_Delhi_(2).jpg"
+   },
+   {
+    "line": "संसद का शीतकालीन सत्र समाप्त हुआ, जिसमें",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:India-s-new-parliament-building-as-part-of-the-central-vista-redevelopment-plan-as-presented-during-the-ground-breaking-ceremony-in-new-delhi-stirworld-201219120820_(1).jpg"
+   },
+   {
+    "line": "वहीं, तेलंगाना विधानसभा में मुख्यमंत्री ",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Telangana_CM_Revanth_Reddy_at_Gaddar_Awards_2025_-_1.jpg"
+   },
+   {
+    "line": "वहीं, तेलंगाना विधानसभा में मुख्यमंत्री ",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Telangana_CM_Revanth_Reddy_at_Gaddar_Awards_2025.jpg"
+   },
+   {
+    "line": "इस बीच, कांग्रेस सांसद प्रियंका गांधी ने",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Priyanka_Gandhi_Vadra_(7).jpg"
+   },
+   {
+    "line": "इस बीच, कांग्रेस सांसद प्रियंका गांधी ने",
+    "score": 78,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Rahul_Gandhi,_Priyanka_Gandhi_Vadra.jpg"
+   },
+   {
+    "line": "उधर, भारत ने पूर्व बांग्लादेशी प्रधानमंत",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Sheikh_Hasina_meets_Editors%27_Guild_Bangladesh_and_Journalists%27_Union_Ganabhaban_2024-01-03_(PID-0011626)_(cropped).jpg"
+   },
+   {
+    "line": "उधर, भारत ने पूर्व बांग्लादेशी प्रधानमंत",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Sheikh_Hasina_in_Sep_2023.jpg"
+   },
+   {
+    "line": "अंतरराष्ट्रीय खबरों में अमेरिका ने यूएन ",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Barack_Obama_chairs_a_United_Nations_Security_Council_meeting.jpg"
+   },
+   {
+    "line": "अंतरराष्ट्रीय खबरों में अमेरिका ने यूएन ",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:United_Nations_Security_Council_in_New_York_City_2.JPG"
+   },
+   {
+    "line": "पश्चिम बंगाल में कथित police encounter म",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India_-_Central_Wing.jpg"
+   },
+   {
+    "line": "पश्चिम बंगाल में कथित police encounter म",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India_-_200705_(cropped).jpg"
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/1193054139788851/",
+   "fbId": "1193054139788851",
+   "ig": "https://www.instagram.com/reel/Dhk0aJthNQ6/",
+   "yt": "https://youtube.com/shorts/kpPJDZDPN34"
+  }
+ },
+ {
   "at": "2026-12-30T12:36:36.615Z",
   "runId": "20261230-150122",
   "topic": "अमेरिका का क्यूबा पर हमला और UN में टकराव: रूस-चीन की एंट्री के बीच मेक्सिको क्यों घबराया",
