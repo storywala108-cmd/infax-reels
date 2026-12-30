@@ -1,201 +1,201 @@
 {
- "at": "2026-12-30T00:52:33.232Z",
- "model": "gemini-3.7-flash",
+ "at": "2026-12-30T09:35:10.185Z",
+ "model": "gemini-4-helium",
  "topics": [
   {
-   "topic": "औरंगाबाद 6.23 करोड़ बैंक डकैती: दमदम जेल से रची साजिश और जमीन में दबे 83 लाख",
-   "category": "viral",
-   "scores": {
-    "trending": 23,
-    "audience": 24,
-    "story": 19,
-    "information": 14,
-    "freshness": 14
-   },
-   "total": 94,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "बिहार में घूसखोर दारोगा की फिल्मी गिरफ्तारी: जब कीचड़ में छाती पर चढ़ गए विजिलेंस अफसर",
-   "category": "viral",
+   "topic": "अमेरिका का क्यूबा पर हमला और UN में टकराव: रूस-चीन की एंट्री के बीच मेक्सिको क्यों घबराया",
+   "category": "news",
    "scores": {
     "trending": 22,
-    "audience": 23,
-    "story": 18,
-    "information": 13,
-    "freshness": 14
-   },
-   "total": 90,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "पटना छात्र मर्डर मिस्ट्री: जिसे 'एक्सीडेंट' बताया, वो निकली 3 दोस्तों की रची खूनी साजिश",
-   "category": "viral",
-   "scores": {
-    "trending": 20,
-    "audience": 22,
-    "story": 18,
-    "information": 13,
-    "freshness": 13
-   },
-   "total": 86,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "92 करोड़ का बैंक ऑफ महाराष्ट्र फ्रॉड: बिहार के गांवों से कैसे चले 60,000 म्यूल अकाउंट?",
-   "category": "viral",
-   "scores": {
-    "trending": 21,
-    "audience": 21,
+    "audience": 18,
     "story": 17,
-    "information": 14,
-    "freshness": 13
-   },
-   "total": 86,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "रेलवे संशोधन विधेयक 2026: पत्थरबाजों और ट्रेन चोरों पर RPF को मिले कौन से खतरनाक अधिकार?",
-   "category": "news",
-   "scores": {
-    "trending": 21,
-    "audience": 21,
-    "story": 16,
-    "information": 14,
+    "information": 12,
     "freshness": 14
-   },
-   "total": 86,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "जयपुर 250 किलो चांदी चोरी: जमीन में सुरंग खोदकर तिजोरी साफ करने वाला गिरोह कैसे बेनकाब हुआ?",
-   "category": "viral",
-   "scores": {
-    "trending": 19,
-    "audience": 22,
-    "story": 19,
-    "information": 13,
-    "freshness": 11
-   },
-   "total": 84,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "अमेरिका का क्यूबा पर अचानक हमला: 60 साल बाद कैरेबियन सागर में नया वॉर फ्रंट क्यों खुला?",
-   "category": "news",
-   "scores": {
-    "trending": 21,
-    "audience": 19,
-    "story": 17,
-    "information": 13,
-    "freshness": 14
-   },
-   "total": 84,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "30 दिसंबर 1943: जब नेताजी ने पहली बार पोर्ट ब्लेयर में फहराया आज़ाद भारत का तिरंगा",
-   "category": "history",
-   "scores": {
-    "trending": 18,
-    "audience": 22,
-    "story": 19,
-    "information": 14,
-    "freshness": 11
-   },
-   "total": 84,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "जॉम्बी फंगस का खौफनाक राज़: दिमाग नहीं, चींटी की मांसपेशियों को रिमोट कंट्रोल बनाता है कॉर्डिसेप्स",
-   "category": "facts",
-   "scores": {
-    "trending": 17,
-    "audience": 22,
-    "story": 18,
-    "information": 14,
-    "freshness": 13
-   },
-   "total": 84,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "दिल्ली में क्लाउड सीडिंग का सच: क्या बादलों में केमिकल छिड़कने से हुई बारिश या IIT का दावा झूठा?",
-   "category": "news",
-   "scores": {
-    "trending": 20,
-    "audience": 20,
-    "story": 16,
-    "information": 14,
-    "freshness": 13
    },
    "total": 83,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "कैम्पा कोला का उदय और पतन: सरदार मोहन सिंह के उस ऐतिहासिक देसी ड्रिंक की अनसुनी दास्तान",
-   "category": "history",
+   "topic": "जयपुर में 250 किलो चांदी की रहस्यमयी चोरी: बिना किसी सुराग गायब हुआ करोड़ों का खज़ाना",
+   "category": "viral",
    "scores": {
-    "trending": 17,
-    "audience": 21,
-    "story": 18,
-    "information": 14,
-    "freshness": 12
-   },
-   "total": 82,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "30 दिसंबर 1971: डॉ. विक्रम साराभाई की कोवलम के होटल में वो रहस्यमयी आखिरी रात",
-   "category": "history",
-   "scores": {
-    "trending": 17,
+    "trending": 18,
     "audience": 22,
-    "story": 18,
-    "information": 13,
-    "freshness": 11
+    "story": 17,
+    "information": 11,
+    "freshness": 13
    },
    "total": 81,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "31 दिसंबर 1600: 218 लंदन व्यापारियों की वो कंपनी जिसने 200 साल तक हिंदुस्तान को लूटा",
-   "category": "history",
+   "topic": "कावेरी इंजन का बड़ा बदलाव: F414 और F119 की रेस में भारत के फाइटर जेट सपने की असली कहानी",
+   "category": "news",
    "scores": {
-    "trending": 16,
-    "audience": 21,
-    "story": 18,
-    "information": 14,
-    "freshness": 11
+    "trending": 17,
+    "audience": 22,
+    "story": 16,
+    "information": 12,
+    "freshness": 12
    },
-   "total": 80,
+   "total": 79,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "8,000 किमी समंदर तैरकर ओडिशा लौटा कछुआ: सैटेलाइट ट्रैकिंग से खुला कुदरत का अद्भुत जीपीएस",
-   "category": "facts",
+   "topic": "30 दिसंबर 1971: कोवलम के कमरे में विक्रम साराभाई की आखिरी रात और अधूरा स्पेस सपना",
+   "category": "history",
    "scores": {
-    "trending": 16,
-    "audience": 21,
-    "story": 17,
-    "information": 14,
+    "trending": 14,
+    "audience": 22,
+    "story": 18,
+    "information": 13,
     "freshness": 12
    },
-   "total": 80,
+   "total": 79,
    "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "औरंगाबाद ₹6.23 करोड़ कैश-गोल्ड लूट: 12 आरोपी गिरफ्तार और ₹98.60 लाख की रिकवरी का पूरा खेल",
+   "category": "viral",
+   "scores": {
+    "trending": 15,
+    "audience": 21,
+    "story": 17,
+    "information": 12,
+    "freshness": 14
+   },
+   "total": 79,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "गूगल के 2 एडवांस AI मॉडल का कोड चोरी: दुनिया की सबसे बड़ी टेक कंपनी कैसे बनी निशाना",
+   "category": "news",
+   "scores": {
+    "trending": 19,
+    "audience": 19,
+    "story": 15,
+    "information": 11,
+    "freshness": 14
+   },
+   "total": 78,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "सिर्फ ₹1 के ट्रांजेक्शन पर फ्रीज हुआ महिला का बैंक अकाउंट, हाई कोर्ट के फैसले ने खोली बड़ी सच्चाई",
+   "category": "news",
+   "scores": {
+    "trending": 14,
+    "audience": 22,
+    "story": 15,
+    "information": 12,
+    "freshness": 13
+   },
+   "total": 76,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "30 दिसंबर 1943: अंडमान में नेताजी सुभाष चंद्र बोस ने तिरंगा फहराया, पर पीछे का सच कम लोग जानते हैं",
+   "category": "history",
+   "scores": {
+    "trending": 10,
+    "audience": 23,
+    "story": 17,
+    "information": 14,
+    "freshness": 11
+   },
+   "total": 75,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "बेतिया ठेकेदार हत्याकांड: बाइक रोककर CCTV में कैद हुई वारदात और पुलिस की तेज़ घेराबंदी",
+   "category": "viral",
+   "scores": {
+    "trending": 16,
+    "audience": 19,
+    "story": 15,
+    "information": 12,
+    "freshness": 13
+   },
+   "total": 75,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "ज़ॉम्बी फंगस का नया डरावना राज़: 'द लास्ट ऑफ अस' को प्रेरणा देने वाला जीव अब फिर चौंका रहा है",
+   "category": "facts",
+   "scores": {
+    "trending": 11,
+    "audience": 21,
+    "story": 16,
+    "information": 13,
+    "freshness": 11
+   },
+   "total": 72,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "धरती सिर्फ फटी नहीं, मुड़ भी गई: इतिहास में पहली बार CCTV कैमरे में कैद हुआ भूकंप का खौफनाक सच",
+   "category": "facts",
+   "scores": {
+    "trending": 10,
+    "audience": 20,
+    "story": 16,
+    "information": 13,
+    "freshness": 12
+   },
+   "total": 71,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "पटना दिलीप सिंह हत्याकांड: सुबह गोलियों की गूंज और आरोपी के साथ पुलिस का एनकाउंटर",
+   "category": "viral",
+   "scores": {
+    "trending": 14,
+    "audience": 18,
+    "story": 15,
+    "information": 11,
+    "freshness": 13
+   },
+   "total": 71,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "मालदीव राष्ट्रपति मुइज़्ज़ू के क़रीबी को चेन्नई एयरपोर्ट पर रोका गया: भारत की चुप कूटनीति का राज़",
+   "category": "news",
+   "scores": {
+    "trending": 13,
+    "audience": 16,
+    "story": 14,
+    "information": 12,
+    "freshness": 13
+   },
+   "total": 68,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "31 दिसंबर 1600: ईस्ट इंडिया कंपनी असल में भारत आना ही नहीं चाहती थी, फिर एक हार ने बदल दिया इतिहास",
+   "category": "history",
+   "scores": {
+    "trending": 7,
+    "audience": 19,
+    "story": 16,
+    "information": 14,
+    "freshness": 7
+   },
+   "total": 63,
+   "band": "reject",
    "note": ""
   }
  ]

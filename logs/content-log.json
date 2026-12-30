@@ -85,6 +85,15 @@
    "fbId": "1492032655776461",
    "ig": "https://www.instagram.com/reel/DhkBDw_FZJl/",
    "yt": "https://youtube.com/shorts/W7Z56Lnx0Es"
+  },
+  "yt": {
+   "views": 15,
+   "likes": 1,
+   "comments": 0
+  },
+  "ig": {
+   "likes": 0,
+   "comments": 0
   }
  },
  {
@@ -663,7 +672,7 @@
    "comments": 0
   },
   "yt": {
-   "views": 265,
+   "views": 274,
    "likes": 12,
    "comments": 0
   },
