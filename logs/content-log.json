@@ -87,12 +87,17 @@
    "yt": "https://youtube.com/shorts/W7Z56Lnx0Es"
   },
   "yt": {
-   "views": 15,
+   "views": 1,
    "likes": 1,
    "comments": 0
   },
   "ig": {
    "likes": 0,
+   "comments": 0
+  },
+  "fb": {
+   "views": 200,
+   "likes": 2,
    "comments": 0
   }
  },
@@ -227,7 +232,7 @@
    "yt": "https://youtube.com/shorts/MMmSiHl3Aq4"
   },
   "fb": {
-   "views": 222,
+   "views": 227,
    "likes": 0,
    "comments": 0
   },
@@ -462,7 +467,7 @@
    "yt": "https://youtube.com/shorts/-ZUw1IvxF-M"
   },
   "fb": {
-   "views": 170,
+   "views": 171,
    "likes": 0,
    "comments": 0
   },
@@ -667,12 +672,12 @@
    "yt": "https://youtube.com/shorts/sNM9ixi3Tfw"
   },
   "fb": {
-   "views": 231,
+   "views": 232,
    "likes": 0,
    "comments": 0
   },
   "yt": {
-   "views": 274,
+   "views": 277,
    "likes": 12,
    "comments": 0
   },
@@ -1476,7 +1481,7 @@
    "comments": 0
   },
   "fb": {
-   "views": 273,
+   "views": 274,
    "likes": 3,
    "comments": 0
   }
@@ -2364,7 +2369,7 @@
    "comments": 0
   },
   "yt": {
-   "views": 1034,
+   "views": 1035,
    "likes": 15,
    "comments": 0
   },
