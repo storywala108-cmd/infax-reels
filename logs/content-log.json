@@ -1,5 +1,251 @@
 [
  {
+  "at": "2026-12-30T12:36:36.615Z",
+  "runId": "20261230-150122",
+  "topic": "अमेरिका का क्यूबा पर हमला और UN में टकराव: रूस-चीन की एंट्री के बीच मेक्सिको क्यों घबराया",
+  "entity": "United States–Cuba relations",
+  "category": "news",
+  "score": 83,
+  "hook": "paradox",
+  "mood": "suspense",
+  "dur": 125.003,
+  "hour": "18:00",
+  "title": "क्यूबा पर 32 अमेरिकी बम और UN में टकराव: मेक्सिको क्यों डर गया?",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Cuba%E2%80%93United_States_relations",
+   "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A5%82%E0%A4%AC%E0%A4%BE%E0%A4%88_%E0%A4%AE%E0%A4%BF%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%B2_%E0%A4%B8%E0%A4%82%E0%A4%95%E0%A4%9F",
+   "https://www.thehindu.com/news/international/cuba-defiant-as-trump-threatens-more-us-attacks/article71870104.ece",
+   "https://www.firstpost.com/explainers/how-us-was-isolated-at-un-meeting-over-cuba-strike-14069856.html",
+   "https://www.kiprinform.com/en/news/irans-parliament-speaker-urges-counterparts-in-11-countries-to-condemn-us-attack-on-cuba/",
+   "https://www.usmagazine.com/",
+   "https://nen.press/un-security-council-condemns-us-attack-on-cuba/"
+  ],
+  "pictures": [
+   {
+    "line": "सोचिए, 28 दिसंबर 2026 की सुबह क्यूबा की ",
+    "score": 88,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Port_in_Havana,_Cuba_LCCN2010638703.tif"
+   },
+   {
+    "line": "सोचिए, 28 दिसंबर 2026 की सुबह क्यूबा की ",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:La_Habana_Nasa.jpg"
+   },
+   {
+    "line": "अमेरिकी Fighter Planes ने इस Strike में ",
+    "score": 85,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/airplane-jet-fighter-f-16-659687/"
+   },
+   {
+    "line": "1961 के बे ऑफ पिग्स हमले के बाद यह पहला ",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Brigadistas_capturados_na_Ba%C3%ADa_dos_Porcos_1961.jpg"
+   },
+   {
+    "line": "1961 के बे ऑफ पिग्स हमले के बाद यह पहला ",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:2506-houston.jpg"
+   },
+   {
+    "line": "अमेरिका ने हमला क्यों किया? राष्ट्रपति ट",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Official_Presidential_Portrait_of_President_Donald_J._Trump_(2025).jpg"
+   },
+   {
+    "line": "वाशिंगटन ने बेहद कम सबूत दिए, और कहा कि ",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Pentagon,_Headquarters_of_the_US_Department_of_Defense_(cropped2).jpg"
+   },
+   {
+    "line": "वाशिंगटन ने बेहद कम सबूत दिए, और कहा कि ",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Pentagon_US_Department_of_Defense_building.jpg"
+   },
+   {
+    "line": "वहीं क्यूबा ने इसे उकसावे वाला Attack बत",
+    "score": 92,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:U.S._Embassy_in_Cuba_light_up_in_pink_for_2016_BCAM.jpg"
+   },
+   {
+    "line": "वहीं क्यूबा ने इसे उकसावे वाला Attack बत",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:US_Embassy_in_Havana,_Cuba.jpg"
+   },
+   {
+    "line": "लेकिन बड़ा मोड़ 29 दिसंबर को UN Security",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:United_Nations_Security_Council_in_New_York_City_2.JPG"
+   },
+   {
+    "line": "लेकिन बड़ा मोड़ 29 दिसंबर को UN Security",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Barack_Obama_chairs_a_United_Nations_Security_Council_meeting.jpg"
+   },
+   {
+    "line": "रूस और चीन के अनुरोध पर हुई बैठक में अमे",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:North_by_Northwest_movie_trailer_screenshot_(13).jpg"
+   },
+   {
+    "line": "रूस और चीन के अनुरोध पर हुई बैठक में अमे",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:UN_from_Gantry_park_SWW.jpg"
+   },
+   {
+    "line": "अमेरिकी दूत माइक वाल्ट्ज़ ने बचाव किया औ",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Official_Portrait_of_UN_Ambassador_Mike_Waltz_(cropped).jpg"
+   },
+   {
+    "line": "अमेरिकी दूत माइक वाल्ट्ज़ ने बचाव किया औ",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Michael_Waltz,_official_portrait,_116th_Congress_(cropped).jpg"
+   },
+   {
+    "line": "रूस के वासिली नेबेंजिया और चीन के सुन ले",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Vasily_Nebenzya_(2020-02-03).jpg"
+   },
+   {
+    "line": "रूस के वासिली नेबेंजिया और चीन के सुन ले",
+    "score": 80,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Vasily_Nebenzya_at_the_2019_St._Petersburg_International_Economic_Forum.jpg"
+   },
+   {
+    "line": "यहां तक कि NATO सहयोगी ब्रिटेन और फ्रांस",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Berlin_Wall_at_NATO_Headquarters.jpg"
+   },
+   {
+    "line": "UN प्रमुख एंटोनियो गुटेरेस ने इसे Intern",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Ant%C3%B3nio_Guterres_2013.jpg"
+   },
+   {
+    "line": "UN प्रमुख एंटोनियो गुटेरेस ने इसे Intern",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Ant%C3%B3nio_Guterres_2013-grau.jpg"
+   },
+   {
+    "line": "मेक्सिको ने ब्राजील, रूस और चीन के साथ म",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:SRE_-_panoramio_(1).jpg"
+   },
+   {
+    "line": "मेक्सिको ने ब्राजील, रूस और चीन के साथ म",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:NUEVAS_OFICINAS_CENTRALES_DE_LA_S._R._E..jpg"
+   },
+   {
+    "line": "ट्रंप और विदेश मंत्री मार्को रुबियो ने क",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Secretary_Marco_Rubio_(cropped)(2).jpg"
+   },
+   {
+    "line": "ट्रंप और विदेश मंत्री मार्को रुबियो ने क",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Secretary_Marco_Rubio.jpg"
+   },
+   {
+    "line": "ईरान के संसद स्पीकर मोहम्मद बाक़र क़ालिब",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Mohammmad_Bagher_Ghalibaf_2025.jpg"
+   },
+   {
+    "line": "ईरान के संसद स्पीकर मोहम्मद बाक़र क़ालिब",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Mohammad_Bagher_Ghalibaf2.jpg"
+   },
+   {
+    "line": "ताजा Report के मुताबिक Flightradar24 पर ",
+    "score": 92,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:F-15C_Eagle_from_the_67th_Fighter_Squadron_at_Kadena_AB_is_refueled_by_a_KC-135R_Stratotanker_from_the_909th_Air_Refueling_Squadron_.jpg"
+   },
+   {
+    "line": "ताजा Report के मुताबिक Flightradar24 पर ",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Boeing_B-52D-70-BO_(SN_56-0582)_is_refueled_by_Boeing_KC-135A-BN_(SN_55-3127)_061127-F-1234S-009.jpg"
+   },
+   {
+    "line": "चीन ने चेताया कि Operation न रुका तो लैट",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Ministry_of_Foreign_Affairs_of_the_People%27s_Republic_of_China_headquarters.jpg"
+   },
+   {
+    "line": "अब सवाल है कि आम लोगों पर असर क्या होगा?",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-23544/"
+   },
+   {
+    "line": "यानी एक तरफ अमेरिका इसे Security बताता ह",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:White_House_north_and_south_sides.jpg"
+   },
+   {
+    "line": "अब देखना यह है कि रूस-चीन जवाब देते हैं ",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Moscow_Kremlin_(8281675670).jpg"
+   },
+   {
+    "line": "अब देखना यह है कि रूस-चीन जवाब देते हैं ",
+    "score": 78,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Moskau-Grosse-Glocke_Mai_08.jpg"
+   },
+   {
+    "line": "आपको क्या लगता है, क्या यह तनाव और बढ़ेग",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Capitolio_havana.jpg"
+   },
+   {
+    "line": "आपको क्या लगता है, क्या यह तनाव और बढ़ेग",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:El_Capitolio,_Havana,_Cuba_LCCN2010638891.tif"
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/1206018248480847/",
+   "fbId": "1206018248480847",
+   "ig": "https://www.instagram.com/reel/DhkqT5vB1Yc/",
+   "yt": "https://youtube.com/shorts/woMfQIhEN6c"
+  }
+ },
+ {
   "at": "2026-12-30T06:35:09.229Z",
   "runId": "20261230-062115",
   "topic": "92 करोड़ का बैंक ऑफ महाराष्ट्र फ्रॉड: बिहार के गांवों से कैसे चले 60,000 म्यूल अकाउंट?",
