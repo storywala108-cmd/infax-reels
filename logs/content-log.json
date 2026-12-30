@@ -1,5 +1,93 @@
 [
  {
+  "at": "2026-12-30T06:35:09.229Z",
+  "runId": "20261230-062115",
+  "topic": "92 करोड़ का बैंक ऑफ महाराष्ट्र फ्रॉड: बिहार के गांवों से कैसे चले 60,000 म्यूल अकाउंट?",
+  "entity": "Bank of Maharashtra 92 crore cyber fraud",
+  "category": "viral",
+  "score": 86,
+  "hook": "shocking-number",
+  "mood": "suspense",
+  "dur": 98.133333,
+  "hour": "12:00",
+  "title": "बैंक ऑफ महाराष्ट्र में 92 करोड़ का साइबर फ्रॉड",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Reserve_Bank_of_India",
+   "https://www.livehindustan.com/gadgets/pune-police-have-arrested-a-couple-in-connection-cyber-fraud-at-bank-of-maharashtra-first-formal-arrests-in-a-case-201798358505908.html",
+   "https://www.bankofamerica.com/",
+   "https://www.usbank.com/index.html",
+   "https://www.enterprisebank.com/personal/online-banking"
+  ],
+  "pictures": [
+   {
+    "line": "14 से 17 दिसंबर के बीच बैंक ऑफ महाराष्ट्",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-380334/"
+   },
+   {
+    "line": "जांचकर्ताओं के मुताबिक, इन गांवों में सी",
+    "score": 85,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/road-forest-countryside-rural-7260175/"
+   },
+   {
+    "line": "यहां तक कि पुणे के एक साधारण ऑटो-रिक्शा ",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-47023/"
+   },
+   {
+    "line": "इस बड़े घोटाले की वजह से महाराष्ट्र की म",
+    "score": 80,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/road-roller-heavy-machine-2400196/"
+   },
+   {
+    "line": "अब सवाल है कि आप म्यूल बैंकिंग के इस जाल",
+    "score": 88,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/phone-technology-mobile-internet-869669/"
+   },
+   {
+    "line": "कभी भी अपना बैंक खाता या दस्तावेज किसी अ",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-13477/"
+   },
+   {
+    "line": "اگر आपके साथ कोई वित्तीय धोखाधड़ी होती ह",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-38084/"
+   },
+   {
+    "line": "यानी एक तरफ Digital Banking देश को आगे ब",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-201735/"
+   },
+   {
+    "line": "अब देखना यह है कि पुलिस इस सिंडिकेट की ज",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-153978/"
+   },
+   {
+    "line": "आपको क्या लगता है, ग्रामीण इलाकों में फै",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-126731/"
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/1492032655776461/",
+   "fbId": "1492032655776461",
+   "ig": "https://www.instagram.com/reel/DhkBDw_FZJl/",
+   "yt": "https://youtube.com/shorts/W7Z56Lnx0Es"
+  }
+ },
+ {
   "at": "2026-12-29T14:02:43.215Z",
   "runId": "20261229-185104",
   "topic": "आज की 10 बड़ी खबरें (29 दिसंबर)",
