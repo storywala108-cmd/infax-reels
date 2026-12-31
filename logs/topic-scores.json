@@ -1,201 +1,201 @@
 {
- "at": "2026-12-31T03:38:21.604Z",
- "model": "gemini-3.5-flash-lite",
+ "at": "2026-12-31T10:18:25.440Z",
+ "model": "gemini-4-helium",
  "topics": [
   {
-   "topic": "जयपूर में 250 किलो चांदी की रहस्यमयी चोरी: बिना किसी सुराग के अंजाम दी गई सबसे बड़ी डकैती",
-   "category": "viral",
-   "scores": {
-    "trending": 23,
-    "audience": 23,
-    "story": 17,
-    "information": 13,
-    "freshness": 14
-   },
-   "total": 90,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "27 साल से बस स्टॉप पर प्रेमिका का इंतज़ार: एक अधूरी मोहब्बत की सच्ची दास्तान",
-   "category": "viral",
-   "scores": {
-    "trending": 22,
-    "audience": 24,
-    "story": 18,
-    "information": 12,
-    "freshness": 12
-   },
-   "total": 88,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "भारत में Starlink की एंट्री: Elon Musk और Jio-Airtel के बीच सैटेलाइट इंटरनेट की जंग",
+   "topic": "गुरेज़ हिमस्खलन: एक ही रात में पूरा जीजी शेख गांव बर्फ में कैसे दब गया और फावड़ों से कैसे बचीं 36 जानें",
    "category": "news",
    "scores": {
     "trending": 24,
-    "audience": 20,
-    "story": 15,
-    "information": 14,
-    "freshness": 15
-   },
-   "total": 88,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "औरंगाबाद 6.23 करोड़ कैश-गोल्ड लूट: पटना से छपरा तक फैला अपराधियों का जाल",
-   "category": "viral",
-   "scores": {
-    "trending": 21,
-    "audience": 22,
-    "story": 16,
+    "audience": 23,
+    "story": 18,
     "information": 13,
     "freshness": 15
    },
-   "total": 87,
+   "total": 93,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "नवादा का वायरल वीडियो: मां का शव घर में पड़ा रहा, अंतिम विदाई के लिए भी नहीं जुटे पैसे",
-   "category": "viral",
-   "scores": {
-    "trending": 20,
-    "audience": 22,
-    "story": 16,
-    "information": 12,
-    "freshness": 15
-   },
-   "total": 85,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "मंगल ग्रह पर जीवन की तलाश: क्यूरियोसिटी रोवर को सतह के नीचे मिले चौंकाने वाले सुराग",
-   "category": "facts",
-   "scores": {
-    "trending": 18,
-    "audience": 21,
-    "story": 17,
-    "information": 15,
-    "freshness": 14
-   },
-   "total": 85,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "चीन की पाताल तोड़ ड्रिलिंग: समुद्र के 7.7 KM नीचे चट्टानों में बनाई दुनिया की सबसे अनोखी मशीन",
-   "category": "facts",
-   "scores": {
-    "trending": 19,
-    "audience": 22,
-    "story": 17,
-    "information": 14,
-    "freshness": 13
-   },
-   "total": 85,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "कोयंबटूर मर्डर केस: चलती स्कूटी पर सरेआम प्रेमिका का गला काटने की खौफनाक दास्तान",
+   "topic": "जयपुर में 250 किलो चांदी की रहस्यमयी चोरी: बिना किसी सुराग के कैसे गायब हो गया इतना भारी खजाना?",
    "category": "viral",
    "scores": {
     "trending": 21,
-    "audience": 21,
-    "story": 16,
-    "information": 12,
+    "audience": 22,
+    "story": 18,
+    "information": 11,
     "freshness": 14
    },
-   "total": 84,
-   "band": "high",
+   "total": 86,
+   "band": "very high",
    "note": ""
   },
   {
-   "topic": "परिसीमन आयोग का गठन: जस्टिस सतीश चंद्र शर्मा की अगुवाई में कैसे बदलेगा देश का चुनावी नक्शा",
+   "topic": "JNU के छात्र रवि तेजा की हत्या का राज़: रूममेट के कबूलनामे ने कैसे सुलझाई बंद कमरे की गुत्थी?",
    "category": "news",
    "scores": {
     "trending": 22,
-    "audience": 19,
-    "story": 14,
-    "information": 14,
+    "audience": 20,
+    "story": 17,
+    "information": 11,
     "freshness": 15
    },
-   "total": 84,
+   "total": 85,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "औरंगाबाद में ₹6.23 करोड़ की कैश-गोल्ड लूट: कैसे पुलिस के जाल में फंसे सभी 12 आरोपी?",
+   "category": "viral",
+   "scores": {
+    "trending": 18,
+    "audience": 22,
+    "story": 17,
+    "information": 12,
+    "freshness": 14
+   },
+   "total": 83,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "IC-814 कंधार हाईजैक: अमृतसर में वो 45 मिनट जब टल सकती थी देश की सबसे बड़ी त्रासदी",
-   "category": "history",
+   "topic": "'नथुनी बेच के राइफल खरीदब' पर वायरल रील और सुपौल पुलिस की दबिश: कट्टे का शौक कैसे पड़ा भारी?",
+   "category": "viral",
    "scores": {
-    "trending": 16,
-    "audience": 23,
-    "story": 19,
-    "information": 14,
-    "freshness": 10
+    "trending": 23,
+    "audience": 21,
+    "story": 14,
+    "information": 11,
+    "freshness": 14
+   },
+   "total": 83,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "नोएडा के सुपरनोवा टावर से ₹50 लाख का इंटरनेशनल साइबर स्कैम: लग्ज़री फ्लैट में छिपा था फर्जी कॉल सेंटर",
+   "category": "viral",
+   "scores": {
+    "trending": 19,
+    "audience": 21,
+    "story": 17,
+    "information": 12,
+    "freshness": 13
    },
    "total": 82,
    "band": "high",
-   "note": "already done: IC-814 कंधार हाईजैक: अमृतसर के उस 45 मिनट के मौके की पूरी कह"
+   "note": ""
   },
   {
-   "topic": "महाराणा प्रताप और घास की रोटी: इतिहास के पन्नों से उस संघर्ष की असली सच्चाई",
-   "category": "history",
+   "topic": "−60°C और ऑक्सीजन शून्य: प्लेन के पहियों के बीच 11 घंटे छिपकर ये शख्स ज़िंदा कैसे बचा?",
+   "category": "facts",
    "scores": {
     "trending": 17,
     "audience": 22,
-    "story": 17,
+    "story": 18,
     "information": 13,
-    "freshness": 10
+    "freshness": 11
    },
-   "total": 79,
+   "total": 81,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "ईस्ट इंडिया कंपनी का सच: 31 दिसंबर 1600 को कैसे शुरू हुआ भारत की बर्बादी का खेल",
-   "category": "history",
+   "topic": "हरियाणा के राज्यपाल असीम कुमार घोष अचानक पद से क्यों हटाए गए? जानिए अनुच्छेद 156 का अनसुना खेल",
+   "category": "news",
    "scores": {
-    "trending": 15,
-    "audience": 21,
-    "story": 18,
+    "trending": 20,
+    "audience": 18,
+    "story": 15,
+    "information": 13,
+    "freshness": 14
+   },
+   "total": 80,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "जस्टिस सतीश चंद्र शर्मा और परिसीमन आयोग: कैसे बदल सकता है भारत का सियासी नक्शा?",
+   "category": "news",
+   "scores": {
+    "trending": 19,
+    "audience": 17,
+    "story": 15,
     "information": 14,
-    "freshness": 10
+    "freshness": 13
    },
    "total": 78,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "एअर इंडिया उड़ान 855: नए साल की रात अरब सागर में समा गया देश का सबसे बड़ा विमान",
+   "topic": "बदरपुर टोल प्लाजा से शुरुआत: भारत में बिना रुके टोल काटने वाला बैरियर-फ्री सिस्टम कैसे काम करेगा?",
+   "category": "news",
+   "scores": {
+    "trending": 17,
+    "audience": 21,
+    "story": 14,
+    "information": 13,
+    "freshness": 13
+   },
+   "total": 78,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "एयर इंडिया फ्लाइट 855: 1 जनवरी 1978 की वो काली रात जब एक खराब मीटर ने 101 सेकंड में लीं 213 जानें",
    "category": "history",
    "scores": {
-    "trending": 15,
-    "audience": 21,
-    "story": 18,
-    "information": 13,
-    "freshness": 10
+    "trending": 10,
+    "audience": 22,
+    "story": 19,
+    "information": 14,
+    "freshness": 12
    },
    "total": 77,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "रानी विक्टोरिया और भारत की महारानी: 1 जनवरी 1877 को बदला देश का पूरा इतिहास",
+   "topic": "सत्येंद्र नाथ बोस: वो भारतीय वैज्ञानिक जिसकी एक चिट्ठी ने आइंस्टीन को चौंकाया, पर नोबेल कभी नहीं मिला",
    "category": "history",
    "scores": {
-    "trending": 14,
+    "trending": 11,
     "audience": 20,
-    "story": 16,
-    "information": 14,
-    "freshness": 10
+    "story": 18,
+    "information": 15,
+    "freshness": 11
    },
-   "total": 74,
-   "band": "if needed",
+   "total": 75,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "1 जनवरी 1877 का दिल्ली दरबार: जब एक तरफ अकाल से करोड़ों बेहाल थे और दूसरी तरफ शाही दावत चल रही थी",
+   "category": "history",
+   "scores": {
+    "trending": 9,
+    "audience": 21,
+    "story": 18,
+    "information": 14,
+    "freshness": 13
+   },
+   "total": 75,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "'द लास्ट ऑफ अस' वाला ज़ॉम्बी फंगस: चींटी का दिमाग काबू करने वाले जीव का नया खौफनाक राज़",
+   "category": "facts",
+   "scores": {
+    "trending": 12,
+    "audience": 19,
+    "story": 17,
+    "information": 14,
+    "freshness": 13
+   },
+   "total": 75,
+   "band": "high",
    "note": ""
   }
  ]

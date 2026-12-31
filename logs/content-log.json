@@ -138,6 +138,20 @@
    "fbId": "1566733351933688",
    "ig": "https://www.instagram.com/reel/Dhml3KShmy0/",
    "yt": "https://youtube.com/shorts/52qwG18PYvk"
+  },
+  "yt": {
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  },
+  "ig": {
+   "likes": 0,
+   "comments": 0
+  },
+  "fb": {
+   "views": 198,
+   "likes": 1,
+   "comments": 0
   }
  },
  {
@@ -265,12 +279,12 @@
    "yt": "https://youtube.com/shorts/kpPJDZDPN34"
   },
   "fb": {
-   "views": 244,
+   "views": 247,
    "likes": 2,
    "comments": 0
   },
   "yt": {
-   "views": 2,
+   "views": 5,
    "likes": 1,
    "comments": 0
   },
@@ -525,7 +539,7 @@
    "yt": "https://youtube.com/shorts/woMfQIhEN6c"
   },
   "fb": {
-   "views": 210,
+   "views": 212,
    "likes": 2,
    "comments": 0
   },
@@ -627,7 +641,7 @@
    "yt": "https://youtube.com/shorts/W7Z56Lnx0Es"
   },
   "yt": {
-   "views": 45,
+   "views": 52,
    "likes": 1,
    "comments": 0
   },
@@ -1217,7 +1231,7 @@
    "comments": 0
   },
   "yt": {
-   "views": 282,
+   "views": 283,
    "likes": 12,
    "comments": 0
   },
