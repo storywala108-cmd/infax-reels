@@ -1,140 +1,84 @@
 {
- "at": "2026-12-31T10:18:25.440Z",
- "model": "gemini-4-helium",
+ "at": "2026-12-31T10:49:28.810Z",
+ "model": "gemini-4-hydrogen",
  "topics": [
   {
-   "topic": "गुरेज़ हिमस्खलन: एक ही रात में पूरा जीजी शेख गांव बर्फ में कैसे दब गया और फावड़ों से कैसे बचीं 36 जानें",
-   "category": "news",
-   "scores": {
-    "trending": 24,
-    "audience": 23,
-    "story": 18,
-    "information": 13,
-    "freshness": 15
-   },
-   "total": 93,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "जयपुर में 250 किलो चांदी की रहस्यमयी चोरी: बिना किसी सुराग के कैसे गायब हो गया इतना भारी खजाना?",
+   "topic": "जयपुर 250 किलो चांदी चोरी का रहस्य: बिना किसी सुराग के कैसे गायब हो गई क्विंटलों चांदी?",
    "category": "viral",
    "scores": {
-    "trending": 21,
+    "trending": 23,
     "audience": 22,
     "story": 18,
     "information": 11,
-    "freshness": 14
+    "freshness": 13
    },
-   "total": 86,
+   "total": 87,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "JNU के छात्र रवि तेजा की हत्या का राज़: रूममेट के कबूलनामे ने कैसे सुलझाई बंद कमरे की गुत्थी?",
+   "topic": "गुरेज़ हिमस्खलन: जब एक बर्फीले तूफ़ान ने कश्मीर के पूरे गांव को ज़मीन में दबा दिया",
    "category": "news",
    "scores": {
     "trending": 22,
-    "audience": 20,
-    "story": 17,
-    "information": 11,
-    "freshness": 15
+    "audience": 21,
+    "story": 16,
+    "information": 12,
+    "freshness": 14
    },
    "total": 85,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "औरंगाबाद में ₹6.23 करोड़ की कैश-गोल्ड लूट: कैसे पुलिस के जाल में फंसे सभी 12 आरोपी?",
+   "topic": "औरंगाबाद 6.23 करोड़ बैंक लूट: ज़मीन के नीचे गड़े मिले 83 लाख, पर करोड़ों का सोना कहां गया?",
    "category": "viral",
    "scores": {
     "trending": 18,
     "audience": 22,
-    "story": 17,
+    "story": 18,
     "information": 12,
     "freshness": 14
    },
-   "total": 83,
+   "total": 84,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "'नथुनी बेच के राइफल खरीदब' पर वायरल रील और सुपौल पुलिस की दबिश: कट्टे का शौक कैसे पड़ा भारी?",
+   "topic": "सुपौल वायरल रील केस: 'नथुनी बेच के राइफल' पर कट्टा लहराना लड़की को कैसे पड़ा भारी?",
    "category": "viral",
    "scores": {
-    "trending": 23,
+    "trending": 22,
     "audience": 21,
     "story": 14,
     "information": 11,
-    "freshness": 14
-   },
-   "total": 83,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "नोएडा के सुपरनोवा टावर से ₹50 लाख का इंटरनेशनल साइबर स्कैम: लग्ज़री फ्लैट में छिपा था फर्जी कॉल सेंटर",
-   "category": "viral",
-   "scores": {
-    "trending": 19,
-    "audience": 21,
-    "story": 17,
-    "information": 12,
     "freshness": 13
-   },
-   "total": 82,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "−60°C और ऑक्सीजन शून्य: प्लेन के पहियों के बीच 11 घंटे छिपकर ये शख्स ज़िंदा कैसे बचा?",
-   "category": "facts",
-   "scores": {
-    "trending": 17,
-    "audience": 22,
-    "story": 18,
-    "information": 13,
-    "freshness": 11
    },
    "total": 81,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "हरियाणा के राज्यपाल असीम कुमार घोष अचानक पद से क्यों हटाए गए? जानिए अनुच्छेद 156 का अनसुना खेल",
+   "topic": "एलन मस्क के स्टारलिंक को भारत में मंज़ूरी: जियो और एयरटेल से अंतरिक्ष की जंग का सच",
    "category": "news",
    "scores": {
     "trending": 20,
-    "audience": 18,
-    "story": 15,
+    "audience": 20,
+    "story": 14,
     "information": 13,
-    "freshness": 14
+    "freshness": 12
    },
-   "total": 80,
+   "total": 79,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "जस्टिस सतीश चंद्र शर्मा और परिसीमन आयोग: कैसे बदल सकता है भारत का सियासी नक्शा?",
+   "topic": "जस्टिस सतीश चंद्र शर्मा और परिसीमन आयोग: कैसे बदल सकता है भारत की लोकसभा का नक्शा?",
    "category": "news",
    "scores": {
     "trending": 19,
-    "audience": 17,
+    "audience": 18,
     "story": 15,
-    "information": 14,
-    "freshness": 13
-   },
-   "total": 78,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "बदरपुर टोल प्लाजा से शुरुआत: भारत में बिना रुके टोल काटने वाला बैरियर-फ्री सिस्टम कैसे काम करेगा?",
-   "category": "news",
-   "scores": {
-    "trending": 17,
-    "audience": 21,
-    "story": 14,
     "information": 13,
     "freshness": 13
    },
@@ -143,60 +87,116 @@
    "note": ""
   },
   {
-   "topic": "एयर इंडिया फ्लाइट 855: 1 जनवरी 1978 की वो काली रात जब एक खराब मीटर ने 101 सेकंड में लीं 213 जानें",
-   "category": "history",
+   "topic": "प्लेन के पहियों के बीच -60°C में 10 घंटे: दिल्ली से लंदन तक प्रदीप सैनी ज़िंदा कैसे बचे?",
+   "category": "facts",
    "scores": {
-    "trending": 10,
+    "trending": 16,
     "audience": 22,
-    "story": 19,
-    "information": 14,
-    "freshness": 12
+    "story": 18,
+    "information": 13,
+    "freshness": 9
    },
-   "total": 77,
+   "total": 78,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "सत्येंद्र नाथ बोस: वो भारतीय वैज्ञानिक जिसकी एक चिट्ठी ने आइंस्टीन को चौंकाया, पर नोबेल कभी नहीं मिला",
+   "topic": "11 साल का बोग्द लामा और चीन की टेंशन: दलाई लामा के एक फ़ैसले से क्यों हिल गया बीजिंग?",
+   "category": "news",
+   "scores": {
+    "trending": 17,
+    "audience": 18,
+    "story": 17,
+    "information": 12,
+    "freshness": 12
+   },
+   "total": 76,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "नोएडा के सुपरनोवा टावर का 50 लाख वाला इंटरनेशनल स्कैम: लग्ज़री इमारत से कैसे चल रहा था फ्रॉड?",
+   "category": "viral",
+   "scores": {
+    "trending": 16,
+    "audience": 20,
+    "story": 16,
+    "information": 11,
+    "freshness": 13
+   },
+   "total": 76,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "हरियाणा के राज्यपाल असीम कुमार घोष की अचानक छुट्टी: राष्ट्रपति भवन के एक आदेश के पीछे का संविधान",
+   "category": "news",
+   "scores": {
+    "trending": 19,
+    "audience": 16,
+    "story": 13,
+    "information": 13,
+    "freshness": 14
+   },
+   "total": 75,
+   "band": "high",
+   "note": "blocked: school holiday / exam / job notice"
+  },
+  {
+   "topic": "सत्येंद्र नाथ बोस: वो भारतीय टीचर जिनकी रिसर्च को खुद आइंस्टीन ने ट्रांसलेट किया",
    "category": "history",
    "scores": {
-    "trending": 11,
-    "audience": 20,
+    "trending": 8,
+    "audience": 21,
     "story": 18,
     "information": 15,
     "freshness": 11
    },
-   "total": 75,
-   "band": "high",
+   "total": 73,
+   "band": "if needed",
    "note": ""
   },
   {
-   "topic": "1 जनवरी 1877 का दिल्ली दरबार: जब एक तरफ अकाल से करोड़ों बेहाल थे और दूसरी तरफ शाही दावत चल रही थी",
-   "category": "history",
-   "scores": {
-    "trending": 9,
-    "audience": 21,
-    "story": 18,
-    "information": 14,
-    "freshness": 13
-   },
-   "total": 75,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "'द लास्ट ऑफ अस' वाला ज़ॉम्बी फंगस: चींटी का दिमाग काबू करने वाले जीव का नया खौफनाक राज़",
+   "topic": "ओफियोकॉर्डिसेप्स: वो असली 'ज़ॉम्बी फंगस' जो दिमाग़ नहीं, सीधे मांसपेशियों पर करता है कब्ज़ा",
    "category": "facts",
    "scores": {
-    "trending": 12,
+    "trending": 11,
     "audience": 19,
-    "story": 17,
+    "story": 16,
     "information": 14,
-    "freshness": 13
+    "freshness": 12
    },
-   "total": 75,
-   "band": "high",
+   "total": 72,
+   "band": "if needed",
    "note": ""
+  },
+  {
+   "topic": "1877 का दिल्ली दरबार: ठीक 150 साल पहले जब अकाल के बीच अंग्रेज़ों ने मनाई थी 7 दिन की शाही दावत",
+   "category": "history",
+   "scores": {
+    "trending": 7,
+    "audience": 20,
+    "story": 18,
+    "information": 14,
+    "freshness": 12
+   },
+   "total": 71,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "1 जनवरी 1949 की वो रात: जब आधी रात से ठीक 1 मिनट पहले थमा था भारत-पाकिस्तान का पहला युद्ध",
+   "category": "history",
+   "scores": {
+    "trending": 8,
+    "audience": 21,
+    "story": 16,
+    "information": 14,
+    "freshness": 10
+   },
+   "total": 69,
+   "band": "if needed",
+   "note": "blocked: scheme instalment notice"
   }
  ]
 }
