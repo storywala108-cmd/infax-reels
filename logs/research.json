@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T00:32:07.953Z",
+ "at": "2026-12-31T03:31:41.986Z",
  "sources": [
   {
    "name": "Google Trends India",
@@ -16,19 +16,19 @@
   {
    "name": "X (Twitter) India",
    "ok": true,
-   "count": 58,
+   "count": 60,
    "note": "public trend list"
   },
   {
    "name": "YouTube competitors",
    "ok": true,
-   "count": 588,
+   "count": 580,
    "note": "12 channels, newest 50 videos each"
   },
   {
    "name": "Instagram top posts",
    "ok": true,
-   "count": 69,
+   "count": 65,
    "note": "#hindinews #breakingnews #viralnews #indianhistory #factsinhindi #crimenews"
   },
   {
@@ -40,241 +40,157 @@
  ],
  "topics": [
   {
-   "topic": "अमेरिका और क्यूबा का सैन्य तनाव",
-   "niche": "news",
-   "fit": 86,
-   "keyword": "अमेरिका क्यूबा हमला",
-   "angle": "क्यूबा के पास अमेरिकी युद्धपोत और हवाई हमलों के पीछे का पूरा भू-राजनीतिक सच।",
-   "platforms": [
-    "YouTube",
-    "Instagram",
-    "X"
-   ],
-   "evidence": [
-    "YouTube: AAJTAK 2 LIVE | AMERICA CUBA WAR | KIM JONG UN से लेकर PUTIN तक... TRUMP तो बुरा (3894 views/hour, 17x the normal of Aaj Tak)",
-    "Instagram: Cuba Libre 🇨🇺  (285139 likes, 2990 comments)",
-    "Instagram: A U.S. warship sailing within sight of Cuba on Christmas Eve has many wondering  (60647 likes, 3726 comments)",
-    "X: Cuba (trending in India)"
-   ],
-   "score": 92
-  },
-  {
-   "topic": "सपा-कांग्रेस गठबंधन सीट शेयरिंग विवाद",
-   "niche": "news",
-   "fit": 92,
-   "keyword": "सपा कांग्रेस सीट",
-   "angle": "यूपी चुनावों से पहले सपा और कांग्रेस के बीच सीटों के बंटवारे पर क्यों फंसा पेच।",
-   "platforms": [
-    "YouTube"
-   ],
-   "evidence": [
-    "YouTube: Congress Rejected SP's Seat Sharing offer LIVE: कांग्रेस ने ठुकराया सपा का ऑफर | (341150 views/hour, 269x the normal of ABP NEWS)",
-    "YouTube: Sandeep Chaudhary LIVE: प्रियंका की उम्मीद कायम..Akhilesh Yadav हुए 'मुलायम'? |  (98665 views/hour, 77.8x the normal of ABP NEWS)",
-    "YouTube: Congress-SP Seat Sharing Breaking News LIVE: नहीं मान रही कांग्रेस | Akhilesh Pr (25954 views/hour, 20.5x the normal of ABP NEWS)",
-    "YouTube: Congress-SP 44 Seat List LIVE: अखिलेश ने क्यों दी 44 सीटें? | Akhilesh Yadav | R (21123 views/hour, 16.7x the normal of ABP NEWS)",
-    "YouTube: Congress के साथ अलायंस को लेकर Akhilesh Yadav ने इस बार साफ बोल दिया! (8822 views/hour, 17.3x the normal of News Tak)"
-   ],
-   "score": 60
-  },
-  {
-   "topic": "प्रयागराज TGT-PGT छात्र आंदोलन",
+   "topic": "भारत में Starlink को मंजूरी: Elon Musk और Jio-Airtel के सैटेलाइट इंटरनेट युद्ध का पूरा सच",
    "niche": "news",
    "fit": 88,
-   "keyword": "प्रयागराज छात्र आंदोलन",
-   "angle": "प्रयागराज में TGT-PGT परीक्षा को लेकर छात्रों का प्रदर्शन और पुलिस कार्रवाई का सच।",
-   "platforms": [
-    "YouTube",
-    "YouTube Shorts"
-   ],
-   "evidence": [
-    "YouTube: TGT PGT Protest in Prayagraj : सवालों पर AI ने क्या बताया? Dharna Live | Prashan (19126 views/hour, 7.6x the normal of The Lallantop)",
-    "YouTube Shorts: Prayagraj में लाठीचार्ज में के बाद PGT-TGT छात्र ने कहा- पहला डिटेंशन है सर…मोबा (YouTube trending, 1618727 views)"
-   ],
-   "score": 60
-  },
-  {
-   "topic": "भारत में स्टारलिंक इंटरनेट की मंजूरी",
-   "niche": "news",
-   "fit": 82,
-   "keyword": "स्टारलिंक भारत इंटरनेट",
-   "angle": "एलोन मस्क के स्टारलिंक को मिली मंजूरी से जियो और एयरटेल के लिए क्या बदलेगा।",
+   "keyword": "स्टारलिंक भारत, स्टारलिंक इंटरनेट",
+   "angle": "जानिए कैसे एलन मस्क का स्टारलिंक भारत के टेलीकॉम सेक्टर को बदलेगा और इससे आम उपभोक्ता पर क्या असर पड़ेगा।",
    "platforms": [
     "YouTube",
     "X"
    ],
    "evidence": [
-    "YouTube: Elon Musk के Starlink को भारत में मिली मंजूरी, Jio-Airtel से  टक्कर! कब मिलेगा स (16773 views/hour, 6.6x the normal of The Lallantop)",
+    "YouTube: Elon Musk के Starlink को भारत में मिली मंजूरी, Jio-Airtel से  टक्कर! कब मिलेगा स (13847 views/hour, 7x the normal of The Lallantop)",
     "X: Starlink (trending in India)"
    ],
-   "score": 57
+   "score": 58
   },
   {
-   "topic": "भारत का स्वदेशी कावेरी फाइटर इंजन",
+   "topic": "रेलवे के कंबल और तौलिये चोरी का सच: कैसे पकड़े जाते हैं ट्रेन के चोर?",
    "niche": "facts",
-   "fit": 85,
-   "keyword": "कावेरी इंजन भारत",
-   "angle": "कावेरी इंजन के सफल बदलावों पर चीनी मीडिया में मची हलचल की पूरी कहानी।",
-   "platforms": [
-    "YouTube"
-   ],
-   "evidence": [
-    "YouTube: India के Kaveri Engine पर पहली बार आया Chinese Media का रिएक्शन, देखिए क्या कुछ  (10696 views/hour, 9.1x the normal of Bharat Tak)",
-    "YouTube: F414 और F119 वाली तकनीक अब India में, Kaveri Engine का बड़ा बदलाव ! (7210 views/hour, 6.1x the normal of Bharat Tak)"
-   ],
-   "score": 49
-  },
-  {
-   "topic": "जयपुर की 250 किलो चांदी चोरी कांड",
-   "niche": "viral",
-   "fit": 95,
-   "keyword": "जयपुर चांदी चोरी",
-   "angle": "बिना किसी सुराग के कैसे गायब हुई 250 किलो चांदी और पुलिस ने इसे कैसे सुलझाया।",
+   "fit": 82,
+   "keyword": "ट्रेन कंबल चोरी, भारतीय रेलवे नियम",
+   "angle": "ट्रेन में रोजाना होने वाले सामान की चोरी के पीछे का सच और रेलवे द्वारा इस्तेमाल की जाने वाली तकनीक।",
    "platforms": [
     "YouTube Shorts"
    ],
    "evidence": [
-    "YouTube Shorts: 250 KILO Silver VANISHED in India Without A Single Clue! Crazy Jaipur Heist #sho (226898 views/hour, 9.8x the normal of FactTechz)"
+    "YouTube Shorts: Syed Suhail | ट्रेन के कंबल-तौलिये चोरी!अब कैसे पकड़े जाएंगे चोर? | #shorts #ndt (18750 views/hour, 15.5x the normal of NDTV India)"
+   ],
+   "score": 48
+  },
+  {
+   "topic": "27 साल से बस स्टॉप पर प्रेमिका का इंतज़ार: एक अधूरी मोहब्बत की सच्ची दास्तान",
+   "niche": "viral",
+   "fit": 83,
+   "keyword": "बस स्टॉप प्रेम कहानी, सच्ची लव स्टोरी",
+   "angle": "दशकों से अपनी प्रेमिका की राह देख रहे व्यक्ति की भावुक और हैरान कर देने वाली वास्तविक कहानी।",
+   "platforms": [
+    "YouTube"
+   ],
+   "evidence": [
+    "YouTube: EP 2412: 27 साल से बस स्टॉप पर अपनी प्रेमिका का इंतज़ार,वीर-ज़ारा की LOVE STORY  (16251 views/hour, 23.9x the normal of Crime Tak)"
+   ],
+   "score": 48
+  },
+  {
+   "topic": "जयपुर में 250 किलो चांदी की रहस्यमयी चोरी: बिना किसी सुराग के अंजाम दी गई सबसे बड़ी डकैती",
+   "niche": "viral",
+   "fit": 92,
+   "keyword": "जयपुर चांदी चोरी, जयपुर हीस्ट",
+   "angle": "जयपुर के उस शातिर अपराध की कहानी जहां बिना एक भी सबूत छोड़े 250 किलो चांदी की चोरी को अंजाम दिया गया।",
+   "platforms": [
+    "YouTube Shorts"
+   ],
+   "evidence": [
+    "YouTube Shorts: 250 KILO Silver VANISHED in India Without A Single Clue! Crazy Jaipur Heist #sho (218367 views/hour, 9.8x the normal of FactTechz)"
    ],
    "score": 47
   },
   {
-   "topic": "डॉ. होमी भाभा और भारत का परमाणु सपना",
+   "topic": "डॉ. होमी जहांगीर भाभा: भारत के परमाणु सपने और रहस्यमयी मौत की ऐतिहासिक कहानी",
    "niche": "history",
-   "fit": 90,
-   "keyword": "होमी भाभा परमाणु",
-   "angle": "कैसे होमी भाभा ने भारत को परमाणु शक्ति बनाने की नींव रखी और उनकी ऐतिहासिक उपलब्धि।",
+   "fit": 89,
+   "keyword": "होमी भाभा इतिहास, परमाणु कार्यक्रम भारत",
+   "angle": "भारत को परमाणु शक्ति संपन्न बनाने वाले महान वैज्ञानिक होमी भाभा के योगदान और उनके ऐतिहासिक सफर की दास्तान।",
    "platforms": [
     "Instagram"
    ],
    "evidence": [
-    "Instagram: Dr. Homi Jehangir Bhabha 🇮🇳 — The visionary scientist who helped India build t (67556 likes, 755 comments)"
+    "Instagram: Dr. Homi Jehangir Bhabha 🇮🇳 — The visionary scientist who helped India build t (67590 likes, 755 comments)"
    ],
    "score": 39
   },
   {
-   "topic": "20 साल बाद पिता की हत्या का इंतकाम",
+   "topic": "20 साल बाद पिता की हत्या का खौफनाक बदला: 8 महीने का मासूम कैसे बना कातिल?",
    "niche": "viral",
-   "fit": 94,
-   "keyword": "पिता हत्या बदला",
-   "angle": "8 महीने की उम्र में पिता को खोने वाले बेटे ने 20 साल बाद कैसे लिया बदला।",
+   "fit": 90,
+   "keyword": "पिता की हत्या का बदला, बदला मर्डर केस",
+   "angle": "दो दशक पुरानी दुश्मनी और अपने पिता की हत्या का बदला लेने वाले युवा की पूरी जुर्म कहानी।",
    "platforms": [
     "Instagram"
    ],
    "evidence": [
-    "Instagram: 🔥 20 साल बाद पिता की हत्या का बदला! 8 महीने का था जब पिता को मार दिया गया था (25023 likes, 1715 comments)"
+    "Instagram: 🔥 20 साल बाद पिता की हत्या का बदला! 8 महीने का था जब पिता को मार दिया गया था (25064 likes, 1716 comments)"
    ],
    "score": 36
   },
   {
-   "topic": "नकली ब्रांडेड शराब का गिरोह",
+   "topic": "नकली शराब का खौफनाक काला कारोबार: कबाड़ की बोतलों से ब्रांडेड शराब बनाने वाले गिरोह का भंडाफोड़",
    "niche": "viral",
-   "fit": 90,
-   "keyword": "नकली शराब गिरोह",
-   "angle": "कबाड़ की बोतलों में नकली शराब भरकर बेचने वाले बड़े रैकेट का पर्दाफाश।",
+   "fit": 87,
+   "keyword": "नकली शराब गिरोह, शराब घोटाला",
+   "angle": "ब्रांडेड खाली बोतलों में नकली शराब भरकर बेचने वाले गिरोह की कार्यप्रणाली और पुलिस जांच का पर्दाफाश।",
    "platforms": [
     "YouTube Shorts"
    ],
    "evidence": [
-    "YouTube Shorts: सावधान! आप जिस ब्रांडेड शराब को पी रहे हैं, कहीं वो कबाड़ की खाली बोतल में भरी न (YouTube trending, 8111397 views)"
+    "YouTube Shorts: सावधान! आप जिस ब्रांडेड शराब को पी रहे हैं, कहीं वो कबाड़ की खाली बोतल में भरी न (YouTube trending, 8130998 views)"
    ],
    "score": 32
   },
   {
-   "topic": "सुपरनोवा टावर का 50 लाख का इंटरनेशनल स्कैम",
+   "topic": "सुपरनोवा टावर से 50 लाख का इंटरनेशनल स्कैम: हाई-टेक साइबर ठगों की इनसाइड स्टोरी",
    "niche": "viral",
-   "fit": 89,
-   "keyword": "सुपरनोवा टावर स्कैम",
-   "angle": "हाई-राइज़ बिल्डिंग से चल रहे 50 लाख के साइबर ठगी रैकेट का पुलिस ने कैसे किया भंडाफोड़।",
+   "fit": 86,
+   "keyword": "सुपरनोवा स्कैम, इंटरनेशनल साइबर फ्रॉड",
+   "angle": "पॉश इमारत से चलाए जा रहे अंतरराष्ट्रीय कॉल सेंटर स्कैम और इसके भंडाफोड़ की थ्रिलर कहानी।",
    "platforms": [
     "YouTube Shorts"
    ],
    "evidence": [
-    "YouTube Shorts: “Supernova Tower se chal raha tha ₹50 Lakh ka international scam! (YouTube trending, 5622873 views)"
+    "YouTube Shorts: “Supernova Tower se chal raha tha ₹50 Lakh ka international scam! (YouTube trending, 5633915 views)"
    ],
    "score": 32
+  },
+  {
+   "topic": "NCERT की किताबों में बड़ा बदलाव: धर्म, नक्सलमुक्त भारत और ऑपरेशन सिंदूर का नया पाठ्यक्रम",
+   "niche": "news",
+   "fit": 84,
+   "keyword": "एनसीईआरटी नई किताब, ऑपरेशन सिंदूर",
+   "angle": "कक्षा 10वीं की नई सामाजिक विज्ञान पुस्तक में जोड़े गए नए अध्यायों और उनके ऐतिहासिक महत्व की व्याख्या।",
+   "platforms": [
+    "Google Trends"
+   ],
+   "evidence": [
+    "Google Trends: ncert (NCERT’s new Class 10 Social Science book talks about Dharma, Operation Si (500+ searches)"
+   ],
+   "score": 30
   }
  ],
  "keywords": [
   {
-   "seed": "अमेरिका क्यूबा हमला",
+   "seed": "स्टारलिंक भारत, स्टारलिंक इंटरनेट",
    "youtube": [
-    "अमेरिका हमला"
+    "स्टारलिंक सैटेलाइट",
+    "स्टारलिंक सैटेलाइट क्या है"
    ],
    "google": []
   },
   {
-   "seed": "सपा कांग्रेस सीट",
-   "youtube": [],
-   "google": [
-    "सपा कांग्रेस सीट",
-    "sp congress seat sharing in up",
-    "भाजपा सपा कांग्रेस सीटें",
-    "सपा कांग्रेस में सीट शेयरिंग",
-    "congress sp seat negotiations up",
-    "sp congress seat"
-   ]
-  },
-  {
-   "seed": "प्रयागराज छात्र आंदोलन",
-   "youtube": [],
-   "google": [
-    "प्रयागराज छात्र आंदोलन"
-   ]
-  },
-  {
-   "seed": "स्टारलिंक भारत इंटरनेट",
+   "seed": "बस स्टॉप प्रेम कहानी, सच्ची लव स्टोरी",
    "youtube": [
-    "इंटरनेट की जानकारी",
-    "स्टारलिंक सैटेलाइट"
+    "सच्ची लव स्टोरी",
+    "प्रेम कहानी लव स्टोरी"
    ],
    "google": []
   },
   {
-   "seed": "कावेरी इंजन भारत",
+   "seed": "होमी भाभा इतिहास, परमाणु कार्यक्रम भारत",
    "youtube": [
-    "कावेरी इंजन",
-    "कावेरी रिवर"
-   ],
-   "google": [
-    "kaveri engine bharat rakshak",
-    "भारत कावेरी इंजन",
-    "kaveri engine bharat rakshak forum"
-   ]
-  },
-  {
-   "seed": "जयपुर चांदी चोरी",
-   "youtube": [
-    "जयपुर की छोरी",
-    "jaipur ki chori",
-    "जयपुर लोकेशन"
-   ],
-   "google": [
-    "jaipur silver chori news"
-   ]
-  },
-  {
-   "seed": "होमी भाभा परमाणु",
-   "youtube": [
-    "homi bhabha nuclear reactor",
-    "होमी भाभा"
-   ],
-   "google": [
-    "homi bhabha parmanu",
-    "homi bhabha nuclear power plant",
-    "homi bhabha nuclear",
-    "homi bhabha nuclear reactor",
-    "homi bhabha nuclear research centre",
-    "homi bhabha nuclear program"
-   ]
-  },
-  {
-   "seed": "पिता हत्या बदला",
-   "youtube": [
-    "पिता हत्या",
-    "पिता हत्या नाच",
-    "पिता हत्या नाटक",
-    "पिता का बलिदान",
-    "पिता का बदला"
+    "भारत परमाणु संपन्न देश कैसे बना",
+    "पोखरण परमाणु परीक्षण वीडियो",
+    "पोखरण परमाणु परीक्षण 1998 video"
    ],
    "google": []
   }
@@ -282,253 +198,233 @@
  "hashtags": [
   {
    "tag": "#breakingnews",
-   "posts": 248,
-   "viewsPerHour": 765897,
-   "igLikes": 490178,
+   "posts": 265,
+   "viewsPerHour": 824762,
+   "igLikes": 344623,
    "x": false
   },
   {
    "tag": "#shorts",
-   "posts": 108,
-   "viewsPerHour": 996968,
+   "posts": 83,
+   "viewsPerHour": 958536,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#HindiNews",
-   "posts": 238,
-   "viewsPerHour": 808035,
-   "igLikes": 43020,
+   "posts": 213,
+   "viewsPerHour": 725541,
+   "igLikes": 42529,
    "x": false
   },
   {
-   "tag": "#upelection2027",
-   "posts": 39,
-   "viewsPerHour": 763266,
-   "igLikes": 0,
-   "x": false
-  },
-  {
-   "tag": "#rahulgandhi",
-   "posts": 34,
-   "viewsPerHour": 592786,
-   "igLikes": 0,
-   "x": false
-  },
-  {
-   "tag": "#congressmeeting",
-   "posts": 7,
-   "viewsPerHour": 573094,
-   "igLikes": 0,
-   "x": false
-  },
-  {
-   "tag": "#samajwadiparty",
-   "posts": 32,
-   "viewsPerHour": 563948,
-   "igLikes": 2324,
-   "x": false
-  },
-  {
-   "tag": "#LatestNews",
-   "posts": 183,
-   "viewsPerHour": 554027,
-   "igLikes": 2324,
-   "x": false
-  },
-  {
-   "tag": "#priyankagandhi",
-   "posts": 20,
-   "viewsPerHour": 550912,
-   "igLikes": 0,
+   "tag": "#news",
+   "posts": 78,
+   "viewsPerHour": 371241,
+   "igLikes": 204762,
    "x": false
   },
   {
    "tag": "#hindi",
    "posts": 21,
-   "viewsPerHour": 546362,
+   "viewsPerHour": 527208,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#science",
    "posts": 21,
-   "viewsPerHour": 530850,
+   "viewsPerHour": 511755,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#fact",
    "posts": 20,
-   "viewsPerHour": 527441,
+   "viewsPerHour": 508371,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#facts",
    "posts": 20,
-   "viewsPerHour": 527441,
+   "viewsPerHour": 508371,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#हिंदी",
    "posts": 20,
-   "viewsPerHour": 527441,
+   "viewsPerHour": 508371,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#वीडियो",
    "posts": 20,
-   "viewsPerHour": 527441,
+   "viewsPerHour": 508371,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#mobile",
    "posts": 20,
-   "viewsPerHour": 527441,
+   "viewsPerHour": 508371,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#knowledge",
    "posts": 18,
-   "viewsPerHour": 508129,
+   "viewsPerHour": 489968,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#information",
    "posts": 18,
-   "viewsPerHour": 508129,
+   "viewsPerHour": 489968,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#ViralNews",
-   "posts": 91,
-   "viewsPerHour": 222863,
-   "igLikes": 211247,
+   "posts": 80,
+   "viewsPerHour": 248430,
+   "igLikes": 214135,
    "x": false
   },
   {
-   "tag": "#live",
+   "tag": "#LatestNews",
+   "posts": 159,
+   "viewsPerHour": 450255,
+   "igLikes": 0,
+   "x": false
+  },
+  {
+   "tag": "#viralvideo",
+   "posts": 18,
+   "viewsPerHour": 258062,
+   "igLikes": 56341,
+   "x": false
+  },
+  {
+   "tag": "#WorldNews",
+   "posts": 12,
+   "viewsPerHour": 10497,
+   "igLikes": 299086,
+   "x": false
+  },
+  {
+   "tag": "#TrendingNews",
+   "posts": 58,
+   "viewsPerHour": 180194,
+   "igLikes": 104129,
+   "x": false
+  },
+  {
+   "tag": "#chatgpt",
+   "posts": 4,
+   "viewsPerHour": 266141,
+   "igLikes": 0,
+   "x": false
+  },
+  {
+   "tag": "#upelection2027",
+   "posts": 48,
+   "viewsPerHour": 260955,
+   "igLikes": 0,
+   "x": false
+  },
+  {
+   "tag": "#LiveNews",
+   "posts": 40,
+   "viewsPerHour": 257115,
+   "igLikes": 0,
+   "x": false
+  },
+  {
+   "tag": "#rahulgandhi",
+   "posts": 42,
+   "viewsPerHour": 256164,
+   "igLikes": 0,
+   "x": false
+  },
+  {
+   "tag": "#samajwadiparty",
+   "posts": 43,
+   "viewsPerHour": 253619,
+   "igLikes": 0,
+   "x": false
+  },
+  {
+   "tag": "#entertainment",
+   "posts": 15,
+   "viewsPerHour": 243884,
+   "igLikes": 0,
+   "x": false
+  },
+  {
+   "tag": "#Cuba",
    "posts": 11,
-   "viewsPerHour": 420855,
-   "igLikes": 0,
-   "x": false
-  },
-  {
-   "tag": "#congressspalliance",
-   "posts": 7,
-   "viewsPerHour": 415389,
-   "igLikes": 0,
-   "x": false
-  },
-  {
-   "tag": "#akhileshyadavnews",
-   "posts": 6,
-   "viewsPerHour": 408177,
-   "igLikes": 0,
-   "x": false
-  },
-  {
-   "tag": "#congressseats",
-   "posts": 6,
-   "viewsPerHour": 408177,
-   "igLikes": 0,
-   "x": false
-  },
-  {
-   "tag": "#seatsharingnews",
-   "posts": 6,
-   "viewsPerHour": 408177,
-   "igLikes": 0,
-   "x": false
-  },
-  {
-   "tag": "#upassemblyelection",
-   "posts": 6,
-   "viewsPerHour": 408177,
-   "igLikes": 0,
-   "x": false
-  },
-  {
-   "tag": "#akhileshnews",
-   "posts": 6,
-   "viewsPerHour": 408177,
-   "igLikes": 0,
-   "x": false
-  },
-  {
-   "tag": "#upbreakingnews",
-   "posts": 6,
-   "viewsPerHour": 408177,
-   "igLikes": 0,
-   "x": false
-  },
-  {
-   "tag": "#news",
-   "posts": 85,
-   "viewsPerHour": 405285,
-   "igLikes": 0,
+   "viewsPerHour": 28580,
+   "igLikes": 214006,
    "x": false
   },
   {
    "tag": "#pmmodi",
-   "posts": 15,
-   "viewsPerHour": 393691,
+   "posts": 17,
+   "viewsPerHour": 228179,
    "igLikes": 0,
    "x": false
   },
   {
-   "tag": "#cuba",
-   "posts": 12,
-   "viewsPerHour": 34217,
-   "igLikes": 355019,
+   "tag": "#gold",
+   "posts": 2,
+   "viewsPerHour": 220172,
+   "igLikes": 0,
+   "x": false
+  },
+  {
+   "tag": "#priyankagandhi",
+   "posts": 26,
+   "viewsPerHour": 210147,
+   "igLikes": 0,
+   "x": false
+  },
+  {
+   "tag": "#USA",
+   "posts": 4,
+   "viewsPerHour": 3962,
+   "igLikes": 204762,
+   "x": false
+  },
+  {
+   "tag": "#OpenAI",
+   "posts": 2,
+   "viewsPerHour": 203473,
+   "igLikes": 0,
    "x": false
   }
  ],
  "viral": [
   {
-   "title": "Aaj Tak LIVE TV: Winter Session | PM Modi | Akhilesh | SP-Congress | Weather | TGT-PGT Protest",
-   "channel": "Aaj Tak",
-   "url": "https://youtu.be/KnFm9KOCa0Q",
-   "views": 826019,
-   "perHour": 164917,
-   "times": 720.2,
-   "hours": 5,
-   "short": false
-  },
-  {
    "title": "Congress Rejected SP's Seat Sharing offer LIVE: कांग्रेस ने ठुकराया सपा का ऑफर | Akhilesh | Priyanka",
    "channel": "ABP NEWS",
    "url": "https://youtu.be/RbhqbYdECpc",
-   "views": 341150,
-   "perHour": 341150,
-   "times": 269,
-   "hours": 1,
+   "views": 352525,
+   "perHour": 107447,
+   "times": 60.5,
+   "hours": 3,
    "short": false
   },
   {
-   "title": "Superfast News LIVE: बड़ी खबरें फटाफट अंदाज में | UP Elections | Rahul Gandhi | PM Modi | Breaking",
-   "channel": "Aaj Tak",
-   "url": "https://youtu.be/pVJmHLc_jOA",
-   "views": 184204,
-   "perHour": 31525,
-   "times": 137.7,
-   "hours": 6,
-   "short": false
-  },
-  {
-   "title": "Sandeep Chaudhary LIVE: प्रियंका की उम्मीद कायम..Akhilesh Yadav हुए 'मुलायम'? | Rahul | SP-Congress",
-   "channel": "ABP NEWS",
-   "url": "https://youtu.be/Fbh-jYRft_M",
-   "views": 109256,
-   "perHour": 98665,
-   "times": 77.8,
+   "title": "SBI Bank Cyber Attack Big News LIVE : SBI बैंक पर साइबर अटैक...करोड़ों ग्राहकों मची खलबली! LIVE",
+   "channel": "Zee News",
+   "url": "https://youtu.be/LTdaW4mwI0w",
+   "views": 13984,
+   "perHour": 13984,
+   "times": 29.4,
    "hours": 1,
    "short": false
   },
@@ -536,110 +432,130 @@
    "title": "EP 2412: 27 साल से बस स्टॉप पर अपनी प्रेमिका का इंतज़ार,वीर-ज़ारा की LOVE STORY भी इसके आगे कुछ नहीं",
    "channel": "Crime Tak",
    "url": "https://youtu.be/IIgHIVWWnxM",
-   "views": 169250,
-   "perHour": 18742,
-   "times": 26.5,
-   "hours": 9,
-   "short": false
-  },
-  {
-   "title": "Kashmir Heavy Snowfall LIVE: जम्मू-कश्मीर में 'तबाही' ने तोड़े रिकॉर्ड, मौत के आंकड़ों ने चौंकाया!",
-   "channel": "Zee News",
-   "url": "https://youtu.be/f1fZ7ehJbyU",
-   "views": 15380,
-   "perHour": 3374,
-   "times": 26.2,
-   "hours": 5,
-   "short": false
-  },
-  {
-   "title": "Congress-SP Seat Sharing Breaking News LIVE: नहीं मान रही कांग्रेस | Akhilesh Priyanka | UP Election",
-   "channel": "ABP NEWS",
-   "url": "https://youtu.be/MdUWk6xb3Vo",
-   "views": 31566,
-   "perHour": 25954,
-   "times": 20.5,
-   "hours": 1,
-   "short": false
-  },
-  {
-   "title": "Congress-SP 44 Seat List LIVE: अखिलेश ने क्यों दी 44 सीटें? | Akhilesh Yadav | Rahul | UP Elections",
-   "channel": "ABP NEWS",
-   "url": "https://youtu.be/XZ9bniBkcTw",
-   "views": 24077,
-   "perHour": 21123,
-   "times": 16.7,
-   "hours": 1,
+   "views": 195408,
+   "perHour": 16251,
+   "times": 23.9,
+   "hours": 12,
    "short": false
   },
   {
    "title": "Congress के साथ अलायंस को लेकर Akhilesh Yadav ने इस बार साफ बोल दिया!",
    "channel": "News Tak",
    "url": "https://youtu.be/HvFv3_Byv6M",
-   "views": 324850,
-   "perHour": 8822,
-   "times": 17.3,
-   "hours": 37,
-   "short": false
-  },
-  {
-   "title": "AAJTAK 2 LIVE | AMERICA CUBA WAR | KIM JONG UN से लेकर PUTIN तक... TRUMP तो बुरा फंस गए! AT2",
-   "channel": "Aaj Tak",
-   "url": "https://youtu.be/PlDtxeF2AIs",
-   "views": 23671,
-   "perHour": 3894,
-   "times": 17,
-   "hours": 6,
-   "short": false
-  },
-  {
-   "title": "Akhilesh Priyanka  ने मीटिंग के बाद क्या कहा?   #shortsfeed",
-   "channel": "News Tak",
-   "url": "https://youtu.be/1G8tSIOLlhA",
-   "views": 132324,
-   "perHour": 7705,
-   "times": 15.1,
-   "hours": 17,
-   "short": true
-  },
-  {
-   "title": "EP 2411:चलती Scooty पर Girlfriend का गला काटा, Coimbatore मर्डर केसे की पूरी कहानी",
-   "channel": "Crime Tak",
-   "url": "https://youtu.be/0a3FJNwerrA",
-   "views": 575683,
-   "perHour": 10094,
-   "times": 14.3,
-   "hours": 57,
+   "views": 324915,
+   "perHour": 8161,
+   "times": 22.7,
+   "hours": 40,
    "short": false
   },
   {
    "title": "Akhilesh Yadav ने Priyanka Gandhi के बयान पर दे दिया ये बड़ा जवाब!",
    "channel": "News Tak",
    "url": "https://youtu.be/h39X8oQPdIM",
-   "views": 418435,
-   "perHour": 7212,
-   "times": 14.2,
-   "hours": 58,
+   "views": 418608,
+   "perHour": 6861,
+   "times": 19.1,
+   "hours": 61,
    "short": false
   },
   {
-   "title": "250 KILO Silver VANISHED in India Without A Single Clue! Crazy Jaipur Heist #shorts",
-   "channel": "FactTechz",
-   "url": "https://youtu.be/-O1g_3yIf1I",
-   "views": 16342503,
-   "perHour": 226898,
-   "times": 9.8,
-   "hours": 72,
+   "title": "Akhilesh Priyanka  ने मीटिंग के बाद क्या कहा?   #shortsfeed",
+   "channel": "News Tak",
+   "url": "https://youtu.be/1G8tSIOLlhA",
+   "views": 133551,
+   "perHour": 6622,
+   "times": 18.4,
+   "hours": 20,
+   "short": true
+  },
+  {
+   "title": "Sandeep Chaudhary LIVE: प्रियंका की उम्मीद कायम..Akhilesh Yadav हुए 'मुलायम'? | Rahul | SP-Congress",
+   "channel": "ABP NEWS",
+   "url": "https://youtu.be/Fbh-jYRft_M",
+   "views": 113332,
+   "perHour": 27641,
+   "times": 15.6,
+   "hours": 4,
+   "short": false
+  },
+  {
+   "title": "Syed Suhail | ट्रेन के कंबल-तौलिये चोरी!अब कैसे पकड़े जाएंगे चोर? | #shorts #ndtv #indianrailways",
+   "channel": "NDTV India",
+   "url": "https://youtu.be/vD7jr2JD4-g",
+   "views": 159846,
+   "perHour": 18750,
+   "times": 15.5,
+   "hours": 9,
    "short": true
   },
   {
    "title": "Delhi में Rahul Gandhi से मिले Manoj Tiwari के बच्चे, क्या बोले Rahul?  #shortsfeed",
    "channel": "News Tak",
    "url": "https://youtu.be/VquXLcBKlhc",
-   "views": 248846,
-   "perHour": 6579,
-   "times": 12.9,
-   "hours": 38,
+   "views": 250080,
+   "perHour": 6126,
+   "times": 17.1,
+   "hours": 41,
+   "short": true
+  },
+  {
+   "title": "EP 2411:चलती Scooty पर Girlfriend का गला काटा, Coimbatore मर्डर केसे की पूरी कहानी",
+   "channel": "Crime Tak",
+   "url": "https://youtu.be/0a3FJNwerrA",
+   "views": 577825,
+   "perHour": 9627,
+   "times": 14.1,
+   "hours": 60,
+   "short": false
+  },
+  {
+   "title": "250 KILO Silver VANISHED in India Without A Single Clue! Crazy Jaipur Heist #shorts",
+   "channel": "FactTechz",
+   "url": "https://youtu.be/-O1g_3yIf1I",
+   "views": 16381578,
+   "perHour": 218367,
+   "times": 9.8,
+   "hours": 75,
+   "short": true
+  },
+  {
+   "title": "Sheikh Hasina के साथ India-Bangladesh Border पर दिखीं ये महिला Officer कौन है ?",
+   "channel": "Bharat Tak",
+   "url": "https://youtu.be/hSz56Z4iPYI",
+   "views": 298044,
+   "perHour": 12405,
+   "times": 11.4,
+   "hours": 24,
+   "short": false
+  },
+  {
+   "title": "Priyanka मानेंगी Akhilesh का ये ऑफर? सपा-कांग्रेस गठबंधन क्या अब चमत्कार से कम नहीं | Rajdhani",
+   "channel": "The Lallantop",
+   "url": "https://youtu.be/Jzrw8hDO7sI",
+   "views": 275684,
+   "perHour": 21283,
+   "times": 10.7,
+   "hours": 13,
+   "short": false
+  },
+  {
+   "title": "Mobile Recharge फिर होगा महंगा? Jio, Airtel, Vi के प्लान और Unlimited 5G का क्या होगा? Kharcha Paani",
+   "channel": "The Lallantop",
+   "url": "https://youtu.be/DFPNmMGwgzI",
+   "views": 274212,
+   "perHour": 20693,
+   "times": 10.4,
+   "hours": 13,
+   "short": false
+  },
+  {
+   "title": "SP Offer these Seats to Congress : Akhilesh ने Congress को Offer की ये सीट देख चौंक जाएंगे Rahul!",
+   "channel": "ABP NEWS",
+   "url": "https://youtu.be/owLhZtcUCgI",
+   "views": 36495,
+   "perHour": 18014,
+   "times": 10.1,
+   "hours": 2,
    "short": true
   }
  ],
@@ -648,167 +564,167 @@
    "title": "250 KILO Silver VANISHED in India Without A Single Clue! Crazy Jaipur Heist #shorts",
    "channel": "FactTechz",
    "url": "https://youtu.be/-O1g_3yIf1I",
-   "views": 16342503,
-   "perHour": 226898,
+   "views": 16381578,
+   "perHour": 218367,
    "times": 9.8,
-   "hours": 72,
+   "hours": 75,
    "short": true
   },
   {
    "title": "America ATTACKS Cuba 🇨🇺 But Why?",
    "channel": "Dhruv Rathee",
    "url": "https://youtu.be/6SqdOE1yri4",
-   "views": 3895607,
-   "perHour": 101507,
+   "views": 3920844,
+   "perHour": 94774,
    "times": 0.3,
-   "hours": 38,
+   "hours": 41,
    "short": true
   },
   {
    "title": "She WARNED Us Back in 2012! Nobody Listened! 'Stop ChatGPT' Tweet - Explained #shorts",
    "channel": "FactTechz",
    "url": "https://youtu.be/aPOI5awQKCU",
-   "views": 575076,
-   "perHour": 52132,
-   "times": 0.3,
-   "hours": 11,
+   "views": 686502,
+   "perHour": 48952,
+   "times": 0.4,
+   "hours": 14,
    "short": true
   },
   {
    "title": "Forget BULLET Train, THIS Is India’s REAL God Level Achievement! 2nd Rank Freight #shorts",
    "channel": "FactTechz",
    "url": "https://youtu.be/kkqn7bS9pxE",
-   "views": 1826964,
-   "perHour": 38036,
+   "views": 1830812,
+   "perHour": 35881,
    "times": 1.1,
-   "hours": 48,
+   "hours": 51,
    "short": true
   },
   {
    "title": "lol! Your 'Cooking Oil' Will Now Power AIRPLANES in India! SAF Fuel #shorts",
    "channel": "FactTechz",
    "url": "https://youtu.be/0xEuQXpPtjg",
-   "views": 5908331,
-   "perHour": 33171,
-   "times": 3.6,
-   "hours": 178,
+   "views": 5913236,
+   "perHour": 32650,
+   "times": 3.5,
+   "hours": 181,
    "short": true
   },
   {
    "title": "How 50 Year Old 'MONSTERS' Power India's Railways! Power of Diesel Engines #shorts",
    "channel": "FactTechz",
    "url": "https://youtu.be/NNKYR6e3Ctc",
-   "views": 1523042,
-   "perHour": 31714,
+   "views": 1533683,
+   "perHour": 30062,
    "times": 0.9,
-   "hours": 48,
+   "hours": 51,
    "short": true
   },
   {
    "title": "Why Bathroom is A 'HUGE Problem' in Vande Bharat Trains in India? #shorts",
    "channel": "FactTechz",
    "url": "https://youtu.be/J9dlTRV0V3M",
-   "views": 3581647,
-   "perHour": 27579,
+   "views": 3590256,
+   "perHour": 27023,
    "times": 2.2,
-   "hours": 130,
+   "hours": 133,
    "short": true
   },
   {
    "title": "Christmas Trees HYPOCRISY Exposed!",
    "channel": "Dhruv Rathee",
    "url": "https://youtu.be/H0I1YOWHoZo",
-   "views": 3103668,
-   "perHour": 23762,
+   "views": 3106560,
+   "perHour": 23251,
    "times": 0.2,
-   "hours": 131,
+   "hours": 134,
    "short": true
   },
   {
    "title": "Why Indian Truck Drivers 'REJECTING Good Roads' & Choosing Old Bad NORMAL Roads? #shorts",
    "channel": "FactTechz",
    "url": "https://youtu.be/tNOrTJ9ufhs",
-   "views": 3425507,
-   "perHour": 19232,
+   "views": 3427914,
+   "perHour": 18928,
    "times": 2.1,
-   "hours": 178,
+   "hours": 181,
    "short": true
   },
   {
-   "title": "Why Railway Actually LAUGHS When YOU Travel Without Ticket? Insane Fine Economics #shorts",
-   "channel": "FactTechz",
-   "url": "https://youtu.be/8AHjHGtRV9M",
-   "views": 1123018,
-   "perHour": 15590,
-   "times": 0.7,
-   "hours": 72,
+   "title": "Syed Suhail | ट्रेन के कंबल-तौलिये चोरी!अब कैसे पकड़े जाएंगे चोर? | #shorts #ndtv #indianrailways",
+   "channel": "NDTV India",
+   "url": "https://youtu.be/vD7jr2JD4-g",
+   "views": 159846,
+   "perHour": 18750,
+   "times": 15.5,
+   "hours": 9,
    "short": true
   }
  ],
  "instagram": [
   {
-   "title": "Cuba Libre 🇨🇺 ",
-   "url": "https://www.instagram.com/p/DhfrcvKNc2c/",
-   "likes": 285139,
-   "comments": 2990,
+   "title": "In less than a day, Cuba and the U.S. went from a tense standoff to cutting diplomatic ties. ",
+   "url": "https://www.instagram.com/p/DhhNVoWGDHK/",
+   "likes": 204762,
+   "comments": 1354,
    "reel": false,
-   "hours": 58
+   "hours": 47
   },
   {
    "title": "🚨 RUSSIA MEIN PHIR BADH RAHA HAI COVID KA KHATRA!",
    "url": "https://www.instagram.com/p/DhcTuE_SaUe/",
-   "likes": 94127,
-   "comments": 689,
+   "likes": 94324,
+   "comments": 690,
    "reel": false,
-   "hours": 90
-  },
-  {
-   "title": "A U.S. warship sailing within sight of Cuba on Christmas Eve has many wondering if a strike is imminent. ",
-   "url": "https://www.instagram.com/p/DhbTQdCGOgP/",
-   "likes": 60647,
-   "comments": 3726,
-   "reel": false,
-   "hours": 99
+   "hours": 93
   },
   {
    "title": "Dr. Homi Jehangir Bhabha 🇮🇳 — The visionary scientist who helped India build the foundation of its nuclear independence.",
    "url": "https://www.instagram.com/p/DhNsg5XxZVs/",
-   "likes": 67556,
+   "likes": 67590,
    "comments": 755,
    "reel": false,
-   "hours": 226
+   "hours": 229
   },
   {
    "title": "क्या रूस अपनी घटती आबादी को बढ़ाने के लिए विदेशी पुरुषों को शादी और परिवार बसाने के लिए आर्थिक प्रोत्साहन दे रहा है? 🇷🇺",
    "url": "https://www.instagram.com/p/DhPpQjONebT/",
-   "likes": 58954,
-   "comments": 2576,
+   "likes": 59057,
+   "comments": 2579,
    "reel": false,
-   "hours": 208
+   "hours": 211
   },
   {
    "title": "पेट्रोल पंप पर 10 लीटर की जगह 100 लीटर हो गया सिलेक्ट, लड़की की मासूमियत ने जीत लिया इंटरनेट का दिल!",
    "url": "https://www.instagram.com/p/DhWiCCcR3oR/",
-   "likes": 56314,
+   "likes": 56341,
    "comments": 336,
    "reel": false,
-   "hours": 144
+   "hours": 147
   },
   {
    "title": "🔥 20 साल बाद पिता की हत्या का बदला! 8 महीने का था जब पिता को मार दिया गया था",
    "url": "https://www.instagram.com/p/DhGEE-RBtVX/",
-   "likes": 25023,
-   "comments": 1715,
+   "likes": 25064,
+   "comments": 1716,
    "reel": false,
-   "hours": 297
+   "hours": 300
   },
   {
    "title": "\"अगर इंसान होता तो हिंदू धर्म चुनता!\"— एलन मस्क के Grok AI के जवाब से सोशल मीडिया पर छिड़ी बहस 🤖🕉️",
    "url": "https://www.instagram.com/p/DhiQN6bmNj1/",
-   "likes": 22688,
-   "comments": 1143,
+   "likes": 22927,
+   "comments": 1157,
    "reel": false,
-   "hours": 34
+   "hours": 37
+  },
+  {
+   "title": "जम्मू-कश्मीर और लद्दाख में लगातार भीषण बर्फबारी और बारिश हो रही है। अब तक 10 लोगों की मौत हो गई है। पिछले 36 घंटों से लगातार हो रही भारी बर्",
+   "url": "https://www.instagram.com/p/DhcZ1Vhhz7k/",
+   "likes": 16782,
+   "comments": 93,
+   "reel": false,
+   "hours": 92
   }
  ],
  "ours": [
@@ -852,246 +768,246 @@
   {
    "id": "colon",
    "name": "नाम: फिर बात वाला title",
-   "lift": 1.38,
-   "videos": 286
+   "lift": 1.22,
+   "videos": 313
   },
   {
    "id": "hashtag",
    "name": "title में hashtag",
    "lift": 1.1,
-   "videos": 124
+   "videos": 98
   },
   {
    "id": "question",
    "name": "सवाल वाला title",
    "lift": 1,
-   "videos": 181
+   "videos": 191
   },
   {
    "id": "number",
    "name": "title में संख्या",
-   "lift": 0.9,
-   "videos": 175
+   "lift": 1,
+   "videos": 192
   },
   {
    "id": "short",
    "name": "60 अक्षर से छोटा title",
    "lift": 0.9,
-   "videos": 187
+   "videos": 162
   }
  ],
  "competitors": [
   {
    "name": "Aaj Tak",
    "subs": 75700000,
-   "normal": 229,
+   "normal": 219,
    "unit": "views/hour",
-   "shorts": 81,
+   "shorts": 72,
    "best": {
-    "title": "Aaj Tak LIVE TV: Winter Session | PM Modi | Akhilesh | SP-Congress | Weather | TGT-PGT Protest",
+    "title": "AAJTAK 2 | COLD WAVE | मैदान से पहाड़ तक बड़ा अलर्ट | WEATHER UPDATE कहीं डरा न दे! AT2",
     "channel": "Aaj Tak",
-    "url": "https://youtu.be/KnFm9KOCa0Q",
-    "views": 826019,
-    "perHour": 164917,
-    "times": 720.2,
-    "hours": 5,
+    "url": "https://youtu.be/lukQQo1A4Fw",
+    "views": 3571,
+    "perHour": 3571,
+    "times": 16.3,
+    "hours": 1,
     "short": false
    }
   },
   {
    "name": "ABP NEWS",
    "subs": 51600000,
-   "normal": 1268,
+   "normal": 1776,
    "unit": "views/hour",
-   "shorts": 61,
+   "shorts": 51,
    "best": {
     "title": "Congress Rejected SP's Seat Sharing offer LIVE: कांग्रेस ने ठुकराया सपा का ऑफर | Akhilesh | Priyanka",
     "channel": "ABP NEWS",
     "url": "https://youtu.be/RbhqbYdECpc",
-    "views": 341150,
-    "perHour": 341150,
-    "times": 269,
-    "hours": 1,
+    "views": 352525,
+    "perHour": 107447,
+    "times": 60.5,
+    "hours": 3,
     "short": false
    }
   },
   {
    "name": "Zee News",
    "subs": 42500000,
-   "normal": 129,
+   "normal": 475,
    "unit": "views/hour",
-   "shorts": 71,
+   "shorts": 58,
    "best": {
-    "title": "Kashmir Heavy Snowfall LIVE: जम्मू-कश्मीर में 'तबाही' ने तोड़े रिकॉर्ड, मौत के आंकड़ों ने चौंकाया!",
+    "title": "Heavy Snowfall In Kashmir LIVE : कश्मीर में भयंकर बर्फबारी.. मौत के आंकड़ों ने देश को हिला डाला!",
     "channel": "Zee News",
-    "url": "https://youtu.be/f1fZ7ehJbyU",
-    "views": 15380,
-    "perHour": 3374,
-    "times": 26.2,
-    "hours": 5,
+    "url": "https://youtu.be/9orOOiH99nw",
+    "views": 94104,
+    "perHour": 65938,
+    "times": 138.8,
+    "hours": 1,
     "short": false
    }
   },
   {
    "name": "NDTV India",
    "subs": 27800000,
-   "normal": 1196,
+   "normal": 1210,
    "unit": "views/hour",
    "shorts": 29,
    "best": {
     "title": "Syed Suhail | ट्रेन के कंबल-तौलिये चोरी!अब कैसे पकड़े जाएंगे चोर? | #shorts #ndtv #indianrailways",
     "channel": "NDTV India",
     "url": "https://youtu.be/vD7jr2JD4-g",
-    "views": 76466,
-    "perHour": 13822,
-    "times": 11.6,
-    "hours": 6,
+    "views": 159846,
+    "perHour": 18750,
+    "times": 15.5,
+    "hours": 9,
     "short": true
    }
   },
   {
    "name": "The Lallantop",
    "subs": 35100000,
-   "normal": 2533,
+   "normal": 1987,
    "unit": "views/hour",
-   "shorts": 34,
+   "shorts": 30,
    "best": {
-    "title": "Mobile Recharge फिर होगा महंगा? Jio, Airtel, Vi के प्लान और Unlimited 5G का क्या होगा? Kharcha Paani",
+    "title": "Priyanka मानेंगी Akhilesh का ये ऑफर? सपा-कांग्रेस गठबंधन क्या अब चमत्कार से कम नहीं | Rajdhani",
     "channel": "The Lallantop",
-    "url": "https://youtu.be/DFPNmMGwgzI",
-    "views": 265518,
-    "perHour": 25885,
-    "times": 10.2,
-    "hours": 10,
+    "url": "https://youtu.be/Jzrw8hDO7sI",
+    "views": 275684,
+    "perHour": 21283,
+    "times": 10.7,
+    "hours": 13,
     "short": false
    }
   },
   {
    "name": "News Tak",
    "subs": 12200000,
-   "normal": 509,
+   "normal": 359,
    "unit": "views/hour",
-   "shorts": 24,
+   "shorts": 22,
    "best": {
     "title": "Congress के साथ अलायंस को लेकर Akhilesh Yadav ने इस बार साफ बोल दिया!",
     "channel": "News Tak",
     "url": "https://youtu.be/HvFv3_Byv6M",
-    "views": 324850,
-    "perHour": 8822,
-    "times": 17.3,
-    "hours": 37,
+    "views": 324915,
+    "perHour": 8161,
+    "times": 22.7,
+    "hours": 40,
     "short": false
    }
   },
   {
    "name": "Bharat Tak",
    "subs": 7490000,
-   "normal": 1176,
+   "normal": 1086,
    "unit": "views/hour",
    "shorts": 20,
    "best": {
     "title": "Sheikh Hasina के साथ India-Bangladesh Border पर दिखीं ये महिला Officer कौन है ?",
     "channel": "Bharat Tak",
     "url": "https://youtu.be/hSz56Z4iPYI",
-    "views": 289751,
-    "perHour": 13776,
-    "times": 11.7,
-    "hours": 21,
+    "views": 298044,
+    "perHour": 12405,
+    "times": 11.4,
+    "hours": 24,
     "short": false
    }
   },
   {
    "name": "Crime Tak",
    "subs": 13600000,
-   "normal": 706,
+   "normal": 681,
    "unit": "views/hour",
-   "shorts": 6,
+   "shorts": 4,
    "best": {
     "title": "EP 2412: 27 साल से बस स्टॉप पर अपनी प्रेमिका का इंतज़ार,वीर-ज़ारा की LOVE STORY भी इसके आगे कुछ नहीं",
     "channel": "Crime Tak",
     "url": "https://youtu.be/IIgHIVWWnxM",
-    "views": 169250,
-    "perHour": 18742,
-    "times": 26.5,
-    "hours": 9,
+    "views": 195408,
+    "perHour": 16251,
+    "times": 23.9,
+    "hours": 12,
     "short": false
    }
   },
   {
    "name": "Nitish Rajput",
    "subs": 8730000,
-   "normal": 10253133,
+   "normal": 10253287,
    "unit": "views",
    "shorts": 0,
    "best": {
     "title": "Planning Of Article 370 Removal",
     "channel": "Nitish Rajput",
     "url": "https://youtu.be/3wCnVvdrqy8",
-    "views": 46370148,
+    "views": 46370366,
     "perHour": 1897,
     "times": 4.5,
-    "hours": 24442,
+    "hours": 24445,
     "short": false
    }
   },
   {
    "name": "Dhruv Rathee",
    "subs": 33500000,
-   "normal": 13163484,
+   "normal": 13164237,
    "unit": "views",
    "shorts": 30,
    "best": {
     "title": "How Japan Became a SUPERPOWER? | World's Greatest Comeback | Dhruv Rathee",
     "channel": "Dhruv Rathee",
     "url": "https://youtu.be/Clzax3wVBtg",
-    "views": 28933039,
-    "perHour": 9770,
+    "views": 28934618,
+    "perHour": 9761,
     "times": 2.2,
-    "hours": 2961,
+    "hours": 2964,
     "short": false
    }
   },
   {
    "name": "FactTechz",
    "subs": 21800000,
-   "normal": 1661583,
+   "normal": 1666756,
    "unit": "views",
    "shorts": 90,
    "best": {
     "title": "250 KILO Silver VANISHED in India Without A Single Clue! Crazy Jaipur Heist #shorts",
     "channel": "FactTechz",
     "url": "https://youtu.be/-O1g_3yIf1I",
-    "views": 16342503,
-    "perHour": 226898,
+    "views": 16381578,
+    "perHour": 218367,
     "times": 9.8,
-    "hours": 72,
+    "hours": 75,
     "short": true
    }
   },
   {
    "name": "Abhi and Niyu",
    "subs": 6640000,
-   "normal": 668417,
+   "normal": 668418,
    "unit": "views",
    "shorts": 36,
    "best": {
     "title": "Mystery of Indus Valley Civilization explained | Abhi and Niyu",
     "channel": "Abhi and Niyu",
     "url": "https://youtu.be/Es_VAOsNrUQ",
-    "views": 2446838,
-    "perHour": 1179,
+    "views": 2446868,
+    "perHour": 1177,
     "times": 3.7,
-    "hours": 2076,
+    "hours": 2079,
     "short": false
    }
   }
  ],
  "advice": [
-  "नाम: फिर बात वाला title वाले videos अपने channel के बाकी videos से 1.38 गुना चले (286 videos पर मापा गया)।",
-  "“250 KILO Silver VANISHED in India Without A Single Clue! Cra” जैसे क्राइम वीडियो में title की शुरुआत में स्थान का नाम और सस्पेंस hook जोड़ें जिससे CTR बढ़ सके।",
-  "“Congress-SP Seat Sharing Breaking News LIVE: नहीं मान रही का” की तरह राजनीतिक खबरों के title में colon (:) का प्रयोग करें, यह डेटा के अनुसार व्यूज बढ़ाने में मदद करता है।",
-  "“सावधान! आप जिस ब्रांडेड शराब को पी रहे हैं, कहीं वो कबाड़ की” की तरह थंबनेल में सावधान जैसे चेतावनी वाले शब्द लिखें ताकि व्यूअर्स की उत्सुकता बढ़े।",
-  "“TGT PGT Protest in Prayagraj : सवालों पर AI ने क्या बताया? D” जैसे छात्र आंदोलन पर Reels बनाते समय पुलिस एक्शन और जमीनी सच्चाई की री-एनेक्टमेंट स्टोरीटेलिंग का उपयोग करें।",
-  "“🔥 20 साल बाद पिता की हत्या का बदला! 8 महीने का था जब पिता क” जैसे थ्रिलर और क्राइम कंटेंट में शुरुआती 5 सेकंड के अंदर स्टोरी के मुख्य ट्विस्ट को दिखाएं।"
+  "नाम: फिर बात वाला title वाले videos अपने channel के बाकी videos से 1.22 गुना चले (313 videos पर मापा गया)।",
+  "“250 KILO Silver VANISHED in India Without A Single Clue! Cra”: Title में 'Jaipur Heist' जैसे रहस्यमयी शब्द के साथ colon (:) का प्रयोग करें, इससे CTR और reach बेहतर होती है।",
+  "“Elon Musk के Starlink को भारत में मिली मंजूरी, Jio-Airtel से”: Shorts के शुरुआती 5 सेकंड वाले hook में सीधी केस स्टडी और विजुअल दिखाएं ताकि audience retention मजबूत रहे।",
+  "“Syed Suhail | ट्रेन के कंबल-तौलिये चोरी!अब कैसे पकड़े जाएंगे”: Shorts के Title के अंत में विषय से जुड़े प्रासंगिक hashtag लगाएं, यह दर्शकों तक नए इंप्रेशन पहुंचाने में मदद करता है।",
+  "“🔥 20 साल बाद पिता की हत्या का बदला! 8 महीने का था जब पिता क”: क्राइम स्टोरी के Shorts में शुरुआती 3 सेकंड का hook सस्पेंस भरा रखें ताकि कमेंट्स और शेयर्स में बढ़ोतरी हो।",
+  "“सावधान! आप जिस ब्रांडेड शराब को पी रहे हैं, कहीं वो कबाड़ की”: जनहित और फर्जीवाड़े वाले वीडियो के अंत में दर्शकों से सतर्कता और कमेंट्स में राय पूछने वाला प्रश्न जोड़ें।"
  ]
 }

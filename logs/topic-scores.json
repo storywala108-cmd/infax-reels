@@ -1,56 +1,42 @@
 {
- "at": "2026-12-31T00:35:50.487Z",
+ "at": "2026-12-31T03:38:21.604Z",
  "model": "gemini-3.5-flash-lite",
  "topics": [
   {
-   "topic": "जयपुर: 250 किलो चांदी चोरी कांड, पुलिस को मिला एक ऐसा सुराग जिसने सबको चौंका दिया",
+   "topic": "जयपूर में 250 किलो चांदी की रहस्यमयी चोरी: बिना किसी सुराग के अंजाम दी गई सबसे बड़ी डकैती",
    "category": "viral",
    "scores": {
-    "trending": 22,
+    "trending": 23,
     "audience": 23,
-    "story": 18,
+    "story": 17,
     "information": 13,
-    "freshness": 15
+    "freshness": 14
    },
-   "total": 91,
+   "total": 90,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "कंधार हाईजैक: 31 दिसंबर 1999 की वो खौफनाक रात जब अमृतसर एयरपोर्ट पर चूक गया था भारत का सबसे बड़ा मौका",
-   "category": "history",
-   "scores": {
-    "trending": 21,
-    "audience": 24,
-    "story": 19,
-    "information": 14,
-    "freshness": 13
-   },
-   "total": 91,
-   "band": "very high",
-   "note": "already done: IC-814 कंधार हाईजैक: अमृतसर के उस 45 मिनट के मौके की पूरी कह"
-  },
-  {
-   "topic": "साइबर ठगी का काला जाल: 8,000 करोड़ रुपये क्रिप्टो के जरिए विदेशों में भेजने वाले गिरोह का पर्दाफाश",
-   "category": "news",
-   "scores": {
-    "trending": 23,
-    "audience": 22,
-    "story": 17,
-    "information": 13,
-    "freshness": 15
-   },
-   "total": 90,
-   "band": "very high",
-   "note": "blocked: market tips / rates"
-  },
-  {
-   "topic": "आरबीआई की चेतावनी: क्या एआई तकनीक आने से भारतीय बैंकों का सुरक्षा तंत्र खतरे में पड़ गया है?",
-   "category": "news",
+   "topic": "27 साल से बस स्टॉप पर प्रेमिका का इंतज़ार: एक अधूरी मोहब्बत की सच्ची दास्तान",
+   "category": "viral",
    "scores": {
     "trending": 22,
-    "audience": 21,
-    "story": 16,
+    "audience": 24,
+    "story": 18,
+    "information": 12,
+    "freshness": 12
+   },
+   "total": 88,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "भारत में Starlink की एंट्री: Elon Musk और Jio-Airtel के बीच सैटेलाइट इंटरनेट की जंग",
+   "category": "news",
+   "scores": {
+    "trending": 24,
+    "audience": 20,
+    "story": 15,
     "information": 14,
     "freshness": 15
    },
@@ -59,41 +45,41 @@
    "note": ""
   },
   {
-   "topic": "मंगल ग्रह पर जीवन की तलाश: क्यूरियोसिटी रोवर को सतह के ठीक नीचे मिला वह अनोखा रहस्य",
-   "category": "facts",
+   "topic": "औरंगाबाद 6.23 करोड़ कैश-गोल्ड लूट: पटना से छपरा तक फैला अपराधियों का जाल",
+   "category": "viral",
    "scores": {
-    "trending": 19,
+    "trending": 21,
     "audience": 22,
-    "story": 17,
-    "information": 15,
-    "freshness": 14
+    "story": 16,
+    "information": 13,
+    "freshness": 15
    },
    "total": 87,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "बिहार: सारण में मुखिया पति की हत्या और 48 घंटे में पुलिस का एनकाउंटर, जानिए क्या था असली बदला",
+   "topic": "नवादा का वायरल वीडियो: मां का शव घर में पड़ा रहा, अंतिम विदाई के लिए भी नहीं जुटे पैसे",
    "category": "viral",
    "scores": {
     "trending": 20,
     "audience": 22,
-    "story": 17,
+    "story": 16,
     "information": 12,
     "freshness": 15
    },
-   "total": 86,
+   "total": 85,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "भूकंप और सुनामी की भविष्यवाणी: भूवैज्ञानिकों ने क्यों चेताया है कि भूमध्य सागर में भयंकर सुनामी तय है",
+   "topic": "मंगल ग्रह पर जीवन की तलाश: क्यूरियोसिटी रोवर को सतह के नीचे मिले चौंकाने वाले सुराग",
    "category": "facts",
    "scores": {
-    "trending": 19,
+    "trending": 18,
     "audience": 21,
     "story": 17,
-    "information": 14,
+    "information": 15,
     "freshness": 14
    },
    "total": 85,
@@ -101,12 +87,26 @@
    "note": ""
   },
   {
-   "topic": "मुजफ्फरपुर: बैंक लॉकर काटकर 3 करोड़ के गहने उड़ाने वाले शातिर चोरों का ऐसा पर्दाफाश",
-   "category": "viral",
+   "topic": "चीन की पाताल तोड़ ड्रिलिंग: समुद्र के 7.7 KM नीचे चट्टानों में बनाई दुनिया की सबसे अनोखी मशीन",
+   "category": "facts",
    "scores": {
     "trending": 19,
     "audience": 22,
     "story": 17,
+    "information": 14,
+    "freshness": 13
+   },
+   "total": 85,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "कोयंबटूर मर्डर केस: चलती स्कूटी पर सरेआम प्रेमिका का गला काटने की खौफनाक दास्तान",
+   "category": "viral",
+   "scores": {
+    "trending": 21,
+    "audience": 21,
+    "story": 16,
     "information": 12,
     "freshness": 14
    },
@@ -115,87 +115,87 @@
    "note": ""
   },
   {
-   "topic": "सत्येंद्र नाथ बोस: वो भारतीय वैज्ञानिक जिनके बिना आधुनिक भौतिकी और 'बोसॉन' कण का अस्तित्व अधूरा है",
+   "topic": "परिसीमन आयोग का गठन: जस्टिस सतीश चंद्र शर्मा की अगुवाई में कैसे बदलेगा देश का चुनावी नक्शा",
+   "category": "news",
+   "scores": {
+    "trending": 22,
+    "audience": 19,
+    "story": 14,
+    "information": 14,
+    "freshness": 15
+   },
+   "total": 84,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "IC-814 कंधार हाईजैक: अमृतसर में वो 45 मिनट जब टल सकती थी देश की सबसे बड़ी त्रासदी",
    "category": "history",
    "scores": {
-    "trending": 18,
+    "trending": 16,
+    "audience": 23,
+    "story": 19,
+    "information": 14,
+    "freshness": 10
+   },
+   "total": 82,
+   "band": "high",
+   "note": "already done: IC-814 कंधार हाईजैक: अमृतसर के उस 45 मिनट के मौके की पूरी कह"
+  },
+  {
+   "topic": "महाराणा प्रताप और घास की रोटी: इतिहास के पन्नों से उस संघर्ष की असली सच्चाई",
+   "category": "history",
+   "scores": {
+    "trending": 17,
     "audience": 22,
-    "story": 18,
-    "information": 14,
-    "freshness": 12
-   },
-   "total": 84,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "1,40,000 साल पुरानी हड्डी: मानव इतिहास के उस गुमशुदा रिश्तेदार का पर्दाफाश जिसने वैज्ञानिकों को चौंका दिया",
-   "category": "facts",
-   "scores": {
-    "trending": 18,
-    "audience": 21,
     "story": 17,
-    "information": 14,
-    "freshness": 14
-   },
-   "total": 84,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "भारत की पहली महिला वैज्ञानिक: अण्णा चांडी और कमला सोहोनी की अनसुनी संघर्ष गाथा",
-   "category": "history",
-   "scores": {
-    "trending": 18,
-    "audience": 21,
-    "story": 18,
-    "information": 14,
-    "freshness": 12
-   },
-   "total": 83,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "कोस्मिक लाइट का रहस्य: वैज्ञानिकों ने ब्रह्मांड की उन अजीब विकृतियों को कैसे पकड़ा जो डार्क मैटर का राज खोलेंगी",
-   "category": "facts",
-   "scores": {
-    "trending": 18,
-    "audience": 20,
-    "story": 16,
-    "information": 15,
-    "freshness": 14
-   },
-   "total": 83,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "रानी विक्टोरिया की महारानी घोषणा: 1 जनवरी 1877 का वो भव्य दरबार जिसने भारत की आखिरी उम्मीदें तोड़ दीं",
-   "category": "history",
-   "scores": {
-    "trending": 17,
-    "audience": 21,
-    "story": 17,
-    "information": 14,
-    "freshness": 11
-   },
-   "total": 80,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "ब्रिटिश ईस्ट इंडिया Company: 31 दिसंबर 1600 को रानी एलिजाबेथ के एक हस्ताक्षर ने कैसे बदल दिया भारत का इतिहास",
-   "category": "history",
-   "scores": {
-    "trending": 17,
-    "audience": 20,
-    "story": 17,
-    "information": 14,
-    "freshness": 11
+    "information": 13,
+    "freshness": 10
    },
    "total": 79,
    "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "ईस्ट इंडिया कंपनी का सच: 31 दिसंबर 1600 को कैसे शुरू हुआ भारत की बर्बादी का खेल",
+   "category": "history",
+   "scores": {
+    "trending": 15,
+    "audience": 21,
+    "story": 18,
+    "information": 14,
+    "freshness": 10
+   },
+   "total": 78,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "एअर इंडिया उड़ान 855: नए साल की रात अरब सागर में समा गया देश का सबसे बड़ा विमान",
+   "category": "history",
+   "scores": {
+    "trending": 15,
+    "audience": 21,
+    "story": 18,
+    "information": 13,
+    "freshness": 10
+   },
+   "total": 77,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "रानी विक्टोरिया और भारत की महारानी: 1 जनवरी 1877 को बदला देश का पूरा इतिहास",
+   "category": "history",
+   "scores": {
+    "trending": 14,
+    "audience": 20,
+    "story": 16,
+    "information": 14,
+    "freshness": 10
+   },
+   "total": 74,
+   "band": "if needed",
    "note": ""
   }
  ]
