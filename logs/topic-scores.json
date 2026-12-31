@@ -1,79 +1,51 @@
 {
- "at": "2026-12-30T16:05:44.714Z",
- "model": "gemini-3.1-flash-lite",
+ "at": "2026-12-31T00:35:50.487Z",
+ "model": "gemini-3.5-flash-lite",
  "topics": [
   {
-   "topic": "सक्षम की मौत का रहस्य: क्या दोस्तों की हंसी ने ली जान?",
-   "category": "viral",
-   "scores": {
-    "trending": 23,
-    "audience": 25,
-    "story": 20,
-    "information": 13,
-    "freshness": 15
-   },
-   "total": 96,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "जयपुर की 250 किलो चांदी की चोरी: बिना किसी सुराग के कैसे गायब हुआ खजाना?",
-   "category": "viral",
-   "scores": {
-    "trending": 24,
-    "audience": 24,
-    "story": 19,
-    "information": 14,
-    "freshness": 14
-   },
-   "total": 95,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "बिहार के मोतिहारी बिरयानी कांड: कैमरे में कैद वो सच्चाई जिसने सबको चौंकाया",
+   "topic": "जयपुर: 250 किलो चांदी चोरी कांड, पुलिस को मिला एक ऐसा सुराग जिसने सबको चौंका दिया",
    "category": "viral",
    "scores": {
     "trending": 22,
     "audience": 23,
     "story": 18,
-    "information": 15,
-    "freshness": 14
+    "information": 13,
+    "freshness": 15
    },
-   "total": 92,
+   "total": 91,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "क्या आपका आधार सुरक्षित है? 10 करोड़ डाउनलोड के बाद का डिजिटल सच",
+   "topic": "कंधार हाईजैक: 31 दिसंबर 1999 की वो खौफनाक रात जब अमृतसर एयरपोर्ट पर चूक गया था भारत का सबसे बड़ा मौका",
+   "category": "history",
+   "scores": {
+    "trending": 21,
+    "audience": 24,
+    "story": 19,
+    "information": 14,
+    "freshness": 13
+   },
+   "total": 91,
+   "band": "very high",
+   "note": "already done: IC-814 कंधार हाईजैक: अमृतसर के उस 45 मिनट के मौके की पूरी कह"
+  },
+  {
+   "topic": "साइबर ठगी का काला जाल: 8,000 करोड़ रुपये क्रिप्टो के जरिए विदेशों में भेजने वाले गिरोह का पर्दाफाश",
    "category": "news",
    "scores": {
-    "trending": 25,
-    "audience": 20,
-    "story": 15,
-    "information": 15,
+    "trending": 23,
+    "audience": 22,
+    "story": 17,
+    "information": 13,
     "freshness": 15
    },
    "total": 90,
    "band": "very high",
-   "note": ""
+   "note": "blocked: market tips / rates"
   },
   {
-   "topic": "दवाओं पर 2800% का मुनाफा: ₹11 की गोली ₹325 में बिकने का सच",
-   "category": "news",
-   "scores": {
-    "trending": 21,
-    "audience": 22,
-    "story": 17,
-    "information": 15,
-    "freshness": 13
-   },
-   "total": 88,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "स्टारलिंक की भारत में एंट्री: जिओ और वनवेब के लिए अब क्या होगा?",
+   "topic": "आरबीआई की चेतावनी: क्या एआई तकनीक आने से भारतीय बैंकों का सुरक्षा तंत्र खतरे में पड़ गया है?",
    "category": "news",
    "scores": {
     "trending": 22,
@@ -87,115 +59,143 @@
    "note": ""
   },
   {
-   "topic": "क्या एआई ने गणित की सबसे बड़ी गुत्थी सुलझा ली? जो इंसान नहीं समझ सका",
+   "topic": "मंगल ग्रह पर जीवन की तलाश: क्यूरियोसिटी रोवर को सतह के ठीक नीचे मिला वह अनोखा रहस्य",
    "category": "facts",
    "scores": {
-    "trending": 18,
+    "trending": 19,
     "audience": 22,
-    "story": 19,
+    "story": 17,
     "information": 15,
     "freshness": 14
    },
-   "total": 88,
+   "total": 87,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "दिसंबर 1999: IC-814 हाईजैक के वो 45 मिनट, जो भारत के लिए बदल गए",
-   "category": "history",
+   "topic": "बिहार: सारण में मुखिया पति की हत्या और 48 घंटे में पुलिस का एनकाउंटर, जानिए क्या था असली बदला",
+   "category": "viral",
    "scores": {
-    "trending": 15,
-    "audience": 25,
-    "story": 20,
-    "information": 15,
-    "freshness": 7
+    "trending": 20,
+    "audience": 22,
+    "story": 17,
+    "information": 12,
+    "freshness": 15
    },
-   "total": 82,
-   "band": "high",
-   "note": "already done: IC-814 कंधार हाईजैक: अमृतसर के उस 45 मिनट के मौके की पूरी कह"
+   "total": 86,
+   "band": "very high",
+   "note": ""
   },
   {
-   "topic": "अयोध्या के पास की वो रहस्यमयी जगह, जहां पहुंचना आज भी नामुमकिन है",
+   "topic": "भूकंप और सुनामी की भविष्यवाणी: भूवैज्ञानिकों ने क्यों चेताया है कि भूमध्य सागर में भयंकर सुनामी तय है",
+   "category": "facts",
+   "scores": {
+    "trending": 19,
+    "audience": 21,
+    "story": 17,
+    "information": 14,
+    "freshness": 14
+   },
+   "total": 85,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "मुजफ्फरपुर: बैंक लॉकर काटकर 3 करोड़ के गहने उड़ाने वाले शातिर चोरों का ऐसा पर्दाफाश",
+   "category": "viral",
+   "scores": {
+    "trending": 19,
+    "audience": 22,
+    "story": 17,
+    "information": 12,
+    "freshness": 14
+   },
+   "total": 84,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "सत्येंद्र नाथ बोस: वो भारतीय वैज्ञानिक जिनके बिना आधुनिक भौतिकी और 'बोसॉन' कण का अस्तित्व अधूरा है",
    "category": "history",
    "scores": {
     "trending": 18,
-    "audience": 23,
-    "story": 18,
-    "information": 12,
-    "freshness": 8
-   },
-   "total": 79,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "कोका-कोला के पीछे की कड़वी सच्चाई: सरदार मोहन सिंह का डूबा हुआ साम्राज्य",
-   "category": "facts",
-   "scores": {
-    "trending": 15,
-    "audience": 20,
-    "story": 19,
-    "information": 14,
-    "freshness": 8
-   },
-   "total": 76,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "क्यों है मरे हुए इंसान की कोशिकाएं आज भी जीवित? 'हेनिएटा लैक्स' का अमर राज",
-   "category": "facts",
-   "scores": {
-    "trending": 12,
     "audience": 22,
-    "story": 20,
-    "information": 15,
-    "freshness": 7
+    "story": 18,
+    "information": 14,
+    "freshness": 12
    },
-   "total": 76,
+   "total": 84,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "1943 का पोर्ट ब्लेयर: जब सुभाष चंद्र बोस ने पहली बार तिरंगा फहराया",
-   "category": "history",
+   "topic": "1,40,000 साल पुरानी हड्डी: मानव इतिहास के उस गुमशुदा रिश्तेदार का पर्दाफाश जिसने वैज्ञानिकों को चौंका दिया",
+   "category": "facts",
    "scores": {
-    "trending": 15,
-    "audience": 20,
-    "story": 19,
-    "information": 15,
-    "freshness": 6
+    "trending": 18,
+    "audience": 21,
+    "story": 17,
+    "information": 14,
+    "freshness": 14
    },
-   "total": 75,
+   "total": 84,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "रामण महर्षि: वो संत जिन्होंने दुनिया को 'मैं कौन हूँ?' का जवाब दिया",
+   "topic": "भारत की पहली महिला वैज्ञानिक: अण्णा चांडी और कमला सोहोनी की अनसुनी संघर्ष गाथा",
    "category": "history",
    "scores": {
-    "trending": 10,
+    "trending": 18,
     "audience": 21,
     "story": 18,
     "information": 14,
-    "freshness": 6
+    "freshness": 12
    },
-   "total": 69,
-   "band": "if needed",
+   "total": 83,
+   "band": "high",
    "note": ""
   },
   {
-   "topic": "दिसंबर 1906: ढाका में जन्मी वो संस्था जिसने भारत का इतिहास बदल दिया",
+   "topic": "कोस्मिक लाइट का रहस्य: वैज्ञानिकों ने ब्रह्मांड की उन अजीब विकृतियों को कैसे पकड़ा जो डार्क मैटर का राज खोलेंगी",
+   "category": "facts",
+   "scores": {
+    "trending": 18,
+    "audience": 20,
+    "story": 16,
+    "information": 15,
+    "freshness": 14
+   },
+   "total": 83,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "रानी विक्टोरिया की महारानी घोषणा: 1 जनवरी 1877 का वो भव्य दरबार जिसने भारत की आखिरी उम्मीदें तोड़ दीं",
    "category": "history",
    "scores": {
-    "trending": 12,
-    "audience": 18,
+    "trending": 17,
+    "audience": 21,
     "story": 17,
-    "information": 15,
-    "freshness": 6
+    "information": 14,
+    "freshness": 11
    },
-   "total": 68,
-   "band": "if needed",
+   "total": 80,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "ब्रिटिश ईस्ट इंडिया Company: 31 दिसंबर 1600 को रानी एलिजाबेथ के एक हस्ताक्षर ने कैसे बदल दिया भारत का इतिहास",
+   "category": "history",
+   "scores": {
+    "trending": 17,
+    "audience": 20,
+    "story": 17,
+    "information": 14,
+    "freshness": 11
+   },
+   "total": 79,
+   "band": "high",
    "note": ""
   }
  ]

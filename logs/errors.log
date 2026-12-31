@@ -201,3 +201,7 @@ TypeError: open() got an unexpected keyword argument 'metadata_errors'
 2026-12-29T16:27:30.642Z [20261229-213739] images: topic rejected: verified pictures for only 14 of 29 lines
 2026-12-30T00:51:14.392Z [20261230-060122] images: topic rejected: verified pictures for only 10 of 26 lines
 2026-12-30T16:03:44.215Z [20261230-210122] images: topic rejected: verified pictures for only 9 of 25 lines
+2026-12-31T00:46:34.415Z [20261231-060138] render: stage: IndexSizeError: Failed to execute 'arc' on 'CanvasRenderingContext2D': The radius provided (-4.44089e-15) is negative.
+    at file:///home/runner/work/infax-reels/infax-reels/studio/stage.html:159:280
+    at Array.forEach (<anonymous>)
+    at file:///home/runner/work/infax-reels/infax-reels/studio/s
