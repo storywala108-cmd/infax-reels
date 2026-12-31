@@ -1,5 +1,116 @@
 [
  {
+  "at": "2026-12-31T14:03:57.686Z",
+  "runId": "20261231-185102",
+  "topic": "आज की 10 बड़ी खबरें (31 दिसंबर)",
+  "entity": "",
+  "category": "bulletin",
+  "score": null,
+  "hook": "bulletin",
+  "mood": "epic",
+  "dur": 66.942,
+  "hour": "19:00",
+  "title": "31 दिसंबर न्यूज़: गुरेज हिमस्खलन में 31 मौतें, हरियाणा राज्यपाल हटे",
+  "sources": [
+   "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-avalanche-weather-today-live-updates-december-31-2026/article71875826.ece",
+   "https://www.indiatoday.in/india/video/avalanche-disaster-in-gurez-jammu-and-kashmir-ytvd-3072644-2026-12-31",
+   "https://www.outlookindia.com/national/kashmir-gurez-avalanche-deadly-disasters-history-explainer",
+   "https://www.thehindubusinessline.com/news/justice-satish-chandra-sharma-takes-charge-as-delimitation-commission-chairman/article71876048.ece",
+   "https://economictimes.indiatimes.com/news/new-updates/who-is-justice-satish-chandra-sharma-what-is-his-power-as-delimitation-commission-of-india-chairman-and-how-will-he-redraw-lok-sabha-seats/articleshow/137186650.cms",
+   "https://www.thehindu.com/news/national/justice-satish-chandra-sharma-a-short-walk-from-the-supreme-court-to-the-delimitation-commission/article71875689.ece",
+   "https://www.etvbharat.com/en/business/new-rules-from-january-2027-income-tax-act-bank-sms-alerts-fraud-compensation-and-more-enn26123104114",
+   "https://www.psuconnect.in/news/1-january-2027-bank-sms-upi-fraud-itr-rules-change/70208",
+   "https://www.financialexpress.com/money/new-year-2027-money-changes-7-banking-and-credit-card-rules-that-could-affect-your-wallet-4423085/",
+   "https://www.businesstoday.in/india/story/railways-timetable-from-from-january-1-2027-100-trains-to-be-added-lower-journey-times-for-12-trains-details-here-576342-2026-12-31",
+   "https://patnapress.com/amrit-bharat-services-east-central-railway-new-timetable-january-1-2027/",
+   "https://indianexpress.com/article/india/indian-railways-2027-10-major-developments-11028116/",
+   "https://economictimes.indiatimes.com/news/new-updates/up-cm-kamal-yojana-status-how-to-check-through-official-website-and-sms-track-rs-10000-payment-on-pfms-and-know-when-second-instalment-will-arrive/articleshow/137167863.cms",
+   "https://www.livemint.com/money/kamal-yojana-status-check-payment-status-online-4-ways-to-check-if-you-received-rs-10-000-credited-in-your-bank-account-11798698979245.html",
+   "https://www.indiatoday.in/india/story/haryana-governor-ashim-kumar-ghosh-removed-gulab-chand-kataria-additional-charge-3072617-2026-12-31",
+   "https://news.abplive.com/news/haryana-governor-ashim-kumar-ghosh-removed-punjab-governor-gulab-chand-kataria-given-additional-charge-1882480",
+   "https://www.news18.com/india/ashim-kumar-ghosh-removed-as-haryana-governor-gulab-chand-kataria-to-take-over-10490569.html",
+   "https://www.indiatoday.in/technology/story/icici-bank-suffers-major-outage-mobile-app-online-services-down-for-users-3072512-2026-12-31",
+   "https://www.outlookmoney.com/banking/icici-bank-app-login-services-hit-by-outage-downdetector-reports-59-per-cent-complaints-for-mobile-app",
+   "https://www.deccanherald.com/technology/biz-icici-outage-4273447",
+   "https://www.moneycontrol.com/news/india/day-will-come-soon-when-pok-is-a-part-of-india-again-ashwini-vaishnaw-14114637.html",
+   "https://www.ahmedabadmirror.com/ashwini-vaishnaw-s-big-claim-day-will-come-soon-when-pok-is-a-part-of-india/81929125.html",
+   "https://www.timesnownews.com/world/asia/hundreds-march-towards-indian-high-commission-in-dhaka-days-after-sheikh-hasina-failed-return-bid-police-barricade-block-route-article-156744855",
+   "https://www.freepressjournal.in/india/bangladesh-hundreds-of-iab-supporters-march-towards-indian-high-commission-in-dhaka-over-sheikh-hasinas-continued-stay-in-india",
+   "https://www.wionews.com/world/islami-andolan-bangladesh-marches-towards-indian-high-commission-police-stop-procession-in-dhaka-1798707426061",
+   "https://www.ap7am.com/en/142622/violence-rocks-madurai-central-prison-for-second-day-16-security-personnel-two-inmates-injured",
+   "https://www.thehindu.com/news/national/tamil-nadu/fresh-rioting-inside-madurai-central-prison-two-prisoners-injured-as-police-open-fire/article71876362.ece",
+   "https://www.etvbharat.com/en/state/three-prison-guards-injured-as-riots-break-out-in-madurai-central-prison-enn26123007266"
+  ],
+  "pictures": [
+   {
+    "line": "राष्ट्रपति द्रौपदी मुर्मू ने हरियाणा के ",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:President_of_India_Droupadi_Murmu_official_portrait_(cropped).jpg"
+   },
+   {
+    "line": "राष्ट्रपति द्रौपदी मुर्मू ने हरियाणा के ",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:President_Droupadi_Murmu_official_portrait_higher_version.jpg"
+   },
+   {
+    "line": "वहीं, सुप्रीम कोर्ट के पूर्व जज सतीश चंद",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India_-_Central_Wing.jpg"
+   },
+   {
+    "line": "वहीं, सुप्रीम कोर्ट के पूर्व जज सतीश चंद",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India_-_200705_(cropped).jpg"
+   },
+   {
+    "line": "इस बीच, केंद्रीय मंत्री अश्विनी वैष्णव न",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Ashwini_Vaishnaw_assumed_charge_as_the_Minister_of_Railways_at_Rail_Bhavan.jpg"
+   },
+   {
+    "line": "इस बीच, केंद्रीय मंत्री अश्विनी वैष्णव न",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Shri_Ashwini_Vaishnaw_taking_charge_as_the_Union_Minister_for_Railways,_in_New_Delhi_on_July_08,_2021_(1).jpg"
+   },
+   {
+    "line": "1 जनवरी से भारतीय रेलवे का नया टाइमटेबल ",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Mumbai_Train.JPG"
+   },
+   {
+    "line": "1 जनवरी से भारतीय रेलवे का नया टाइमटेबल ",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Inside_AC_3_coach_passage_Indian_railway_003.jpg"
+   },
+   {
+    "line": "आईसीआईसीआई बैंक का मोबाइल app और इंटरनेट",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Icici-bandra_kurla_complex.jpg"
+   },
+   {
+    "line": "आईसीआईसीआई बैंक का मोबाइल app और इंटरनेट",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:ICICI_Towers,_BKC_(289443859).jpg"
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/2775887626215274/",
+   "fbId": "2775887626215274",
+   "ig": "https://www.instagram.com/reel/DhnZR8ds8Bc/",
+   "yt": "https://youtube.com/shorts/Rp6TdXIfdjI"
+  }
+ },
+ {
   "at": "2026-12-31T12:36:29.089Z",
   "runId": "20261231-161719",
   "topic": "एलन मस्क के स्टारलिंक को भारत में मंज़ूरी: जियो और एयरटेल से अंतरिक्ष की जंग का सच",
