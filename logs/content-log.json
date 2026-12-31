@@ -1,5 +1,215 @@
 [
  {
+  "at": "2026-12-31T12:36:29.089Z",
+  "runId": "20261231-161719",
+  "topic": "एलन मस्क के स्टारलिंक को भारत में मंज़ूरी: जियो और एयरटेल से अंतरिक्ष की जंग का सच",
+  "entity": "Starlink",
+  "category": "news",
+  "score": 79,
+  "hook": "question",
+  "mood": "suspense",
+  "dur": 130.146,
+  "hour": "18:00",
+  "title": "Starlink को भारत में Licence मिला, फिर भी Connection क्यों नहीं?",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Starlink",
+   "https://www.gizbot.com/telecom/starlink-india-licence-confirmed-government-spectrum-pending-launch-date-price-130785.html",
+   "https://www.oneindia.com/international/starlink-finally-gets-licence-to-operate-in-india-government-responds-to-elon-musks-monopoly-claim-8304607.html",
+   "https://www.firstpost.com/india/india-satellite-internet-elon-musk-starlink-reliance-jio-eutelsat-oneweb-spectrum-allocation-14070007.html",
+   "https://english.mathrubhumi.com/news/india/satellite-internet-india-starlink-jio-oneweb-2026-kjvfvver",
+   "https://timesofindia.indiatimes.com/technology/tech-news/elon-musks-starlink-gets-india-licence-but-customers-will-have-to-wait-for-satellite-internet/articleshow/137167653.cms",
+   "https://www.pcworld.com/article/2873030/i-got-starlink-internet-at-home-i-wish-i-knew-these-key-details-first.html"
+  ],
+  "pictures": [
+   {
+    "line": "सोचिए, बिना Mobile Tower या Cable के, सी",
+    "score": 95,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-43511/"
+   },
+   {
+    "line": "एलन मस्क की Starlink को भारत में Satelli",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Elon_Musk_-_54820081119_(3x4_cropped,_Rule_of_thirds).jpg"
+   },
+   {
+    "line": "एलन मस्क की Starlink को भारत में Satelli",
+    "score": 90,
+    "src": "NASA",
+    "page": "https://images.nasa.gov/details/NHQ201910100025"
+   },
+   {
+    "line": "लेकिन सालों के इंतजार के बाद भी आप आज इस",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Starlink_dish_01.webp"
+   },
+   {
+    "line": "लेकिन सालों के इंतजार के बाद भी आप आज इस",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Starlink_dish_02.webp"
+   },
+   {
+    "line": "आखिर यह काम कैसे करता है, और भारत में इत",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Starlink_Mission_(47926144123).jpg"
+   },
+   {
+    "line": "छत पर लगा छोटा Dish इन Satellites से Sig",
+    "score": 88,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/raisting-satellite-reception-signal-1010862/"
+   },
+   {
+    "line": "2019 में शुरू हुई Starlink के 160 देशों ",
+    "score": 75,
+    "src": "NASA",
+    "page": "https://images.nasa.gov/details/KSC-20220421-PH-KLS01_0042"
+   },
+   {
+    "line": "2019 में शुरू हुई Starlink के 160 देशों ",
+    "score": 75,
+    "src": "NASA",
+    "page": "https://images.nasa.gov/details/KSC-20220421-PH-KLS01_0054"
+   },
+   {
+    "line": "लेकिन भारत में आवेदन के तीन साल बाद, जून",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-206066/"
+   },
+   {
+    "line": "अक्टूबर 2025 के Security Audit में Starl",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-242599/"
+   },
+   {
+    "line": "लेकिन असली टकराव Satellite Spectrum को ल",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Vice_President,_Shri_M._Venkaiah_Naidu_at_an_event_to_give_away_The_Economic_Times_Award_for_Corporate_Excellence_to_Shri_Mukesh_Ambani,_in_Mumbai.jpg"
+   },
+   {
+    "line": "लेकिन असली टकराव Satellite Spectrum को ल",
+    "score": 80,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:ClintonTataAmbani.jpg"
+   },
+   {
+    "line": "वहीं Starlink ने कहा कि साझा होने के कार",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Starlink_%C3%BCber_dem_Rathaus_in_T%C3%BCbingen.jpg"
+   },
+   {
+    "line": "वहीं Starlink ने कहा कि साझा होने के कार",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Starlink_Satellites_Imaged_from_CTIO.jpg"
+   },
+   {
+    "line": "अब 24 दिसंबर 2026 को सरकार ने Rajya Sabh",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Akhand_Bharat_mural_displayed_in_the_new_Parliament_House_of_India,_New_Delhi.jpg"
+   },
+   {
+    "line": "अब 24 दिसंबर 2026 को सरकार ने Rajya Sabh",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:PM_lighting_the_lamp_at_the_inauguration_of_New_Parliament_Building,_in_New_Delhi_on_May_28,_2023.jpg"
+   },
+   {
+    "line": "सरकार की योजना इसे सीधे Assign करने की ह",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Delhi_India_Government.jpg"
+   },
+   {
+    "line": "सरकार की योजना इसे सीधे Assign करने की ह",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Rashtrapati_Bhavan-Delhi-India4445.JPG"
+   },
+   {
+    "line": "अब सवाल है कि आम लोगों के लिए इसका क्या ",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-134872/"
+   },
+   {
+    "line": "जहां Fiber या अच्छा 5G है वहां जरूरत कम ",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Kullu_Valley_near_Manali,_Himachal_Pradesh,_India.jpg"
+   },
+   {
+    "line": "जहां Fiber या अच्छा 5G है वहां जरूरत कम ",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Approach_to_Shamshari_Mahadev_temple.jpg"
+   },
+   {
+    "line": "अभी बिक्री शुरू नहीं हुई है, इसलिए Starl",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-143442/"
+   },
+   {
+    "line": "यानी एक तरफ अंतरिक्ष से Internet की तैया",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:ISS-46_Northern_India_at_night.jpg"
+   },
+   {
+    "line": "यानी एक तरफ अंतरिक्ष से Internet की तैया",
+    "score": 92,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:ISS-42_Coast_of_India_and_the_Maldives.jpg"
+   },
+   {
+    "line": "अब देखना यह है कि मंजूरी के बाद Starlink",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:A_BSNL_4G_Telecom_Tower_Rising_Through_The_Teak_Trees_%26_Mustard_Fields_In_Todabhim.jpg"
+   },
+   {
+    "line": "अब देखना यह है कि मंजूरी के बाद Starlink",
+    "score": 80,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:A_BSNL_4G_Telecom_Tower_In_Todabhim.jpg"
+   },
+   {
+    "line": "आपको क्या लगता है, क्या Satellite Intern",
+    "score": 82,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/women-china-yao-minority-7217461/"
+   },
+   {
+    "line": "ऐसी ही दिलचस्प खबरों की पूरी कहानी जानने",
+    "score": 92,
+    "src": "NASA",
+    "page": "https://images.nasa.gov/details/KSC-20250115-PH-FMX01_0004"
+   },
+   {
+    "line": "ऐसी ही दिलचस्प खबरों की पूरी कहानी जानने",
+    "score": 90,
+    "src": "NASA",
+    "page": "https://images.nasa.gov/details/KSC-20250115-PH-CSH01_0001"
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/1760979065456253/",
+   "fbId": "1760979065456253",
+   "ig": "https://www.instagram.com/reel/DhnPM6khyS4/",
+   "yt": "https://youtube.com/shorts/JKNYSrz_Kfc"
+  }
+ },
+ {
   "at": "2026-12-31T06:35:12.021Z",
   "runId": "20261231-090125",
   "topic": "ईस्ट इंडिया कंपनी का सच: 31 दिसंबर 1600 को कैसे शुरू हुआ भारत की बर्बादी का खेल",
