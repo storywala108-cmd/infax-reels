@@ -1,5 +1,146 @@
 [
  {
+  "at": "2026-12-31T06:35:12.021Z",
+  "runId": "20261231-090125",
+  "topic": "ईस्ट इंडिया कंपनी का सच: 31 दिसंबर 1600 को कैसे शुरू हुआ भारत की बर्बादी का खेल",
+  "entity": "East India Company charter 1600",
+  "category": "history",
+  "score": 78,
+  "hook": "paradox",
+  "mood": "suspense",
+  "dur": 136.533333,
+  "hour": "12:00",
+  "title": "ईस्ट इंडिया कंपनी का सच: 31 दिसंबर 1600 को कैसे शुरू हुआ भारत की बर्बादी का खेल",
+  "sources": [
+   "https://en.wikipedia.org/wiki/East_India_Company",
+   "https://hi.wikipedia.org/wiki/%E0%A4%85%E0%A4%B5%E0%A4%A7_%E0%A4%95%E0%A5%87_%E0%A4%A8%E0%A4%B5%E0%A4%BE%E0%A4%AC",
+   "http://www.encyclopedia.com/topic/Asia.aspx",
+   "http://www.british-history.ac.uk/report.aspx?compid=68624"
+  ],
+  "pictures": [
+   {
+    "line": "सोचिए, लंदन के एक कमरे में कुछ कारोबारी ",
+    "score": 95,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-130878/"
+   },
+   {
+    "line": "31 दिसंबर 1600 को ब्रिटेन की महारानी Eli",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Elizabeth_I_in_coronation_robes.jpg"
+   },
+   {
+    "line": "31 दिसंबर 1600 को ब्रिटेन की महारानी Eli",
+    "score": 94,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Elizabeth_I_(Armada_Portrait).jpg"
+   },
+   {
+    "line": "कहानी शुरू हुई मसालों के कारोबार से। उस ",
+    "score": 88,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-386875/"
+   },
+   {
+    "line": "लंदन के 218 रईस व्यापारियों ने मिलकर 68 ",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Jameslancaster.jpg"
+   },
+   {
+    "line": "कंपनी का नाम रखा गया 'Governor and Compa",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:East_India_House_by_Thomas_Malton_the_Younger.jpg"
+   },
+   {
+    "line": "कंपनी का नाम रखा गया 'Governor and Compa",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Microcosm_of_London_Plate_045_-_India_House,_the_Sale_Room.jpg"
+   },
+   {
+    "line": "लेकिन कहानी में सबसे बड़ा मोड़ तब आया जब",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Lord_Clive_meeting_with_Mir_Jafar_after_the_Battle_of_Plassey.jpg"
+   },
+   {
+    "line": "लेकिन कहानी में सबसे बड़ा मोड़ तब आया जब",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Robert_Clive_and_Mir_Jafar_after_the_Battle_of_Plassey,_1757_by_Francis_Hayman.jpg"
+   },
+   {
+    "line": "प्लासी और फिर बक्सर जीतने के बाद व्यापार",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Shah_Alam_II,_Mughal_Emperor,_Conveying_the_Grant_of_the_Diwani_to_Lord_Clive,_August_1765.jpg"
+   },
+   {
+    "line": "प्लासी और फिर बक्सर जीतने के बाद व्यापार",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Shah_%27Alam_conveying_the_grant_of_the_Diwani_to_Lord_Clive.jpg"
+   },
+   {
+    "line": "मुनाफे की इस अंधी दौड़ में 1770 में बंगा",
+    "score": 92,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/earth-drought-floor-dryness-3355931/"
+   },
+   {
+    "line": "अकाल के बावजूद कंपनी ने जबरन टैक्स वसूला",
+    "score": 80,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/ai-generated-tresasure-box-treasure-7808799/"
+   },
+   {
+    "line": "कंपनी ने अवध, मराठा और अन्य रियासतों पर ",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Asifportrait2_-_Asuf_ud_Daula.jpg"
+   },
+   {
+    "line": "कंपनी ने अवध, मराठा और अन्य रियासतों पर ",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Shuja-ud-daula,_Nawab_of_Oudh.tif"
+   },
+   {
+    "line": "लॉर्ड वेलेस्ली और लॉर्ड डलहौजी जैसे अफसर",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:James_Ramsay,_1st_Marquess_of_Dalhousie_by_Sir_John_Watson-Gordon.jpg"
+   },
+   {
+    "line": "1856 में अवध पर कुशासन का आरोप लगाकर नवा",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Land_of_the_Veda_-_Wajid_Ali_Shah.jpg"
+   },
+   {
+    "line": "1856 में अवध पर कुशासन का आरोप लगाकर नवा",
+    "score": 80,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Wajid_Ali_Shah_on_a_Horse,_19th_century_CE,_Awadh_School_of_Art,_State_Museum,_Lucknow.jpg"
+   },
+   {
+    "line": "आपको क्या लगता है? Comment में जरूर बताइ",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-126722/"
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/1566733351933688/",
+   "fbId": "1566733351933688",
+   "ig": "https://www.instagram.com/reel/Dhml3KShmy0/",
+   "yt": "https://youtube.com/shorts/52qwG18PYvk"
+  }
+ },
+ {
   "at": "2026-12-30T14:03:23.990Z",
   "runId": "20261230-185112",
   "topic": "आज की 10 बड़ी खबरें (30 दिसंबर)",
