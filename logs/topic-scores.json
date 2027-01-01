@@ -1,202 +1,202 @@
 {
- "at": "2026-12-31T10:49:28.810Z",
- "model": "gemini-4-hydrogen",
+ "at": "2027-01-01T00:35:49.837Z",
+ "model": "gemini-3.7-flash",
  "topics": [
   {
-   "topic": "जयपुर 250 किलो चांदी चोरी का रहस्य: बिना किसी सुराग के कैसे गायब हो गई क्विंटलों चांदी?",
+   "topic": "गुरेज हिमस्खलन: बर्फ में दबे पूरे गांव से 332 लोगों को IAF ने कैसे निकाला?",
+   "category": "news",
+   "scores": {
+    "trending": 25,
+    "audience": 24,
+    "story": 19,
+    "information": 14,
+    "freshness": 15
+   },
+   "total": 97,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "औरंगाबाद 6.23 करोड़ बैंक डकैती: छपरा के सराफा बाजार से कैसे खुला 12 लुटेरों का सिंडिकेट?",
    "category": "viral",
    "scores": {
+    "trending": 24,
+    "audience": 24,
+    "story": 19,
+    "information": 14,
+    "freshness": 14
+   },
+   "total": 95,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "1 जनवरी 2027 का नया नियम: OTP शेयर होने पर भी RBI देगा ₹25,000 का मुआवजा?",
+   "category": "news",
+   "scores": {
     "trending": 23,
-    "audience": 22,
-    "story": 18,
-    "information": 11,
+    "audience": 24,
+    "story": 16,
+    "information": 15,
+    "freshness": 14
+   },
+   "total": 92,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "जयपुर 250 किलो चांदी चोरी: बिना ताला तोड़े सुरंग से तिजोरी साफ करने वाली मिस्ट्री",
+   "category": "viral",
+   "scores": {
+    "trending": 22,
+    "audience": 24,
+    "story": 20,
+    "information": 13,
+    "freshness": 11
+   },
+   "total": 90,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "एयर इंडिया 855: 1 जनवरी 1978 की रात अरब सागर में 101 सेकंड का वो भयानक अंधकार",
+   "category": "history",
+   "scores": {
+    "trending": 19,
+    "audience": 24,
+    "story": 19,
+    "information": 15,
     "freshness": 13
+   },
+   "total": 90,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "नोएडा डेटिंग ऐप हनीट्रैप: 'कॉफी डेट' का झांसा देकर चलती कार में बंधक बनाने वाला गैंग",
+   "category": "viral",
+   "scores": {
+    "trending": 22,
+    "audience": 23,
+    "story": 18,
+    "information": 13,
+    "freshness": 13
+   },
+   "total": 89,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "होर्मुज जलडमरूमध्य: तेल टैंकर पर मिसाइल हमला और 2 भारतीय नाविकों की तलाश",
+   "category": "news",
+   "scores": {
+    "trending": 22,
+    "audience": 21,
+    "story": 17,
+    "information": 13,
+    "freshness": 14
    },
    "total": 87,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "गुरेज़ हिमस्खलन: जब एक बर्फीले तूफ़ान ने कश्मीर के पूरे गांव को ज़मीन में दबा दिया",
-   "category": "news",
+   "topic": "ज़ॉम्बी फंगस का खौफनाक सच: चींटियों के दिमाग को नहीं, उनकी मांसपेशियों को हाइजैक करता है कॉर्डिसेप्स",
+   "category": "facts",
    "scores": {
-    "trending": 22,
-    "audience": 21,
-    "story": 16,
-    "information": 12,
-    "freshness": 14
+    "trending": 17,
+    "audience": 24,
+    "story": 19,
+    "information": 15,
+    "freshness": 12
+   },
+   "total": 87,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "पटना हॉस्पिटल शूटआउट: वार्ड में भर्ती गैंगस्टर पर किसने चलाईं अंधाधुंध गोलियां?",
+   "category": "viral",
+   "scores": {
+    "trending": 21,
+    "audience": 22,
+    "story": 18,
+    "information": 13,
+    "freshness": 12
+   },
+   "total": 86,
+   "band": "very high",
+   "note": "blocked: school holiday / exam / job notice"
+  },
+  {
+   "topic": "समस्तीपुर 2 जनवरी 1975: रेल मंत्री ललित नारायण मिश्र के मंच पर वो रहस्यमयी धमाका",
+   "category": "history",
+   "scores": {
+    "trending": 18,
+    "audience": 22,
+    "story": 19,
+    "information": 14,
+    "freshness": 12
    },
    "total": 85,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "औरंगाबाद 6.23 करोड़ बैंक लूट: ज़मीन के नीचे गड़े मिले 83 लाख, पर करोड़ों का सोना कहां गया?",
-   "category": "viral",
+   "topic": "हिमाचल का चांगो गांव: नदी के बहते पानी पर घूमती विशालकाय 'बर्फ की थाली' का साइंस",
+   "category": "facts",
    "scores": {
     "trending": 18,
-    "audience": 22,
+    "audience": 23,
+    "story": 17,
+    "information": 14,
+    "freshness": 13
+   },
+   "total": 85,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "सत्येंद्र नाथ बोस: ढाका यूनिवर्सिटी के कमरे से अल्बर्ट आइंस्टीन को भेजा गया वो 4 पन्नों का खत",
+   "category": "history",
+   "scores": {
+    "trending": 17,
+    "audience": 23,
     "story": 18,
-    "information": 12,
-    "freshness": 14
+    "information": 15,
+    "freshness": 11
    },
    "total": 84,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "सुपौल वायरल रील केस: 'नथुनी बेच के राइफल' पर कट्टा लहराना लड़की को कैसे पड़ा भारी?",
+   "topic": "बदायूं बैंक लूट मुठभेड़: सीसीटीवी फुटेज के 4 सेकंड ने पुलिस को आरोपियों तक कैसे पहुंचाया?",
    "category": "viral",
-   "scores": {
-    "trending": 22,
-    "audience": 21,
-    "story": 14,
-    "information": 11,
-    "freshness": 13
-   },
-   "total": 81,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "एलन मस्क के स्टारलिंक को भारत में मंज़ूरी: जियो और एयरटेल से अंतरिक्ष की जंग का सच",
-   "category": "news",
    "scores": {
     "trending": 20,
-    "audience": 20,
-    "story": 14,
-    "information": 13,
-    "freshness": 12
-   },
-   "total": 79,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "जस्टिस सतीश चंद्र शर्मा और परिसीमन आयोग: कैसे बदल सकता है भारत की लोकसभा का नक्शा?",
-   "category": "news",
-   "scores": {
-    "trending": 19,
-    "audience": 18,
-    "story": 15,
-    "information": 13,
-    "freshness": 13
-   },
-   "total": 78,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "प्लेन के पहियों के बीच -60°C में 10 घंटे: दिल्ली से लंदन तक प्रदीप सैनी ज़िंदा कैसे बचे?",
-   "category": "facts",
-   "scores": {
-    "trending": 16,
-    "audience": 22,
-    "story": 18,
-    "information": 13,
-    "freshness": 9
-   },
-   "total": 78,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "11 साल का बोग्द लामा और चीन की टेंशन: दलाई लामा के एक फ़ैसले से क्यों हिल गया बीजिंग?",
-   "category": "news",
-   "scores": {
-    "trending": 17,
-    "audience": 18,
+    "audience": 21,
     "story": 17,
-    "information": 12,
+    "information": 13,
     "freshness": 12
    },
-   "total": 76,
+   "total": 83,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "नोएडा के सुपरनोवा टावर का 50 लाख वाला इंटरनेशनल स्कैम: लग्ज़री इमारत से कैसे चल रहा था फ्रॉड?",
-   "category": "viral",
-   "scores": {
-    "trending": 16,
-    "audience": 20,
-    "story": 16,
-    "information": 11,
-    "freshness": 13
-   },
-   "total": 76,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "हरियाणा के राज्यपाल असीम कुमार घोष की अचानक छुट्टी: राष्ट्रपति भवन के एक आदेश के पीछे का संविधान",
-   "category": "news",
-   "scores": {
-    "trending": 19,
-    "audience": 16,
-    "story": 13,
-    "information": 13,
-    "freshness": 14
-   },
-   "total": 75,
-   "band": "high",
-   "note": "blocked: school holiday / exam / job notice"
-  },
-  {
-   "topic": "सत्येंद्र नाथ बोस: वो भारतीय टीचर जिनकी रिसर्च को खुद आइंस्टीन ने ट्रांसलेट किया",
-   "category": "history",
-   "scores": {
-    "trending": 8,
-    "audience": 21,
-    "story": 18,
-    "information": 15,
-    "freshness": 11
-   },
-   "total": 73,
-   "band": "if needed",
-   "note": ""
-  },
-  {
-   "topic": "ओफियोकॉर्डिसेप्स: वो असली 'ज़ॉम्बी फंगस' जो दिमाग़ नहीं, सीधे मांसपेशियों पर करता है कब्ज़ा",
+   "topic": "5 करोड़ साल तक ऑस्ट्रेलिया पर राज करने वाले 'दौड़ने वाले मगरमच्छ' कैसे गायब हुए?",
    "category": "facts",
    "scores": {
-    "trending": 11,
-    "audience": 19,
-    "story": 16,
-    "information": 14,
-    "freshness": 12
-   },
-   "total": 72,
-   "band": "if needed",
-   "note": ""
-  },
-  {
-   "topic": "1877 का दिल्ली दरबार: ठीक 150 साल पहले जब अकाल के बीच अंग्रेज़ों ने मनाई थी 7 दिन की शाही दावत",
-   "category": "history",
-   "scores": {
-    "trending": 7,
-    "audience": 20,
+    "trending": 15,
+    "audience": 23,
     "story": 18,
     "information": 14,
-    "freshness": 12
+    "freshness": 13
    },
-   "total": 71,
-   "band": "if needed",
+   "total": 83,
+   "band": "high",
    "note": ""
-  },
-  {
-   "topic": "1 जनवरी 1949 की वो रात: जब आधी रात से ठीक 1 मिनट पहले थमा था भारत-पाकिस्तान का पहला युद्ध",
-   "category": "history",
-   "scores": {
-    "trending": 8,
-    "audience": 21,
-    "story": 16,
-    "information": 14,
-    "freshness": 10
-   },
-   "total": 69,
-   "band": "if needed",
-   "note": "blocked: scheme instalment notice"
   }
  ]
 }
