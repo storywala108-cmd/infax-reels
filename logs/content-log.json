@@ -1,5 +1,76 @@
 [
  {
+  "at": "2027-01-01T14:04:32.717Z",
+  "runId": "20270101-185125",
+  "topic": "आज की 10 बड़ी खबरें (1 जनवरी)",
+  "entity": "",
+  "category": "bulletin",
+  "score": null,
+  "hook": "bulletin",
+  "mood": "epic",
+  "dur": 79.934,
+  "hour": "19:00",
+  "title": "1 जनवरी की बड़ी खबरें: गुरेज हिमस्खलन में 62 की मौत, नांदेड़ कोर्ट में हत्या",
+  "sources": [
+   "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-gurez-avalanche-death-toll-rescue-operations-weather-today-live-updates-january-1-2027/article71878842.ece",
+   "https://www.siasat.com/gurez-avalanche-death-toll-rises-to-47-in-gund-gul-sheikh-village-3611828/",
+   "https://www.news18.com/india/gurez-avalanche-live-updates-jammu-kashmir-bandipora-gund-gul-sheikh-village-death-toll-missing-rescue-operation-latest-news-liveblog-ws-kl-10491354.html",
+   "https://www.indiatvnews.com/news/india/who-is-justice-satish-chandra-sharma-former-supreme-court-judge-to-head-delimitation-commission-2026-12-31-1063252",
+   "https://www.thenewsminute.com/news/delimitation-commission-justice-satish-chandra-sharma-appointed-chairperson-amid-propriety-row",
+   "https://www.thehindu.com/news/national/justice-satish-chandra-sharma-a-short-walk-from-the-supreme-court-to-the-delimitation-commission/article71875689.ece",
+   "https://english.mathrubhumi.com/news/crime/murder-accused-hacked-to-death-nanded-court-maharashtra-ptiw81imeg9",
+   "https://www.siasat.com/armed-gang-kills-murder-accused-at-nanded-district-court-3611870/",
+   "https://www.freepressjournal.in/pune/video-murder-accused-killed-in-broad-daylight-at-nanded-court-gang-rivalry-suspected",
+   "https://www.freepressjournal.in/business/rbi-banking-rules-2027-kick-in-25000-fraud-compensation-stricter-loan-recovery-norms-take-effect",
+   "https://www.thehansindia.com/news/national/new-rules-from-january-1-2027-banking-tax-digital-fraud-car-prices-and-credit-cardswhat-changes-1158319",
+   "https://www.moneycontrol.com/explainers/personal-finanace/2027-financial-changes-new-income-tax-law-banking-rules-credit-card-charges-and-more-that-will-affect-you-article-14114443.html",
+   "https://indianexpress.com/article/political-pulse/uttar-pradesh-assembly-elections-sp-congress-alliance-seat-sharing-11028825/",
+   "https://www.oneindia.com/india/sp-congress-seat-sharing-talks-hit-roadblock-ahead-of-2027-up-elections-8304807.html",
+   "https://www.deccanherald.com/india/uttar-pradesh/up-assembly-polls-2027-sp-congress-alliance-intact-there-is-room-for-adjustments-in-seat-sharing-azam-khan-4273388",
+   "https://indianexpress.com/article/cities/delhi/families-of-indians-trapped-in-russia-ukraine-war-protest-at-ramlila-maidan-seek-govt-help-11029716/",
+   "https://www.newindianexpress.com/india/2026/Dec/31/families-of-indians-missing-in-russia-to-stage-three-day-protest-at-delhis-ramlila-maidan-from-january-1",
+   "https://www.thehindu.com/news/cities/Delhi/families-of-indians-trapped-in-russian-military-service-protest-at-ramlila-maidan-seek-safe-return-of-loved-ones/article71879187.ece",
+   "https://newsable.asianetnews.com/india/indian-railways-announces-two-new-amrit-bharat-express-train-services-articleshow-e2kyri5",
+   "https://indianexpress.com/article/india/railways-24-amrit-bharat-express-trains-2027-delhi-howrah-11029561/",
+   "https://www.jagranjosh.com/general-knowledge/indian-railways-new-trains-2027-2-new-amrit-bharat-express-services-between-delhi-and-howrah-check-daily-weekly-train-schedules-routes-and-timings-1820015458-1",
+   "https://www.thehindu.com/news/international/iran-loaded-locked-as-trump-reportedly-mulls-new-strikes/article71876710.ece",
+   "https://www.ibtimes.co.uk/trump-iran-locked-loaded-us-strikes-araghchi-warning-1842297",
+   "https://www.outlookindia.com/international/trump-weighs-another-iran-attack-tehran-war-warning",
+   "https://indianexpress.com/article/world/us-israel-iran-war-live-updates-netanyahu-trump-prepared-strike-tehran-hormuz-shipping-india-oil-prices-today-11028864/",
+   "https://www.theweek.in/news/world/2027/01/01/pakistan-23-soldiers-killed-in-clashes-with-baloch-liberation-army-pak-taliban.html",
+   "https://www.opindia.com/news-updates/pakistani-soldiers-baloch-rebels-ttp-militants-killed/",
+   "https://www.thehindu.com/news/national/in-november-2025-the-international-crimes-tribunal-of-bangladesh-sentenced-ms-hasina-to-death-holding-her-responsible-for-the-killing-of-nearly-1400-people-in-the-crackdown-of-july-august-2024/article71879367.ece",
+   "https://www.news9live.com/india/india-rejects-pakistans-allegations-of-interference-in-bangladesh-calls-them-baseless-3038776",
+   "https://timesofindia.indiatimes.com/india/reject-refute-condemn-india-hits-back-at-pakistan-over-bangladesh-claim/articleshow/137222610.cms"
+  ],
+  "pictures": [
+   {
+    "line": "इस बीच, सुप्रीम कोर्ट के पूर्व जज सतीश च",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Justice_Satish_Chandra_Sharma.jpg"
+   },
+   {
+    "line": "उधर, यूपी चुनाव के लिए 44 सीटों के प्रस्",
+    "score": 85,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/crowd-india-strike-protest-4987226/"
+   },
+   {
+    "line": "अंतरराष्ट्रीय खबरों में ईरानी विदेश मंत्",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Meeting_with_Foreign_Minister_of_Iran_Abbas_Araghchi_(6).jpg"
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/2381924352652676/",
+   "fbId": "2381924352652676",
+   "ig": "https://www.instagram.com/reel/Dhp-D3ehZrY/",
+   "yt": "https://youtube.com/shorts/xMJVegoz35U"
+  }
+ },
+ {
   "at": "2027-01-01T12:35:21.824Z",
   "runId": "20270101-151916",
   "topic": "कुंभ मेला सुरक्षा: हरिद्वार में 32 थाने और 1000 AI कैमरे, दुनिया के सबसे बड़े मेले की डिजिटल सुरक्षा का सच",
