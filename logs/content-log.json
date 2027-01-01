@@ -1,5 +1,122 @@
 [
  {
+  "at": "2027-01-01T06:36:19.182Z",
+  "runId": "20270101-060111",
+  "topic": "औरंगाबाद 6.23 करोड़ बैंक डकैती: छपरा के सराफा बाजार से कैसे खुला 12 लुटेरों का सिंडिकेट?",
+  "entity": "Aurangabad, Bihar",
+  "category": "viral",
+  "score": 95,
+  "hook": "direct-address",
+  "mood": "suspense",
+  "dur": 133.733333,
+  "hour": "12:00",
+  "title": "औरंगाबाद: SP Office से 500 मीटर दूर Bank में 6.23 करोड़ की लूट?",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Aurangabad%2C_Bihar",
+   "https://www.cnbctv18.com/india/five-armed-men-loot-73-lakh-cash-jewellery-worth-5-5-crore-from-bank-in-bihar-20048928.htm",
+   "https://ianslive.in/five-armed-men-looted-cash-and-jewellery-worth-around-rs-75-lakh-from-the-bank-of-maharashtra-in-bihars-aurangabad--20261204145352",
+   "https://aurangabadtourism.in/places-to-visit-in-aurangabad"
+  ],
+  "pictures": [
+   {
+    "line": "बिहार के औरंगाबाद में Bank of Maharashtr",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Bank_Of_Maharashtr_Bajirao_Road.JPG"
+   },
+   {
+    "line": "आखिर इतनी Security के बीच यह बड़ी लूट कै",
+    "score": 85,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/lost-places-hallway-abandoned-776297/"
+   },
+   {
+    "line": "घटना 4 दिसंबर 2026 को औरंगाबाद के न्यू ए",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Aurangabad_Bihar_city_sky_view.jpg"
+   },
+   {
+    "line": "Branch Manager योगेश सिंह के मुताबिक, Ba",
+    "score": 85,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/building-door-architecture-entrance-8246152/"
+   },
+   {
+    "line": "उन्होंने Account खुलवाने की बात कही, पर ",
+    "score": 85,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/document-agreement-documents-sign-428334/"
+   },
+   {
+    "line": "तुरंत तीन और साथी घुसे और Branch का Shut",
+    "score": 85,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/steel-floor-street-red-closed-day-2586498/"
+   },
+   {
+    "line": "आरोप है कि पांच कर्मचारियों और एक महिला ",
+    "score": 82,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/space-blank-renovate-renovated-763247/"
+   },
+   {
+    "line": "फिर Cashier से Vault की चाबी लेकर करीब 1",
+    "score": 88,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/portugal-lisbon-money-museum-safe-4715104/"
+   },
+   {
+    "line": "लेकिन शुरुआत में साफ नहीं था कि Bank से ",
+    "score": 92,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-51721/"
+   },
+   {
+    "line": "शुरुआती IANS Report में करीब 75 लाख Cash",
+    "score": 85,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/press-camera-the-crowd-journalist-2333329/"
+   },
+   {
+    "line": "पर अगले दिन Bihar Police ने बताया कि 73 ",
+    "score": 75,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Firing_Gold_-_Vientiane_-_Laos.JPG"
+   },
+   {
+    "line": "भागने से पहले लुटेरे Bank के CCTV का DVR",
+    "score": 90,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/cctv-security-camera-camera-7267534/"
+   },
+   {
+    "line": "मगध रेंज के IGP ने जायजा लिया और FSL टीम",
+    "score": 90,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/face-mask-covid-19-epidemic-4986596/"
+   },
+   {
+    "line": "अब सवाल है कि इसका आम लोगों पर क्या असर ",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-32287/"
+   },
+   {
+    "line": "दिनदहाड़े हुई इस लूट से इलाके के ग्राहको",
+    "score": 82,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-7315/"
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/1060290129697393/",
+   "fbId": "1060290129697393",
+   "ig": "https://www.instagram.com/reel/DhpKvgPAoAD/",
+   "yt": "https://youtube.com/shorts/v7Co5cDxghM"
+  }
+ },
+ {
   "at": "2026-12-31T14:03:57.686Z",
   "runId": "20261231-185102",
   "topic": "आज की 10 बड़ी खबरें (31 दिसंबर)",
