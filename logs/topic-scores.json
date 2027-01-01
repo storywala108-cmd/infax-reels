@@ -1,201 +1,201 @@
 {
- "at": "2027-01-01T09:58:08.692Z",
- "model": "gemini-3.5-flash-lite",
+ "at": "2027-01-01T15:33:10.238Z",
+ "model": "gemini-4-hydrogen",
  "topics": [
   {
-   "topic": "कश्मीर हिमस्खलन: गुरेज़ सेक्टर में बर्फ के नीचे दबा पूरा गांव, 96 घंटे बाद कैसे बचा मासूम?",
+   "topic": "तारिक रहमान: 17 साल के वनवास से बांग्लादेश की सत्ता और पीएम मोदी को नए साल का बड़ा संदेश",
    "category": "news",
-   "scores": {
-    "trending": 25,
-    "audience": 24,
-    "story": 18,
-    "information": 15,
-    "freshness": 15
-   },
-   "total": 97,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "जयपुर चांदी चोरी: बिना किसी सुराग के वैन से गायब हुए 250 किलो चांदी के बिस्कुट, मास्टरमाइंड तक कैसे पहुंची पुलिस?",
-   "category": "viral",
-   "scores": {
-    "trending": 22,
-    "audience": 23,
-    "story": 18,
-    "information": 14,
-    "freshness": 15
-   },
-   "total": 92,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "आरबीआई के नए बैंकिंग नियम: जनवरी 2027 से यूपीआई, एटीएम और ट्रांजैक्शन के नियमों में क्या बदला?",
-   "category": "news",
-   "scores": {
-    "trending": 23,
-    "audience": 23,
-    "story": 16,
-    "information": 15,
-    "freshness": 15
-   },
-   "total": 92,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "कुंभ मेला सुरक्षा: हरिद्वार में 32 थाने और 1000 AI कैमरे, दुनिया के सबसे बड़े मेले की डिजिटल सुरक्षा का सच",
-   "category": "facts",
    "scores": {
     "trending": 22,
     "audience": 21,
     "story": 16,
-    "information": 15,
-    "freshness": 15
-   },
-   "total": 89,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "बदायूं मुठभेड़: पुलिस को देखते ही बदमाशों ने खोली फायरिंग, पैरो में गोली लगने के बाद ऐसे हुआ एनकाउंटर",
-   "category": "viral",
-   "scores": {
-    "trending": 21,
-    "audience": 22,
-    "story": 17,
-    "information": 14,
+    "information": 13,
     "freshness": 14
-   },
-   "total": 88,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "वैशाली गोलीकांड: दिनदहाड़े 60 राउंड फायरिंग और प्रापर्टी विवाद, कैसे पुलिस ने घेरे शातिर अपराधी",
-   "category": "viral",
-   "scores": {
-    "trending": 20,
-    "audience": 22,
-    "story": 17,
-    "information": 14,
-    "freshness": 14
-   },
-   "total": 87,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "कैम्पा कोला की जंग: सरदार मोहन सिंह से लेकर रिलायंस तक, भारत के सबसे बड़े सॉफ्ट ड्रिंक साम्राज्य के उतार-चढ़ाव की कहानी",
-   "category": "news",
-   "scores": {
-    "trending": 19,
-    "audience": 22,
-    "story": 18,
-    "information": 15,
-    "freshness": 12
    },
    "total": 86,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "ब्लैक आइस का खतरा: सड़क पर बैठा वो अदृश्य मौत, जो सर्दियों में बिना दिखे गाड़ियां पलटा देती है",
-   "category": "facts",
+   "topic": "RBI के नए ₹10, ₹20 और ₹100 के नोट: पुराने नोटों का क्या होगा और 2027 में क्यों बदल रहे हैं फीचर्स?",
+   "category": "news",
+   "scores": {
+    "trending": 23,
+    "audience": 22,
+    "story": 14,
+    "information": 13,
+    "freshness": 13
+   },
+   "total": 85,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "जयपुर: बिना किसी सुराग के 250 किलो चांदी गायब होने की रहस्यमयी चोरी",
+   "category": "viral",
+   "scores": {
+    "trending": 21,
+    "audience": 22,
+    "story": 18,
+    "information": 11,
+    "freshness": 13
+   },
+   "total": 85,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "CRPF का 48 साल का ऐतिहासिक रिकॉर्ड: 2026 में ऑपरेशन के दौरान एक भी जवान शहीद क्यों नहीं हुआ?",
+   "category": "news",
    "scores": {
     "trending": 18,
     "audience": 23,
-    "story": 17,
-    "information": 15,
-    "freshness": 12
-   },
-   "total": 85,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "मंगल ग्रह पर जीवन: जमीन के कुछ मिलीमीटर नीचे छिपा है एलियन लाइफ का सबसे बड़ा राज",
-   "category": "facts",
-   "scores": {
-    "trending": 17,
-    "audience": 22,
-    "story": 17,
-    "information": 15,
+    "story": 16,
+    "information": 13,
     "freshness": 14
-   },
-   "total": 85,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "नैन सिंह रावत: अंग्रेजों के नक्शे को मात देने वाला वो भारतीय जासूस जिसने दुनिया को तिब्बत का रास्ता दिखाया",
-   "category": "history",
-   "scores": {
-    "trending": 17,
-    "audience": 24,
-    "story": 19,
-    "information": 15,
-    "freshness": 10
-   },
-   "total": 85,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "समस्तीपुर बैंक डकैती: 2 जनवरी 1975 का वो काला दिन जब रेलवे मंत्री ललित नारायण मिश्रा पर हुआ बम हमला",
-   "category": "history",
-   "scores": {
-    "trending": 15,
-    "audience": 23,
-    "story": 19,
-    "information": 15,
-    "freshness": 12
    },
    "total": 84,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "स्ट्रॉबेरी के पत्तों का चमत्कार: पार्किंसन जैसी लाइलाज बीमारी से लड़ने का नया हथियार",
-   "category": "facts",
+   "topic": "नोएडा: लग्जरी सुपरनोवा टॉवर से चल रहे 50 लाख के इंटरनेशनल स्कैम का पर्दाफाश",
+   "category": "viral",
    "scores": {
-    "trending": 16,
+    "trending": 20,
     "audience": 21,
-    "story": 16,
-    "information": 15,
+    "story": 17,
+    "information": 12,
     "freshness": 14
    },
-   "total": 82,
+   "total": 84,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "डार्क मैटर का रहस्य: ब्रह्मांड के प्रकाश में अजीब सी हलचल, वैज्ञानिकों को मिला अनसुना संकेत",
+   "topic": "प्लेन के पहियों में -60°C पर 10 घंटे: बिना ऑक्सीजन के इंसान जिंदा कैसे बच गया?",
    "category": "facts",
    "scores": {
-    "trending": 16,
-    "audience": 20,
-    "story": 16,
-    "information": 15,
-    "freshness": 14
+    "trending": 19,
+    "audience": 23,
+    "story": 18,
+    "information": 14,
+    "freshness": 10
    },
-   "total": 81,
+   "total": 84,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "भारतीय संविधान और भारत रत्न: 2 जनवरी 1954 को देश के सर्वोच्च सम्मान की शुरुआत की अनकही कहानी",
+   "topic": "एयर इंडिया फ्लाइट 855: 1 जनवरी 1978 की वो रात, जब एक छोटे मीटर ने 213 जानें ले लीं",
    "category": "history",
    "scores": {
     "trending": 15,
     "audience": 22,
+    "story": 19,
+    "information": 14,
+    "freshness": 13
+   },
+   "total": 83,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "कैमरे में पहली बार कैद हुई धरती के फटने की लाइव तस्वीर: सीधी दरार की जगह मुड़ क्यों गई जमीन?",
+   "category": "facts",
+   "scores": {
+    "trending": 15,
+    "audience": 21,
     "story": 17,
-    "information": 15,
+    "information": 14,
+    "freshness": 13
+   },
+   "total": 80,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "सत्येंद्र नाथ बोस: एक रिजेक्टेड पेपर से ब्रह्मांड के आधे कणों पर नाम लिखवाने की कहानी",
+   "category": "history",
+   "scores": {
+    "trending": 14,
+    "audience": 21,
+    "story": 18,
+    "information": 14,
     "freshness": 12
    },
-   "total": 81,
+   "total": 79,
    "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "ललित नारायण मिश्र हत्याकांड: 2 जनवरी 1975 के समस्तीपुर धमाके का 40 साल पुराना राज़",
+   "category": "history",
+   "scores": {
+    "trending": 14,
+    "audience": 21,
+    "story": 18,
+    "information": 13,
+    "freshness": 13
+   },
+   "total": 79,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "रानी चेन्नम्मा: 1857 से 33 साल पहले अंग्रेजों को हराने वाली कित्तूर की रानी और अपनों की गद्दारी",
+   "category": "history",
+   "scores": {
+    "trending": 16,
+    "audience": 22,
+    "story": 18,
+    "information": 13,
+    "freshness": 10
+   },
+   "total": 79,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "शांति स्वरूप भटनागर: करोड़ों का इनाम ठुकराकर भारत में 12 रिसर्च लैब खड़ी करने वाला वैज्ञानिक",
+   "category": "history",
+   "scores": {
+    "trending": 12,
+    "audience": 20,
+    "story": 17,
+    "information": 14,
+    "freshness": 14
+   },
+   "total": 77,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "गायघाट: हथियारों की गुप्त डील पर पुलिस का छापा, बैंक लूट केस समेत 7 आरोपी दबोचे",
+   "category": "viral",
+   "scores": {
+    "trending": 15,
+    "audience": 20,
+    "story": 16,
+    "information": 11,
+    "freshness": 14
+   },
+   "total": 76,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "बदायूं: लूट के बाद पुलिस से मुठभेड़, आधी रात को कैसे पकड़े गए दोनों बदमाश?",
+   "category": "viral",
+   "scores": {
+    "trending": 14,
+    "audience": 19,
+    "story": 16,
+    "information": 11,
+    "freshness": 13
+   },
+   "total": 73,
+   "band": "if needed",
    "note": ""
   }
  ]
