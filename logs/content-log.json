@@ -1,5 +1,141 @@
 [
  {
+  "at": "2027-01-01T12:35:21.824Z",
+  "runId": "20270101-151916",
+  "topic": "कुंभ मेला सुरक्षा: हरिद्वार में 32 थाने और 1000 AI कैमरे, दुनिया के सबसे बड़े मेले की डिजिटल सुरक्षा का सच",
+  "entity": "Haridwar Kumbh Mela security AI cameras",
+  "category": "facts",
+  "score": 89,
+  "hook": "contradiction",
+  "mood": "suspense",
+  "dur": 143.266667,
+  "hour": "18:00",
+  "title": "हरिद्वार कुंभ 2027: 15 करोड़ भीड़, खराब सड़क और AI का असली सच?",
+  "sources": [
+   "https://hi.wikipedia.org/wiki/%E0%A4%A8%E0%A4%BE%E0%A4%B6%E0%A4%BF%E0%A4%95",
+   "https://www.livemint.com/focus/cm-dhami-reviews-kumbh-2027-works-in-haridwar-stresses-delivery-and-safety-11798086369435.html",
+   "https://newsable.asianetnews.com/india/kumbh-2027-cm-dhami-reviews-haridwar-preparations-focuses-on-traffic-management-and-pilgrim-safety-articleshow-y706gbb",
+   "https://www.newindianexpress.com/india/2026/Dec/26/ai-thermal-drones-to-bolster-wildlife-watch-during-haridwar-kumbh-in-uttarakhand",
+   "https://www.etvbharat.com/en/state/haridwar-kumbh-2027-15-crore-devotees-expected-multi-state-security-plan-in-works-enn26121804410"
+  ],
+  "pictures": [
+   {
+    "line": "बात हरिद्वार कुंभ 2027 की है, जहां पहली ",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Evening_view_of_Har-ki-Pauri,_Haridwar.jpg"
+   },
+   {
+    "line": "बात हरिद्वार कुंभ 2027 की है, जहां पहली ",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Ganga_arati_at_Haridwar.jpg"
+   },
+   {
+    "line": "लेकिन क्या सिर्फ Technology इतना बड़ा मह",
+    "score": 82,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/controls-indoors-room-computer-1853330/"
+   },
+   {
+    "line": "तभी स्थानीय निवासी ममता वर्मा ने खराब सड",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-51100/"
+   },
+   {
+    "line": "लेकिन इस Security Plan में सबसे बड़ा मोड",
+    "score": 90,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-320453/"
+   },
+   {
+    "line": "आमतौर पर पुलिस और कैमरे शहर की सड़कों और",
+    "score": 95,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/mini-storage-2449798/"
+   },
+   {
+    "line": "पर पहली बार वन विभाग AI निगरानी और Therm",
+    "score": 88,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/drone-dji-mavic-2-dji-mavic-2-zoom-4231479/"
+   },
+   {
+    "line": "देवपुरा, श्यामपुर और चंडी जंगल में सोलर ",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:View_of_the_Ganges_River_from_the_ropeway_to_Chandi_Devi_Temple,_Haridwar.JPG"
+   },
+   {
+    "line": "देवपुरा, श्यामपुर और चंडी जंगल में सोलर ",
+    "score": 82,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Chandidevi_temple3.JPG"
+   },
+   {
+    "line": "शहर में किसी भी खतरे से निपटने के लिए NS",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:NSG_2024_06.jpg"
+   },
+   {
+    "line": "शहर में किसी भी खतरे से निपटने के लिए NS",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Indian_NSG_Operator_during_Republic_Day_parade_in_2021.jpg"
+   },
+   {
+    "line": "फर्जी बुकिंग Websites रोकने के लिए Contr",
+    "score": 80,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-395257/"
+   },
+   {
+    "line": "अफवाहें रोकने के लिए Social Media की निग",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-264756/"
+   },
+   {
+    "line": "यानी एक तरफ चुनाव, परीक्षा और 15 करोड़ क",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Haridwar_Aerial_view.jpg"
+   },
+   {
+    "line": "लेकिन सबसे बड़ा सवाल यही है कि अगर जमीनी",
+    "score": 88,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Clock_Tower,_at_Har-ki-Pauri,_Haridwar.jpg"
+   },
+   {
+    "line": "लेकिन सबसे बड़ा सवाल यही है कि अगर जमीनी",
+    "score": 82,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Ganga_Dashara,_at_Haridwar.jpg"
+   },
+   {
+    "line": "आपको क्या लगता है, क्या Technology करोड़",
+    "score": 85,
+    "src": "Pixabay video",
+    "page": "https://pixabay.com/videos/id-79552/"
+   },
+   {
+    "line": "Comment में अपनी राय बताइए और ऐसी ही दिल",
+    "score": 85,
+    "src": "Pixabay",
+    "page": "https://pixabay.com/photos/sunrise-sun-nature-flow-weser-7493833/"
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/3256769357847959/",
+   "fbId": "3256769357847959",
+   "ig": "https://www.instagram.com/reel/Dhpz4HzomMq/",
+   "yt": "https://youtube.com/shorts/33Gd7aFllBY"
+  }
+ },
+ {
   "at": "2027-01-01T06:36:19.182Z",
   "runId": "20270101-060111",
   "topic": "औरंगाबाद 6.23 करोड़ बैंक डकैती: छपरा के सराफा बाजार से कैसे खुला 12 लुटेरों का सिंडिकेट?",
