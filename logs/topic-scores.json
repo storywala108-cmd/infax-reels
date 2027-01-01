@@ -1,15 +1,15 @@
 {
- "at": "2027-01-01T00:35:49.837Z",
- "model": "gemini-3.7-flash",
+ "at": "2027-01-01T09:58:08.692Z",
+ "model": "gemini-3.5-flash-lite",
  "topics": [
   {
-   "topic": "गुरेज हिमस्खलन: बर्फ में दबे पूरे गांव से 332 लोगों को IAF ने कैसे निकाला?",
+   "topic": "कश्मीर हिमस्खलन: गुरेज़ सेक्टर में बर्फ के नीचे दबा पूरा गांव, 96 घंटे बाद कैसे बचा मासूम?",
    "category": "news",
    "scores": {
     "trending": 25,
     "audience": 24,
-    "story": 19,
-    "information": 14,
+    "story": 18,
+    "information": 15,
     "freshness": 15
    },
    "total": 97,
@@ -17,83 +17,69 @@
    "note": ""
   },
   {
-   "topic": "औरंगाबाद 6.23 करोड़ बैंक डकैती: छपरा के सराफा बाजार से कैसे खुला 12 लुटेरों का सिंडिकेट?",
+   "topic": "जयपुर चांदी चोरी: बिना किसी सुराग के वैन से गायब हुए 250 किलो चांदी के बिस्कुट, मास्टरमाइंड तक कैसे पहुंची पुलिस?",
    "category": "viral",
    "scores": {
-    "trending": 24,
-    "audience": 24,
-    "story": 19,
+    "trending": 22,
+    "audience": 23,
+    "story": 18,
     "information": 14,
-    "freshness": 14
-   },
-   "total": 95,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "1 जनवरी 2027 का नया नियम: OTP शेयर होने पर भी RBI देगा ₹25,000 का मुआवजा?",
-   "category": "news",
-   "scores": {
-    "trending": 23,
-    "audience": 24,
-    "story": 16,
-    "information": 15,
-    "freshness": 14
+    "freshness": 15
    },
    "total": 92,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "जयपुर 250 किलो चांदी चोरी: बिना ताला तोड़े सुरंग से तिजोरी साफ करने वाली मिस्ट्री",
-   "category": "viral",
+   "topic": "आरबीआई के नए बैंकिंग नियम: जनवरी 2027 से यूपीआई, एटीएम और ट्रांजैक्शन के नियमों में क्या बदला?",
+   "category": "news",
    "scores": {
-    "trending": 22,
-    "audience": 24,
-    "story": 20,
-    "information": 13,
-    "freshness": 11
-   },
-   "total": 90,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "एयर इंडिया 855: 1 जनवरी 1978 की रात अरब सागर में 101 सेकंड का वो भयानक अंधकार",
-   "category": "history",
-   "scores": {
-    "trending": 19,
-    "audience": 24,
-    "story": 19,
-    "information": 15,
-    "freshness": 13
-   },
-   "total": 90,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "नोएडा डेटिंग ऐप हनीट्रैप: 'कॉफी डेट' का झांसा देकर चलती कार में बंधक बनाने वाला गैंग",
-   "category": "viral",
-   "scores": {
-    "trending": 22,
+    "trending": 23,
     "audience": 23,
-    "story": 18,
-    "information": 13,
-    "freshness": 13
+    "story": 16,
+    "information": 15,
+    "freshness": 15
+   },
+   "total": 92,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "कुंभ मेला सुरक्षा: हरिद्वार में 32 थाने और 1000 AI कैमरे, दुनिया के सबसे बड़े मेले की डिजिटल सुरक्षा का सच",
+   "category": "facts",
+   "scores": {
+    "trending": 22,
+    "audience": 21,
+    "story": 16,
+    "information": 15,
+    "freshness": 15
    },
    "total": 89,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "होर्मुज जलडमरूमध्य: तेल टैंकर पर मिसाइल हमला और 2 भारतीय नाविकों की तलाश",
-   "category": "news",
+   "topic": "बदायूं मुठभेड़: पुलिस को देखते ही बदमाशों ने खोली फायरिंग, पैरो में गोली लगने के बाद ऐसे हुआ एनकाउंटर",
+   "category": "viral",
    "scores": {
-    "trending": 22,
-    "audience": 21,
+    "trending": 21,
+    "audience": 22,
     "story": 17,
-    "information": 13,
+    "information": 14,
+    "freshness": 14
+   },
+   "total": 88,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "वैशाली गोलीकांड: दिनदहाड़े 60 राउंड फायरिंग और प्रापर्टी विवाद, कैसे पुलिस ने घेरे शातिर अपराधी",
+   "category": "viral",
+   "scores": {
+    "trending": 20,
+    "audience": 22,
+    "story": 17,
+    "information": 14,
     "freshness": 14
    },
    "total": 87,
@@ -101,100 +87,114 @@
    "note": ""
   },
   {
-   "topic": "ज़ॉम्बी फंगस का खौफनाक सच: चींटियों के दिमाग को नहीं, उनकी मांसपेशियों को हाइजैक करता है कॉर्डिसेप्स",
-   "category": "facts",
+   "topic": "कैम्पा कोला की जंग: सरदार मोहन सिंह से लेकर रिलायंस तक, भारत के सबसे बड़े सॉफ्ट ड्रिंक साम्राज्य के उतार-चढ़ाव की कहानी",
+   "category": "news",
    "scores": {
-    "trending": 17,
-    "audience": 24,
-    "story": 19,
-    "information": 15,
-    "freshness": 12
-   },
-   "total": 87,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "पटना हॉस्पिटल शूटआउट: वार्ड में भर्ती गैंगस्टर पर किसने चलाईं अंधाधुंध गोलियां?",
-   "category": "viral",
-   "scores": {
-    "trending": 21,
+    "trending": 19,
     "audience": 22,
     "story": 18,
-    "information": 13,
+    "information": 15,
     "freshness": 12
    },
    "total": 86,
    "band": "very high",
-   "note": "blocked: school holiday / exam / job notice"
-  },
-  {
-   "topic": "समस्तीपुर 2 जनवरी 1975: रेल मंत्री ललित नारायण मिश्र के मंच पर वो रहस्यमयी धमाका",
-   "category": "history",
-   "scores": {
-    "trending": 18,
-    "audience": 22,
-    "story": 19,
-    "information": 14,
-    "freshness": 12
-   },
-   "total": 85,
-   "band": "very high",
    "note": ""
   },
   {
-   "topic": "हिमाचल का चांगो गांव: नदी के बहते पानी पर घूमती विशालकाय 'बर्फ की थाली' का साइंस",
+   "topic": "ब्लैक आइस का खतरा: सड़क पर बैठा वो अदृश्य मौत, जो सर्दियों में बिना दिखे गाड़ियां पलटा देती है",
    "category": "facts",
    "scores": {
     "trending": 18,
     "audience": 23,
     "story": 17,
-    "information": 14,
-    "freshness": 13
+    "information": 15,
+    "freshness": 12
    },
    "total": 85,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "सत्येंद्र नाथ बोस: ढाका यूनिवर्सिटी के कमरे से अल्बर्ट आइंस्टीन को भेजा गया वो 4 पन्नों का खत",
+   "topic": "मंगल ग्रह पर जीवन: जमीन के कुछ मिलीमीटर नीचे छिपा है एलियन लाइफ का सबसे बड़ा राज",
+   "category": "facts",
+   "scores": {
+    "trending": 17,
+    "audience": 22,
+    "story": 17,
+    "information": 15,
+    "freshness": 14
+   },
+   "total": 85,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "नैन सिंह रावत: अंग्रेजों के नक्शे को मात देने वाला वो भारतीय जासूस जिसने दुनिया को तिब्बत का रास्ता दिखाया",
    "category": "history",
    "scores": {
     "trending": 17,
-    "audience": 23,
-    "story": 18,
+    "audience": 24,
+    "story": 19,
     "information": 15,
-    "freshness": 11
+    "freshness": 10
+   },
+   "total": 85,
+   "band": "very high",
+   "note": ""
+  },
+  {
+   "topic": "समस्तीपुर बैंक डकैती: 2 जनवरी 1975 का वो काला दिन जब रेलवे मंत्री ललित नारायण मिश्रा पर हुआ बम हमला",
+   "category": "history",
+   "scores": {
+    "trending": 15,
+    "audience": 23,
+    "story": 19,
+    "information": 15,
+    "freshness": 12
    },
    "total": 84,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "बदायूं बैंक लूट मुठभेड़: सीसीटीवी फुटेज के 4 सेकंड ने पुलिस को आरोपियों तक कैसे पहुंचाया?",
-   "category": "viral",
+   "topic": "स्ट्रॉबेरी के पत्तों का चमत्कार: पार्किंसन जैसी लाइलाज बीमारी से लड़ने का नया हथियार",
+   "category": "facts",
    "scores": {
-    "trending": 20,
+    "trending": 16,
     "audience": 21,
-    "story": 17,
-    "information": 13,
-    "freshness": 12
+    "story": 16,
+    "information": 15,
+    "freshness": 14
    },
-   "total": 83,
+   "total": 82,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "5 करोड़ साल तक ऑस्ट्रेलिया पर राज करने वाले 'दौड़ने वाले मगरमच्छ' कैसे गायब हुए?",
+   "topic": "डार्क मैटर का रहस्य: ब्रह्मांड के प्रकाश में अजीब सी हलचल, वैज्ञानिकों को मिला अनसुना संकेत",
    "category": "facts",
    "scores": {
-    "trending": 15,
-    "audience": 23,
-    "story": 18,
-    "information": 14,
-    "freshness": 13
+    "trending": 16,
+    "audience": 20,
+    "story": 16,
+    "information": 15,
+    "freshness": 14
    },
-   "total": 83,
+   "total": 81,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "भारतीय संविधान और भारत रत्न: 2 जनवरी 1954 को देश के सर्वोच्च सम्मान की शुरुआत की अनकही कहानी",
+   "category": "history",
+   "scores": {
+    "trending": 15,
+    "audience": 22,
+    "story": 17,
+    "information": 15,
+    "freshness": 12
+   },
+   "total": 81,
    "band": "high",
    "note": ""
   }
