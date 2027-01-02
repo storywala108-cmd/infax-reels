@@ -1,5 +1,111 @@
 [
  {
+  "at": "2027-01-02T14:04:28.885Z",
+  "runId": "20270102-185059",
+  "topic": "आज की 8 बड़ी खबरें (2 जनवरी)",
+  "entity": "",
+  "category": "bulletin",
+  "score": null,
+  "hook": "bulletin",
+  "mood": "epic",
+  "dur": 72.81,
+  "hour": "19:00",
+  "title": "2 जनवरी की खबरें: गुरेज हिमस्खलन में 72 मौतें, ईरान हमले से उड़ानें रद्द",
+  "sources": [
+   "https://www.herzindagi.com/tips-reviews/us-israel-iran-war-flights-cancelled-airspace-shut-what-indians-should-know-article-1074781",
+   "https://www.thehansindia.com/business/air-india-indigo-flights-face-disruptions-as-us-israel-strikes-resume-on-iran-1158647",
+   "https://www.ibtimes.co.in/us-israel-strikes-iran-air-india-akasa-air-indigo-cancel-divert-flights-5-services-affected-909705",
+   "https://www.outlookindia.com/national/gurez-avalanche-kashmir-snowfall-rescue-operation-72-dead-10-missing-tulail-bandipora",
+   "https://www.news18.com/india/gurez-avalanche-live-updates-jammu-kashmir-bandipora-gund-gul-sheikh-village-death-toll-missing-rescue-operation-latest-news-liveblog-ws-kl-10491354.html",
+   "https://www.indianewsnetwork.com/en/kashmir-avalanche-kills-least-72-storm-hits-20270102",
+   "https://thelogicalindian.com/vikram-misri-national-security-139175/",
+   "https://www.outlookindia.com/national/vikram-misri-appointed-additional-national-security-advisor-for-two-years",
+   "https://tehelka.com/vikram-misri-appointed-additional-national-security-adviser-for-two-years/",
+   "https://www.ibtimes.co.in/dr-karan-singh-quits-congress-96-decides-devote-remaining-life-philosophy-spirituality-909708",
+   "https://www.thehindu.com/news/national/jammu-and-kashmir/karan-singh-resigns-from-congress-primary-membership/article71883034.ece",
+   "https://enewsinsight.com/former-union-minister-karan-singh-resigns-from-congress-at-96/",
+   "https://www.deccanchronicle.com/nation/murder-accused-hacked-to-death-on-nanded-court-premises-2019310",
+   "https://english.mathrubhumi.com/news/crime/murder-accused-hacked-to-death-nanded-court-maharashtra-ptiw81imeg9",
+   "https://www.indiatoday.in/india/story/nanded-court-attack-murder-accused-killed-seven-suspects-detained-parbhani-3073523-2027-01-01",
+   "https://www.deccanherald.com/india/15-lakh-tickets-per-minute-indian-railways-to-upgrade-booking-system-by-may-15-4274776",
+   "https://newsable.asianetnews.com/india/indian-railways-to-upgrade-passenger-reservation-system-for-speed-articleshow-6rqc644",
+   "https://www.moneycontrol.com/news/india/indian-railways-to-upgrade-ticket-booking-system-make-reservations-faster-and-smoother-14115141.html",
+   "https://www.deccanherald.com/india/madhya-pradesh/vice-president-c-p-radhakrishnan-transfers-rs-1808-crore-to-bank-accounts-of-ladli-behna-beneficiaries-in-madhya-pradesh-4275291",
+   "https://theprint.in/india/vice-president-transfers-rs-1808-crore-to-bank-accounts-of-ladli-behna-beneficiaries-in-mp/3142657/",
+   "https://www.lokmattimes.com/national/mp-cm-to-transfer-ladli-behna-instalment-from-jabalpur-tomorrow-a001-w02/",
+   "https://www.hindustantimes.com/world-news/us-news/bangladesh-6-killed-in-gopalganj-clashes-home-minister-denies-use-of-excessive-force-101798884733452.html",
+   "https://timesofindia.indiatimes.com/world/south-asia/6-killed-20-injured-as-bangladesh-forces-open-fire-on-awami-league-supporters-in-hasinas-hometown/articleshow/137244893.cms"
+  ],
+  "pictures": [
+   {
+    "line": "अमेरिका-इजरायल के ईरान पर हमलों से एयरस्",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:VT-JRF_@_JFK,_2024-11-04_(cropped).png"
+   },
+   {
+    "line": "अमेरिका-इजरायल के ईरान पर हमलों से एयरस्",
+    "score": 80,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Air_India_Express_plane,_on_the_tarmack_at_Tiruchirappalli_International_Airport.jpg"
+   },
+   {
+    "line": "इस बीच, पूर्व विदेश सचिव विक्रम मिसरी को",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Vikram_Misri_in_2024_(cropped).jpg"
+   },
+   {
+    "line": "इस बीच, पूर्व विदेश सचिव विक्रम मिसरी को",
+    "score": 90,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Foreign_Secretary_Shri_Vikram_Misri.jpg"
+   },
+   {
+    "line": "उधर, पूर्व केंद्रीय मंत्री करण सिंह ने क",
+    "score": 80,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Dr-Karan-Singh-sept2009.jpg"
+   },
+   {
+    "line": "उधर, पूर्व केंद्रीय मंत्री करण सिंह ने क",
+    "score": 80,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Hillary_Clinton_with_Sonia_and_Rahul_Gandhi.jpg"
+   },
+   {
+    "line": "जबलपुर में उपराष्ट्रपति सीपी राधाकृष्णन ",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Shri_C_P_Radhakrishnan,_Honourable_Vice_President_of_India.jpg"
+   },
+   {
+    "line": "जबलपुर में उपराष्ट्रपति सीपी राधाकृष्णन ",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Shri_C_P_Radhakrishnan,_Honourable_Vice_President_of_India_(cropped).jpg"
+   },
+   {
+    "line": "भारतीय रेलवे 15 मई तक पुराना रिजर्वेशन स",
+    "score": 95,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Inside_AC_3_coach_passage_Indian_railway_003.jpg"
+   },
+   {
+    "line": "भारतीय रेलवे 15 मई तक पुराना रिजर्वेशन स",
+    "score": 85,
+    "src": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:NMR_train_at_Ketti_05-02-26_75.jpeg"
+   }
+  ],
+  "links": {
+   "fb": "https://www.facebook.com/reel/2137160116999407/",
+   "fbId": "2137160116999407",
+   "ig": "https://www.instagram.com/reel/Dhsi8-UBWjZ/",
+   "yt": "https://youtube.com/shorts/SvPZBY3qZR0"
+  }
+ },
+ {
   "at": "2027-01-02T12:35:17.468Z",
   "runId": "20270102-145816",
   "topic": "ईरान जंग और 'मदर ऑफ ऑल बॉम्ब्स': होर्मुज संकट से भारत की 194 उड़ानें क्यों रुकीं?",
