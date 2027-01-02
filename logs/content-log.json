@@ -152,6 +152,11 @@
   "ig": {
    "likes": 2,
    "comments": 0
+  },
+  "fb": {
+   "views": 198,
+   "likes": 0,
+   "comments": 0
   }
  },
  {
@@ -384,7 +389,7 @@
    "comments": 0
   },
   "fb": {
-   "views": 200,
+   "views": 201,
    "likes": 2,
    "comments": 0
   }
@@ -506,7 +511,7 @@
    "yt": "https://youtube.com/shorts/v7Co5cDxghM"
   },
   "fb": {
-   "views": 224,
+   "views": 227,
    "likes": 2,
    "comments": 0
   },
