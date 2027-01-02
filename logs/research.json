@@ -1,6 +1,12 @@
 {
- "at": "2027-01-01T15:31:34.846Z",
+ "at": "2027-01-02T09:28:31.213Z",
  "sources": [
+  {
+   "name": "YouTube trending (news, India)",
+   "ok": true,
+   "count": 25,
+   "note": ""
+  },
   {
    "name": "Google Trends India",
    "ok": true,
@@ -8,237 +14,204 @@
    "note": ""
   },
   {
-   "name": "YouTube trending (news, India)",
-   "ok": true,
-   "count": 24,
-   "note": ""
-  },
-  {
    "name": "X (Twitter) India",
    "ok": true,
-   "count": 60,
+   "count": 59,
    "note": "public trend list"
   },
   {
    "name": "YouTube competitors",
    "ok": true,
-   "count": 587,
+   "count": 577,
    "note": "12 channels, newest 50 videos each"
   },
   {
    "name": "Instagram top posts",
    "ok": true,
-   "count": 73,
+   "count": 78,
    "note": "#hindinews #breakingnews #viralnews #indianhistory #factsinhindi #crimenews"
   },
   {
    "name": "Facebook",
    "ok": true,
-   "count": 25,
+   "count": 27,
    "note": "our own reels only: Facebook does not give out trends of other pages"
   }
  ],
  "topics": [
   {
-   "topic": "1 जनवरी से लागू होने वाले नए नियम",
+   "topic": "ईरान-इजरायल युद्ध और भारत पर असर",
    "niche": "news",
    "fit": 95,
-   "keyword": "1 जनवरी नए नियम",
-   "angle": "1 जनवरी से बैंक, UPI और ड्राइविंग से जुड़े नए नियमों की पूरी जानकारी और आम जनता पर इसका सीधा असर।",
+   "keyword": "ईरान इजरायल युद्ध",
+   "angle": "मिडिल ईस्ट में छिड़ी जंग का भारत और हमारे नागरिकों की सुरक्षा पर क्या सीधा असर पड़ेगा?",
    "platforms": [
-    "YouTube Shorts",
-    "YouTube"
+    "YouTube",
+    "X"
    ],
    "evidence": [
-    "YouTube Shorts: Syed Suhail | Bharat Ki Baat Batata Hoon | 1 जनवरी 2027 से क्या-क्या होगा सस्ता? (55747 views/hour, 40.2x the normal of NDTV India)",
-    "YouTube: 1 January 2027 Breaking News LIVE: नए साल पर बदल गए ये नियम! | Rule Changes | Ba (28290 views/hour, 12.9x the normal of ABP NEWS)",
-    "YouTube Shorts: New Government Rules : नया साल, नए नियम! 1 जनवरी से बदलेंगी ये 7 चीजें, अभी जान  (YouTube trending, 2989116 views)",
-    "YouTube Shorts: #Decode | 2027 में गाड़ी चलाना आसान नहीं होगा! | Sudhir Chaudhary | #Shorts (YouTube trending, 3716671 views)"
+    "YouTube: Iran Attacks on Israel LIVE: ईरान का बदला! इजरायल में मची खलबली! चारों तरफ धुआं- (27135 views/hour, 14.7x the normal of Zee News)",
+    "YouTube: U.S.-Israel strikes on Iran LIVE Updates: ईरान में हाहाकार | Khamenei Representa (30116 views/hour, 13.5x the normal of ABP NEWS)",
+    "YouTube: Iran Attacks on Israel LIVE: बिछ गई लाशें... ईरान ने लिया ऐसा बदला इजराइल मे भगद (18301 views/hour, 9.9x the normal of Zee News)",
+    "YouTube: Iran Missile Attack on Israel: ट्रंप के लिए बुरी खबर! ईरान ने मचा दी महातबाही! L (17855 views/hour, 9.7x the normal of Zee News)",
+    "YouTube: US-Israel-Iran War News: अमेरिकी हमले में ईरान का अहम पुल तबाह | Khamenai | Top  (6370 views/hour, 10x the normal of Aaj Tak)"
    ],
    "score": 76
   },
   {
-   "topic": "यूपी में सीएम कमल योजना का पूरा सच",
+   "topic": "कश्मीर में बर्फीले तूफान की त्रासदी",
    "niche": "news",
-   "fit": 85,
-   "keyword": "सीएम कमल योजना",
-   "angle": "यूपी की सीएम कमल योजना को लेकर फैला भ्रम और महिलाओं के खातों में मिलने वाली आर्थिक सहायता का सच।",
+   "fit": 80,
+   "keyword": "कश्मीर बर्फीला तूफान",
+   "angle": "कश्मीर के गुरेज वैली में आए बर्फीले तूफान ने कैसे एक हंसते-खेलते परिवार को तबाह कर दिया?",
    "platforms": [
-    "YouTube Shorts",
-    "Google Trends"
-   ],
-   "evidence": [
-    "YouTube Shorts: 'एक भी कौड़ी वापस नहीं होगी...' CM Kamal Yojana पर राजनाथ सिंह ने दी बड़ी गारंटी (YouTube trending, 1308848 views)",
-    "YouTube Shorts: CM Kamal Yojana पर Yogi Aditya Nath ने क्या दावा कर दिया ? UP News | (YouTube trending, 1301723 views)",
-    "Google Trends: kamal yojana online registration form check status (CM Kamal Yojana: 50 lakh mor (1000+ searches)"
-   ],
-   "score": 56
-  },
-  {
-   "topic": "भारत-बांग्लादेश संबंध और शेख हसीना प्रत्यर्पण विवाद",
-   "niche": "news",
-   "fit": 87,
-   "keyword": "बांग्लादेश शेख हसीना भारत",
-   "angle": "बांग्लादेश की नई सरकार के गठन के बाद भारत से शेख हसीना के प्रत्यर्पण की मांग और कूटनीतिक तनाव।",
-   "platforms": [
-    "Google Trends",
+    "YouTube",
     "Instagram"
    ],
    "evidence": [
-    "Google Trends: tarique rahman (Sheikh Hasina extradition dispute between India and Bangladesh) (200+ searches)",
-    "Instagram: बांग्लादेश के मौजूदा हालात को देखते हुए भारत ने वहां रह रहे अपने नागरिकों के लिए (6458 likes, 75 comments)"
+    "YouTube: Kashmir में बड़ा Avalanche, Army Unit और एक पूरा गांव चपेट में आया ! (9160 views/hour, 9.9x the normal of Bharat Tak)",
+    "Instagram: कश्मीर के बर्फीले तूफ़ान ने उजाड़ दिया हँसता-खेलता परिवार ! पोते की मौत के सदमे  (15531 likes, 646 comments)",
+    "Instagram: A massive avalanche struck GG Sheikh village in Jammu and Kashmir's Gurez Valley (6712 likes, 1 comments)"
    ],
-   "score": 52
+   "score": 72
   },
   {
-   "topic": "कोर्ट रूम को केमिस्ट्री लैब बनाकर कत्ल की वारदात",
-   "niche": "viral",
+   "topic": "प्रयागराज छात्र आंदोलन और पुलिस कार्रवाई",
+   "niche": "news",
    "fit": 90,
-   "keyword": "कोर्ट रूम कत्ल केस",
-   "angle": "एक शातिर पत्नी ने जज के सामने कोर्ट रूम को केमिस्ट्री लैब बनाकर कैसे दिया खौफनाक कत्ल को अंजाम।",
+   "keyword": "प्रयागराज छात्र प्रदर्शन",
+   "angle": "प्रयागराज में छात्रों पर लाठीचार्ज और IPS श्रुति श्रीवास्तव की भूमिका के पीछे की पूरी सच्चाई क्या है?",
+   "platforms": [
+    "YouTube",
+    "YouTube Shorts"
+   ],
+   "evidence": [
+    "YouTube: कौन हैं IPS Shruti Srivastava, जिन पर Prayagraj में TGT PGT Protest कर रहे छात्र (24991 views/hour, 9.8x the normal of The Lallantop)",
+    "YouTube Shorts: Prayagraj में लाठीचार्ज में के बाद PGT-TGT छात्र ने कहा- पहला डिटेंशन है सर…मोबा (YouTube trending, 1818420 views)"
+   ],
+   "score": 67
+  },
+  {
+   "topic": "जयपुर की 250 किलो चांदी की चोरी",
+   "niche": "viral",
+   "fit": 95,
+   "keyword": "जयपुर चांदी चोरी",
+   "angle": "बिना किसी सुराग के 250 किलो चांदी कैसे गायब हो गई? इस फिल्मी चोरी की पूरी इनसाइड स्टोरी।",
+   "platforms": [
+    "YouTube Shorts"
+   ],
+   "evidence": [
+    "YouTube Shorts: 250 KILO Silver VANISHED in India Without A Single Clue! Crazy Jaipur Heist #sho (133666 views/hour, 9.7x the normal of FactTechz)"
+   ],
+   "score": 47
+  },
+  {
+   "topic": "27 साल से प्रेमिका का इंतजार",
+   "niche": "viral",
+   "fit": 75,
+   "keyword": "लव स्टोरी",
+   "angle": "वीर-ज़ारा से भी ज्यादा भावुक: एक शख्स जो 27 साल से बस स्टॉप पर अपनी प्रेमिका का इंतज़ार कर रहा है।",
    "platforms": [
     "YouTube"
    ],
    "evidence": [
-    "YouTube: EP 2413:जब एक क़ातिल पत्नी ने कोर्ट को कैमिस्ट्री लैब बना दिया,कोर्ट रूम से LIVE (16923 views/hour, 16.3x the normal of Crime Tak)"
+    "YouTube: EP 2412: 27 साल से बस स्टॉप पर अपनी प्रेमिका का इंतज़ार,वीर-ज़ारा की LOVE STORY  (6286 views/hour, 7.6x the normal of Crime Tak)"
    ],
-   "score": 48
+   "score": 40
   },
   {
-   "topic": "जयपुर में 250 किलो चांदी की रहस्यमयी चोरी",
-   "niche": "viral",
-   "fit": 92,
-   "keyword": "जयपुर चांदी चोरी",
-   "angle": "जयपुर में बिना कोई सुराग छोड़े 250 किलो चांदी कैसे गायब हुई, पुलिस की तफ्तीश की अंदरूनी कहानी।",
-   "platforms": [
-    "YouTube Shorts"
-   ],
-   "evidence": [
-    "YouTube Shorts: 250 KILO Silver VANISHED in India Without A Single Clue! Crazy Jaipur Heist #sho (152973 views/hour, 9.5x the normal of FactTechz)"
-   ],
-   "score": 46
-  },
-  {
-   "topic": "डॉ. होमी जहांगीर भाभा और भारत का परमाणु सपना",
+   "topic": "होमी जहांगीर भाभा की अनकही कहानी",
    "niche": "history",
-   "fit": 88,
+   "fit": 85,
    "keyword": "होमी जहांगीर भाभा",
-   "angle": "कैसे डॉ. होमी भाभा ने वैश्विक दबावों के बावजूद भारत के स्वतंत्र परमाणु कार्यक्रम की मजबूत नींव रखी।",
+   "angle": "भारत के परमाणु कार्यक्रम की नींव रखने वाले डॉ. होमी जहांगीर भाभा की संघर्ष भरी कहानी।",
    "platforms": [
     "Instagram"
    ],
    "evidence": [
-    "Instagram: Dr. Homi Jehangir Bhabha 🇮🇳 — The visionary scientist who helped India build t (68063 likes, 760 comments)"
+    "Instagram: Dr. Homi Jehangir Bhabha 🇮🇳 — The visionary scientist who helped India build t (68225 likes, 762 comments)"
    ],
    "score": 39
   },
   {
-   "topic": "रूस में घटती आबादी और विदेशी पुरुषों को मैरिज ऑफर",
-   "niche": "facts",
-   "fit": 86,
-   "keyword": "रूस आबादी नियम",
-   "angle": "जनसंख्या संकट से निपटने के लिए क्या रूस सच में विदेशी पुरुषों को शादी और परिवार बसाने का पैसा दे रहा है?",
-   "platforms": [
-    "Instagram"
-   ],
-   "evidence": [
-    "Instagram: क्या रूस अपनी घटती आबादी को बढ़ाने के लिए विदेशी पुरुषों को शादी और परिवार बसाने (60319 likes, 2667 comments)"
-   ],
-   "score": 39
-  },
-  {
-   "topic": "प्लेन के पहियों में -60°C पर 10 घंटे जीवित बचने का सच",
-   "niche": "facts",
-   "fit": 94,
-   "keyword": "प्लेन पहिए में survivor",
-   "angle": "10 घंटे तक -60 डिग्री तापमान में हवाई जहाज के पहिए में छिपकर जीवित बचने वाले प्रदीप सैनी का अकल्पनीय सच।",
+   "topic": "यूपी में राशन और सरकारी योजनाओं के नए नियम",
+   "niche": "news",
+   "fit": 85,
+   "keyword": "यूपी राशन नियम",
+   "angle": "जनवरी से यूपी में राशन के साथ क्या नया मिलेगा और सरकारी योजनाओं में क्या बदलाव हुए हैं?",
    "platforms": [
     "YouTube Shorts"
    ],
    "evidence": [
-    "YouTube Shorts: Plane Ke Pahiyon Ke Beech 10 Ghante, −60°C Mein Kaise Bacha? | Pardeep Saini (YouTube trending, 12235010 views)"
+    "YouTube Shorts: CM Yogi: \"जनवरी से राशन के साथ-साथ नमक और तेल भी मिलेगा\"  #YogiAdityanath (YouTube trending, 2101108 views)",
+    "YouTube Shorts: New Government Rules : नया साल, नए नियम! 1 जनवरी से बदलेंगी ये 7 चीजें, अभी जान  (YouTube trending, 3495340 views)"
    ],
-   "score": 32
+   "score": 36
   },
   {
-   "topic": "नोएडा सुपरनोवा टॉवर से 50 लाख का इंटरनेशनल स्कैम",
+   "topic": "सुपरनोवा टावर का इंटरनेशनल स्कैम",
    "niche": "viral",
-   "fit": 91,
-   "keyword": "सुपरनोवा टॉवर स्कैम",
-   "angle": "नोएडा की गगनचुंबी इमारत से चल रहे फर्जी कॉल सेंटर और इंटरनेशनल डिजिटल अरेस्ट गिरोह का पर्दाफाश।",
+   "fit": 90,
+   "keyword": "इंटरनेशनल स्कैम",
+   "angle": "सुपरनोवा टावर से कैसे चल रहा था 50 लाख का इंटरनेशनल स्कैम? जानिए पुलिस ने कैसे किया पर्दाफाश।",
    "platforms": [
     "YouTube Shorts"
    ],
    "evidence": [
-    "YouTube Shorts: “Supernova Tower se chal raha tha ₹50 Lakh ka international scam! (YouTube trending, 6189379 views)"
+    "YouTube Shorts: “Supernova Tower se chal raha tha ₹50 Lakh ka international scam! (YouTube trending, 6397854 views)"
    ],
    "score": 32
   },
   {
-   "topic": "गुजरात में टॉयलेट के नीचे मिला गुप्त तहखाना",
-   "niche": "viral",
-   "fit": 89,
-   "keyword": "गुजरात टॉयलेट तहखाना",
-   "angle": "गुजरात के कच्छ में पुलिस ने शौचालय की सीट के नीचे बने खौफनाक गुप्त तहखाने का पर्दाफाश कैसे किया।",
+   "topic": "रोजगार मेले में युवाओं को प्रोत्साहन",
+   "niche": "news",
+   "fit": 80,
+   "keyword": "रोजगार मेला",
+   "angle": "21वें रोजगार मेले में 16 लाख युवाओं को मिली प्रोत्साहन राशि, जानिए क्या है पूरी सरकारी योजना।",
    "platforms": [
-    "Instagram"
+    "Google Trends"
    ],
    "evidence": [
-    "Instagram: A toilet with a hidden secret underneath! Police in Gujarat’s Kutch district unc (6559 likes, 98 comments)"
+    "Google Trends: 21वें रोजगार मेले में 16.6 लाख युवाओं को 3,900 करोड़ रुपये की प्रोत्साहन राशि भी (1000+ searches)"
    ],
    "score": 32
   }
  ],
  "keywords": [
   {
-   "seed": "1 जनवरी नए नियम",
+   "seed": "ईरान इजरायल युद्ध",
    "youtube": [
-    "1 जनवरी",
-    "1 जुलाई को क्या है"
+    "ईरान इजरायल युद्ध",
+    "ईरान इजरायल युद्ध लाइव",
+    "ईरान इजरायल युद्ध समाचार",
+    "ईरान इजरायल युद्ध लाइव न्यूज़",
+    "ईरान इजरायल युद्ध की ताजा खबर",
+    "ईरान इजरायल युद्ध अमेरिका",
+    "ईरान इजरायल युद्ध अपडेट",
+    "इजरायल ईरान युद्ध आज का"
    ],
    "google": [
-    "1 जनवरी से नए नियम लागू",
-    "1 जनवरी 2026 नए नियम",
-    "1 जनवरी से नए नियम",
-    "1 जनवरी 2026 से नए नियम लागू",
-    "1 january se naye niyam lagu",
-    "1 january 2023 naye niyam"
+    "ईरान इजरायल युद्ध की ताजा खबर",
+    "ईरान इजरायल युद्ध",
+    "ईरान इजरायल युद्ध का कारण 2026",
+    "ईरान इजरायल युद्ध लाइव अपडेट",
+    "ईरान इजरायल युद्ध कब खत्म होगा",
+    "ईरान इजरायल युद्ध 2026"
    ]
   },
   {
-   "seed": "सीएम कमल योजना",
+   "seed": "कश्मीर बर्फीला तूफान",
    "youtube": [
-    "सीएम कमल योजना",
-    "सीएम कमल योजना का फॉर्म कैसे भरें",
-    "सीएम कमल योजना का पैसा कैसे चेक करें",
-    "सीएम कमल योजना का फॉर्म कैसे देखें",
-    "सीएम कमल योजना क्या है",
-    "सीएम कमल योजना के फॉर्म कैसे चेक करें",
-    "सीएम कमल योजना फॉर्म कैसे भरें",
-    "सीएम कमल योजना कैसे भरें"
+    "कश्मीर की बाढ़",
+    "कश्मीर में बर्फ"
    ],
-   "google": [
-    "सीएम कमल योजना",
-    "सीएम कमल योजना के पैसे कैसे चेक करें",
-    "सीएम कमल योजना चेक करना है",
-    "सीएम कमल योजना चेक",
-    "सीएम कमल योजना आवेदन चेक",
-    "सीएम कमल योजना यूपी"
-   ]
+   "google": []
   },
   {
-   "seed": "बांग्लादेश शेख हसीना भारत",
+   "seed": "प्रयागराज छात्र प्रदर्शन",
    "youtube": [
-    "शेख हसीना बांग्लादेश"
-   ],
-   "google": [
-    "शेख हसीना प्रत्यर्पण भारत बांग्लादेश"
-   ]
-  },
-  {
-   "seed": "कोर्ट रूम कत्ल केस",
-   "youtube": [
-    "कोर्ट कचहरी का फैसला"
+    "प्रयागराज गांव",
+    "प्रयागराज सिविल लाइन"
    ],
    "google": []
   },
@@ -247,10 +220,31 @@
    "youtube": [
     "जयपुर की छोरी",
     "jaipur ki chori",
-    "जयपुर की दूरी"
+    "जयपुर लोकेशन"
    ],
    "google": [
     "jaipur silver chori news"
+   ]
+  },
+  {
+   "seed": "लव स्टोरी",
+   "youtube": [
+    "लव स्टोरी मूवी",
+    "लव स्टोरी",
+    "लव स्टोरी फिल्म",
+    "लव स्टोरी साउथ मूवी",
+    "लव स्टोरी पिक्चर",
+    "लव स्टोरी गाना",
+    "लव स्टोरी सॉन्ग",
+    "लव स्टोरी फिल्म साउथ"
+   ],
+   "google": [
+    "लव स्टोरी",
+    "लव स्टोरी शायरी",
+    "लव स्टोरी मूवी",
+    "लव स्टोरी शायरी हिंदी में",
+    "लव स्टोरी वीडियो",
+    "लव स्टोरी फिल्म"
    ]
   },
   {
@@ -269,270 +263,269 @@
     "होमी जहांगीर भाभा",
     "होमी जहांगीर भाभा का जीवन परिचय",
     "होमी जहांगीर भाभा की मृत्यु कैसे हुई",
-    "होमी जहांगीर भाभा किस धर्म के थे",
-    "होमी जहांगीर भाभा के बारे में",
-    "होमी जहांगीर भाभा कौन थे"
+    "होमी जहांगीर भाभा कौन थे",
+    "होमी जहांगीर भाभा religion",
+    "होमी जहांगीर भाभा जयंती"
    ]
   },
   {
-   "seed": "रूस आबादी नियम",
+   "seed": "यूपी राशन नियम",
    "youtube": [
-    "रूस की जनसंख्या",
-    "रूस कैसा है",
-    "रूस की जानकारी",
-    "रूस की आबादी कितनी है",
-    "रूस की जनसंख्या कितनी है"
+    "यूपी राशन कार्ड"
    ],
    "google": []
   },
   {
-   "seed": "प्लेन पहिए में survivor",
+   "seed": "इंटरनेशनल स्कैम",
    "youtube": [
-    "प्लेन के अंदर"
+    "international scam",
+    "international scam tmkoc",
+    "international scam call",
+    "इंटरनेशनल मीडिया",
+    "इंटरनेशनल खबर",
+    "इंटरनेशनल खबरें",
+    "इंटरनेशनल समाचार"
    ],
-   "google": []
+   "google": [
+    "international scam",
+    "international scam report",
+    "international scam calls",
+    "international scam recovery law firm",
+    "international police scam",
+    "international scam day"
+   ]
   }
  ],
  "hashtags": [
   {
-   "tag": "#breakingnews",
-   "posts": 280,
-   "viewsPerHour": 964106,
-   "igLikes": 372836,
-   "x": false
-  },
-  {
    "tag": "#shorts",
-   "posts": 89,
-   "viewsPerHour": 1037945,
+   "posts": 86,
+   "viewsPerHour": 1075491,
    "igLikes": 0,
    "x": false
   },
   {
+   "tag": "#breakingnews",
+   "posts": 305,
+   "viewsPerHour": 828596,
+   "igLikes": 96423,
+   "x": false
+  },
+  {
    "tag": "#HindiNews",
-   "posts": 260,
-   "viewsPerHour": 925089,
-   "igLikes": 16577,
-   "x": false
-  },
-  {
-   "tag": "#LatestNews",
-   "posts": 191,
-   "viewsPerHour": 840864,
-   "igLikes": 2990,
-   "x": false
-  },
-  {
-   "tag": "#news",
-   "posts": 109,
-   "viewsPerHour": 614342,
-   "igLikes": 219253,
+   "posts": 255,
+   "viewsPerHour": 768191,
+   "igLikes": 16155,
    "x": false
   },
   {
    "tag": "#hindi",
-   "posts": 22,
-   "viewsPerHour": 466183,
+   "posts": 24,
+   "viewsPerHour": 739002,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#science",
-   "posts": 22,
-   "viewsPerHour": 451344,
+   "posts": 24,
+   "viewsPerHour": 724449,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#fact",
-   "posts": 21,
-   "viewsPerHour": 448219,
+   "posts": 23,
+   "viewsPerHour": 721438,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#facts",
-   "posts": 21,
-   "viewsPerHour": 448219,
+   "posts": 23,
+   "viewsPerHour": 721438,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#हिंदी",
-   "posts": 21,
-   "viewsPerHour": 448219,
+   "posts": 23,
+   "viewsPerHour": 721438,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#वीडियो",
-   "posts": 21,
-   "viewsPerHour": 448219,
+   "posts": 23,
+   "viewsPerHour": 721438,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#mobile",
-   "posts": 21,
-   "viewsPerHour": 448219,
+   "posts": 23,
+   "viewsPerHour": 721438,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#knowledge",
-   "posts": 19,
-   "viewsPerHour": 435701,
+   "posts": 21,
+   "viewsPerHour": 710701,
+   "igLikes": 0,
+   "x": false
+  },
+  {
+   "tag": "#LatestNews",
+   "posts": 181,
+   "viewsPerHour": 544320,
+   "igLikes": 2996,
+   "x": false
+  },
+  {
+   "tag": "#news",
+   "posts": 92,
+   "viewsPerHour": 386664,
+   "igLikes": 0,
+   "x": false
+  },
+  {
+   "tag": "#viralnews",
+   "posts": 84,
+   "viewsPerHour": 107653,
+   "igLikes": 252997,
+   "x": false
+  },
+  {
+   "tag": "#earth",
+   "posts": 3,
+   "viewsPerHour": 341625,
    "igLikes": 0,
    "x": false
   },
   {
    "tag": "#information",
    "posts": 18,
-   "viewsPerHour": 382993,
+   "viewsPerHour": 338438,
    "igLikes": 0,
    "x": false
   },
   {
-   "tag": "#newyear2027",
-   "posts": 27,
-   "viewsPerHour": 355103,
+   "tag": "#middleeastcrisis",
+   "posts": 80,
+   "viewsPerHour": 309590,
    "igLikes": 0,
    "x": false
   },
   {
-   "tag": "#WorldNews",
-   "posts": 18,
-   "viewsPerHour": 13684,
-   "igLikes": 316140,
+   "tag": "#worldnews",
+   "posts": 61,
+   "viewsPerHour": 227985,
+   "igLikes": 64175,
    "x": false
   },
   {
-   "tag": "#LiveNews",
-   "posts": 51,
-   "viewsPerHour": 317553,
-   "igLikes": 0,
-   "x": false
-  },
-  {
-   "tag": "#viralnews",
-   "posts": 81,
-   "viewsPerHour": 123137,
-   "igLikes": 193954,
-   "x": false
-  },
-  {
-   "tag": "#LatestNewsInHindi",
-   "posts": 50,
-   "viewsPerHour": 316094,
-   "igLikes": 0,
-   "x": false
-  },
-  {
-   "tag": "#indianews",
+   "tag": "#iranattack",
    "posts": 63,
-   "viewsPerHour": 275562,
-   "igLikes": 4000,
+   "viewsPerHour": 237729,
+   "igLikes": 0,
    "x": false
   },
   {
    "tag": "#ChatGPT",
    "posts": 4,
-   "viewsPerHour": 238947,
+   "viewsPerHour": 211649,
    "igLikes": 0,
    "x": false
   },
   {
-   "tag": "#youtubeshorts",
-   "posts": 18,
-   "viewsPerHour": 229502,
+   "tag": "#israel",
+   "posts": 59,
+   "viewsPerHour": 204557,
+   "igLikes": 5003,
+   "x": false
+  },
+  {
+   "tag": "#livenews",
+   "posts": 43,
+   "viewsPerHour": 206672,
    "igLikes": 0,
    "x": false
   },
   {
-   "tag": "#cuba",
-   "posts": 8,
-   "viewsPerHour": 14780,
-   "igLikes": 211926,
+   "tag": "#indianews",
+   "posts": 58,
+   "viewsPerHour": 202118,
+   "igLikes": 4018,
    "x": false
   },
   {
-   "tag": "#USA",
-   "posts": 10,
-   "viewsPerHour": 13355,
-   "igLikes": 211145,
+   "tag": "#IRGC",
+   "posts": 41,
+   "viewsPerHour": 201936,
+   "igLikes": 1236,
    "x": false
   },
   {
-   "tag": "#trendingnews",
-   "posts": 57,
-   "viewsPerHour": 117341,
-   "igLikes": 104390,
+   "tag": "#usisrael",
+   "posts": 52,
+   "viewsPerHour": 202270,
+   "igLikes": 0,
    "x": false
   },
   {
    "tag": "#entertainment",
    "posts": 15,
-   "viewsPerHour": 208258,
+   "viewsPerHour": 185234,
    "igLikes": 0,
+   "x": false
+  },
+  {
+   "tag": "#newyear2027",
+   "posts": 6,
+   "viewsPerHour": 174145,
+   "igLikes": 0,
+   "x": false
+  },
+  {
+   "tag": "#IranIsraelWar",
+   "posts": 41,
+   "viewsPerHour": 172050,
+   "igLikes": 0,
+   "x": false
+  },
+  {
+   "tag": "#donaldtrump",
+   "posts": 61,
+   "viewsPerHour": 147971,
+   "igLikes": 16091,
    "x": false
   },
   {
    "tag": "#pmmodi",
-   "posts": 9,
-   "viewsPerHour": 203968,
-   "igLikes": 0,
-   "x": false
-  },
-  {
-   "tag": "#Russia",
-   "posts": 12,
-   "viewsPerHour": 36855,
-   "igLikes": 156314,
-   "x": false
-  },
-  {
-   "tag": "#viralvideo",
-   "posts": 22,
-   "viewsPerHour": 188992,
-   "igLikes": 0,
-   "x": false
-  },
-  {
-   "tag": "#hindisamachar",
-   "posts": 93,
-   "viewsPerHour": 188371,
+   "posts": 23,
+   "viewsPerHour": 161497,
    "igLikes": 0,
    "x": false
   }
  ],
  "viral": [
   {
-   "title": "Syed Suhail | Bharat Ki Baat Batata Hoon | 1 जनवरी 2027 से क्या-क्या होगा सस्ता?  #shorts #ytshorts",
-   "channel": "NDTV India",
-   "url": "https://youtu.be/ED61xhwD3Ho",
-   "views": 421219,
-   "perHour": 55747,
-   "times": 40.2,
-   "hours": 8,
-   "short": true
+   "title": "Iran Attacks on Israel LIVE: ईरान का बदला! इजरायल में मची खलबली! चारों तरफ धुआं-धुआं... IRGC",
+   "channel": "Zee News",
+   "url": "https://youtu.be/kjdc_haZzK0",
+   "views": 27135,
+   "perHour": 27135,
+   "times": 14.7,
+   "hours": 1,
+   "short": false
   },
   {
-   "title": "New Year 2027: नए साल पर योगी की पुलिस का सख्त पहरा! #shorts #ndtvindia #viral",
-   "channel": "NDTV India",
-   "url": "https://youtu.be/k50fpbOYfo8",
-   "views": 365379,
-   "perHour": 50151,
-   "times": 36.1,
-   "hours": 7,
-   "short": true
-  },
-  {
-   "title": "Cyber Attack Breaking News LIVE:1 जनवरी को बैंक ग्राहकों को झटका! खाते में ZERO बैलेंस देख उड़े होश!",
+   "title": "U.S.-Israel strikes on Iran LIVE Updates: ईरान में हाहाकार | Khamenei Representatives Killed | Trump",
    "channel": "ABP NEWS",
-   "url": "https://youtu.be/sejpOuB0reo",
-   "views": 66061,
-   "perHour": 66061,
-   "times": 30.1,
+   "url": "https://youtu.be/gCiMvmEc9A0",
+   "views": 30116,
+   "perHour": 30116,
+   "times": 13.5,
    "hours": 1,
    "short": false
   },
@@ -540,271 +533,251 @@
    "title": "EP 2413:जब एक क़ातिल पत्नी ने कोर्ट को कैमिस्ट्री लैब बना दिया,कोर्ट रूम से LIVE एक क़त्ल का मुक़दमा",
    "channel": "Crime Tak",
    "url": "https://youtu.be/nSurvrgT73c",
-   "views": 406508,
-   "perHour": 16923,
-   "times": 16.3,
-   "hours": 24,
+   "views": 496846,
+   "perHour": 11838,
+   "times": 14.2,
+   "hours": 42,
    "short": false
-  },
-  {
-   "title": "1 January 2027 Breaking News LIVE: नए साल पर बदल गए ये नियम! | Rule Changes | Bank UPI | Loan | EMI",
-   "channel": "ABP NEWS",
-   "url": "https://youtu.be/I1ob4pt9mhs",
-   "views": 28290,
-   "perHour": 28290,
-   "times": 12.9,
-   "hours": 1,
-   "short": false
-  },
-  {
-   "title": "RBI to Issue New Notes: ₹100, ₹20 और ₹10 के नए फीचर्स वाले नोट जारी करेगा RBI | Top News Today",
-   "channel": "Aaj Tak",
-   "url": "https://youtu.be/GHYulh1cxx0",
-   "views": 7676,
-   "perHour": 7676,
-   "times": 14.3,
-   "hours": 1,
-   "short": true
-  },
-  {
-   "title": "Syed Suhail | Gold-Silver Rate: 2026 में सोना क्यों हुआ धड़ाम?आखिर किस वजह से गिरे दाम? #shorts",
-   "channel": "NDTV India",
-   "url": "https://youtu.be/i45ibKSE1LM",
-   "views": 113568,
-   "perHour": 16567,
-   "times": 11.9,
-   "hours": 7,
-   "short": true
   },
   {
    "title": "250 KILO Silver VANISHED in India Without A Single Clue! Crazy Jaipur Heist #shorts",
    "channel": "FactTechz",
    "url": "https://youtu.be/-O1g_3yIf1I",
-   "views": 16982462,
-   "perHour": 152973,
-   "times": 9.5,
-   "hours": 111,
+   "views": 17238195,
+   "perHour": 133666,
+   "times": 9.7,
+   "hours": 129,
    "short": true
   },
   {
-   "title": "Jayant Chaudhary News LIVE: NDA में जयंत चौधरी ने मचा दी खलबली, मांग ली इतनी सीटें! | BJP | RLD",
-   "channel": "ABP NEWS",
-   "url": "https://youtu.be/CGk0kXxolWs",
-   "views": 25338,
-   "perHour": 24226,
-   "times": 11,
+   "title": "कौन हैं IPS Shruti Srivastava, जिन पर Prayagraj में TGT PGT Protest कर रहे छात्रों ने बरसाए फूल?",
+   "channel": "The Lallantop",
+   "url": "https://youtu.be/3UPFJyGqp2A",
+   "views": 516528,
+   "perHour": 24991,
+   "times": 9.8,
+   "hours": 21,
+   "short": false
+  },
+  {
+   "title": "Iran Attacks on Israel LIVE: बिछ गई लाशें... ईरान ने लिया ऐसा बदला इजराइल मे भगदड़...Breaking",
+   "channel": "Zee News",
+   "url": "https://youtu.be/AgUihajtpT4",
+   "views": 22422,
+   "perHour": 18301,
+   "times": 9.9,
    "hours": 1,
    "short": false
   },
   {
-   "title": "Viral Video : खुदाई में मिले 30 चांदी के सिक्के और पुरानी चीज़ें, वीडियो चर्चा में #treasurefound",
-   "channel": "ABP NEWS",
-   "url": "https://youtu.be/CeW13vS94fc",
-   "views": 24059,
-   "perHour": 24059,
-   "times": 11,
+   "title": "Iran Missile Attack on Israel: ट्रंप के लिए बुरी खबर! ईरान ने मचा दी महातबाही! LIVE |Breaking",
+   "channel": "Zee News",
+   "url": "https://youtu.be/b2OAv5-LHz0",
+   "views": 17855,
+   "perHour": 17855,
+   "times": 9.7,
    "hours": 1,
-   "short": true
+   "short": false
   },
   {
-   "title": "UP Election में इस बार मायावती का क्या होगा, Vote Vibe के फाउंडर की राय",
-   "channel": "News Tak",
-   "url": "https://youtu.be/MveWZqVb33M",
-   "views": 36689,
-   "perHour": 3663,
-   "times": 10.3,
-   "hours": 10,
+   "title": "Kashmir में बड़ा Avalanche, Army Unit और एक पूरा गांव चपेट में आया !",
+   "channel": "Bharat Tak",
+   "url": "https://youtu.be/ApqsJWsvG3I",
+   "views": 453067,
+   "perHour": 9160,
+   "times": 9.9,
+   "hours": 49,
+   "short": false
+  },
+  {
+   "title": "US-Israel-Iran War News: अमेरिकी हमले में ईरान का अहम पुल तबाह | Khamenai | Top News | Aaj Tak",
+   "channel": "Aaj Tak",
+   "url": "https://youtu.be/Pm3yq4fAmZs",
+   "views": 6370,
+   "perHour": 6370,
+   "times": 10,
+   "hours": 1,
+   "short": false
+  },
+  {
+   "title": "Dubai Attack Breaking | दुबई हमले से भारतीय की मौत | US Israel Iran War | Drone Attack | Middle East",
+   "channel": "ABP NEWS",
+   "url": "https://youtu.be/b611foFOdzA",
+   "views": 71527,
+   "perHour": 19440,
+   "times": 8.7,
+   "hours": 4,
+   "short": false
+  },
+  {
+   "title": "Attack on Iran: America ने Mother of All Bomb से किया Iran पर भयंकर हमला!",
+   "channel": "Bharat Tak",
+   "url": "https://youtu.be/E2cd7WIjehs",
+   "views": 32518,
+   "perHour": 8061,
+   "times": 8.8,
+   "hours": 4,
+   "short": false
+  },
+  {
+   "title": "US-Israel-Iran War News: मिसाइल की फोटो पोस्ट कर ईरान ने अमेरिका को दी धमकी  | Top News",
+   "channel": "Aaj Tak",
+   "url": "https://youtu.be/AUSMJdZpLd4",
+   "views": 9677,
+   "perHour": 5381,
+   "times": 8.5,
+   "hours": 2,
    "short": false
   },
   {
    "title": "EP 2412: 27 साल से बस स्टॉप पर अपनी प्रेमिका का इंतज़ार,वीर-ज़ारा की LOVE STORY भी इसके आगे कुछ नहीं",
    "channel": "Crime Tak",
    "url": "https://youtu.be/IIgHIVWWnxM",
-   "views": 392420,
-   "perHour": 8172,
-   "times": 7.9,
-   "hours": 48,
+   "views": 414693,
+   "perHour": 6286,
+   "times": 7.6,
+   "hours": 66,
    "short": false
   },
   {
-   "title": "114 Rafale में BrahMos-NG क्यों नहीं लगेगा? France से आया बड़ा बयान !",
-   "channel": "Bharat Tak",
-   "url": "https://youtu.be/BtgzbPbzMaw",
-   "views": 106753,
-   "perHour": 8202,
-   "times": 7.8,
-   "hours": 13,
+   "title": "Russia on US Attack Iran LIVE: जंग के बीच रूस ने ईरान को दे दिया बाहुबली, उड़े परखच्चे? | Breaking",
+   "channel": "Zee News",
+   "url": "https://youtu.be/IZymofllqh8",
+   "views": 17342,
+   "perHour": 12401,
+   "times": 6.7,
+   "hours": 1,
    "short": false
   },
   {
-   "title": "Turkey ने निकाला S-400, क्या India भेजा गया Russian Defence System ?",
-   "channel": "Bharat Tak",
-   "url": "https://youtu.be/EX8RtRWPy94",
-   "views": 264557,
-   "perHour": 8135,
-   "times": 7.7,
-   "hours": 33,
-   "short": true
-  },
-  {
-   "title": "Akhilesh Priyanka  ने मीटिंग के बाद क्या कहा?   #shortsfeed",
-   "channel": "News Tak",
-   "url": "https://youtu.be/1G8tSIOLlhA",
-   "views": 138666,
-   "perHour": 2469,
-   "times": 6.9,
-   "hours": 56,
-   "short": true
+   "title": "US-Iran war: Mojtaba Khamenei पर Trump ने क्या दावा किया? | US-Israel Attack on Iran",
+   "channel": "The Lallantop",
+   "url": "https://youtu.be/gXXCDJ7xhVU",
+   "views": 22642,
+   "perHour": 14312,
+   "times": 5.6,
+   "hours": 2,
+   "short": false
   }
  ],
  "shorts": [
   {
+   "title": "lol! You Think Its Year 2027? haha NO! There is a MASSIVE TWIST #shorts",
+   "channel": "FactTechz",
+   "url": "https://youtu.be/h0EP6_2tAE8",
+   "views": 2190218,
+   "perHour": 274763,
+   "times": 1.2,
+   "hours": 8,
+   "short": true
+  },
+  {
    "title": "250 KILO Silver VANISHED in India Without A Single Clue! Crazy Jaipur Heist #shorts",
    "channel": "FactTechz",
    "url": "https://youtu.be/-O1g_3yIf1I",
-   "views": 16982462,
-   "perHour": 152973,
-   "times": 9.5,
-   "hours": 111,
+   "views": 17238195,
+   "perHour": 133666,
+   "times": 9.7,
+   "hours": 129,
+   "short": true
+  },
+  {
+   "title": "Why They Are BURNING Clothes in Space? The Dark Secret Of ‘Stars’ Moving in Sky! ISS #shorts",
+   "channel": "FactTechz",
+   "url": "https://youtu.be/KgrZ_osEWLg",
+   "views": 62327,
+   "perHour": 62327,
+   "times": 0,
+   "hours": 1,
    "short": true
   },
   {
    "title": "America ATTACKS Cuba 🇨🇺 But Why?",
    "channel": "Dhruv Rathee",
    "url": "https://youtu.be/6SqdOE1yri4",
-   "views": 4339508,
-   "perHour": 56089,
+   "views": 4478645,
+   "perHour": 46987,
    "times": 0.3,
-   "hours": 77,
-   "short": true
-  },
-  {
-   "title": "Syed Suhail | Bharat Ki Baat Batata Hoon | 1 जनवरी 2027 से क्या-क्या होगा सस्ता?  #shorts #ytshorts",
-   "channel": "NDTV India",
-   "url": "https://youtu.be/ED61xhwD3Ho",
-   "views": 421219,
-   "perHour": 55747,
-   "times": 40.2,
-   "hours": 8,
+   "hours": 95,
    "short": true
   },
   {
    "title": "She WARNED Us Back in 2012! Nobody Listened! 'Stop ChatGPT' Tweet - Explained #shorts",
    "channel": "FactTechz",
    "url": "https://youtu.be/aPOI5awQKCU",
-   "views": 2636891,
-   "perHour": 52715,
-   "times": 1.5,
-   "hours": 50,
+   "views": 2928554,
+   "perHour": 43086,
+   "times": 1.6,
+   "hours": 68,
    "short": true
   },
   {
    "title": "How ‘₹1’ Secretly Prevents 'Building Damages'! The SUPER Currency Law #shorts",
    "channel": "FactTechz",
    "url": "https://youtu.be/Voe7uT76rwY",
-   "views": 1367102,
-   "perHour": 52708,
-   "times": 0.8,
-   "hours": 26,
-   "short": true
-  },
-  {
-   "title": "New Year 2027: नए साल पर योगी की पुलिस का सख्त पहरा! #shorts #ndtvindia #viral",
-   "channel": "NDTV India",
-   "url": "https://youtu.be/k50fpbOYfo8",
-   "views": 365379,
-   "perHour": 50151,
-   "times": 36.1,
-   "hours": 7,
+   "views": 1543612,
+   "perHour": 35173,
+   "times": 0.9,
+   "hours": 44,
    "short": true
   },
   {
    "title": "lol! Your 'Cooking Oil' Will Now Power AIRPLANES in India! SAF Fuel #shorts",
    "channel": "FactTechz",
    "url": "https://youtu.be/0xEuQXpPtjg",
-   "views": 6090115,
-   "perHour": 28051,
+   "views": 6140613,
+   "perHour": 26124,
    "times": 3.4,
-   "hours": 217,
+   "hours": 235,
    "short": true
   },
   {
-   "title": "Viral Video : खुदाई में मिले 30 चांदी के सिक्के और पुरानी चीज़ें, वीडियो चर्चा में #treasurefound",
-   "channel": "ABP NEWS",
-   "url": "https://youtu.be/CeW13vS94fc",
-   "views": 24059,
-   "perHour": 24059,
-   "times": 11,
-   "hours": 1,
+   "title": "Why Bathroom is A 'HUGE Problem' in Vande Bharat Trains in India? #shorts",
+   "channel": "FactTechz",
+   "url": "https://youtu.be/J9dlTRV0V3M",
+   "views": 3844304,
+   "perHour": 20579,
+   "times": 2.2,
+   "hours": 187,
    "short": true
   },
   {
    "title": "Forget BULLET Train, THIS Is India’s REAL God Level Achievement! 2nd Rank Freight #shorts",
    "channel": "FactTechz",
    "url": "https://youtu.be/kkqn7bS9pxE",
-   "views": 2053400,
-   "perHour": 23596,
+   "views": 2124071,
+   "perHour": 20235,
    "times": 1.2,
-   "hours": 87,
+   "hours": 105,
+   "short": true
+  },
+  {
+   "title": "How 50 Year Old 'MONSTERS' Power India's Railways! Power of Diesel Engines #shorts",
+   "channel": "FactTechz",
+   "url": "https://youtu.be/NNKYR6e3Ctc",
+   "views": 1895526,
+   "perHour": 18059,
+   "times": 1.1,
+   "hours": 105,
    "short": true
   }
  ],
  "instagram": [
   {
-   "title": "In less than a day, Cuba and the U.S. went from a tense standoff to cutting diplomatic ties. ",
-   "url": "https://www.instagram.com/p/DhhNVoWGDHK/",
-   "likes": 211145,
-   "comments": 1403,
-   "reel": false,
-   "hours": 83
-  },
-  {
-   "title": "🚨 RUSSIA MEIN PHIR BADH RAHA HAI COVID KA KHATRA!",
-   "url": "https://www.instagram.com/p/DhcTuE_SaUe/",
-   "likes": 95995,
-   "comments": 696,
-   "reel": false,
-   "hours": 129
-  },
-  {
    "title": "Dr. Homi Jehangir Bhabha 🇮🇳 — The visionary scientist who helped India build the foundation of its nuclear independence.",
    "url": "https://www.instagram.com/p/DhNsg5XxZVs/",
-   "likes": 68063,
-   "comments": 760,
+   "likes": 68225,
+   "comments": 762,
    "reel": false,
-   "hours": 265
+   "hours": 283
   },
   {
-   "title": "क्या रूस अपनी घटती आबादी को बढ़ाने के लिए विदेशी पुरुषों को शादी और परिवार बसाने के लिए आर्थिक प्रोत्साहन दे रहा है? 🇷🇺",
-   "url": "https://www.instagram.com/p/DhPpQjONebT/",
-   "likes": 60319,
-   "comments": 2667,
+   "title": "कश्मीर के बर्फीले तूफ़ान ने उजाड़ दिया हँसता-खेलता परिवार ! पोते की मौत के सदमे में दादी ने भी तोड़ा दम",
+   "url": "https://www.instagram.com/p/DhhvMMQSD6a/",
+   "likes": 15531,
+   "comments": 646,
    "reel": false,
-   "hours": 247
-  },
-  {
-   "title": "\"अगर इंसान होता तो हिंदू धर्म चुनता!\"— एलन मस्क के Grok AI के जवाब से सोशल मीडिया पर छिड़ी बहस 🤖🕉️",
-   "url": "https://www.instagram.com/p/DhiQN6bmNj1/",
-   "likes": 24524,
-   "comments": 1209,
-   "reel": false,
-   "hours": 73
-  },
-  {
-   "title": "मध्य प्रदेश के पन्ना जिले से दोस्ती की एक ऐसी कहानी सामने आई है, जिसने लोगों का दिल जीत लिया है। देवगांव के रहने वाले दो बचपन के दोस्तों की ",
-   "url": "https://www.instagram.com/p/DhkEhpMRC3M/",
-   "likes": 21401,
-   "comments": 383,
-   "reel": false,
-   "hours": 56
-  },
-  {
-   "title": "A fake TIME magazine cover branding President Donald Trump the “Traitor of the Century” has gone viral as his administration faces mounting ",
-   "url": "https://www.instagram.com/p/Dhj2MXaBFzY/",
-   "likes": 12028,
-   "comments": 743,
-   "reel": false,
-   "hours": 59
+   "hours": 96
   }
  ],
  "ours": [
@@ -848,65 +821,65 @@
   {
    "id": "colon",
    "name": "नाम: फिर बात वाला title",
-   "lift": 1.38,
-   "videos": 312
-  },
-  {
-   "id": "number",
-   "name": "title में संख्या",
-   "lift": 1.1,
-   "videos": 172
+   "lift": 1.11,
+   "videos": 337
   },
   {
    "id": "question",
    "name": "सवाल वाला title",
    "lift": 1,
-   "videos": 191
+   "videos": 166
   },
   {
-   "id": "hashtag",
-   "name": "title में hashtag",
-   "lift": 1,
-   "videos": 151
+   "id": "number",
+   "name": "title में संख्या",
+   "lift": 0.9,
+   "videos": 136
   },
   {
    "id": "short",
    "name": "60 अक्षर से छोटा title",
-   "lift": 0.73,
-   "videos": 203
+   "lift": 0.9,
+   "videos": 169
+  },
+  {
+   "id": "hashtag",
+   "name": "title में hashtag",
+   "lift": 0.9,
+   "videos": 116
   }
  ],
  "competitors": [
   {
    "name": "Aaj Tak",
    "subs": 75800000,
-   "normal": 535,
+   "normal": 634,
    "unit": "views/hour",
-   "shorts": 80,
+   "shorts": 65,
    "best": {
-    "title": "Mahhi Vij Father Last Rites: पिता को माही विज ने दी अंतिम विदाई #dipakchauhan #mumbai #aajtak",
+    "title": "US-Israel-Iran War News: सऊदी अरब एयरलाइंस ने बंद की उड़ानें | Trump | Top News | Aaj Tak",
     "channel": "Aaj Tak",
-    "url": "https://youtu.be/_RQmF77b6bY",
-    "views": 21269,
-    "perHour": 17880,
-    "times": 33.4,
+    "url": "https://youtu.be/FTjxOnXhfyU",
+    "views": 7230,
+    "perHour": 6622,
+    "times": 10.4,
     "hours": 1,
-    "short": true
+    "short": false
    }
   },
   {
    "name": "ABP NEWS",
    "subs": 51600000,
-   "normal": 2197,
+   "normal": 2238,
    "unit": "views/hour",
-   "shorts": 67,
+   "shorts": 27,
    "best": {
-    "title": "Cyber Attack Breaking News LIVE:1 जनवरी को बैंक ग्राहकों को झटका! खाते में ZERO बैलेंस देख उड़े होश!",
+    "title": "U.S.-Israel strikes on Iran LIVE Updates: ईरान में हाहाकार | Khamenei Representatives Killed | Trump",
     "channel": "ABP NEWS",
-    "url": "https://youtu.be/sejpOuB0reo",
-    "views": 66061,
-    "perHour": 66061,
-    "times": 30.1,
+    "url": "https://youtu.be/gCiMvmEc9A0",
+    "views": 30116,
+    "perHour": 30116,
+    "times": 13.5,
     "hours": 1,
     "short": false
    }
@@ -914,180 +887,180 @@
   {
    "name": "Zee News",
    "subs": 42500000,
-   "normal": 56,
+   "normal": 1843,
    "unit": "views/hour",
-   "shorts": 72,
+   "shorts": 67,
    "best": {
-    "title": "Jammu Kashmir Weather News LIVE: भाग रहे थे लोग तभी आया भयानक बवंडर 65 लोगों की मौत... देखें वीडियो",
+    "title": "Iran Attacks on Israel LIVE: ईरान का बदला! इजरायल में मची खलबली! चारों तरफ धुआं-धुआं... IRGC",
     "channel": "Zee News",
-    "url": "https://youtu.be/zQsoxtsMR2I",
-    "views": 32011,
-    "perHour": 1582,
-    "times": 28.3,
-    "hours": 20,
+    "url": "https://youtu.be/kjdc_haZzK0",
+    "views": 27135,
+    "perHour": 27135,
+    "times": 14.7,
+    "hours": 1,
     "short": false
    }
   },
   {
    "name": "NDTV India",
    "subs": 27800000,
-   "normal": 1388,
+   "normal": 1585,
    "unit": "views/hour",
-   "shorts": 58,
+   "shorts": 59,
    "best": {
-    "title": "Syed Suhail | Bharat Ki Baat Batata Hoon | 1 जनवरी 2027 से क्या-क्या होगा सस्ता?  #shorts #ytshorts",
+    "title": "Middle East War: Iran में फंसे भारतीयों को PM Modi का संदेश। Iran-America। Trump। Khamenei",
     "channel": "NDTV India",
-    "url": "https://youtu.be/ED61xhwD3Ho",
-    "views": 421219,
-    "perHour": 55747,
-    "times": 40.2,
-    "hours": 8,
+    "url": "https://youtu.be/T16Q7yk_UY4",
+    "views": 6871,
+    "perHour": 6871,
+    "times": 4.3,
+    "hours": 1,
     "short": true
    }
   },
   {
    "name": "The Lallantop",
    "subs": 35100000,
-   "normal": 5073,
+   "normal": 2555,
    "unit": "views/hour",
-   "shorts": 18,
+   "shorts": 20,
    "best": {
-    "title": "Gurez Avalanche से भयानक तबाही, हालात बताते हुए रो पड़े MLA Nazeer Ahmad Gurezi | J&K Snowfall",
+    "title": "कौन हैं IPS Shruti Srivastava, जिन पर Prayagraj में TGT PGT Protest कर रहे छात्रों ने बरसाए फूल?",
     "channel": "The Lallantop",
-    "url": "https://youtu.be/ymI9ICoJQug",
-    "views": 913146,
-    "perHour": 37883,
-    "times": 7.5,
-    "hours": 24,
+    "url": "https://youtu.be/3UPFJyGqp2A",
+    "views": 516528,
+    "perHour": 24991,
+    "times": 9.8,
+    "hours": 21,
     "short": false
    }
   },
   {
    "name": "News Tak",
    "subs": 12200000,
-   "normal": 356,
+   "normal": 318,
    "unit": "views/hour",
-   "shorts": 20,
+   "shorts": 24,
    "best": {
-    "title": "UP Election में इस बार मायावती का क्या होगा, Vote Vibe के फाउंडर की राय",
+    "title": "UP Election में किसका पलड़ा भारी? प्रभु चावला की राय",
     "channel": "News Tak",
-    "url": "https://youtu.be/MveWZqVb33M",
-    "views": 36689,
-    "perHour": 3663,
-    "times": 10.3,
-    "hours": 10,
+    "url": "https://youtu.be/l_fzngMsmww",
+    "views": 23928,
+    "perHour": 6035,
+    "times": 19,
+    "hours": 4,
     "short": false
    }
   },
   {
    "name": "Bharat Tak",
    "subs": 7490000,
-   "normal": 1051,
+   "normal": 921,
    "unit": "views/hour",
-   "shorts": 24,
+   "shorts": 18,
    "best": {
     "title": "Kashmir में बड़ा Avalanche, Army Unit और एक पूरा गांव चपेट में आया !",
     "channel": "Bharat Tak",
     "url": "https://youtu.be/ApqsJWsvG3I",
-    "views": 421307,
-    "perHour": 13368,
-    "times": 12.7,
-    "hours": 32,
+    "views": 453067,
+    "perHour": 9160,
+    "times": 9.9,
+    "hours": 49,
     "short": false
    }
   },
   {
    "name": "Crime Tak",
    "subs": 13600000,
-   "normal": 1040,
+   "normal": 832,
    "unit": "views/hour",
    "shorts": 4,
    "best": {
-    "title": "EP 2413:जब एक क़ातिल पत्नी ने कोर्ट को कैमिस्ट्री लैब बना दिया,कोर्ट रूम से LIVE एक क़त्ल का मुक़दमा",
+    "title": "EP 2414: क्राइम की वो कहानियां जो कॉमेडी बन गईं, नए साल के पहले दिन गुदगुदने वाली क्राइम कहानियां",
     "channel": "Crime Tak",
-    "url": "https://youtu.be/nSurvrgT73c",
-    "views": 406508,
-    "perHour": 16923,
-    "times": 16.3,
-    "hours": 24,
+    "url": "https://youtu.be/R6pgqNg7I4k",
+    "views": 256976,
+    "perHour": 14301,
+    "times": 17.2,
+    "hours": 18,
     "short": false
    }
   },
   {
    "name": "Nitish Rajput",
-   "subs": 8730000,
-   "normal": 10257647,
+   "subs": 8740000,
+   "normal": 10261447,
    "unit": "views",
    "shorts": 0,
    "best": {
     "title": "Planning Of Article 370 Removal",
     "channel": "Nitish Rajput",
     "url": "https://youtu.be/3wCnVvdrqy8",
-    "views": 46377346,
-    "perHour": 1894,
+    "views": 46381120,
+    "perHour": 1893,
     "times": 4.5,
-    "hours": 24481,
+    "hours": 24499,
     "short": false
    }
   },
   {
    "name": "Dhruv Rathee",
    "subs": 33500000,
-   "normal": 13176952,
+   "normal": 13177461,
    "unit": "views",
    "shorts": 30,
    "best": {
     "title": "Why Are You ALWAYS Tired? | India's Vitamin D & B12 Crisis | Jaago Grahak Jaago | Dhruv Rathee",
     "channel": "Dhruv Rathee",
     "url": "https://youtu.be/vzlK59IG5K4",
-    "views": 28364888,
-    "perHour": 13903,
+    "views": 28390740,
+    "perHour": 13794,
     "times": 2.2,
-    "hours": 2040,
+    "hours": 2058,
     "short": false
    }
   },
   {
    "name": "FactTechz",
    "subs": 21800000,
-   "normal": 1783336,
+   "normal": 1785630,
    "unit": "views",
    "shorts": 90,
    "best": {
     "title": "250 KILO Silver VANISHED in India Without A Single Clue! Crazy Jaipur Heist #shorts",
     "channel": "FactTechz",
     "url": "https://youtu.be/-O1g_3yIf1I",
-    "views": 16982462,
-    "perHour": 152973,
-    "times": 9.5,
-    "hours": 111,
+    "views": 17238195,
+    "perHour": 133666,
+    "times": 9.7,
+    "hours": 129,
     "short": true
    }
   },
   {
    "name": "Abhi and Niyu",
    "subs": 6640000,
-   "normal": 668543,
+   "normal": 668609,
    "unit": "views",
    "shorts": 36,
    "best": {
     "title": "Mystery of Indus Valley Civilization explained | Abhi and Niyu",
     "channel": "Abhi and Niyu",
     "url": "https://youtu.be/Es_VAOsNrUQ",
-    "views": 2447622,
-    "perHour": 1157,
+    "views": 2447950,
+    "perHour": 1148,
     "times": 3.7,
-    "hours": 2115,
+    "hours": 2133,
     "short": false
    }
   }
  ],
  "advice": [
-  "नाम: फिर बात वाला title वाले videos अपने channel के बाकी videos से 1.38 गुना चले (312 videos पर मापा गया)।",
-  "“250 KILO Silver VANISHED in India Without A Single Clue! Cra” की तरह mystery और heist वाले Shorts का title हमेशा 'स्थान + मुख्य घटना' के colon प्रारूप में रखें, जिससे CTR बढ़ता है।",
-  "“EP 2413:जब एक क़ातिल पत्नी ने कोर्ट को कैमिस्ट्री लैब बना दि” की तरह केस स्टडी के वीडियो में शुरुआती 3 सेकंड के hook में ही सबसे चौंकाने वाला कानूनी या साइंटिफिक ट्विस्ट बताएं।",
-  "“Plane Ke Pahiyon Ke Beech 10 Ghante, −60°C Mein Kaise Bacha?” जैसे Survival की कहानियों में thumbnail पर व्यक्ति की real photo और अकल्पनीय स्थिति का Visual Element जोड़ें।",
-  "“A toilet with a hidden secret underneath! Police in Gujarat’” जैसे गुप्त ठिकानों वाले क्राइम केस के शीर्षक में 'रहस्यमयी स्थान + स्थान का नाम' लिखकर दर्शकों की जिज्ञासा जगाएं।",
-  "“Syed Suhail | Bharat Ki Baat Batata Hoon | 1 जनवरी 2027 से क” की तरह नीतिगत बदलावों वाले Shorts में आम नागरिक के सीधे फायदे या नुकसान को पहले फ्रेम में highlight करें।"
+  "नाम: फिर बात वाला title वाले videos अपने channel के बाकी videos से 1.11 गुना चले (337 videos पर मापा गया)।",
+  "“250 KILO Silver VANISHED in India Without A Single Clue! Cra”: Shorts में '250 Kilo Silver' जैसे बड़े नंबर्स का इस्तेमाल करें, यह दर्शकों को तुरंत हुक करता है और वीडियो को वायरल बनाता है।",
+  "“Iran Attacks on Israel LIVE: ईरान का बदला! इजरायल में मची खल”: थंबनेल में 'धुआं-धुआं' जैसे विजुअल्स और 'ईरान का बदला' जैसा सस्पेंस भरा टाइटल रखें, जिससे क्लिक-थ्रू रेट (CTR) बढ़ेगा।",
+  "“EP 2413:जब एक क़ातिल पत्नी ने कोर्ट को कैमिस्ट्री लैब बना दि”: क्राइम स्टोरी में 'कोर्ट रूम' और 'कैमिस्ट्री लैब' जैसे शब्दों का प्रयोग करें, यह दर्शकों के बीच सस्पेंस और जिज्ञासा पैदा करता है।",
+  "“CM Yogi: \"जनवरी से राशन के साथ-साथ नमक और तेल भी मिलेगा\"”: सरकारी योजनाओं पर वीडियो बनाते समय 'जनवरी से क्या बदलेगा' जैसे सीधे सवाल का इस्तेमाल करें, यह दर्शकों को महत्वपूर्ण जानकारी के लिए रोकता है।",
+  "“कश्मीर के बर्फीले तूफ़ान ने उजाड़ दिया हँसता-खेलता परिवार ! ”: मानवीय संवेदनाओं वाली खबरों में 'उजड़ गया परिवार' जैसे इमोशनल हुक का उपयोग करें, इससे कमेंट्स और शेयर की संख्या में वृद्धि होती है।"
  ]
 }

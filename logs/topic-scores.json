@@ -1,200 +1,200 @@
 {
- "at": "2027-01-01T15:33:10.238Z",
- "model": "gemini-4-hydrogen",
+ "at": "2027-01-02T09:31:57.761Z",
+ "model": "gemini-4-helium",
  "topics": [
   {
-   "topic": "तारिक रहमान: 17 साल के वनवास से बांग्लादेश की सत्ता और पीएम मोदी को नए साल का बड़ा संदेश",
+   "topic": "ईरान जंग और 'मदर ऑफ ऑल बॉम्ब्स': होर्मुज संकट से भारत की 194 उड़ानें क्यों रुकीं?",
    "category": "news",
    "scores": {
-    "trending": 22,
-    "audience": 21,
+    "trending": 24,
+    "audience": 22,
     "story": 16,
     "information": 13,
     "freshness": 14
    },
-   "total": 86,
+   "total": 89,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "RBI के नए ₹10, ₹20 और ₹100 के नोट: पुराने नोटों का क्या होगा और 2027 में क्यों बदल रहे हैं फीचर्स?",
+   "topic": "गुरेज घाटी बर्फीला तूफान: 6 गांव दबे, माइनस तापमान में सेना का रेस्क्यू ऑपरेशन",
    "category": "news",
-   "scores": {
-    "trending": 23,
-    "audience": 22,
-    "story": 14,
-    "information": 13,
-    "freshness": 13
-   },
-   "total": 85,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "जयपुर: बिना किसी सुराग के 250 किलो चांदी गायब होने की रहस्यमयी चोरी",
-   "category": "viral",
    "scores": {
     "trending": 21,
     "audience": 22,
-    "story": 18,
-    "information": 11,
-    "freshness": 13
+    "story": 16,
+    "information": 12,
+    "freshness": 14
    },
    "total": 85,
    "band": "very high",
    "note": ""
   },
   {
-   "topic": "CRPF का 48 साल का ऐतिहासिक रिकॉर्ड: 2026 में ऑपरेशन के दौरान एक भी जवान शहीद क्यों नहीं हुआ?",
-   "category": "news",
-   "scores": {
-    "trending": 18,
-    "audience": 23,
-    "story": 16,
-    "information": 13,
-    "freshness": 14
-   },
-   "total": 84,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "नोएडा: लग्जरी सुपरनोवा टॉवर से चल रहे 50 लाख के इंटरनेशनल स्कैम का पर्दाफाश",
+   "topic": "जयपुर में 250 किलो चांदी की सनसनीखेज चोरी: बिना एक सुराग कैसे गायब हुआ भारी खज़ाना?",
    "category": "viral",
-   "scores": {
-    "trending": 20,
-    "audience": 21,
-    "story": 17,
-    "information": 12,
-    "freshness": 14
-   },
-   "total": 84,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "प्लेन के पहियों में -60°C पर 10 घंटे: बिना ऑक्सीजन के इंसान जिंदा कैसे बच गया?",
-   "category": "facts",
    "scores": {
     "trending": 19,
-    "audience": 23,
-    "story": 18,
-    "information": 14,
-    "freshness": 10
-   },
-   "total": 84,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "एयर इंडिया फ्लाइट 855: 1 जनवरी 1978 की वो रात, जब एक छोटे मीटर ने 213 जानें ले लीं",
-   "category": "history",
-   "scores": {
-    "trending": 15,
     "audience": 22,
-    "story": 19,
-    "information": 14,
-    "freshness": 13
-   },
-   "total": 83,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "कैमरे में पहली बार कैद हुई धरती के फटने की लाइव तस्वीर: सीधी दरार की जगह मुड़ क्यों गई जमीन?",
-   "category": "facts",
-   "scores": {
-    "trending": 15,
-    "audience": 21,
     "story": 17,
-    "information": 14,
+    "information": 11,
     "freshness": 13
    },
-   "total": 80,
+   "total": 82,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "सत्येंद्र नाथ बोस: एक रिजेक्टेड पेपर से ब्रह्मांड के आधे कणों पर नाम लिखवाने की कहानी",
-   "category": "history",
-   "scores": {
-    "trending": 14,
-    "audience": 21,
-    "story": 18,
-    "information": 14,
-    "freshness": 12
-   },
-   "total": 79,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "ललित नारायण मिश्र हत्याकांड: 2 जनवरी 1975 के समस्तीपुर धमाके का 40 साल पुराना राज़",
-   "category": "history",
-   "scores": {
-    "trending": 14,
-    "audience": 21,
-    "story": 18,
-    "information": 13,
-    "freshness": 13
-   },
-   "total": 79,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "रानी चेन्नम्मा: 1857 से 33 साल पहले अंग्रेजों को हराने वाली कित्तूर की रानी और अपनों की गद्दारी",
-   "category": "history",
-   "scores": {
-    "trending": 16,
-    "audience": 22,
-    "story": 18,
-    "information": 13,
-    "freshness": 10
-   },
-   "total": 79,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "शांति स्वरूप भटनागर: करोड़ों का इनाम ठुकराकर भारत में 12 रिसर्च लैब खड़ी करने वाला वैज्ञानिक",
-   "category": "history",
-   "scores": {
-    "trending": 12,
-    "audience": 20,
-    "story": 17,
-    "information": 14,
-    "freshness": 14
-   },
-   "total": 77,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "गायघाट: हथियारों की गुप्त डील पर पुलिस का छापा, बैंक लूट केस समेत 7 आरोपी दबोचे",
+   "topic": "पटना का दिलीप सिंह हत्याकांड: सुबह-सुबह पुलिस घेराबंदी और एनकाउंटर की पूरी कहानी",
    "category": "viral",
    "scores": {
-    "trending": 15,
-    "audience": 20,
+    "trending": 18,
+    "audience": 21,
     "story": 16,
     "information": 11,
-    "freshness": 14
+    "freshness": 13
+   },
+   "total": 79,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "ललित नारायण मिश्र हत्याकांड: 2 जनवरी 1975 का समस्तीपुर धमाका और 39 साल का रहस्य",
+   "category": "history",
+   "scores": {
+    "trending": 10,
+    "audience": 22,
+    "story": 18,
+    "information": 13,
+    "freshness": 13
    },
    "total": 76,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "बदायूं: लूट के बाद पुलिस से मुठभेड़, आधी रात को कैसे पकड़े गए दोनों बदमाश?",
+   "topic": "बेतिया ठेकेदार हत्याकांड: CCTV में कैद वारदात और पुलिस की तलाश की इनसाइड स्टोरी",
    "category": "viral",
    "scores": {
-    "trending": 14,
-    "audience": 19,
+    "trending": 17,
+    "audience": 20,
+    "story": 15,
+    "information": 10,
+    "freshness": 13
+   },
+   "total": 75,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "नोएडा के सुपरनोवा टावर का इंटरनेशनल स्कैम: लग्जरी ऑफिस की आड़ में कैसे चला खेल?",
+   "category": "viral",
+   "scores": {
+    "trending": 16,
+    "audience": 21,
     "story": 16,
-    "information": 11,
+    "information": 10,
+    "freshness": 12
+   },
+   "total": 75,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "ज़ॉम्बी फंगस (Ophiocordyceps): वो पैरासाइट जो चींटियों का दिमाग हैक कर लेता है",
+   "category": "facts",
+   "scores": {
+    "trending": 13,
+    "audience": 20,
+    "story": 16,
+    "information": 14,
+    "freshness": 11
+   },
+   "total": 74,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "56 साल बाद परिसीमन आयोग की वापसी: 1971 पर जमी लोकसभा सीटों का पूरा सच",
+   "category": "news",
+   "scores": {
+    "trending": 14,
+    "audience": 18,
+    "story": 14,
+    "information": 14,
     "freshness": 13
    },
    "total": 73,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "अमेरिका में AI पर सबसे सख्त कानून: OpenAI और Google से लेकर चीन की चिप जंग तक",
+   "category": "news",
+   "scores": {
+    "trending": 16,
+    "audience": 17,
+    "story": 13,
+    "information": 13,
+    "freshness": 13
+   },
+   "total": 72,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "वीरपांड्या कट्टबोम्मन: 1857 से 58 साल पहले अंग्रेजों से टकराने वाला पहला योद्धा",
+   "category": "history",
+   "scores": {
+    "trending": 9,
+    "audience": 21,
+    "story": 18,
+    "information": 12,
+    "freshness": 12
+   },
+   "total": 72,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "नासा का आर्टेमिस III: 55 साल बाद चांद पर लौटने वाले महा-रॉकेट के टेस्ट का सच",
+   "category": "facts",
+   "scores": {
+    "trending": 15,
+    "audience": 17,
+    "story": 14,
+    "information": 14,
+    "freshness": 12
+   },
+   "total": 72,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "कूनो में मादा चीते का करिश्मा: पहले दो, अब एक साथ पांच शावकों के जन्म की कहानी",
+   "category": "news",
+   "scores": {
+    "trending": 13,
+    "audience": 19,
+    "story": 15,
+    "information": 12,
+    "freshness": 12
+   },
+   "total": 71,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "सलीमा सुल्तान बेगम: अकबर की वो रहस्यमयी बेगम, जिसने बगावत के बीच मुगल सल्तनत बचाई",
+   "category": "history",
+   "scores": {
+    "trending": 13,
+    "audience": 19,
+    "story": 15,
+    "information": 12,
+    "freshness": 11
+   },
+   "total": 70,
    "band": "if needed",
    "note": ""
   }
