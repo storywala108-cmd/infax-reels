@@ -1,43 +1,15 @@
 {
- "at": "2027-01-02T09:31:57.761Z",
- "model": "gemini-4-helium",
+ "at": "2027-01-02T16:09:29.998Z",
+ "model": "gemini-4-hydrogen",
  "topics": [
   {
-   "topic": "ईरान जंग और 'मदर ऑफ ऑल बॉम्ब्स': होर्मुज संकट से भारत की 194 उड़ानें क्यों रुकीं?",
+   "topic": "मोजतबा ख़ामेनेई और तेहरान का बंकर: ईरान-अमेरिका जंग के सबसे बड़े सस्पेंस का सच",
    "category": "news",
    "scores": {
-    "trending": 24,
-    "audience": 22,
+    "trending": 23,
+    "audience": 20,
     "story": 16,
-    "information": 13,
-    "freshness": 14
-   },
-   "total": 89,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "गुरेज घाटी बर्फीला तूफान: 6 गांव दबे, माइनस तापमान में सेना का रेस्क्यू ऑपरेशन",
-   "category": "news",
-   "scores": {
-    "trending": 21,
-    "audience": 22,
-    "story": 16,
-    "information": 12,
-    "freshness": 14
-   },
-   "total": 85,
-   "band": "very high",
-   "note": ""
-  },
-  {
-   "topic": "जयपुर में 250 किलो चांदी की सनसनीखेज चोरी: बिना एक सुराग कैसे गायब हुआ भारी खज़ाना?",
-   "category": "viral",
-   "scores": {
-    "trending": 19,
-    "audience": 22,
-    "story": 17,
-    "information": 11,
+    "information": 10,
     "freshness": 13
    },
    "total": 82,
@@ -45,26 +17,68 @@
    "note": ""
   },
   {
-   "topic": "पटना का दिलीप सिंह हत्याकांड: सुबह-सुबह पुलिस घेराबंदी और एनकाउंटर की पूरी कहानी",
+   "topic": "जयपुर में 250 किलो चांदी की चोरी: घर के नीचे सुरंग खोदकर हुई सबसे अनोखी डकैती का सच",
    "category": "viral",
    "scores": {
-    "trending": 18,
-    "audience": 21,
-    "story": 16,
+    "trending": 21,
+    "audience": 22,
+    "story": 18,
     "information": 11,
-    "freshness": 13
+    "freshness": 9
    },
-   "total": 79,
+   "total": 81,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "ललित नारायण मिश्र हत्याकांड: 2 जनवरी 1975 का समस्तीपुर धमाका और 39 साल का रहस्य",
+   "topic": "अमेरिकी रिपोर्ट में भारत का ज़िक्र: ईरान के किस सीक्रेट ऑपरेशन को नाकाम करने का दावा",
+   "category": "news",
+   "scores": {
+    "trending": 18,
+    "audience": 20,
+    "story": 16,
+    "information": 10,
+    "freshness": 14
+   },
+   "total": 78,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "ललित नारायण मिश्र हत्याकांड: 2 जनवरी 1975 को समस्तीपुर स्टेशन पर हुए धमाके का 39 साल लंबा रहस्य",
    "category": "history",
    "scores": {
     "trending": 10,
-    "audience": 22,
+    "audience": 21,
+    "story": 19,
+    "information": 13,
+    "freshness": 14
+   },
+   "total": 77,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "सरदार मोहन सिंह और कैंपा कोला: कोका-कोला को भारत लाने वाले साम्राज्य के डूबने की कहानी",
+   "category": "history",
+   "scores": {
+    "trending": 14,
+    "audience": 20,
     "story": 18,
+    "information": 12,
+    "freshness": 13
+   },
+   "total": 77,
+   "band": "high",
+   "note": ""
+  },
+  {
+   "topic": "विक्रम मिसरी: 3 प्रधानमंत्रियों के दफ्तर से भारत के एडिशनल NSA बनने की कहानी",
+   "category": "news",
+   "scores": {
+    "trending": 16,
+    "audience": 19,
+    "story": 15,
     "information": 13,
     "freshness": 13
    },
@@ -73,50 +87,64 @@
    "note": ""
   },
   {
-   "topic": "बेतिया ठेकेदार हत्याकांड: CCTV में कैद वारदात और पुलिस की तलाश की इनसाइड स्टोरी",
-   "category": "viral",
-   "scores": {
-    "trending": 17,
-    "audience": 20,
-    "story": 15,
-    "information": 10,
-    "freshness": 13
-   },
-   "total": 75,
-   "band": "high",
-   "note": ""
-  },
-  {
-   "topic": "नोएडा के सुपरनोवा टावर का इंटरनेशनल स्कैम: लग्जरी ऑफिस की आड़ में कैसे चला खेल?",
+   "topic": "पटना में छात्र हत्याकांड की साज़िश: दोस्तों ने गोली मारकर ट्रक के नीचे फेंका, ऐसे खुली पुलिस के सामने पोल",
    "category": "viral",
    "scores": {
     "trending": 16,
-    "audience": 21,
-    "story": 16,
+    "audience": 20,
+    "story": 17,
     "information": 10,
-    "freshness": 12
+    "freshness": 13
    },
-   "total": 75,
+   "total": 76,
    "band": "high",
    "note": ""
   },
   {
-   "topic": "ज़ॉम्बी फंगस (Ophiocordyceps): वो पैरासाइट जो चींटियों का दिमाग हैक कर लेता है",
-   "category": "facts",
+   "topic": "जॉर्जिया मेलोनी और ट्रंप का टकराव: ईरान-क्यूबा हमलों पर यूरोप की इमरजेंसी बैठक का सच",
+   "category": "news",
    "scores": {
-    "trending": 13,
-    "audience": 20,
-    "story": 16,
-    "information": 14,
-    "freshness": 11
+    "trending": 18,
+    "audience": 17,
+    "story": 15,
+    "information": 11,
+    "freshness": 13
    },
    "total": 74,
    "band": "if needed",
    "note": ""
   },
   {
-   "topic": "56 साल बाद परिसीमन आयोग की वापसी: 1971 पर जमी लोकसभा सीटों का पूरा सच",
+   "topic": "यूपी में सपा-कांग्रेस गठबंधन का पेंच: चुनाव से पहले मतभेदों की असली कहानी",
    "category": "news",
+   "scores": {
+    "trending": 19,
+    "audience": 18,
+    "story": 13,
+    "information": 11,
+    "freshness": 12
+   },
+   "total": 73,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "वीरपांड्या कट्टबोम्मन: 1857 से 60 साल पहले अंग्रेजों को ललकारने वाले तमिल राजा की कहानी",
+   "category": "history",
+   "scores": {
+    "trending": 10,
+    "audience": 19,
+    "story": 18,
+    "information": 13,
+    "freshness": 13
+   },
+   "total": 73,
+   "band": "if needed",
+   "note": ""
+  },
+  {
+   "topic": "नासा का आर्टेमिस 3 रॉकेट: 50 साल बाद इंसान के चांद पर लौटने से पहले का सबसे बड़ा टेस्ट",
+   "category": "facts",
    "scores": {
     "trending": 14,
     "audience": 18,
@@ -129,13 +157,13 @@
    "note": ""
   },
   {
-   "topic": "अमेरिका में AI पर सबसे सख्त कानून: OpenAI और Google से लेकर चीन की चिप जंग तक",
-   "category": "news",
+   "topic": "कैमरे में कैद धरती के मुड़ने का सच: भूकंप में जमीन सीधे नहीं, ऐसे मुड़कर खिसकती है",
+   "category": "facts",
    "scores": {
-    "trending": 16,
-    "audience": 17,
-    "story": 13,
-    "information": 13,
+    "trending": 12,
+    "audience": 19,
+    "story": 16,
+    "information": 12,
     "freshness": 13
    },
    "total": 72,
@@ -143,58 +171,30 @@
    "note": ""
   },
   {
-   "topic": "वीरपांड्या कट्टबोम्मन: 1857 से 58 साल पहले अंग्रेजों से टकराने वाला पहला योद्धा",
-   "category": "history",
-   "scores": {
-    "trending": 9,
-    "audience": 21,
-    "story": 18,
-    "information": 12,
-    "freshness": 12
-   },
-   "total": 72,
-   "band": "if needed",
-   "note": ""
-  },
-  {
-   "topic": "नासा का आर्टेमिस III: 55 साल बाद चांद पर लौटने वाले महा-रॉकेट के टेस्ट का सच",
-   "category": "facts",
+   "topic": "पटना का दिलीप सिंह हत्याकांड: नेउरा में पुलिस से मुठभेड़ और आरोपी के हाफ एनकाउंटर की कहानी",
+   "category": "viral",
    "scores": {
     "trending": 15,
-    "audience": 17,
-    "story": 14,
-    "information": 14,
-    "freshness": 12
+    "audience": 19,
+    "story": 15,
+    "information": 10,
+    "freshness": 13
    },
    "total": 72,
    "band": "if needed",
-   "note": ""
+   "note": "duplicate idea"
   },
   {
-   "topic": "कूनो में मादा चीते का करिश्मा: पहले दो, अब एक साथ पांच शावकों के जन्म की कहानी",
-   "category": "news",
+   "topic": "बेतिया का ठेकेदार हत्याकांड: CCTV में कैद वारदात और पुलिस की तफ्तीश का पूरा सच",
+   "category": "viral",
    "scores": {
-    "trending": 13,
+    "trending": 15,
     "audience": 19,
     "story": 15,
-    "information": 12,
-    "freshness": 12
+    "information": 10,
+    "freshness": 13
    },
-   "total": 71,
-   "band": "if needed",
-   "note": ""
-  },
-  {
-   "topic": "सलीमा सुल्तान बेगम: अकबर की वो रहस्यमयी बेगम, जिसने बगावत के बीच मुगल सल्तनत बचाई",
-   "category": "history",
-   "scores": {
-    "trending": 13,
-    "audience": 19,
-    "story": 15,
-    "information": 12,
-    "freshness": 11
-   },
-   "total": 70,
+   "total": 72,
    "band": "if needed",
    "note": ""
   }
